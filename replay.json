@@ -18,7 +18,11 @@
       "gas": "0.0000278852",
       "request": "0x0f1a1da8a5b7b25722f37961a607fa0376e923f3e341d73709bfc48a96962439",
       "settlement": "0xc9b3125e611b4ce7f75fb6a719255d8bf1d44abc676b083330bb193dadeb2cf0",
-      "settlementBlock": "139467690"
+      "settlementBlock": "139467690",
+      "requestBlock": "139467678",
+      "attachedBNB": "0.0001422",
+      "returnedBNB": "0.0000948",
+      "totalCostBNB": "0.0000752852"
     },
     {
       "id": 2,
@@ -32,7 +36,11 @@
       "gas": "0.0000250402",
       "request": "0xbdc5dad8bb60102e8ca3f343c889546ee814d35ebc855b2a463697732b12921a",
       "settlement": "0x38ec83020dbf113a225f72af072a75d2101fb809df49d45bb2f8d33492dc55a3",
-      "settlementBlock": "139469407"
+      "settlementBlock": "139469407",
+      "requestBlock": "139469392",
+      "attachedBNB": "0.0001422",
+      "returnedBNB": "0.0000948",
+      "totalCostBNB": "0.0000724402"
     }
   ],
   "puzzle": "https://celery-web.github.io/leaf-lab/challenge.json",
@@ -41,5 +49,6 @@
     "quoteExample": "https://app.celery.trade/api/v1/draw-quote",
     "guide": "https://app.celery.trade/agents/#prompt",
     "terms": "Check one Standard card. Eligible wallets get one automatic card-price waiver using one slot or credit. Keeper prepayment and gas still cost BNB. The sample cannot determine eligibility. Accepted draws are random and nonrefundable. The wallet owner decides."
-  }
+  },
+  "verification": "Each request emitted GasFeePaid for the Keeper amount. Attached BNB minus excess returned in the same request plus request gas equals totalCostBNB. Both totals match the payer balance decrease from the preceding block to the request block. A block difference alone can include other transfers. These amounts only describe these two requests."
 }

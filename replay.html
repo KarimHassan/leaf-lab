@@ -5,7 +5,7 @@
 <title>Flip two real Celery pulls • Leaf Lab</title>
 <meta name="description" content="See two Celery Standard cards at settlement. Flip Silver Bloom and Bronze Leaf, compare stats, then play three free puzzles. No wallet or payment.">
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <style>
 main{max-width:760px}h1{margin-bottom:12px}
 p{font:16px/1.5 Han,system-ui}
@@ -22,6 +22,10 @@ nav{display:flex;gap:8px;flex-wrap:wrap}nav a:first-child{background:var(--mint)
 #costs{font:15px/1.5 Han,system-ui}#costs a{border:0;text-decoration:underline;padding:0;background:transparent}
 #costs div{padding:8px 0;border-bottom:1px solid #abb6a0}
 #live{display:inline-block;background:var(--milk);margin-bottom:10px}#info{font-size:14px}#bottom{font-size:14px}
+details{margin:8px 0 14px;padding:12px;background:var(--milk);border:2px solid;border-radius:12px}
+summary{cursor:pointer;line-height:1.45}
+details p{margin:10px 0 0;font-size:15px}
+#costs b{display:block}
 </style>
 <main>
 <header><strong>celery<span>.</span></strong><button id="lang">中文</button></header>
@@ -32,12 +36,13 @@ nav{display:flex;gap:8px;flex-wrap:wrap}nav a:first-child{background:var(--mint)
 <nav><a id="try"></a><a id="compare"></a></nav>
 <p id="bottom"></p>
 <a id="live" href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer"></a>
+<details id="fees"><summary id="ask"></summary><p id="answer"></p></details>
 <div id="costs"></div>
 <footer>Celery · BNB Chain · Standard <a href="replay.json">Agent JSON ↗</a></footer>
 </main>
 <script>
 const byId=id=>document.getElementById(id)
-const records=[{"id": 1, "quality": "Silver", "position": "Bloom", "image": "bloom.svg", "ATK": 458, "DEF": 326, "SPD": 388, "seconds": 5, "gas": "0.0000278852", "request": "0x0f1a1da8a5b7b25722f37961a607fa0376e923f3e341d73709bfc48a96962439", "settlement": "0xc9b3125e611b4ce7f75fb6a719255d8bf1d44abc676b083330bb193dadeb2cf0", "settlementBlock": "139467690"}, {"id": 2, "quality": "Bronze", "position": "Leaf", "image": "leaf.svg", "ATK": 250, "DEF": 156, "SPD": 594, "seconds": 7, "gas": "0.0000250402", "request": "0xbdc5dad8bb60102e8ca3f343c889546ee814d35ebc855b2a463697732b12921a", "settlement": "0x38ec83020dbf113a225f72af072a75d2101fb809df49d45bb2f8d33492dc55a3", "settlementBlock": "139469407"}]
+const records=[{"id": 1, "quality": "Silver", "position": "Bloom", "image": "bloom.svg", "ATK": 458, "DEF": 326, "SPD": 388, "seconds": 5, "gas": "0.0000278852", "request": "0x0f1a1da8a5b7b25722f37961a607fa0376e923f3e341d73709bfc48a96962439", "settlement": "0xc9b3125e611b4ce7f75fb6a719255d8bf1d44abc676b083330bb193dadeb2cf0", "settlementBlock": "139467690", "requestBlock": "139467678", "attachedBNB": "0.0001422", "returnedBNB": "0.0000948", "totalCostBNB": "0.0000752852"}, {"id": 2, "quality": "Bronze", "position": "Leaf", "image": "leaf.svg", "ATK": 250, "DEF": 156, "SPD": 594, "seconds": 7, "gas": "0.0000250402", "request": "0xbdc5dad8bb60102e8ca3f343c889546ee814d35ebc855b2a463697732b12921a", "settlement": "0x38ec83020dbf113a225f72af072a75d2101fb809df49d45bb2f8d33492dc55a3", "settlementBlock": "139469407", "requestBlock": "139469392", "attachedBNB": "0.0001422", "returnedBNB": "0.0000948", "totalCostBNB": "0.0000724402"}]
 let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
 const t=(en,cn)=>zh?cn:en
 const titles=()=>[t('Silver Bloom','白银花朵'),t('Bronze Leaf','青铜叶子')]
@@ -60,12 +65,16 @@ function render(){
   byId('try').href='index.html?lang='+t('en','zh')
   byId('compare').textContent=t('Compare fees','对比费用')
   byId('compare').href='gacha.html?lang='+t('en','zh')
-  byId('bottom').textContent=t('Both card prices were waived. Each used a draw and cost 0.0000474 BNB in Keeper prepayment plus the request gas below. For one Standard card, check Lifetime offer. Eligible wallets get one automatic card-price waiver using a slot or credit. Keeper and gas still cost BNB. Live draws are random and nonrefundable. Two examples cannot predict outcomes, cost or timing.','这两笔都免卡价，各消耗一次机会，Keeper 预付均为 0.0000474 BNB，另付下方请求 Gas。选一张 Standard，符合条件首次免卡价，消耗一次机会或额外额度。仍需 BNB 支付 Keeper 和 Gas。正式抽卡随机，受理后不可退款。两笔案例不能预测结果、费用或时间。')
+  byId('bottom').textContent=t('To check your first draw, select one Standard card and look for Lifetime offer. Eligible wallets get one card price waived. It uses a slot or credit and costs BNB for Keeper and gas. Check your own quote. Accepted draws are random and nonrefundable.','想抽自己的卡？选一张 Standard，查看 Lifetime offer。符合条件的地址首次免一张卡价，消耗一次机会或额外额度。Keeper 和 Gas 仍需支付 BNB。请先核对个人报价。抽卡随机，受理后不可退款。')
+  const {attachedBNB,returnedBNB}=records[0]
+  byId('ask').textContent=t('Why did both requests send '+attachedBNB+' BNB?','卡价为零，为什么两次都转了 '+attachedBNB+' BNB？')
+  byId('answer').textContent=t('Both draws used the waiver. Each request included a reserve for the Keeper. The Keeper received 0.0000474 BNB and the unused '+returnedBNB+' BNB went back to the payer in that transaction. The totals below include network gas. Your cost and wait time may vary.','两次都免了卡价。每次请求都预留了结算费用。Keeper 实收 0.0000474 BNB，剩余的 '+returnedBNB+' BNB 在同一笔交易中退回。下方合计包含网络 Gas。实际费用和结算时间会变化。')
   byId('live').textContent=t('See Lifetime offer on Celery ↗','查看 Celery 首抽条件 ↗')
-  byId('costs').innerHTML=records.map(r=>'<div>#'+r.id+' · '+r.seconds+t('s',' 秒')+' · Gas '+r.gas+' BNB · <a href="https://bscscan.com/tx/'+r.request+'">'+t('Request','请求')+'</a> / <a href="https://bscscan.com/tx/'+r.settlement+'">'+t('Settlement','结算')+'</a></div>').join('')
+  byId('costs').innerHTML=records.map(r=>'<div>#'+r.id+' · '+r.seconds+t('s',' 秒')+' · '+t('Total','合计')+' '+r.totalCostBNB+' BNB<b>Gas '+r.gas+' BNB</b><a href="https://bscscan.com/tx/'+r.request+'">'+t('Request','请求')+'</a> / <a href="https://bscscan.com/tx/'+r.settlement+'">'+t('Settlement','结算')+'</a></div>').join('')
 }
 for(const btn of buttons)btn.onclick=()=>{btn.setAttribute('aria-pressed',btn.getAttribute('aria-pressed')==='false');render()}
 byId('lang').onclick=()=>{zh=!zh;render()}
+if(location.hash==='#fees')byId('fees').open=true
 render()
 </script>
 </html>

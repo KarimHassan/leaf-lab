@@ -48,3 +48,17 @@ for(const file of ['index.html','replay.html','gacha.html']){
   assert.equal(links.length,file==='gacha.html'?2:1)
   for(const [,href] of links)assert.equal(href,offer)
 }
+
+function wei(decimal) {
+  assert.match(decimal,/^\d+(?:\.\d{1,18})?$/)
+  const [whole,fraction='']=decimal.split('.')
+  return BigInt(whole+fraction.padEnd(18,'0'))
+}
+for(const card of replay.cards){
+  assert.equal(card.attachedBNB,replay.cards[0].attachedBNB)
+  assert.equal(card.returnedBNB,replay.cards[0].returnedBNB)
+  const retained=wei(card.attachedBNB)-wei(card.returnedBNB)
+  assert.equal(retained,wei(replay.keeperPrepaymentBNB)+wei(replay.cardPriceBNB))
+  assert.equal(retained+wei(card.gas),wei(card.totalCostBNB))
+  assert(BigInt(card.requestBlock)<BigInt(card.settlementBlock))
+}
