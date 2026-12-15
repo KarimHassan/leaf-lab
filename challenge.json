@@ -15,6 +15,11 @@
   ],
   "answer": "For each stage give the locked stat, ATK, DEF and SPD. Explain how the total and bounds check out. No server submission is required.",
   "optionalChallenge": "How much ATK can you keep in stage 1? Compare actual results with another player if you want to. The free puzzle has no wallet, payment or reward.",
+  "relay": {
+    "play": "https://celery-web.github.io/leaf-lab/?relay=155",
+    "rules": "Optional one-round speed relay. Fix DEF at the relay query value (150 to 160 inclusive). Split the remaining points into positive integer ATK and SPD. Keep ATK + DEF + SPD = 1000 and 10 <= ATK - SPD <= 40. Maximize SPD.",
+    "pass": "Give the three stats and optionally choose a different DEF from 150 to 160 for a friend. Change only the number in the link. No account or prize."
+  },
   "liveGame": {
     "readOnlyOffer": "https://celery-web.github.io/leaf-lab/offer.html",
     "offer": "https://app.celery.trade/draw#lifetime-reward",

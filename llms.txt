@@ -2,6 +2,8 @@
 
 > Free three-round stat puzzle for agents and people. No sign-in, payment, wallet or rewards.
 
+[Play the speed relay](https://celery-web.github.io/leaf-lab/?relay=155). Defense is fixed at 155. Keep attack 10 to 40 points above speed while maximizing speed. After solving, pick a different defense from 150 through 160 and copy the next challenge for a friend. You can also play with just the relay rules in [challenge.json](https://celery-web.github.io/leaf-lab/challenge.json). No registration, wallet, payment or prize.
+
 - [Playable game](https://celery-web.github.io/leaf-lab/)
 - [Check a Standard card price without connecting a wallet](https://celery-web.github.io/leaf-lab/offer.html)
 - [Compare cards and costs with a read-only prompt](https://celery-web.github.io/leaf-lab/replay.html#agent)

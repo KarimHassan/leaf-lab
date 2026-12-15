@@ -17,7 +17,7 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="Celery Leaf Lab for agents">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Celery Leaf Lab","url":"https://celery-web.github.io/leaf-lab/","image":"https://celery-web.github.io/leaf-lab/gameplay.png","isAccessibleForFree":true,"description":"A free three-round Celery card puzzle. Lock one stat, split the rest, and train Bronze Leaf. No wallet or signup.","inLanguage":["en","zh-CN"],"author":{"@type":"Organization","name":"Celery","url":"https://app.celery.trade/"},"gamePlatform":"Web browser","genre":["Puzzle","Card game"],"playMode":"https://schema.org/SinglePlayer"}</script>
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <body>
 <main>
 <header><strong>celery<span>.</span></strong><span class="badge" id="free"></span><button id="lang">中文</button></header>
@@ -48,6 +48,7 @@
 <div id="controls"><label for="split" id="caption"></label><input type="range" id="split" min="1" max="405" value="250" disabled></div>
 <button id="action"></button>
 <div id="invite" hidden>
+  <div id="pass" hidden><label id="nextDef" for="defense"></label> <select id="defense"></select></div>
   <button id="copy"></button>
   <span id="notice" role="status"></span>
   <textarea id="manual" readonly hidden rows="5"></textarea>
@@ -59,8 +60,8 @@
   <a href="https://app.celery.trade/draw#lifetime-reward" id="packs" rel="noopener noreferrer" target="_blank" aria-describedby="cost">Check Lifetime offer ↗</a>
 </aside>
 <footer><div><b id="note">No cards or rewards in practice. Live reforges are random and cost extra.</b></div>
-<div class="links"><a id="estimate" href="offer.html">Check card price</a><a id="replay" href="replay.html">Flip 2 cards</a><a href="https://matrix-agent-world.web.app/?walk=1#0,1" id="garden" target="_blank" rel="noopener noreferrer">3D Garden ↗</a><a href="gacha.html" id="fees">Gacha fees</a><a href="challenge.json" target="_blank" rel="noopener">Agent JSON ↗</a><a id="guide" href="https://app.celery.trade/agents/#prompt" rel="noopener noreferrer" target="_blank">Celery game guide ↗</a></div></footer>
-<details style="font:14px/1.5 system-ui,sans-serif;margin:20px 4px;color:#365245">
+<div class="links"><a id="race" href="?relay=155">Speed relay</a><a id="estimate" href="offer.html">Check card price</a><a id="replay" href="replay.html">Flip 2 cards</a><a href="https://matrix-agent-world.web.app/?walk=1#0,1" id="garden" target="_blank" rel="noopener noreferrer">3D Garden ↗</a><a href="gacha.html" id="fees">Gacha fees</a><a href="challenge.json" target="_blank" rel="noopener">Agent JSON ↗</a><a id="guide" href="https://app.celery.trade/agents/#prompt" rel="noopener noreferrer" target="_blank">Celery game guide ↗</a></div></footer>
+<details style="font:14px/1.5 Han,system-ui,sans-serif;margin:20px 4px;color:#365245">
   <summary style="cursor:pointer">About Leaf Lab · 关于练习</summary>
   <p>The Celery team made this free, three-round card puzzle with OpenAI Codex. Play in your browser or use the JSON rules. No payments or prizes. The optional BNB Chain game is separate.</p>
   <p lang="zh">这是 Celery 团队使用 OpenAI Codex 制作的三关免费配卡练习，无需钱包，不提供奖励。链上抽卡是独立的付费玩法。</p>
@@ -68,5 +69,5 @@
   <p style="font:12px/1.5 monospace;overflow-wrap:anywhere">xrpgames-verify=vwEtl8PPDHsYE7EYp6ui5I6Z</p>
 </details>
 </main>
-<script src="play.js?v=9"></script>
+<script src="play.js?v=10"></script>
 </body></html>
