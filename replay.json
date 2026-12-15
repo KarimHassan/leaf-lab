@@ -50,5 +50,74 @@
     "guide": "https://app.celery.trade/agents/#prompt",
     "terms": "Check one Standard card. Eligible wallets get one automatic card-price waiver using one slot or credit. Keeper prepayment and gas still cost BNB. The sample cannot determine eligibility. Accepted draws are random and nonrefundable. The wallet owner decides."
   },
-  "verification": "Each request emitted GasFeePaid for the Keeper amount. Attached BNB minus excess returned in the same request plus request gas equals totalCostBNB. Both totals match the payer balance decrease from the preceding block to the request block. A block difference alone can include other transfers. These amounts only describe these two requests."
+  "verification": "Each request emitted GasFeePaid for the Keeper amount. Attached BNB minus excess returned in the same request plus request gas equals totalCostBNB. Both totals match the payer balance decrease from the preceding block to the request block. A block difference alone can include other transfers. These amounts only describe these two requests.",
+  "discovery": {
+    "network": "BNB Smart Chain",
+    "agentIdRequired": false,
+    "requiresBNB": true,
+    "zeroValueMint": false,
+    "settlement": "separate transaction",
+    "eligibleOffer": "Once per eligible address, one first Standard card price is waived using one slot or extra credit. Keeper prepayment and network gas require BNB.",
+    "check": "Use the official guide and a fresh quote before deciding whether to draw. A sample quote cannot determine personal eligibility."
+  },
+  "receipts": {
+    "deployment": "https://app.celery.trade/deployment.json",
+    "deploymentBlock": "139464912",
+    "abi": "https://app.celery.trade/agent/abis.json",
+    "lookup": "Match samples.tokenId to cards.id as decimal strings. Read the request and settlement hashes from that card. Verify BSC chain ID 56, successful receipts, block numbers and emitting contracts from the matching deployment. Stop if the deployment has changed.",
+    "requestEvents": [
+      "MintRequested",
+      "FreeStandardMintUsed",
+      "GasFeePaid"
+    ],
+    "settlementEvents": [
+      "Minted",
+      "MintClaimed"
+    ],
+    "pairing": "Match MintRequested, FreeStandardMintUsed, Minted and MintClaimed on the same mint contract and requestId (topics[1]). Check the buyer also matches. Read tokenId from Minted topics[2]. One request can mint multiple cards. Request IDs and token IDs have different meanings.",
+    "cost": "For these single-card examples check the queue GasFeePaid event in the request against the payer and Keeper amount. Multiply gasUsed by effectiveGasPriceWei to obtain the request gas cost in wei. Add it to the card price and Keeper prepayment. The excess returned is already excluded. Settlement gas belongs to the Keeper.",
+    "events": {
+      "MintRequested": {
+        "signature": "MintRequested(uint256,address,uint32,uint64,uint32,uint32,uint16,uint256)",
+        "topic0": "0x2fd0f9b48a162a736b8300e863e7a8f27d6058623437e2f91315c1d3dc34c139",
+        "emitter": "mint"
+      },
+      "FreeStandardMintUsed": {
+        "signature": "FreeStandardMintUsed(uint256,address,uint64)",
+        "topic0": "0x17089a46709be19973d66c298f0e915c141753be8ae47eb5ef69ecca03df5f3b",
+        "emitter": "mint"
+      },
+      "GasFeePaid": {
+        "signature": "GasFeePaid(address,address,bytes4,uint32,uint256,uint256)",
+        "topic0": "0x654a1ac77f18539357ac3782fed448afe59b70f6c93822b966a43e33f4a34047",
+        "emitter": "settlementQueue"
+      },
+      "Minted": {
+        "signature": "Minted(uint256,uint256,address)",
+        "topic0": "0x259eb7b480b3d449f506927269e4665c83c69e4cd797143eaa8f84632dc7a02b",
+        "emitter": "mint"
+      },
+      "MintClaimed": {
+        "signature": "MintClaimed(uint256,address,uint32)",
+        "topic0": "0xd7eafb51c727df67ead030920adfdbc974bb6080928530ecc0f828d96615c435",
+        "emitter": "mint"
+      }
+    },
+    "samples": [
+      {
+        "requestId": "1",
+        "tokenId": "1",
+        "roundId": "1",
+        "gasUsed": "557704",
+        "effectiveGasPriceWei": "50000000"
+      },
+      {
+        "requestId": "2",
+        "tokenId": "2",
+        "roundId": "1",
+        "gasUsed": "500804",
+        "effectiveGasPriceWei": "50000000"
+      }
+    ]
+  }
 }

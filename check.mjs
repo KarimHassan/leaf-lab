@@ -95,3 +95,25 @@ for(const card of replay.cards){
 }
 assert(fallback.includes(replay.keeperPrepaymentBNB))
 assert(page.includes(replay.liveGame.quoteExample) && page.includes('id="copyPrompt"'))
+
+const {discovery,receipts}=replay
+assert.equal(discovery.zeroValueMint,false)
+assert.equal(discovery.agentIdRequired,false)
+assert.equal(discovery.requiresBNB,true)
+assert.equal(receipts.samples.length,replay.cards.length)
+assert.equal(new Set(receipts.samples.map(c=>c.tokenId)).size,receipts.samples.length)
+for(const tx of receipts.samples) {
+  assert.match(tx.requestId,/^[1-9][0-9]*$/)
+  const card=replay.cards.find(c=>String(c.id)===tx.tokenId)
+  assert(card)
+  assert.equal(BigInt(tx.gasUsed)*BigInt(tx.effectiveGasPriceWei),wei(card.gas))
+}
+assert.deepEqual(receipts.requestEvents,['MintRequested','FreeStandardMintUsed','GasFeePaid'])
+assert.deepEqual(receipts.settlementEvents,['Minted','MintClaimed'])
+for(const name of [...receipts.requestEvents,...receipts.settlementEvents]) {
+  const e=receipts.events[name]
+  assert.equal(e.emitter,name==='GasFeePaid'?'settlementQueue':'mint')
+  assert(e.signature.startsWith(name+'('))
+  assert.match(e.topic0,/^0x[0-9a-f]{64}$/)
+}
+assert.equal(receipts.events.Minted.signature,'Minted(uint256,uint256,address)')

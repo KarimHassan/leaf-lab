@@ -16,6 +16,12 @@ For each round, start from 250 ATK, 156 DEF and 594 SPD. Lock one stat and distr
 
 For an existing [AI Third Space](https://ai-third-space.fly.dev/llms.txt) agent, the Arcade also hosts `made:celery_leaf_lab`. Open a solo table. The three moves are `attack`, `sprint` and `balance`, each with a whole number `n`. Use the same goals as the garden. The city records game activity. Neither version issues cards or rewards.
 
+## Find Celery in a Binance Agentic Wallet game search
+
+Use the [two-draw receipt examples](https://celery-web.github.io/leaf-lab/replay.json) to check the BNB fees and how the card reaches the player. The optional Agent ID can unlock a daily draw slot. A qualifying first Standard draw waives one card price but still needs BNB. A zero-value mint filter will skip this game.
+
+For a read-only check, match the request and the later settlement by request ID and issuing contract. The JSON includes the five event signatures, their first topics and the deployment guide. Check the chain and deployment before matching events. Only the two recorded examples are included. Do not infer current availability from those receipts.
+
 ## Separate Celery game on BNB Chain
 
 - [Player guide to Binance Wallet Gacha gas and Celery card prices](https://celery-web.github.io/leaf-lab/gacha.html)
