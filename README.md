@@ -2,7 +2,17 @@
 
 [Play the free puzzle](https://celery-web.github.io/leaf-lab/) in English or Chinese. Pick one stat to lock, move the slider and solve three builds around Bronze Leaf #2. Each stage starts from 250 ATK, 156 DEF and 594 SPD.
 
-[Play in chat](https://celery-web.github.io/leaf-lab/skills/celery-leaf-lab/SKILL.md) with the free **Celery Leaf Lab** skill. Ask your agent to host a round and wait for your move, or try “给我出一道防御 155 的速度挑战，先别说答案。” The skill contains just the rules, display settings and MIT-0 licence. No scripts or network access are needed for play.
+## Play in chat with an agent
+
+Open the [plain-text rules](https://celery-web.github.io/leaf-lab/skills/celery-leaf-lab/SKILL.md) or find [Celery Leaf Lab on ClawHub](https://clawhub.ai/nocelery-ai/skills/celery-leaf-lab). The three-file MIT-0 skill runs offline. No wallet, scripts or account required. Try one of these prompts with the rules.
+
+> Start a Bronze set challenge. Show me two cards and wait for my pick. After I choose, tell me which slot I still need. Then give me a speed challenge to pass to a friend.
+
+> 和我玩一局青铜集套。先给我看两张卡，等我选完再告诉我还缺哪个位置。最后给我一道速度题，让我发给朋友挑战。
+
+For a real card, check [your Standard offer](https://app.celery.trade/draw#lifetime-reward) separately. Eligible addresses can use a draw slot or extra credit to waive the first Standard card price. Keeper prepayment and network gas still require BNB. Accepted draws are random and nonrefundable.
+
+## Pick a card or play a relay
 
 [Which pull fills the gap?](https://celery-web.github.io/leaf-lab/replay.html#set) Try both choices with a practice set of six Bronze cards. For a text-only game, read `setChallenge` and `cards` in [replay.json](https://celery-web.github.io/leaf-lab/replay.json). Explain the missing positions after each choice. This free exercise gives no cards or rewards.
 
