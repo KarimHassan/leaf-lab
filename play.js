@@ -6,6 +6,20 @@ const levels = [
   {title:['Build a wall','铜墙铁壁'],goal:['Keep 250 ATK. Reach 400 DEF and at least 300 SPD.','攻击保持 250，防御至少 400，速度至少 300。'],ok:([a,d,s])=>a===250 && d>=400 && s>=300,lock:0},
   {title:['A close race','势均力敌'],goal:['Keep 156 DEF. Give ATK a 10–40 point lead over SPD.','防御保持 156，攻击比速度高 10 到 40 点。'],ok:([a,d,s])=>d===156 && a-s>=10 && a-s<=40,lock:1}
 ]
+function raceFeedback([attack,,speed],zh){
+  const gap=attack-speed
+  const tally=zh?'攻击 − 速度 = '+gap+'。':'ATK − SPD = '+gap+'. '
+  if(gap>=10 && gap<=40){
+    const fastest=gap===10
+    return tally+(zh?(fastest?'达标！速度已达最高值。':'达标！还能再提速吗？'):
+      (fastest?'Perfect. Maximum speed!':'Valid. Can you go faster?'))
+  }
+  const short=gap<10
+  const amount=Math.ceil((short?10-gap:gap-40)/2)
+  const [from,to]=short?['SPD','ATK']:['ATK','SPD']
+  return tally+(zh?'把'+(short?'速度':'攻击')+'的 '+amount+' 点分给'+(short?'攻击':'速度')+'，配点达标。':
+    'Move '+amount+(amount===1?' point':' points')+' from '+from+' to '+to+'.')
+}
 let zh=(new URLSearchParams(location.search).get('lang') || navigator.language).startsWith('zh'), level=0, lock=-1, points=[...base], done=false, hint=false
 let firstAttack=null
 const t=(a,b)=>zh?b:a
@@ -60,9 +74,10 @@ function draw(){
   $('caption').textContent=lock<0?t('Pick a stat above to unlock the slider.','选好属性后就能移动滑块。'):tags[a]+' ↔ '+tags[b]+'   ·   '+(1000-base[lock])+t(' points to split',' 点可分配')
   $('advice').textContent=done?t('You can replay for free or check the live game below.','再来一次免费练习，或者查看正式游戏。'):
     lock<0?t('Lock one stat. Then slide to split the remaining points.','锁定一项属性，再拖动滑块分配剩余点数。'):
+    level===2 && lock===1?raceFeedback(points,zh):
     cleared()?t('Perfect fit! Your build meets every target.','达标啦！这套配点满足了所有条件。'):
     hint?(lock!==task.lock?t('Try locking ','试试锁定 ')+tags[task.lock]+t('. Changing locks resets this round.','。更换锁定项会重置本关。'):
-      [t('Move the slider left to give DEF more points.','向左拖动，给防御多分一些点。'),t('Aim for 400–450 DEF.','试着把防御调到 400 到 450 之间。'),t('Try 430 ATK. Check the gap with SPD.','试试 430 攻击，看看它和速度的差值。')][level]):
+      [t('Move the slider left to give DEF more points.','向左拖动，给防御多分一些点。'),t('Aim for 400–450 DEF.','试着把防御调到 400 到 450 之间。')][level]):
     t('Adjust the slider. Changing locks resets this round.','拖动滑块调整分配。更换锁定项会重置本关。')
   $('action').disabled=!done && lock<0
   $('action').textContent=done?t('Play again','再玩一次'):cleared()?(level===2?t('Finish  ★','完成挑战  ★'):t('Next stage  →','下一关  →')):t('Check my build','检查配点')

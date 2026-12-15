@@ -4,8 +4,8 @@ import {runInNewContext} from 'node:vm'
 
 const spec = JSON.parse(readFileSync(new URL('./challenge.json', import.meta.url)))
 const script = readFileSync(new URL('./play.js', import.meta.url), 'utf8')
-const rules = script.split('let zh=')[0] + '\n;({base,tags,levels})'
-const {base,tags,levels} = runInNewContext(rules, Object.create(null), {timeout:100})
+const rules = script.split('let zh=')[0] + '\n;({base,tags,levels,raceFeedback})'
+const {base,tags,levels,raceFeedback} = runInNewContext(rules, Object.create(null), {timeout:100})
 assert.equal(levels.length, spec.stages.length)
 assert.equal(base.reduce((a,b)=>a+b),spec.total)
 tags.forEach((tag,i)=>assert.equal(base[i], spec.start[tag]))
@@ -117,3 +117,23 @@ for(const name of [...receipts.requestEvents,...receipts.settlementEvents]) {
   assert.match(e.topic0,/^0x[0-9a-f]{64}$/)
 }
 assert.equal(receipts.events.Minted.signature,'Minted(uint256,uint256,address)')
+
+// With DEF fixed, one transfer changes the ATK lead by two.
+for(let a=1;a<=843;a++){
+  const stats=[a,156,844-a]
+  for(const zh of [false,true]){
+    const report=raceFeedback(stats,zh)
+    assert(report.includes('= '+(2*a-844)))
+    if(levels[2].ok(stats)){
+      assert(!/Move|分给/.test(report))
+      assert.equal(/Maximum speed|速度已达最高值/.test(report),a===427)
+    } else {
+      const amount=Math.abs(a-(a<427?427:442))
+      const source=a<427?['SPD','速度']:['ATK','攻击']
+      const target=a<427?['ATK','攻击']:['SPD','速度']
+      const expected=zh?'把'+source[1]+'的 '+amount+' 点分给'+target[1]:
+        'Move '+amount+(amount===1?' point':' points')+' from '+source[0]+' to '+target[0]
+      assert(report.includes(expected))
+    }
+  }
+}
