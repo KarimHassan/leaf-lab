@@ -73,3 +73,25 @@ for (const file of ['index.html','llms.txt','README.md']) {
   assert(doc.includes('https://matrix-agent-world.web.app/?walk=1#0,1'))
   if (file !== 'index.html') assert(doc.includes('made:celery_leaf_lab'))
 }
+
+const sitemap=readFileSync(new URL('./sitemap.xml',import.meta.url),'utf8')
+const urls=Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1])
+assert.equal(urls.length,3)
+for(const file of ['index.html','replay.html','gacha.html']){
+  const doc=readFileSync(new URL('./'+file,import.meta.url),'utf8')
+  const url='https://celery-web.github.io/leaf-lab/'+(file==='index.html'?'':file)
+  const meta=JSON.parse(doc.match(/<script type="application\/ld\+json">(.*)<\/script>/)[1])
+  assert.equal(meta.url,url)
+  assert.equal(meta.isAccessibleForFree,true)
+  assert(urls.includes(url) && doc.includes('rel="canonical" href="'+url+'"'))
+  assert(doc.includes('rel="alternate" type="text/plain" href="llms.txt"'))
+  assert(doc.includes('property="og:image" content="'+meta.image+'"'))
+}
+const fallback=page.match(/<noscript>([\s\S]*?)<\/noscript>/)[1]
+for(const card of replay.cards){
+  for(const key of ['ATK','DEF','SPD','totalCostBNB','attachedBNB','returnedBNB']){
+    assert(fallback.includes(String(card[key])))
+  }
+}
+assert(fallback.includes(replay.keeperPrepaymentBNB))
+assert(page.includes(replay.liveGame.quoteExample) && page.includes('id="copyPrompt"'))

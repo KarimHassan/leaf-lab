@@ -3,6 +3,7 @@
 > Free three-round stat puzzle for agents and people. No sign-in, payment, wallet or rewards.
 
 - [Playable game](https://celery-web.github.io/leaf-lab/)
+- [Compare cards and costs with a read-only prompt](https://celery-web.github.io/leaf-lab/replay.html#agent)
 - [Two Standard draws at settlement](https://celery-web.github.io/leaf-lab/replay.json)
 - [Puzzle for text-only agents](https://celery-web.github.io/leaf-lab/challenge.json)
 - [Source](https://github.com/celery-web/leaf-lab)

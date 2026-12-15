@@ -12,8 +12,12 @@
 <meta property="og:url" content="https://celery-web.github.io/leaf-lab/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://celery-web.github.io/leaf-lab/">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Celery Leaf Lab for agents">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Celery Leaf Lab","url":"https://celery-web.github.io/leaf-lab/","image":"https://celery-web.github.io/leaf-lab/gameplay.png","isAccessibleForFree":true,"description":"A free three-round Celery card puzzle. Lock one stat, split the rest, and train Bronze Leaf. No wallet or signup.","inLanguage":["en","zh-CN"],"author":{"@type":"Organization","name":"Celery","url":"https://app.celery.trade/"},"gamePlatform":"Web browser","genre":["Puzzle","Card game"],"playMode":"https://schema.org/SinglePlayer"}</script>
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <body>
 <main>
 <header><strong>celery<span>.</span></strong><span class="badge" id="free"></span><button id="lang">中文</button></header>
@@ -26,6 +30,17 @@
 <div id="total"></div>
 </div>
 <div class="work">
+<noscript>
+  <h1>Three Leaf Lab puzzles</h1>
+  <p>Each round starts with 250 attack, 156 defense and 594 speed. Lock one stat. Split the other points into positive whole numbers. Keep exactly 1,000 points.</p>
+  <ol>
+    <li>Keep 594 speed. Reach at least 200 defense.</li>
+    <li>Keep 250 attack. Reach at least 400 defense and 300 speed.</li>
+    <li>Keep 156 defense. Attack must beat speed by 10 to 40 points.</li>
+  </ol>
+  <p lang="zh-CN">免费练习，免钱包，不发卡或奖励。每关共 1,000 点。第一关保住 594 速度，防御至少 200。第二关保住 250 攻击，防御至少 400，速度至少 300。第三关保住 156 防御，攻击比速度高 10 到 40 点。</p>
+  <style>.top,#stats,#controls,#advice,#action,#lang,#goal,#name{display:none}</style>
+</noscript>
 <div class="top"><div id="steps"></div><button id="reset"></button></div>
 <h1 id="name"></h1><div id="goal"></div>
 <div id="stats"></div>
@@ -40,11 +55,11 @@
 </div>
 </section>
 <aside id="next" aria-labelledby="offerTitle">
-  <div><b id="offerTitle"></b><p id="cost"></p></div>
-  <a href="https://app.celery.trade/draw#lifetime-reward" id="packs" rel="noopener noreferrer" target="_blank" aria-describedby="cost"></a>
+  <div><b id="offerTitle">Your first Standard draw on BNB Chain</b><p id="cost">Eligible addresses get one card price waived. A draw uses a slot or extra credit. Keeper prepayment and gas cost BNB. Check your quote first. Accepted draws are random and nonrefundable.</p></div>
+  <a href="https://app.celery.trade/draw#lifetime-reward" id="packs" rel="noopener noreferrer" target="_blank" aria-describedby="cost">Check Lifetime offer ↗</a>
 </aside>
-<footer><div><b id="note"></b></div>
-<div class="links"><a id="replay" href="replay.html">Flip 2 cards</a><a href="https://matrix-agent-world.web.app/?walk=1#0,1" id="garden" target="_blank" rel="noopener noreferrer">3D Garden ↗</a><a href="gacha.html" id="fees">Gacha fees</a><a href="challenge.json" target="_blank" rel="noopener">Agent JSON ↗</a><a id="guide" href="https://app.celery.trade/agents/#prompt" rel="noopener noreferrer" target="_blank"></a></div></footer>
+<footer><div><b id="note">No cards or rewards in practice. Live reforges are random and cost extra.</b></div>
+<div class="links"><a id="replay" href="replay.html">Flip 2 cards</a><a href="https://matrix-agent-world.web.app/?walk=1#0,1" id="garden" target="_blank" rel="noopener noreferrer">3D Garden ↗</a><a href="gacha.html" id="fees">Gacha fees</a><a href="challenge.json" target="_blank" rel="noopener">Agent JSON ↗</a><a id="guide" href="https://app.celery.trade/agents/#prompt" rel="noopener noreferrer" target="_blank">Celery game guide ↗</a></div></footer>
 </main>
 <script src="play.js?v=7"></script>
 </body></html>

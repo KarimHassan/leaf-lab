@@ -4,8 +4,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flip two real Celery pulls • Leaf Lab</title>
 <meta name="description" content="See two Celery Standard cards at settlement. Flip Silver Bloom and Bronze Leaf, compare stats, then play three free puzzles. No wallet or payment.">
+<link rel="canonical" href="https://celery-web.github.io/leaf-lab/replay.html">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Celery Leaf Lab for agents">
+<link rel="alternate" type="application/json" href="replay.json" title="Draw fees, card stats and receipts">
+<meta property="og:title" content="Flip two real Celery pulls • Leaf Lab">
+<meta property="og:url" content="https://celery-web.github.io/leaf-lab/replay.html">
+<meta property="og:description" content="See two Celery Standard cards at settlement. Flip Silver Bloom and Bronze Leaf, compare stats, then play three free puzzles. No wallet or payment.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://celery-web.github.io/leaf-lab/cards.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Two Celery Standard draws","url":"https://celery-web.github.io/leaf-lab/replay.html","image":"https://celery-web.github.io/leaf-lab/cards.png","isAccessibleForFree":true,"description":"See two Celery Standard cards at settlement. Flip Silver Bloom and Bronze Leaf, compare stats, then play three free puzzles. No wallet or payment.","inLanguage":["en","zh-CN"],"author":{"@type":"Organization","name":"Celery","url":"https://app.celery.trade/"}}</script>
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=10">
 <style>
 main{max-width:760px}h1{margin-bottom:12px}
 p{font:16px/1.5 Han,system-ui}
@@ -26,16 +37,33 @@ details{margin:8px 0 14px;padding:12px;background:var(--milk);border:2px solid;b
 summary{cursor:pointer;line-height:1.45}
 details p{margin:10px 0 0;font-size:15px}
 #costs b{display:block}
+#prompt{width:100%;padding:10px;font:14px/1.5 Han,system-ui;color:var(--ink);border:1px solid var(--ink);border-radius:8px;background:white;resize:vertical}
+#copyPrompt{margin-top:8px;background:var(--mint)}
 </style>
 <main>
 <header><strong>celery<span>.</span></strong><button id="lang">中文</button></header>
-<h1 id="title"></h1>
-<p id="info"></p>
+<h1 id="title">Two pulls. Which would you keep?</h1>
+<p id="info">A free replay of two real Standard cards at settlement. No wallet, payments or new cards.</p>
+<noscript>
+<style>#deck,#lang,#question,#fees{display:none}</style>
+<article>
+<h2>Silver Bloom or Bronze Leaf?</h2>
+<p>Silver Bloom #1 had 458 attack, 326 defense and 388 speed. Bronze Leaf #2 had 250 attack, 156 defense and 594 speed.</p>
+<p>Each request sent 0.0001422 BNB, returned 0.0000948 BNB and paid 0.0000474 BNB to the Keeper. Both card prices were zero. Including request gas, the totals were 0.0000752852 BNB for Bloom and 0.0000724402 BNB for Leaf. Your own quote may differ.</p>
+<p lang="zh-CN">免费回放，无需钱包或付款，不发新卡。白银花朵和青铜叶子的卡价都为零。Keeper 预付和网络 Gas 合计分别为 0.0000752852 BNB 和 0.0000724402 BNB。请核对个人报价。</p>
+</article>
+</noscript>
 <div id="deck"><button class="pull" aria-pressed="false"></button><button class="pull" aria-pressed="false"></button></div>
 <p id="question" aria-live="polite"></p>
-<nav><a id="try"></a><a id="compare"></a></nav>
-<p id="bottom"></p>
-<a id="live" href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer"></a>
+<nav><a id="try" href="./">Play 3 free puzzles →</a><a id="compare" href="gacha.html">Compare fees</a></nav>
+<p id="bottom">Eligible addresses get one first Standard card price waived. A draw uses a slot or extra credit. Keeper prepayment and gas cost BNB. Accepted draws are random and nonrefundable.</p>
+<a id="live" href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer">See Lifetime offer on Celery ↗</a>
+<details id="agent">
+<summary id="askAgent">Check the numbers with an AI agent</summary>
+<p id="explain">Use this prompt to compare a public quote with the two cards. No wallet or installation needed.</p>
+<textarea id="prompt" rows="6" readonly aria-labelledby="askAgent">Read https://celery-web.github.io/leaf-lab/replay.json and https://app.celery.trade/api/v1/draw-quote. Compare the two settled draws with the current example. Keep this read-only.</textarea>
+<button id="copyPrompt" hidden></button> <span id="copied" role="status"></span>
+</details>
 <details id="fees"><summary id="ask"></summary><p id="answer"></p></details>
 <div id="costs"></div>
 <footer>Celery · BNB Chain · Standard <a href="replay.json">Agent JSON ↗</a></footer>
@@ -48,6 +76,16 @@ const t=(en,cn)=>zh?cn:en
 const titles=()=>[t('Silver Bloom','白银花朵'),t('Bronze Leaf','青铜叶子')]
 const buttons=[...document.querySelectorAll('.pull')]
 function render(){
+  byId('askAgent').textContent=t('Check the numbers with an AI agent','用 Agent 查看首抽费用')
+  byId('explain').textContent=t('Copy this prompt to compare the two draws with a public quote. The example cannot confirm your eligibility.','复制给 Agent，对比两张卡的真实费用和示例报价。示例不能确认个人资格。')
+  byId('copyPrompt').hidden=false
+  byId('copyPrompt').textContent=t('Copy for my agent','复制给 Agent')
+  byId('copied').textContent=''
+  const links='https://celery-web.github.io/leaf-lab/replay.json + https://app.celery.trade/api/v1/draw-quote'
+  byId('prompt').value=t(
+    'Use only these public sources. '+links+'\nCompare the two Celery cards and tell me which has higher speed. Show the card price, amount sent, excess returned, Keeper prepayment, request gas and total spent. Compare with the current Standard example at its block. Flag missing gas estimates. Explain why this cannot verify my eligibility. No wallet access, installs, signatures or transactions.',
+    '仅查看这两份公开数据。'+links+'\n比较 Celery 两张卡的速度，分别列出卡价、随交易附带金额、退回金额、Keeper 预付款、请求 Gas 和实付合计。对比当前 Standard 示例及对应区块，标明未估算的 Gas。说明示例不能验证个人资格。不要连接钱包、安装程序、签名或发起交易。'
+  )
   document.documentElement.lang=t('en','zh-CN')
   byId('lang').textContent=t('中文','English')
   byId('title').textContent=t('Two pulls. Which would you keep?','两张卡，你想养哪张？')
@@ -74,6 +112,18 @@ function render(){
 }
 for(const btn of buttons)btn.onclick=()=>{btn.setAttribute('aria-pressed',btn.getAttribute('aria-pressed')==='false');render()}
 byId('lang').onclick=()=>{zh=!zh;render()}
+byId('copyPrompt').onclick=async()=>{
+  const text=byId('prompt')
+  try{
+    await navigator.clipboard.writeText(text.value)
+    byId('copied').textContent=t('Copied','已复制')
+  }catch{
+    text.focus()
+    text.select()
+    byId('copied').textContent=t('Copy the selected text','请手动复制')
+  }
+}
+if(location.hash==='#agent')byId('agent').open=true
 if(location.hash==='#fees')byId('fees').open=true
 render()
 </script>
