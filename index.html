@@ -5,7 +5,7 @@
 <meta name="description" content="A free three-round Celery card puzzle. Lock one stat, split the rest, and train Bronze Leaf. No wallet or signup.">
 <title>Leaf Lab • Celery</title>
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <body>
 <main>
 <header><strong>celery<span>.</span></strong><span class="badge" id="free"></span><button id="lang">中文</button></header>
@@ -23,11 +23,12 @@
 <div id="stats"></div>
 <div id="advice" role="status" aria-live="polite"></div>
 <div id="controls"><label for="split" id="caption"></label><input type="range" id="split" min="1" max="405" value="250" disabled></div>
+<div id="next" hidden><p id="cost"></p><a href="https://app.celery.trade/draw" id="packs" rel="noopener noreferrer" target="_blank"></a></div>
 <button id="action"></button>
 </div>
 </section>
 <footer><div><b id="note"></b><p id="detail"></p></div>
 <a id="guide" href="https://app.celery.trade/agents/#prompt" rel="noopener noreferrer" target="_blank"></a></footer>
 </main>
-<script src="play.js"></script>
+<script src="play.js?v=2"></script>
 </body></html>

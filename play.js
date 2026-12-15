@@ -46,10 +46,13 @@ function draw(){
     row.querySelector('small').textContent=i===lock?t('Locked','已锁定'):t('Lock','锁定')
   })
   const [a,b]=moving()
-  $('controls').style.visibility=done?'hidden':'visible'
+  $('controls').hidden=done
+  $('next').hidden=!done
+  $('packs').textContent=t('View Celery card packs ↗','查看 Celery 卡包 ↗')
+  $('cost').textContent=t('Optional on-chain game. Check one Standard card. If eligible, the first card price is waived. Keeper and gas still cost BNB. Draws are random and nonrefundable.', '正式游戏可选。查看一张 Standard 卡，符合条件的地址首次免一张卡价。Keeper 预付和网络 Gas 仍需 BNB。随机抽卡，受理后不可退款。')
   $('split').disabled=done || lock<0
   $('caption').textContent=lock<0?t('Pick a stat above to unlock the slider.','选好属性后就能移动滑块。'):tags[a]+' ↔ '+tags[b]+'   ·   '+(1000-base[lock])+t(' points to split',' 点可分配')
-  $('advice').textContent=done?t('Try another round or explore Celery with your agent.','再来一次，或者让你的 Agent 带你探索正式游戏。'):
+  $('advice').textContent=done?t('You can replay for free or check the live game below.','再来一次免费练习，或者查看正式游戏。'):
     lock<0?t('Lock one stat. Then slide to split the remaining points.','锁定一项属性，再拖动滑块分配剩余点数。'):
     cleared()?t('Perfect fit! Your build meets every target.','达标啦！这套配点满足了所有条件。'):
     hint?(lock!==task.lock?t('Try locking ','试试锁定 ')+tags[task.lock]+t('. Changing locks resets this round.','。更换锁定项会重置本关。'):
@@ -58,6 +61,7 @@ function draw(){
   $('action').disabled=!done && lock<0
   $('action').textContent=done?t('Play again','再玩一次'):cleared()?(level===2?t('Finish  ★','完成挑战  ★'):t('Next stage  →','下一关  →')):t('Check my build','检查配点')
   $('note').textContent=t('Practice only. Live Celery reforges are random and cost extra.','这里只练习配点，正式游戏重铸结果随机且另收费。')
+  $('detail').hidden=done
   $('detail').textContent=t('No real cards or rewards here. In Celery on BNB Chain, eligible first Standard draws waive the card price. Keeper prepayment and gas still cost BNB. Accepted draws are random and nonrefundable.','练习不发卡或奖励。BNB Chain 上的 Celery 正式游戏中，符合条件的地址首次 Standard 免一张卡价，Keeper 预付和网络 Gas 仍需 BNB。随机抽卡，受理后不可退款。')
   $('guide').textContent=t('Celery game guide ↗','查看 Celery 玩法 ↗')
 }
