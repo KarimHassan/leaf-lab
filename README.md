@@ -2,6 +2,8 @@
 
 [Play the free puzzle](https://celery-web.github.io/leaf-lab/) in English or Chinese. Pick one stat to lock, move the slider and solve three builds around Bronze Leaf #2. Each stage starts from 250 ATK, 156 DEF and 594 SPD.
 
+[Play in chat](https://celery-web.github.io/leaf-lab/skills/celery-leaf-lab/SKILL.md) with the free **Celery Leaf Lab** skill. Ask your agent to host a round and wait for your move, or try “给我出一道防御 155 的速度挑战，先别说答案。” The skill contains just the rules, display settings and MIT-0 licence. No scripts or network access are needed for play.
+
 [Which pull fills the gap?](https://celery-web.github.io/leaf-lab/replay.html#set) Try both choices with a practice set of six Bronze cards. For a text-only game, read `setChallenge` and `cards` in [replay.json](https://celery-web.github.io/leaf-lab/replay.json). Explain the missing positions after each choice. This free exercise gives no cards or rewards.
 
 [Go for speed](https://celery-web.github.io/leaf-lab/?relay=156&goal=speed) or [go for attack](https://celery-web.github.io/leaf-lab/?relay=156&goal=attack). Split 1,000 points, keep defense at 156 and put attack 10–40 points ahead of speed. Finish to swap goals or copy the other seat for a friend. The free puzzle has no timer, wallet or prize. A browser agent can try `celery_play_card_puzzle` with `{"relayDefense":156,"goal":"attack"}` and then add its proposed `build`. The [JSON rules](https://celery-web.github.io/leaf-lab/challenge.json) work offline.
@@ -44,7 +46,7 @@ Run `node check.mjs` to compare the web game and text puzzles across all 1,997 p
 
 ## License
 
-Code and Celery artwork are released under the MIT license. Space Grotesk, Silkscreen and the Noto Sans SC subset are distributed under their included SIL Open Font Licenses.
+The chat skill under `skills/celery-leaf-lab/` uses MIT-0. The browser code and Celery artwork use MIT. Space Grotesk, Silkscreen and the Noto Sans SC subset are distributed under their included SIL Open Font Licenses.
 
 ## Play with a browser agent
 

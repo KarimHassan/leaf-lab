@@ -1,0 +1,4 @@
+interface:
+  display_name: "Celery Leaf Lab"
+  short_description: "Host a free card puzzle or a two-player stat relay"
+  default_prompt: "Use $celery-leaf-lab to give me one challenge in chat and wait for my move."
