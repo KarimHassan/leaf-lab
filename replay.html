@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flip two real Celery pulls • Leaf Lab</title>
+<meta name="description" content="See two Celery Standard cards at settlement. Flip Silver Bloom and Bronze Leaf, compare stats, then play three free puzzles. No wallet or payment.">
+<link rel="icon" href="leaf.svg">
+<link rel="stylesheet" href="style.css?v=5">
+<style>
+main{max-width:760px}h1{margin-bottom:12px}
+p{font:16px/1.5 Han,system-ui}
+#deck{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,3vw,22px);margin:18px 0}
+.pull{padding:clamp(7px,2vw,18px);width:100%;min-height:265px;border:3px solid;border-radius:18px;box-shadow:3px 4px #162e27;display:flex;align-items:center;flex-direction:column;justify-content:center}
+.pull[aria-pressed=false]{background:repeating-linear-gradient(45deg,#173a30,#173a30 10px,#1c4538 10px,#1c4538 20px);color:var(--mint);border-color:var(--ink)}
+.pull:hover{transform:translateY(-2px)}
+.pull:first-child[aria-pressed=true]{background:#e4edfd}.pull:last-child[aria-pressed=true]{background:#ffdab2}
+.pull strong{font:clamp(60px,13vw,104px) Pixel;margin:20px auto}
+img{width:min(65%,130px);border:2px solid;border-radius:8px;margin:8px auto}
+.pull small{font:13px Pixel,Han}.pull b{font-size:clamp(14px,3vw,23px)}
+.stats{display:flex;width:100%;justify-content:space-evenly;font-size:clamp(13px,2.4vw,18px);margin-top:9px}.stats i{font:12px Space;color:#2f5448;display:block}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a:first-child{background:var(--mint)}
+#costs{font:15px/1.5 Han,system-ui}#costs a{border:0;text-decoration:underline;padding:0;background:transparent}
+#costs div{padding:8px 0;border-bottom:1px solid #abb6a0}
+#info{font-size:14px}#bottom{font-size:14px}
+</style>
+<main>
+<header><strong>celery<span>.</span></strong><button id="lang">中文</button></header>
+<h1 id="title"></h1>
+<p id="info"></p>
+<div id="deck"><button class="pull" aria-pressed="false"></button><button class="pull" aria-pressed="false"></button></div>
+<p id="question" aria-live="polite"></p>
+<nav><a id="try"></a><a id="compare"></a></nav>
+<p id="bottom"></p>
+<div id="costs"></div>
+<footer>Celery · BNB Chain · Standard <a href="replay.json">Agent JSON ↗</a></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id)
+const records=[{"id": 1, "quality": "Silver", "position": "Bloom", "image": "bloom.svg", "ATK": 458, "DEF": 326, "SPD": 388, "seconds": 5, "gas": "0.0000278852", "request": "0x0f1a1da8a5b7b25722f37961a607fa0376e923f3e341d73709bfc48a96962439", "settlement": "0xc9b3125e611b4ce7f75fb6a719255d8bf1d44abc676b083330bb193dadeb2cf0", "settlementBlock": "139467690"}, {"id": 2, "quality": "Bronze", "position": "Leaf", "image": "leaf.svg", "ATK": 250, "DEF": 156, "SPD": 594, "seconds": 7, "gas": "0.0000250402", "request": "0xbdc5dad8bb60102e8ca3f343c889546ee814d35ebc855b2a463697732b12921a", "settlement": "0x38ec83020dbf113a225f72af072a75d2101fb809df49d45bb2f8d33492dc55a3", "settlementBlock": "139469407"}]
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
+const t=(en,cn)=>zh?cn:en
+const titles=()=>[t('Silver Bloom','白银花朵'),t('Bronze Leaf','青铜叶子')]
+const buttons=[...document.querySelectorAll('.pull')]
+function render(){
+  document.documentElement.lang=t('en','zh-CN')
+  byId('lang').textContent=t('中文','English')
+  byId('title').textContent=t('Two pulls. Which would you keep?','两张卡，你想养哪张？')
+  byId('info').textContent=t('Flip two real Standard draws from BNB Chain. This free replay shows the cards at settlement. No wallet, payments or new cards.','点开两张真实的 Standard 抽卡结果，查看结算时的属性。免费回放，无需钱包或付款，不发新卡。')
+  let count=0
+  buttons.forEach((btn,i)=>{
+    const card=records[i],up=btn.getAttribute('aria-pressed')==='true'
+    if(up)count++
+    btn.innerHTML='<small>STANDARD #'+card.id+'</small>'+(up?
+      '<img src="'+card.image+'" alt=""><b>'+titles()[i]+'</b><span class="stats"><span><i>ATK</i>'+card.ATK+'</span><span><i>DEF</i>'+card.DEF+'</span><span><i>SPD</i>'+card.SPD+'</span></span>':
+      '<strong>?</strong><b>'+t('Tap to reveal','点击翻开')+'</b>')
+  })
+  byId('question').textContent=count===2?t('Bloom hits harder. Leaf moves faster. Can you raise Leaf’s defense to 200 and keep all 594 speed?','花朵攻击更高，叶子速度更快。能保住叶子的 594 速度，把防御提到 200 吗？'):t('Flip both cards to compare attack, defense and speed.','翻开两张卡，对比攻击、防御和速度。')
+  byId('try').textContent=t('Play 3 free puzzles →','免费挑战三关 →')
+  byId('try').href='index.html?lang='+t('en','zh')
+  byId('compare').textContent=t('Check first-draw costs','查看首抽费用')
+  byId('compare').href='gacha.html?lang='+t('en','zh')
+  byId('bottom').textContent=t('Both card prices were waived. Each used a draw and cost 0.0000474 BNB in Keeper prepayment plus the request gas below. Check current eligibility and fees before playing. Live draws are random and nonrefundable. Two examples cannot predict outcomes, cost or timing.','这两笔都免卡价，各消耗一次机会，Keeper 预付均为 0.0000474 BNB，另付下方请求 Gas。请先核对个人资格和实时报价。正式抽卡随机，受理后不可退款。两笔案例不能预测结果、费用或时间。')
+  byId('costs').innerHTML=records.map(r=>'<div>#'+r.id+' · '+r.seconds+t('s',' 秒')+' · Gas '+r.gas+' BNB · <a href="https://bscscan.com/tx/'+r.request+'">'+t('Request','请求')+'</a> / <a href="https://bscscan.com/tx/'+r.settlement+'">'+t('Settlement','结算')+'</a></div>').join('')
+}
+for(const btn of buttons)btn.onclick=()=>{btn.setAttribute('aria-pressed',btn.getAttribute('aria-pressed')==='false');render()}
+byId('lang').onclick=()=>{zh=!zh;render()}
+render()
+</script>
+</html>

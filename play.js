@@ -63,6 +63,8 @@ function draw(){
   $('note').textContent=t('Practice only. Live Celery reforges are random and cost extra.','这里只练习配点，正式游戏重铸结果随机且另收费。')
   $('detail').hidden=done
   $('detail').textContent=t('No real cards or rewards here. In Celery on BNB Chain, eligible first Standard draws waive the card price. Keeper prepayment and gas still cost BNB. Accepted draws are random and nonrefundable.','练习不发卡或奖励。BNB Chain 上的 Celery 正式游戏中，符合条件的地址首次 Standard 免一张卡价，Keeper 预付和网络 Gas 仍需 BNB。随机抽卡，受理后不可退款。')
+  $('replay').textContent=t('Flip 2 cards','翻开两张卡')
+  $('replay').href='replay.html?lang='+t('en','zh')
   $('fees').textContent=t('Gacha fees','抽卡费用')
   $('guide').textContent=t('Celery game guide ↗','查看 Celery 玩法 ↗')
 }

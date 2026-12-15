@@ -1,0 +1,39 @@
+{
+  "chainId": 56,
+  "tier": "Standard",
+  "mode": "Two actual settlement snapshots. No wallet or payment for this replay. No new cards.",
+  "units": "gas is request gas cost in BNB. seconds are based on block timestamps.",
+  "cardPriceBNB": "0",
+  "keeperPrepaymentBNB": "0.0000474",
+  "cards": [
+    {
+      "id": 1,
+      "quality": "Silver",
+      "position": "Bloom",
+      "image": "bloom.svg",
+      "ATK": 458,
+      "DEF": 326,
+      "SPD": 388,
+      "seconds": 5,
+      "gas": "0.0000278852",
+      "request": "0x0f1a1da8a5b7b25722f37961a607fa0376e923f3e341d73709bfc48a96962439",
+      "settlement": "0xc9b3125e611b4ce7f75fb6a719255d8bf1d44abc676b083330bb193dadeb2cf0",
+      "settlementBlock": "139467690"
+    },
+    {
+      "id": 2,
+      "quality": "Bronze",
+      "position": "Leaf",
+      "image": "leaf.svg",
+      "ATK": 250,
+      "DEF": 156,
+      "SPD": 594,
+      "seconds": 7,
+      "gas": "0.0000250402",
+      "request": "0xbdc5dad8bb60102e8ca3f343c889546ee814d35ebc855b2a463697732b12921a",
+      "settlement": "0x38ec83020dbf113a225f72af072a75d2101fb809df49d45bb2f8d33492dc55a3",
+      "settlementBlock": "139469407"
+    }
+  ],
+  "puzzle": "https://celery-web.github.io/leaf-lab/challenge.json"
+}
