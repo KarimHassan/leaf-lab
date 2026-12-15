@@ -1,0 +1,5 @@
+#next a{display:block;flex-shrink:0;text-align:center;font-size:16px;padding:10px 14px}
+.contract{font:14px/1.5 Han,system-ui,sans-serif;margin:18px 4px;color:#365245;overflow-wrap:anywhere}
+.contract summary{cursor:pointer}
+.contract code{font-size:12px}
+@media(max-width:680px){#next a{margin:10px 0 0}}

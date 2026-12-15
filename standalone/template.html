@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="A free three-round card puzzle for people and browser agents. No wallet, payment, account or prizes.">
+  <title>Celery Leaf Lab · Three free puzzles</title>
+  <style>/*__STYLE__*/</style>
+</head>
+<body>
+<main>
+  <header><strong>celery<span>.</span></strong><span class="badge" id="free">Free puzzle · No wallet</span><button id="lang" type="button">中文</button></header>
+  <section>
+    <div class="art">
+      <div class="logo">LEAF<br>LAB<span>✦</span></div>
+      <div class="card"><div class="strip"><span>BRONZE</span><span>★ T1</span></div>
+        <img src="/*__LEAF__*/" alt="Bronze pixel Leaf card">
+        <div class="strip"><span>LEAF</span><span>#002</span></div>
+      </div>
+      <div id="total">1,000 POINTS</div>
+    </div>
+    <div class="work">
+      <noscript><h1>Three Leaf Lab puzzles</h1><p>Each round starts with 250 attack, 156 defense and 594 speed. Lock one stat and split the other points into positive whole numbers, keeping a total of 1,000.</p><ol><li>Keep 594 speed and reach at least 200 defense.</li><li>Keep 250 attack; reach at least 400 defense and 300 speed.</li><li>Keep 156 defense; attack must be 10–40 points above speed.</li></ol><p lang="zh-CN">免费练习，无需钱包，不发卡或奖励。三项共 1,000 点。第一关保持 594 速度，防御至少 200；第二关保持 250 攻击，防御至少 400、速度至少 300；第三关保持 156 防御，攻击比速度高 10–40 点。</p><p>Enable JavaScript for the interactive game.</p><style>.interactive{display:none}</style></noscript>
+      <div class="interactive">
+        <div class="top"><div id="steps"></div><button id="reset" type="button"></button></div>
+        <h1 id="name"></h1><div id="goal"></div><div id="stats"></div>
+        <div id="advice" role="status" aria-live="polite"></div>
+        <div id="controls"><label for="split" id="caption"></label><input type="range" id="split" min="1" max="405" value="250" disabled></div>
+        <button id="action" type="button"></button>
+      </div>
+    </div>
+  </section>
+  <aside id="next" aria-labelledby="offerTitle"><div><b id="offerTitle">Separate BNB Chain game</b><p id="cost">Eligible addresses can waive one first Standard card price using a draw slot or extra credit. Keeper prepayment and network gas still cost BNB. Draws are random; accepted requests cannot be cancelled or refunded.</p></div>
+    <a href="https://app.celery.trade/agents/#prompt" id="guide" rel="noopener noreferrer" target="_blank" aria-describedby="cost">Game guide ↗</a>
+  </aside>
+  <footer><div><b id="note">Practice is free and gives no cards or prizes.</b></div><div class="links"><a id="original" href="https://celery-web.github.io/leaf-lab/" rel="noopener noreferrer" target="_blank">Original practice ↗</a></div></footer>
+  <details class="contract"><summary id="contractTitle">For browser agents</summary><p id="contractText">Use window.AOG_GAME.getState(), window.AOG_GAME.getLegalActions() and window.AOG_GAME.applyAction(action). This interface is local to the page.</p></details>
+</main>
+<!--__LICENSES__-->
+<script>/*__SCRIPT__*/</script>
+</body>
+</html>
