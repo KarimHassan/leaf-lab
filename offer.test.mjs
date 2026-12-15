@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {inspect,kind,units} from './offer.mjs'
+import {inspect,kind,units,comparePair} from './offer.mjs'
 
 test('card and Keeper amounts use exact decimals',()=>{
   assert.equal(units(0n),'0')
@@ -34,4 +34,23 @@ test('invalid input and an unrecognized deployment send no address to a node',as
   assert.equal(fetch.mock.callCount(),0)
   await assert.rejects(inspect(fake),/deployment/)
   assert.equal(fetch.mock.callCount(),1)
+})
+
+test('one waiver, one two-card batch and two different prepaid fees',()=>{
+  const one=[20802n,1n,0n,0n,0n,0n,0n,0n,1n,0n]
+  const pair=[20802n,3n,300000000000000000n,689423082491495n,43514644000n,55340232221132331574n,1797374662n,0n,1n,0n]
+  const batch=(a,b)=>comparePair(a,b,47400000000000n,70800000000000n)
+  assert.deepEqual(batch(one,pair),{
+    quantity:2,extraCredits:0,cardBNB:'0.000689423082491495',keeperBNB:'0.0000708',
+    subtotalBNB:'0.000760223082491495',additionalBNBBeforeGas:'0.000712823082491495',networkGasBNB:null
+  })
+  const paid=one.with(2,1n).with(3,150000000000000n).with(9,1n)
+  const paidPair=batch(paid,pair.with(9,2n))
+  assert.equal(paidPair.additionalBNBBeforeGas,'0.000562823082491495')
+  assert.equal(paidPair.extraCredits,2)
+  for(const col of [0,7,8]) assert.throws(()=>batch(one,pair.with(col,5n)))
+  assert.throws(()=>batch(one,pair.with(9,2n)))
+  assert.throws(()=>batch(one,pair.with(3,0n)))
+  assert.throws(()=>batch(one,pair.with(2,0n)))
+  assert.throws(()=>comparePair(one,pair,5n,4n))
 })

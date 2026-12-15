@@ -40,6 +40,8 @@ The puzzle itself runs locally. Open index.html directly to play offline. No ins
 
 [Check the card price for one Standard draw](https://celery-web.github.io/leaf-lab/offer.html) in round 1. Choose an example or enter a public BSC address. The address goes to bsc-dataseed.bnbchain.org only when you request the check. No wallet connection or signature. The example does not establish personal eligibility.
 
+Compare the single-card subtotal to `twoCardBatch.subtotalBNB`, which covers two cards requested together at the same finalized block. The second card is priced even if the first is waived. Each subtotal includes its own Keeper prepayment and excludes network gas. A missing batch quote appears as `null`.
+
 For the same example in Node 22, review `offer.mjs` here and run the following from the repository directory. No dependencies are needed.
 
 ```sh

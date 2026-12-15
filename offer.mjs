@@ -1,6 +1,6 @@
 // No dependencies. The page and Node example share this read-only code.
 const deployment = 'https://celery-pub.github.io/celery-agent/public/agent/deployments/bsc-mainnet.json'
-const fingerprint = '83b8747c02dc2637313a63b2a522e17578810b352659475d8233e029d3666536'
+const fingerprint = '6bdf358665a38deca0d08ea7b7ca535b8f496f72e6cb2281e4139739e062e805'
 const endpoint = 'https://bsc-dataseed.bnbchain.org/'
 const example = '0x' + '1'.padStart(40,'0')
 const addressPattern = /^0x[0-9a-fA-F]{40}$/
@@ -19,6 +19,19 @@ export function kind(status,streak){
   const source=holder?'holder':streak?'streak':automaticUsed?'none':'automatic'
   check((source!=='none')===Boolean(eligible))
   return source
+}
+// Compare complete requests. A batch is priced by the contract and has its own Keeper fee.
+export function comparePair(first,two,keeper,pairKeeper){
+  const [day,,usd,card,,,,nonce,version,credits]=two
+  check(day===first[0] && nonce===first[7] && version===first[8])
+  check(credits>=first[9] && credits-first[9]<=1n && credits<=2n)
+  check(usd>first[2] && card>first[3] && pairKeeper>=keeper && keeper>0n)
+  return {
+    quantity:2,extraCredits:Number(credits),cardBNB:units(card),keeperBNB:units(pairKeeper),
+    subtotalBNB:units(card+pairKeeper),
+    additionalBNBBeforeGas:units(card+pairKeeper-first[3]-keeper),
+    networkGasBNB:null
+  }
 }
 export async function inspect(publicAddress=''){
   const buyer=publicAddress.trim() || example
@@ -39,9 +52,9 @@ export async function inspect(publicAddress=''){
     return resp.result
   }
   const dep=await json(deployment)
-  const {chainId,deploymentBlock,mint,tasks,settlementQueue:queue}=dep
-  check(chainId===56 && [mint,tasks,queue].every(a=>addressPattern.test(a)),'deployment')
-  const bits=new TextEncoder().encode([chainId,deploymentBlock,mint,tasks,queue].join('|').toLowerCase())
+  const {chainId,deploymentBlock,mint,tasks,settlementQueue:queue,gateway}=dep
+  check(chainId===56 && [mint,tasks,queue,gateway].every(a=>addressPattern.test(a)),'deployment')
+  const bits=new TextEncoder().encode([chainId,deploymentBlock,mint,tasks,queue,gateway].join('|').toLowerCase())
   const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bits))
   check(Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('')===fingerprint,'deployment')
   const [chain,head,gas]=await Promise.all([rpc('eth_chainId'),rpc('eth_getBlockByNumber',['finalized',false]),rpc('eth_gasPrice')])
@@ -65,11 +78,15 @@ export async function inspect(publicAddress=''){
   check(taskRoute===BigInt(tasks) && queueRoute===BigInt(queue),'deployment')
   check(r[13]===0n && r[7]===0n && r[0]<=ts && r[1]>ts && r[4]<r[2] && r[5]<=r[4] &&
     [mintPause,taskPause,queuePause,retired].every(n=>n===0n),'round')
-  const [status,[,streak],cost,[keeper]]=await Promise.all([
+  const settlement=n=>read(queue,'0xaee48253',[0x624194c7n<<224n,n,gas],1)
+  // A final remaining slot can still be quoted even if the two-card call reverts.
+  const [status,[,streak],cost,[keeper],[gatewayPaused],pair]=await Promise.all([
     read(tasks,'0x3d23ff9b',[buyer],7), // freeStandardStatus(address)
     read(tasks,'0x244e6367',[buyer],2), // streakStatus(address)
     read(mint,'0x8b6839f1',[buyer,1,1],10), // quoteMint(address,uint32,uint32)
-    read(queue,'0xaee48253',[0x624194c7n<<224n,1,gas],1) // quoteSettlementFee(finishMint selector, 1, gas price)
+    settlement(1), read(gateway,'0x5c975abb',[],1),
+    r[2]-r[4]>=2n ? Promise.all([read(mint,'0x8b6839f1',[buyer,1,2],10),settlement(2)])
+      .catch(()=>null) : null
   ])
   const again=await rpc('eth_getBlockByNumber',[head.number,false])
   check(again.hash===head.hash && again.number===head.number,'stale')
@@ -77,13 +94,16 @@ export async function inspect(publicAddress=''){
   const [day,,usd,card,,,,,,credits]=cost
   check(day===ts/86400n && day===status[0] && credits<=1n && cost[8]===r[6])
   check((card===0n)===(source!=='none') && (usd===0n)===(card===0n))
+  check(keeper>0n && isBool(gatewayPaused))
+  check(!gatewayPaused || !card,'round')
+  const twoCardBatch=pair && !gatewayPaused ? comparePair(cost,pair[0],keeper,pair[1][0]) : null
   const reserve=card*102n/100n+keeper*3n
   return {
     example:buyer.toLowerCase()===example,chainId,block:Number(BigInt(head.number)),
     at:new Date(Number(ts)*1000).toISOString(),round:1,quantity:1,pack:'Standard',source,
     automaticUsed:Boolean(status[5]),extraCredits:Number(credits),gasPriceGwei:units(BigInt(gas),9),
     cardBNB:units(card),keeperBNB:units(keeper),subtotalBNB:units(card+keeper),
-    defaultReservationBNB:units(reserve),networkGasBNB:null,keeperHealth:'unknown',
+    defaultReservationBNB:units(reserve),networkGasBNB:null,keeperHealth:'unknown',twoCardBatch,
     note:'Network gas is extra. A read cannot guarantee execution or settlement. Recheck the live quote before deciding. Random draws cannot be cancelled or refunded once accepted.'
   }
 }

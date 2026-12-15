@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://celery-pub.github.io https://bsc-dataseed.bnbchain.org; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Check your Celery Standard card price · BNB Chain</title>
-<meta name="description" content="Check the price of one Standard card and Keeper fees on BNB Chain. No wallet connection, signature or installation.">
+<meta name="description" content="Compare one Standard card with a two-card batch at the same BNB Chain block. Check card prices and Keeper fees without a wallet connection or signature.">
 <meta property="og:title" content="Is your Celery Standard card price waived?">
 <meta property="og:description" content="Check an example or your public BSC address. No wallet connection. Keeper prepayment and network gas still require BNB.">
 <meta property="og:url" content="https://celery-web.github.io/leaf-lab/offer.html">
@@ -36,16 +36,16 @@ dl{margin:10px 0}dl div{border-bottom:1px solid #d5deca;padding:7px 0;display:fl
 dd{margin:0;overflow-wrap:anywhere;font-weight:700}#stamp{overflow-wrap:anywhere}
 footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:13px}
 </style>
-<script type="module" src="offer-page.mjs?v=2"></script>
+<script type="module" src="offer-page.mjs?v=3"></script>
 </head>
 <body>
 <main>
 <header><strong>celery<span>.</span></strong><button id="lang">中文</button></header>
 <article>
 <img src="leaf.svg" alt="">
-<small>BNB CHAIN / STANDARD × 1</small>
+<small>BNB CHAIN / STANDARD × 1 · × 2</small>
 <h1 id="title">Is your card price waived?</h1>
-<p id="intro">Check one Standard card. Eligible addresses get a one-time card price waiver using a draw slot or extra credit. Keeper prepayment and network gas still cost BNB.</p>
+<p id="intro">Compare one card with a pair. Eligible addresses can waive the first Standard card price once using a draw slot or extra credit. The second card costs extra. Keeper prepayment and network gas still cost BNB.</p>
 <noscript><p>Enable JavaScript for this optional read-only check. The agent guide below works without it.</p></noscript>
 <label for="account" id="label">Public BSC address</label>
 <input id="account" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="0x…" aria-describedby="privacy">
@@ -56,6 +56,9 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 <div id="result" hidden>
 <small id="scope"></small><h2 id="outcome"></h2>
 <dl id="breakdown"></dl>
+<h2 id="pairTitle"></h2>
+<dl id="batch"></dl>
+<p id="pairNote"></p>
 <p id="details"></p>
 <small id="stamp"></small>
 </div>

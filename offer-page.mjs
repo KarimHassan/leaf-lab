@@ -1,4 +1,4 @@
-import {inspect} from './offer.mjs'
+import {inspect} from './offer.mjs?v=3'
 const $=id=>document.getElementById(id)
 let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
 let result=null,busy=false,status=''
@@ -8,7 +8,7 @@ function render(){
   document.documentElement.lang=t('en','zh-CN')
   show('lang',t('中文','English'))
   show('title',t('Is your card price waived?','这张卡能免卡价吗？'))
-  show('intro',t('Check one Standard card. Eligible addresses get a one-time card price waiver using a draw slot or extra credit. Keeper prepayment and network gas still cost BNB.','查一张 Standard 卡。符合条件的地址首次可免一张卡价，消耗一次抽卡机会或额外额度。Keeper 预付和网络 Gas 仍需 BNB。'))
+  show('intro',t('Compare one card with a pair. Eligible addresses can waive the first Standard card price once using a draw slot or extra credit. The second card costs extra. Keeper prepayment and network gas still cost BNB.','比一比一次抽 1 张和 2 张。符合条件的地址首次可免一张 Standard 卡价，消耗一次抽卡机会或额外额度。第二张要付卡价。Keeper 预付和网络 Gas 仍需 BNB。'))
   show('label',t('Public BSC address','BSC 公开地址'))
   show('privacy',t('Only enter a public address. Never enter keys or recovery words. Checking an address sends it to bsc-dataseed.bnbchain.org. This page does not store it. No wallet connection or signature.','仅填公开地址。切勿输入私钥或助记词。点击查地址会把它发给 bsc-dataseed.bnbchain.org，页面不保存。无需连接钱包或签名。'))
   show('check',t('Check address','查地址'))
@@ -43,7 +43,7 @@ function render(){
     automatic:t('One-time card price waiver applies','可用一次性卡价减免'),
     none:t('Standard card price applies','这张卡需要支付卡价')
   }
-  show('outcome',names[q.source])
+  show('outcome',t('1 card · ','1 张 · ')+names[q.source])
   const rows=[
     [t('Card price','卡价'),q.cardBNB+' BNB'],
     [t('Keeper prepayment','Keeper 预付'),q.keeperBNB+' BNB'],
@@ -51,7 +51,7 @@ function render(){
     [t('Default agent reservation','Agent 默认预留'),q.defaultReservationBNB+' BNB'],
     [t('Network gas','网络 Gas'),t('Extra · unknown','另付 · 未估算')]
   ]
-  $('breakdown').replaceChildren(...rows.map(([name,val])=>{
+  const table=(id,items)=>$(id).replaceChildren(...items.map(([name,val])=>{
     const row=document.createElement('div')
     for (const [tag,text] of [['dt',name],['dd',val]]){
       const el=document.createElement(tag)
@@ -60,9 +60,20 @@ function render(){
     }
     return row
   }))
+  table('breakdown',rows)
+  const pair=q.twoCardBatch
+  show('pairTitle',t('2 cards in one request','一次抽 2 张'))
+  table('batch',pair?[
+    [t('Card prices combined','两张卡价合计'),pair.cardBNB+' BNB'],
+    [t('Keeper prepayment for both','两张 Keeper 预付合计'),pair.keeperBNB+' BNB'],
+    [t('Subtotal before network gas','小计（不含网络 Gas）'),pair.subtotalBNB+' BNB'],
+    [t('Extra credits used','消耗额外额度'),String(pair.extraCredits)],
+    [t('Extra vs. 1 card before gas','比 1 张高（不含 Gas）'),'+'+pair.additionalBNBBeforeGas+' BNB']
+  ]:[])
+  show('pairNote',pair?t('At most one waiver per request. Network gas is extra for either choice.','免卡价时仅免一张。抽 1 张或 2 张仍需另付网络 Gas。'):t('Two-card quote unavailable. Check your quota and refresh.','暂无两张报价。请核对额度后刷新。'))
   const quota=q.source==='holder'||q.source==='streak'?t('This task reward includes its own draw.','该任务奖励自带抽卡次数。'):
     q.extraCredits?t('Uses one extra credit.','会消耗一次额外额度。'):t('Uses one draw slot.','会消耗一次抽卡机会。')
-  show('details',quota+' '+t('The reservation includes a price buffer and three times the Keeper quote. Do not add it to the subtotal. Fees can change with gas price. Keeper health is unknown.','预留额包含卡价缓冲及三倍 Keeper 报价，请勿与小计相加。实际费用随 Gas Price 变化。未核实 Keeper 运行状态。'))
+  show('details',t('For 1 card · ','抽 1 张 · ')+quota+' '+t('The reservation includes a price buffer and three times the Keeper quote. Do not add it to the subtotal. Fees can change with gas price. Keeper health is unknown.','预留额包含卡价缓冲及三倍 Keeper 报价，请勿与小计相加。实际费用随 Gas Price 变化。未核实 Keeper 运行状态。'))
   show('stamp','BSC #'+q.block+' · '+q.gasPriceGwei+' Gwei · '+q.at.slice(11,19)+' UTC')
 }
 let expiry

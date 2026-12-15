@@ -51,7 +51,7 @@ For a read-only check, match the request and the later settlement by request ID 
 
 ## Optional read-only quote
 
-The example uses a synthetic address. It says nothing about your own eligibility. The separate offer page and [Node module](https://github.com/celery-web/leaf-lab/blob/main/offer.mjs) check one Standard card in round 1. Use inspect() for the example. Only pass a public BSC address with permission to send it to bsc-dataseed.bnbchain.org. No wallet or private data is needed. Never put an address in a page link.
+The example uses a synthetic address. It says nothing about your own eligibility. The separate offer page and [Node module](https://github.com/celery-web/leaf-lab/blob/main/offer.mjs) check one Standard card in round 1. Use inspect() for the example. Compare its subtotalBNB with twoCardBatch.subtotalBNB for a single request of two cards at that block. The second card is priced. A null twoCardBatch means no verified pair quote. Network gas is extra in both cases. Only pass a public BSC address with permission to send it to bsc-dataseed.bnbchain.org. No wallet or private data is needed. Never put an address in a page link.
 
 Report the card price, Keeper prepayment and combined subtotal. The default agent reservation already includes both components with buffers. Network gas is extra and unknown. If the check fails, report that the quote is unavailable. Recheck the official game before any decision.
 
