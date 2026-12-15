@@ -80,3 +80,8 @@ footer{flex-direction:column;align-items:flex-start;margin:17px 2px;font-size:12
 #manual{width:100%;font:14px/1.45 Han,system-ui;padding:8px;border:1px solid var(--ink);border-radius:8px}
 #defense{font:inherit;color:var(--ink);background:var(--milk);border:2px solid;border-radius:6px;padding:5px 10px}
 #action:disabled{cursor:default}
+#swap:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 0}
+#swap b{grid-column:1/-1;font-size:14px;color:#275643;text-align:center}
+#swap button{font-size:14px;min-height:40px}
+#switch{background:#ffdbad}
+#switch:hover{background:#ffca85}

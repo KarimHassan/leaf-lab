@@ -4,8 +4,8 @@ import {runInNewContext} from 'node:vm'
 
 const spec = JSON.parse(readFileSync(new URL('./challenge.json', import.meta.url)))
 const script = readFileSync(new URL('./play.js', import.meta.url), 'utf8')
-const rules = script.split('let zh=')[0] + '\n;({base,tags,levels,raceFeedback,relayDefense,isFastest})'
-const {base,tags,levels,raceFeedback,relayDefense,isFastest} = runInNewContext(rules, Object.create(null), {timeout:100})
+const rules = script.split('let zh=')[0] + '\n;({base,tags,levels,raceFeedback,relayDefense,isFastest,isStrongest})'
+const {base,tags,levels,raceFeedback,relayDefense,isFastest,isStrongest} = runInNewContext(rules, Object.create(null), {timeout:100})
 assert.equal(levels.length, spec.stages.length)
 assert.equal(base.reduce((a,b)=>a+b),spec.total)
 tags.forEach((tag,i)=>assert.equal(base[i], spec.start[tag]))
@@ -146,17 +146,21 @@ for(let a=1;a<=843;a++){
 let combinations=0
 for(let d=150;d<=160;d++){
   assert.equal(relayDefense(String(d)),d)
-  const answers=[]
+  const answers=[],highAttack=[]
   for(let a=1;a<1000-d;a++){
     combinations++
     const stats=[a,d,1000-d-a]
     if(isFastest(stats))answers.push(stats)
+    if(isStrongest(stats))highAttack.push(stats)
     for(const zh of [false,true]){
       assert.equal(/Maximum speed|速度已达最高值/.test(raceFeedback(stats,zh)),isFastest(stats))
+      assert.equal(/Maximum attack|攻击已达最高值/.test(raceFeedback(stats,zh,true)),isStrongest(stats))
     }
   }
   const s=Math.floor((1000-d-10)/2)
   assert.deepEqual(answers,[[1000-d-s,d,s]])
+  const a=Math.floor((1000-d+40)/2)
+  assert.deepEqual(highAttack,[[a,d,1000-d-a]])
 }
 for(const invalid of [null,'','149','161','156.5','154asd','0156','0x9c'])assert.equal(relayDefense(invalid),null)
 assert.equal(spec.relay.play,spec.play+'?relay=155')

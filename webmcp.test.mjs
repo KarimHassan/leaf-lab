@@ -81,3 +81,25 @@ test('four read-only tools work without wallet, network or UI state', async () =
   const response = await tools.get('celery_pick_card').execute({choice:'bad'})
   assert.equal(response.isError,true)
 })
+
+test('relay seats match browser optima for even and odd defense values', () => {
+  for (let DEF=150; DEF<=160; DEF++) {
+    for (const goal of ['speed','attack']) {
+      const input = {goal, relayDefense:DEF}
+      const info = gradeBuild(spec,input)
+      assert.equal(info.start.DEF,DEF)
+      assert.equal(info.task.stage,3)
+      if (DEF===156) assert.equal(info.play,spec.relay.swap[goal])
+      assert.equal(info.swap,gradeBuild(spec,{...input,goal:goal==='speed'?'attack':'speed'}).play)
+      const winners=[]
+      for(let ATK=1; ATK<1000-DEF; ATK++){
+        const build={ATK,DEF,SPD:1000-DEF-ATK}
+        if(gradeBuild(spec,{...input,build}).passed) winners.push(ATK)
+      }
+      assert.deepEqual(winners,[goal==='speed'?Math.ceil((1000-DEF+10)/2):Math.floor((1000-DEF+40)/2)])
+    }
+  }
+  for(const input of [{relayDefense:161},{goal:'attack'},{relayDefense:156,stage:1},{relayDefense:155,goal:'invalid'}]) {
+    assert.throws(()=>gradeBuild(spec,input))
+  }
+})

@@ -19,12 +19,29 @@ const stats = ['ATK', 'DEF', 'SPD']
 const stat = { type: 'integer', minimum: 1, maximum: 998 }
 const object = (properties, required = []) => ({ type: 'object', properties, required, additionalProperties: false })
 
-export function gradeBuild(spec, {stage = 1, build} = {}) {
+export function gradeBuild(spec, {stage, build, relayDefense, goal} = {}) {
+  const relay = relayDefense !== undefined
+  if (relay && (!Number.isInteger(relayDefense) || relayDefense < 150 || relayDefense > 160)) {
+    throw new Error('Relay defense must be an integer from 150 to 160.')
+  }
+  if (relay && stage !== undefined && stage !== 3) throw new Error('Only stage 3 supports a relay.')
+  if (goal !== undefined && (!relay || !['speed','attack'].includes(goal))) {
+    throw new Error('Supply relayDefense and choose speed or attack.')
+  }
+  if (stage === undefined) stage = relay ? 3 : 1
   const task = spec.stages.find(s => s.stage === stage)
   if (!task) throw new Error('Choose stage 1, 2 or 3.')
   const result = {
     rules: spec.rules, start: spec.start, task,
     play: spec.play, practice: 'Free exercise. No account, wallet, card or prize.'
+  }
+  if (relay) {
+    goal ??= 'speed'
+    const link = spec.play + '?relay=' + relayDefense + '&goal='
+    result.play = link + goal
+    result.swap = link + (goal === 'attack' ? 'speed' : 'attack')
+    result.rules = spec.relay.swap.rules + ' Maximize ' + goal + '. Keep DEF at ' + relayDefense + ' and ATK + SPD + DEF at 1000. Use positive whole numbers.'
+    result.start = {ATK: spec.start.ATK, DEF: relayDefense, SPD: spec.total - spec.start.ATK - relayDefense}
   }
   if (build === undefined) return result
   if (!build || Object.keys(build).length !== 3 ||
@@ -34,7 +51,7 @@ export function gradeBuild(spec, {stage = 1, build} = {}) {
   const total = stats.reduce((n, k) => n + build[k], 0)
   const feedback = []
   if (total !== spec.total) feedback.push('Total is ' + total + '. Aim for ' + spec.total + '.')
-  if (build[task.lock] !== spec.start[task.lock]) feedback.push('Keep ' + task.lock + ' at ' + spec.start[task.lock] + '.')
+  if (build[task.lock] !== result.start[task.lock]) feedback.push('Keep ' + task.lock + ' at ' + result.start[task.lock] + '.')
   for (const [k, min] of Object.entries(task.min || {})) {
     if (build[k] < min) feedback.push('Raise ' + k + ' to at least ' + min + '.')
   }
@@ -42,6 +59,10 @@ export function gradeBuild(spec, {stage = 1, build} = {}) {
   if (d) {
     result.lead = build[d.left] - build[d.right]
     if (result.lead < d.min || result.lead > d.max) feedback.push('Aim for a lead of ' + d.min + ' to ' + d.max + '.')
+    if (relay && !feedback.length) {
+      if (goal === 'speed' && result.lead >= d.min + 2) feedback.push('Valid split. You can still increase speed.')
+      if (goal === 'attack' && result.lead <= d.max - 2) feedback.push('Valid split. You can still increase attack.')
+    }
   }
   return {...result, passed: feedback.length === 0, feedback}
 }
@@ -107,8 +128,10 @@ export async function registerPuzzleTools(context, load = readRules) {
   const tools = [
     ['celery_standard_quote', 'Get a public gacha price example for one Celery Standard card on BNB Chain. Compare the Keeper fee and default reservation before using Binance Agentic Wallet. Read-only, no wallet connection, personal quote or transaction.',
       object({}), 'public-quote', quoteSummary],
-    ['celery_play_card_puzzle', 'Play a free Celery Leaf Lab stat puzzle. Choose stage 1, 2 or 3 to see the goal. Supply a build to check it without changing the board.',
+    ['celery_play_card_puzzle', 'Play a free Celery Leaf Lab stat puzzle. Choose stage 1, 2 or 3, or set relayDefense and goal to maximize attack or speed. Supply a build to check it without changing the board.',
       object({stage: {type: 'integer', enum: [1, 2, 3]},
+        relayDefense: {type:'integer', minimum:150, maximum:160},
+        goal: {type:'string',enum:['speed','attack']},
         build: object({ATK: stat, DEF: stat, SPD: stat}, stats)}), 'challenge.json', gradeBuild],
     ['celery_pick_card', 'Play a free pixel card puzzle. Call without a choice to see two real pulls and a practice Bronze set. Try A or B to see which positions remain.',
       object({choice: {type: 'string', enum: ['A', 'B']}}), 'replay.json', pickCard],

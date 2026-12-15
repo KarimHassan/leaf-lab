@@ -6,10 +6,15 @@ const levels = [
   {title:['Build a wall','铜墙铁壁'],goal:['Keep 250 ATK. Reach 400 DEF and at least 300 SPD.','攻击保持 250，防御至少 400，速度至少 300。'],ok:([a,d,s])=>a===250 && d>=400 && s>=300,lock:0},
   {title:['A close race','势均力敌'],goal:['Keep 156 DEF. Give ATK a 10–40 point lead over SPD.','防御保持 156，攻击比速度高 10 到 40 点。'],ok:([a,d,s])=>d===156 && a-s>=10 && a-s<=40,lock:1}
 ]
-function raceFeedback([attack,,speed],zh){
+function raceFeedback([attack,,speed],zh,attackGoal=false){
   const gap=attack-speed
   const tally=zh?'攻击 − 速度 = '+gap+'。':'ATK − SPD = '+gap+'. '
   if(gap>=10 && gap<=40){
+    if(attackGoal){
+      const max=gap>=39
+      return tally+(zh?(max?'达标！攻击已达最高值。':'达标！攻击还能再高吗？'):
+        (max?'Perfect. Maximum attack!':'Valid. Can you hit harder?'))
+    }
     const fastest=gap<=11
     return tally+(zh?(fastest?'达标！速度已达最高值。':'达标！还能再提速吗？'):
       (fastest?'Perfect. Maximum speed!':'Valid. Can you go faster?'))
@@ -26,14 +31,18 @@ function relayDefense(value){
 function isFastest([a,d,s]){
   return a+s+d===1000 && a-s>=10 && a-s<=11
 }
+function isStrongest([a,d,s]){
+  return a+s+d===1000 && a-s>=39 && a-s<=40
+}
 let zh=(new URLSearchParams(location.search).get('lang') || navigator.language).startsWith('zh'), level=0, lock=-1, points=[...base], done=false, hint=false
 const relay=relayDefense(new URLSearchParams(location.search).get('relay'))
+const attackGoal=relay!==null && new URLSearchParams(location.search).get('goal')==='attack'
 let firstAttack=null
 if(relay){
   base[1]=relay
   base[2]=1000-base[0]-relay
   level=2
-  levels[2].ok=isFastest
+  levels[2].ok=attackGoal?isStrongest:isFastest
   document.title='Celery Leaf Lab · DEF '+relay
 }
 const t=(a,b)=>zh?b:a
@@ -102,19 +111,26 @@ function draw(){
   $('replay').textContent=t('Flip 2 cards','翻开两张卡')
   $('replay').href='replay.html?lang='+t('en','zh')
   $('fees').textContent=t('Gacha fees','抽卡费用')
-  $('race').textContent=relay?t('Play three stages','练习三关'):t('Speed relay','速度挑战')
-  $('race').href='./?lang='+t('en','zh')+(relay?'':'&relay=155')
+  $('race').textContent=relay?t('Play three stages','练习三关'):t('Speed vs. attack','速度和攻击')
+  $('race').href='./?lang='+t('en','zh')+(relay?'':'&relay=156')
   if(relay){
-    $('steps').textContent='DEF '+relay
-    $('name').textContent=done?t('Top speed achieved!','速度已达最高值！'):t('Speed relay','速度挑战')
-    $('goal').textContent=t('DEF is fixed at '+relay+'. Get the highest SPD you can with ATK 10–40 points ahead.','锁定 '+relay+' 防御。攻击比速度高 10 到 40 点，让速度达到最高值。')
+    $('steps').textContent='DEF '+relay+' / '+(attackGoal?'ATK':'SPD')
+    $('name').textContent=attackGoal?(done?t('Top attack achieved!','攻击已达最高值！'):t('Attack relay','攻击挑战')):
+      (done?t('Top speed achieved!','速度已达最高值！'):t('Speed relay','速度挑战'))
+    const target=attackGoal?t('ATK','攻击'):t('SPD','速度')
+    $('goal').textContent=t('DEF is fixed at '+relay+'. Get the highest '+target+' you can with ATK 10–40 points ahead of SPD.','锁定 '+relay+' 防御。攻击比速度高 10 到 40 点，让'+target+'达到最高值。')
     Array.from($('stats').children).forEach((row,i)=>row.querySelector('small').textContent=i===1?t('Locked','已锁定'):'')
-    $('advice').textContent=raceFeedback(points,zh)
+    $('advice').textContent=raceFeedback(points,zh,attackGoal)
     $('action').disabled=!done && !cleared()
-    $('action').textContent=done?t('Try again','再来一次'):cleared()?t('Finish  ★','完成挑战  ★'):t('Aim for max speed','速度越高越好')
+    $('action').textContent=done?t('Try again','再来一次'):cleared()?t('Finish  ★','完成挑战  ★'):
+      attackGoal?t('Aim for max attack','攻击越高越好'):t('Aim for max speed','速度越高越好')
+    $('swap').hidden=!done
+    $('score').textContent=t('Same card. Switch goals with a friend.','同一张卡，换个玩法。')
+    $('switch').textContent=attackGoal?t('Try speed','挑战速度'):t('Try attack','挑战攻击')
+    $('shareSeat').textContent=attackGoal?t('Copy speed challenge','复制速度挑战'):t('Copy attack challenge','复制攻击挑战')
     $('pass').hidden=!done
     $('nextDef').textContent=t('Choose DEF for the next player','给下一位玩家选防御')
-    $('copy').textContent=t('Copy the next challenge','复制下一关挑战')
+    $('copy').textContent=t('Copy the next speed challenge','复制下一个速度挑战')
   }
   $('guide').textContent=t('Celery game guide ↗','查看 Celery 玩法 ↗')
 }
@@ -135,9 +151,22 @@ $('action').onclick=()=>{
   select(-1)
   $('stats').firstChild.focus({preventScroll:true})
 }
-function challengeText(){
+function seatLink(){
+  return 'https://celery-web.github.io/leaf-lab/?relay='+relay+'&goal='+(attackGoal?'speed':'attack')+'&lang='+t('en','zh')
+}
+$('switch').onclick=()=>{if(relay && done)location.assign(seatLink())}
+function challengeText(swap=false){
   if(relay){
+    if(swap){
+      const score=attackGoal?'ATK '+points[0]:'SPD '+points[2]
+      return t('🍃 Celery Leaf Lab · I got '+score+'. Your turn! Maximize '+(attackGoal?'speed':'attack')+' with the same '+relay+' defense. Split 1,000 points total. Attack must beat speed by 10 to 40. Free puzzle, no wallet or prizes.',
+        '🍃 Celery · 我达到了 '+score+'。你来试试！锁定 '+relay+' 防御，让'+(attackGoal?'速度':'攻击')+'达到最高值。三项共 1,000 点，攻击比速度高 10 到 40 点。免费练习，无需钱包，无奖励。')+'\n'+seatLink()
+    }
     const d=Number($('defense').value)
+    if(attackGoal)return t(
+      '🍃 Celery Leaf Lab · I reached '+points[0]+' attack. Can you maximize speed with '+d+' defense? Split 1,000 points total. Attack must beat speed by 10 to 40. Free puzzle, no wallet or prizes.',
+      '🍃 Celery · 我的攻击达到 '+points[0]+'。锁定 '+d+' 防御，三项共 1,000 点，攻击比速度高 10 到 40 点。速度最高能到多少？免费练习，无需钱包，无奖励。'
+    )+'\nhttps://celery-web.github.io/leaf-lab/?relay='+d+'&lang='+t('en','zh')
     return t(
       '🍃 Celery Leaf Lab · I hit '+points[2]+' speed with '+relay+' defense. Your turn! Fix defense at '+d+'. Split 1,000 points total across attack, defense and speed. Attack must beat speed by 10 to 40. What is the fastest build? Free puzzle, no wallet or prizes.',
       '🍃 Celery 速度挑战 · 我锁定 '+relay+' 防御，速度达到 '+points[2]+'。你来试试！锁定 '+d+' 防御，三项共 1,000 点，攻击比速度高 10 到 40 点。速度最高能到多少？免费练习，无需钱包，无奖励。'
@@ -149,9 +178,9 @@ function challengeText(){
     '🍃 Celery 叶子第一关\n总共 1,000 点，我保住了 594 速度，防御至少 200，还剩 '+firstAttack+' 攻击。'+goal+' 免费练习，无需钱包，无奖励。'
   )+'\nhttps://celery-web.github.io/leaf-lab/?lang='+t('en','zh')
 }
-$('copy').onclick=async()=>{
+async function copyChallenge(swap){
   if(relay?!done:firstAttack===null)return
-  const text=challengeText()
+  const text=challengeText(swap)
   try{
     await navigator.clipboard.writeText(text)
     $('notice').textContent=t('Copied','已复制')
@@ -163,6 +192,8 @@ $('copy').onclick=async()=>{
     $('notice').textContent=t('Select and copy below','请手动复制')
   }
 }
+$('shareSeat').onclick=()=>copyChallenge(true)
+$('copy').onclick=()=>copyChallenge(false)
 if(relay){
   for(let d=150;d<=160;d++){
     if(d!==relay)$('defense').add(new Option(d,d,false,d===(relay===150?151:relay-1)))
