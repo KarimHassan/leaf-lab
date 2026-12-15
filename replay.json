@@ -5,6 +5,30 @@
   "units": "gas is request gas cost in BNB. seconds are based on block timestamps.",
   "cardPriceBNB": "0",
   "keeperPrepaymentBNB": "0.0000474",
+  "setChallenge": {
+    "play": "https://celery-web.github.io/leaf-lab/replay.html#set",
+    "mode": "Free practice with six imaginary Bronze cards. No claims or rewards.",
+    "quality": "Bronze",
+    "positions": [
+      "Root",
+      "Stem",
+      "Leaf",
+      "Heart",
+      "Seed",
+      "Bloom",
+      "Crown",
+      "Core"
+    ],
+    "held": [
+      "Root",
+      "Stem",
+      "Heart",
+      "Seed",
+      "Crown",
+      "Core"
+    ],
+    "rules": "Choose one of the two cards at its settlement snapshot. Which gets you closer to eight distinct positions of the same quality? Name the missing positions after your choice. In the separate game, fusion burns all eight cards."
+  },
   "cards": [
     {
       "id": 1,

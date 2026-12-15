@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Two Celery Standard draws","url":"https://celery-web.github.io/leaf-lab/replay.html","image":"https://celery-web.github.io/leaf-lab/cards.png","isAccessibleForFree":true,"description":"See two Celery Standard cards at settlement. Flip Silver Bloom and Bronze Leaf, compare stats, then play three free puzzles. No wallet or payment.","inLanguage":["en","zh-CN"],"author":{"@type":"Organization","name":"Celery","url":"https://app.celery.trade/"}}</script>
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=12">
 <style>
 main{max-width:760px}h1{margin-bottom:12px}
 p{font:16px/1.5 Han,system-ui}
@@ -39,6 +39,17 @@ details p{margin:10px 0 0;font-size:15px}
 #costs b{display:block}
 #prompt{width:100%;padding:10px;font:14px/1.5 Han,system-ui;color:var(--ink);border:1px solid var(--ink);border-radius:8px;background:white;resize:vertical}
 #copyPrompt{margin-top:8px;background:var(--mint)}
+#set{border:2px solid var(--ink);padding:13px;border-radius:14px;background:var(--milk);margin:0 0 14px}
+#set p{margin:4px 0;font-size:14px}
+#set .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#set button{padding:9px 3px;font-size:14px}
+#set button[aria-pressed=true]{background:var(--mint)}
+#spots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:10px 0}
+#spots span{display:block;text-align:center;font:13px Space,system-ui;padding:6px 0;border-radius:6px;background:#d7edd3;border:1px solid #699472}
+#spots .need{background:#fff0dd;border:1px dashed #925527}
+#spots .add{background:var(--mint);border:1px solid var(--ink)}
+#set #verdict{font-weight:600;color:#19563e;margin-top:8px}
+@media(max-width:500px){#spots{grid-template-columns:repeat(4,1fr)}}
 </style>
 <main>
 <header><strong>celery<span>.</span></strong><button id="lang">中文</button></header>
@@ -55,6 +66,13 @@ details p{margin:10px 0 0;font-size:15px}
 </noscript>
 <div id="deck"><button class="pull" aria-pressed="false"></button><button class="pull" aria-pressed="false"></button></div>
 <p id="question" aria-live="polite"></p>
+<div id="set" hidden>
+<b id="challenge"></b>
+<p id="rule"></p>
+<div id="spots"></div>
+<div class="pair"><button id="a" aria-pressed="false"></button><button id="b" aria-pressed="false"></button></div>
+<p id="verdict" role="status"></p>
+</div>
 <nav><a id="try" href="./">Play 3 free puzzles →</a><a id="estimate" href="offer.html">Check card price</a><a id="compare" href="gacha.html">Compare fees</a></nav>
 <p id="bottom">Eligible addresses get one first Standard card price waived. A draw uses a slot or extra credit. Keeper prepayment and gas cost BNB. Accepted draws are random and nonrefundable.</p>
 <a id="live" href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer">See Lifetime offer on Celery ↗</a>
@@ -71,10 +89,41 @@ details p{margin:10px 0 0;font-size:15px}
 <script>
 const byId=id=>document.getElementById(id)
 const records=[{"id": 1, "quality": "Silver", "position": "Bloom", "image": "bloom.svg", "ATK": 458, "DEF": 326, "SPD": 388, "seconds": 5, "gas": "0.0000278852", "request": "0x0f1a1da8a5b7b25722f37961a607fa0376e923f3e341d73709bfc48a96962439", "settlement": "0xc9b3125e611b4ce7f75fb6a719255d8bf1d44abc676b083330bb193dadeb2cf0", "settlementBlock": "139467690", "requestBlock": "139467678", "attachedBNB": "0.0001422", "returnedBNB": "0.0000948", "totalCostBNB": "0.0000752852"}, {"id": 2, "quality": "Bronze", "position": "Leaf", "image": "leaf.svg", "ATK": 250, "DEF": 156, "SPD": 594, "seconds": 7, "gas": "0.0000250402", "request": "0xbdc5dad8bb60102e8ca3f343c889546ee814d35ebc855b2a463697732b12921a", "settlement": "0x38ec83020dbf113a225f72af072a75d2101fb809df49d45bb2f8d33492dc55a3", "settlementBlock": "139469407", "requestBlock": "139469392", "attachedBNB": "0.0001422", "returnedBNB": "0.0000948", "totalCostBNB": "0.0000724402"}]
+const practice={"play": "https://celery-web.github.io/leaf-lab/replay.html#set", "mode": "Free practice with six imaginary Bronze cards. No claims or rewards.", "quality": "Bronze", "positions": ["Root", "Stem", "Leaf", "Heart", "Seed", "Bloom", "Crown", "Core"], "held": ["Root", "Stem", "Heart", "Seed", "Crown", "Core"], "rules": "Choose one of the two cards at its settlement snapshot. Which gets you closer to eight distinct positions of the same quality? Name the missing positions after your choice. In the separate game, fusion burns all eight cards."}
+function missingPositions(game,card){
+  const held=new Set(game.held)
+  if(card && card.quality===game.quality)held.add(card.position)
+  return game.positions.filter(k=>!held.has(k))
+}
+let choice=null
 let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
 const t=(en,cn)=>zh?cn:en
 const titles=()=>[t('Silver Bloom','白银花朵'),t('Bronze Leaf','青铜叶子')]
 const buttons=[...document.querySelectorAll('.pull')]
+function setPuzzle(active){
+  const panel=byId('set')
+  panel.hidden=!active
+  if(!active){choice=null;return}
+  const missing=missingPositions(practice,records[choice])
+  const progress=(8-missing.length)+'/8'
+  byId('challenge').textContent=t('Your practice set · Bronze '+progress,'练习套装 · 青铜 '+progress)
+  byId('rule').textContent=t('Six Bronze cards. Which pull fills a gap? A set needs eight different positions of one quality. Live fusion burns all eight.','已有六张青铜卡。选哪张能补缺？同品质八个不同位置才能融合，正式融合会消耗全部八张卡。')
+  byId('spots').replaceChildren(...practice.positions.map(name=>{
+    const cell=document.createElement('span')
+    const state=missing.includes(name)?'need':practice.held.includes(name)?'held':'add'
+    cell.className=state
+    cell.textContent=(state==='need'?'? ':state==='add'?'+ ':'')+name
+    return cell
+  }))
+  for(const [i,id] of ['a','b'].entries()){
+    byId(id).textContent=id.toUpperCase()+' · '+titles()[i]+' · '+(i?'SPD '+records[i].SPD:'ATK '+records[i].ATK)
+    byId(id).setAttribute('aria-pressed',String(choice===i))
+  }
+  byId('verdict').textContent=choice===null?t('Missing Leaf and Bloom. Try both choices.','还缺叶子和花朵。两张都可以试试。'):
+    choice===0?t('Silver Bloom starts a Silver set. You still need Bronze Leaf and Bronze Bloom.','白银花朵可另集白银套装。青铜套装还缺青铜叶子和青铜花朵。'):
+    t('Bronze Leaf fits! One more to go. Find a Bronze Bloom.','青铜叶子补上一位！还差最后一张青铜花朵。')
+}
+for(const [i,id] of ['a','b'].entries())byId(id).onclick=()=>{choice=i;setPuzzle(true)}
 function render(){
   byId('askAgent').textContent=t('Check the numbers with an AI agent','用 Agent 查看首抽费用')
   byId('explain').textContent=t('Copy this prompt to compare the two draws with a public quote. The example cannot confirm your eligibility.','复制给 Agent，对比两张卡的真实费用和示例报价。示例不能确认个人资格。')
@@ -83,8 +132,8 @@ function render(){
   byId('copied').textContent=''
   const links='https://celery-web.github.io/leaf-lab/replay.json + https://app.celery.trade/api/v1/draw-quote'
   byId('prompt').value=t(
-    'Use only these public sources. '+links+'\nCompare the two Celery cards and tell me which has higher speed. Show the card price, amount sent, excess returned, Keeper prepayment, request gas and total spent. Compare with the current Standard example at its block. Flag missing gas estimates. Explain why this cannot verify my eligibility. No wallet access, installs, signatures or transactions.',
-    '仅查看这两份公开数据。'+links+'\n比较 Celery 两张卡的速度，分别列出卡价、随交易附带金额、退回金额、Keeper 预付款、请求 Gas 和实付合计。对比当前 Standard 示例及对应区块，标明未估算的 Gas。说明示例不能验证个人资格。不要连接钱包、安装程序、签名或发起交易。'
+    'Use only these public sources. '+links+'\nCompare the two Celery cards and tell me which has higher speed. Use setChallenge to decide which card fits the Bronze set and what is missing next. Show the card price, amount sent, excess returned, Keeper prepayment, request gas and total spent. Compare with the current Standard example at its block. Flag missing gas estimates. Explain why this cannot verify my eligibility. No wallet access, installs, signatures or transactions.',
+    '仅查看这两份公开数据。'+links+'\n比较 Celery 两张卡的速度，按 setChallenge 选出能补青铜套装的卡并说明还缺什么。分别列出卡价、随交易附带金额、退回金额、Keeper 预付款、请求 Gas 和实付合计。对比当前 Standard 示例及对应区块，标明未估算的 Gas。说明示例不能验证个人资格。不要连接钱包、安装程序、签名或发起交易。'
   )
   document.documentElement.lang=t('en','zh-CN')
   byId('lang').textContent=t('中文','English')
@@ -100,6 +149,7 @@ function render(){
       '<img src="'+card.image+'" alt=""><b>'+titles()[i]+'</b><span class="stats"><span><i>ATK</i>'+card.ATK+'</span><span><i>DEF</i>'+card.DEF+'</span><span><i>SPD</i>'+card.SPD+'</span></span>':
       '<strong>?</strong><b>'+t('Tap to reveal','点击翻开')+'</b>')
   })
+  setPuzzle(count===2)
   byId('question').textContent=count===2?t('Bloom hits harder. Leaf moves faster. Can you raise Leaf’s defense to 200 and keep all 594 speed?','花朵攻击更高，叶子速度更快。能保住叶子的 594 速度，把防御提到 200 吗？'):t('Flip both cards to compare attack, defense and speed.','翻开两张卡，对比攻击、防御和速度。')
   byId('try').textContent=t('Play 3 free puzzles →','免费挑战三关 →')
   byId('try').href='index.html?lang='+t('en','zh')
@@ -125,8 +175,10 @@ byId('copyPrompt').onclick=async()=>{
     byId('copied').textContent=t('Copy the selected text','请手动复制')
   }
 }
+if(location.hash==='#set')for(const btn of buttons)btn.setAttribute('aria-pressed','true')
 if(location.hash==='#agent')byId('agent').open=true
 if(location.hash==='#fees')byId('fees').open=true
 render()
+if(location.hash==='#set')requestAnimationFrame(()=>byId('deck').scrollIntoView())
 </script>
 </html>

@@ -15,6 +15,8 @@ function render(){
   show('example',t('Use an example','看示例报价'))
   show('live',t('Open Standard offer ↗','查看正式抽卡条件 ↗'))
   show('play',t('Play 3 free puzzles','免费练习三关'))
+  show('choose',t('Pick a card for your set','练习配卡'))
+  $('choose').href='replay.html?lang='+t('en','zh')+'#set'
   show('prior',t('Two real examples','查看两次实付'))
   show('guide',t('Agent guide ↗','Agent 指南 ↗'))
   $('play').href='./?lang='+t('en','zh')

@@ -161,3 +161,21 @@ for(let d=150;d<=160;d++){
 for(const invalid of [null,'','149','161','156.5','154asd','0156','0x9c'])assert.equal(relayDefense(invalid),null)
 assert.equal(spec.relay.play,spec.play+'?relay=155')
 console.log('Relay',combinations,'splits for 11 defense values')
+
+const setRules=page.match(/const practice=.*\nfunction missingPositions[\s\S]*?\n}/)[0]
+const {practice,missingPositions}=runInNewContext(setRules+'\n;({practice,missingPositions})',{}, {timeout:100})
+assert.deepEqual(JSON.parse(JSON.stringify(practice)), replay.setChallenge)
+assert.equal(new Set(practice.positions).size,8)
+assert.equal(new Set(practice.held).size,6)
+assert.deepEqual([...missingPositions(practice)],['Leaf','Bloom'])
+for(const c of replay.cards){
+  const gaps=[...missingPositions(practice,c)]
+  assert.deepEqual(gaps,c.position==='Leaf'?['Bloom']:['Leaf','Bloom'])
+}
+for (const quality of ['Bronze','Silver'])for (const position of practice.positions) {
+  const changed=quality==='Bronze' && !practice.held.includes(position)
+  assert.equal(missingPositions(practice,{quality,position}).length,changed?1:2)
+}
+console.log('Set puzzle tested across both qualities and all eight positions')
+const quoteMarkup=readFileSync(new URL('./offer.html',import.meta.url),'utf8')
+for(const hash of ['set','fees'])assert(quoteMarkup.includes('href="replay.html#'+hash+'"'))
