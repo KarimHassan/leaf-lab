@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {gradeBuild, pickCard, compareCosts, registerPuzzleTools} from './webmcp.mjs'
+import {gradeBuild, pickCard, compareCosts, registerPuzzleTools, quoteSummary} from './webmcp.mjs'
 
 const data = file => JSON.parse(readFileSync(new URL(file, import.meta.url)))
 const spec = data('challenge.json')
@@ -38,11 +38,39 @@ test('choices are independent and the fee examples match the replay', () => {
   assert.equal(compareCosts(cards).liveGame.offer, spec.liveGame.offer)
 })
 
-test('three read-only tools work without wallet, network or UI state', async () => {
+function example() {
+  const cardPrice = {bnb:'0',bnbWei:'0'}
+  const keeperPrepayment = {bnb:'0.0000474',bnbWei:'47400000000000'}
+  const transactionValueBeforeGas = {bnb:'0.0001422',bnbWei:'142200000000000'}
+  return {
+    schema:'celery.draw-quote.v1', chainId:56, round:{tier:'Standard'}, block:{number:'139551070'},
+    agentIdRequired:false, example:{quantity:1, cardPrice, keeperPrepayment, cardPlusKeeper:{...keeperPrepayment},
+      agentDefaultReservation:{transactionValueBeforeGas}}
+  }
+}
+
+test('public sample keeps reserve and fees separate and rejects inconsistent values', () => {
+  const q = example()
+  const report = quoteSummary(q)
+  assert.equal(report.totalBeforeGasBNB, '0.0000474')
+  assert.equal(report.defaultReservationBeforeGasBNB,'0.0001422')
+  assert.equal(report.agentIdRequired,false)
+  assert.throws(() => quoteSummary({...q, chainId:1}))
+  assert.throws(() => quoteSummary({...q, round:{tier:'Premium'}}))
+  q.example.cardPrice = {bnb:'0.1',bnbWei:'1'}
+  assert.throws(() => quoteSummary(q))
+  q.example.cardPrice = {bnb:'0.1',bnbWei:'100000000000000000'}
+  assert.throws(() => quoteSummary(q))
+  const short = example()
+  short.example.agentDefaultReservation.transactionValueBeforeGas = short.example.cardPrice
+  assert.throws(() => quoteSummary(short))
+})
+
+test('four read-only tools work without wallet, network or UI state', async () => {
   const tools = new Map()
   await registerPuzzleTools(undefined)
-  await registerPuzzleTools({registerTool(t) {tools.set(t.name,t)}}, data)
-  assert.equal(tools.size,3)
+  await registerPuzzleTools({registerTool(t) {tools.set(t.name,t)}}, file => file === 'public-quote' ? example() : data(file))
+  assert.equal(tools.size,4)
   for (const tool of tools.values()) {
     assert.equal(tool.annotations.readOnlyHint, true)
     assert.equal(tool.annotations.consequentialHint, false)
