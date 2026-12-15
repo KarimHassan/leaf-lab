@@ -93,6 +93,16 @@ for(const file of ['index.html','replay.html','gacha.html','offer.html']){
   assert(urls.includes(url) && doc.includes('rel="canonical" href="'+url+'"'))
   assert(doc.includes('rel="alternate" type="text/plain" href="llms.txt"'))
   assert(doc.includes('property="og:image" content="'+meta.image+'"'))
+  if(file==='index.html'){
+    for(const tag of ['name="description"','property="og:description"']){
+      assert(doc.includes(tag+' content="'+meta.description+'"'))
+    }
+    assert(meta.description.includes('1,000') && meta.description.includes('swap goals'))
+    const image=readFileSync(new URL('./'+new URL(meta.image).pathname.split('/').pop(),import.meta.url))
+    for(const [field,offset] of [['width',16],['height',20]]){
+      assert(doc.includes('property="og:image:'+field+'" content="'+image.readUInt32BE(offset)+'"'))
+    }
+  }
 }
 const fallback=page.match(/<noscript>([\s\S]*?)<\/noscript>/)[1]
 for(const card of replay.cards){
