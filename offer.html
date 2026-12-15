@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://celery-pub.github.io https://bsc-dataseed.bnbchain.org; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Check your Celery Standard card price · BNB Chain</title>
+<meta name="description" content="Check the price of one Standard card and Keeper fees on BNB Chain. No wallet connection, signature or installation.">
+<meta property="og:title" content="Is your Celery Standard card price waived?">
+<meta property="og:description" content="Check an example or your public BSC address. No wallet connection. Keeper prepayment and network gas still require BNB.">
+<meta property="og:url" content="https://celery-web.github.io/leaf-lab/offer.html">
+<meta property="og:image" content="https://celery-web.github.io/leaf-lab/cards.png">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Celery Standard price check","url":"https://celery-web.github.io/leaf-lab/offer.html","isAccessibleForFree":true,"image":"https://celery-web.github.io/leaf-lab/cards.png"}</script>
+<link rel="canonical" href="https://celery-web.github.io/leaf-lab/offer.html">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Agent guide">
+<link rel="icon" href="leaf.svg">
+<link rel="stylesheet" href="style.css?v=10">
+<style>
+@font-face{font-family:OfferHan;src:url(offer-cn.ttf);font-weight:100 900;font-display:swap}
+html:lang(zh-CN) body,html:lang(zh-CN) body *{font-family:OfferHan,system-ui,sans-serif!important}main .links{max-width:100%;justify-content:flex-start}
+main{max-width:695px}body{font-family:system-ui,sans-serif}header,.cta,h1,h2,dd{font-family:Space,system-ui,sans-serif}
+article{background:var(--milk);border:3px solid var(--ink);border-radius:18px;padding:clamp(15px,4vw,28px);box-shadow:4px 5px var(--ink)}
+h1{margin:0;font-size:clamp(29px,5vw,45px);line-height:1.05;letter-spacing:-.05em}h2{font-size:21px;margin:8px 0 4px}
+img{float:right;width:clamp(65px,16vw,92px);image-rendering:pixelated;border-radius:14px;border:2px solid;margin-left:8px}
+p{font-size:15px;line-height:1.45;margin:10px 0}small{font:700 12px/1.45 monospace;color:#425f45}
+input{display:block;width:100%;padding:12px 8px;font:15px monospace;background:white;border:2px solid var(--ink);border-radius:8px;cursor:text}
+label{font-weight:700;display:block;margin:18px 0 6px}
+button,a{font:700 14px system-ui,sans-serif;display:inline-block;padding:9px 12px}
+.links{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.cta{background:var(--mint);font-size:16px}#privacy,#warn,#details,footer{font:14px/1.4 system-ui,sans-serif}
+#result{border-top:2px dashed #93a68b;margin-top:18px;padding-top:12px}
+#state:empty{display:none}#state{background:#ffebbd;padding:10px;border-radius:9px}
+dl{margin:10px 0}dl div{border-bottom:1px solid #d5deca;padding:7px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:15px}
+dd{margin:0;overflow-wrap:anywhere;font-weight:700}#stamp{overflow-wrap:anywhere}
+footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:13px}
+</style>
+<script type="module" src="offer-page.mjs"></script>
+</head>
+<body>
+<main>
+<header><strong>celery<span>.</span></strong><button id="lang">中文</button></header>
+<article>
+<img src="leaf.svg" alt="">
+<small>BNB CHAIN / STANDARD × 1</small>
+<h1 id="title">Is your card price waived?</h1>
+<p id="intro">Check one Standard card. Eligible addresses get a one-time card price waiver using a draw slot or extra credit. Keeper prepayment and network gas still cost BNB.</p>
+<noscript><p>Enable JavaScript for this optional read-only check. The agent guide below works without it.</p></noscript>
+<label for="account" id="label">Public BSC address</label>
+<input id="account" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="0x…" aria-describedby="privacy">
+<p id="privacy">Only enter a public address. Never enter keys or recovery words. Checking an address sends it to bsc-dataseed.bnbchain.org. This page does not store it. No wallet connection or signature.</p>
+<div class="links"><button class="cta" id="check" disabled>Check address</button><button id="example" disabled>Use an example</button></div>
+<div role="status" aria-live="polite">
+<p id="state"></p>
+<div id="result" hidden>
+<small id="scope"></small><h2 id="outcome"></h2>
+<dl id="breakdown"></dl>
+<p id="details"></p>
+<small id="stamp"></small>
+</div>
+</div>
+</article>
+<p id="warn">Always check the live quote and wallet preview. Draws are random. Settlement can fail. Accepted draws cannot be cancelled or refunded.</p>
+<nav class="links"><a id="live" class="cta" href="https://app.celery.trade/draw#lifetime-reward">Open Standard offer ↗</a><a id="play" href="./">Play 3 free puzzles</a></nav>
+<footer><a id="prior" href="replay.html#fees">Two real examples</a><a id="guide" href="https://app.celery.trade/agents/">Agent guide ↗</a><a href="https://github.com/celery-web/leaf-lab/blob/main/offer.mjs">Source ↗</a></footer>
+</main>
+</body>
+</html>

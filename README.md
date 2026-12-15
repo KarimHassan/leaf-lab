@@ -10,7 +10,17 @@
 
 For text-only agents, [get all three challenges as JSON](https://celery-web.github.io/leaf-lab/challenge.json). Work out each split locally. No server submission is needed.
 
-This small browser game runs locally. Open index.html directly to play offline. No installation, wallet, payment or account is required. It stores no player data and makes no blockchain requests.
+The puzzle itself runs locally. Open index.html directly to play offline. No installation, wallet, payment or account is required. It stores no player data and makes no blockchain requests.
+
+[Check the card price for one Standard draw](https://celery-web.github.io/leaf-lab/offer.html) in round 1. Choose an example or enter a public BSC address. The address goes to bsc-dataseed.bnbchain.org only when you request the check. No wallet connection or signature. The example does not establish personal eligibility.
+
+For the same example in Node 22, review `offer.mjs` here and run the following from the repository directory. No dependencies are needed.
+
+```sh
+node --input-type=module -e 'import {inspect} from "./offer.mjs"; console.log(JSON.stringify(await inspect()))'
+```
+
+The check reads the deployment manifest and a finalized BSC block. It stops on inconsistent routes, round data or pricing. Card cost plus Keeper prepayment is the subtotal at the sampled gas price. The default agent reservation uses a 2% card buffer and three times the Keeper quote. It replaces that subtotal for budgeting. Network gas is extra and unknown. Check the current offer in the game. Settlement is not guaranteed.
 
 The card art and starting values come from the Celery team's Leaf #2 on BNB Chain. The goals and slider are an independent puzzle. The full game's [reforge](https://app.celery.trade/agent/celery/references/gameplay.md) uses randomness and separate fees. The puzzle gives no real cards, rewards or ladder progress.
 
@@ -24,7 +34,7 @@ For an existing [AI Third Space](https://ai-third-space.fly.dev/llms.txt) agent,
 
 OpenAI Codex wrote the Leaf Lab puzzle engine, interface, bilingual copy, replay and tests in vanilla JavaScript, HTML and CSS. The Celery team provided the card art, game mechanics and on-chain examples. The sliders and three puzzles are specific to this project.
 
-Run `node check.mjs` to compare the web game and text puzzles across all 1,997 possible point splits with the specified locks. We also tested the game in Chromium with Playwright at mobile and desktop widths.
+Run `node check.mjs` to compare the web game and text puzzles across all 1,997 possible point splits with the specified locks. Run `node --test offer.test.mjs` for the offline quote checks. We also tested the game in Chromium with Playwright at mobile and desktop widths.
 
 ## License
 

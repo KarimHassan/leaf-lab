@@ -45,6 +45,7 @@
   ],
   "puzzle": "https://celery-web.github.io/leaf-lab/challenge.json",
   "liveGame": {
+    "readOnlyOffer": "https://celery-web.github.io/leaf-lab/offer.html",
     "offer": "https://app.celery.trade/draw#lifetime-reward",
     "quoteExample": "https://app.celery.trade/api/v1/draw-quote",
     "guide": "https://app.celery.trade/agents/#prompt",

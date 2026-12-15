@@ -1,0 +1,95 @@
+import {inspect} from './offer.mjs'
+const $=id=>document.getElementById(id)
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
+let result=null,busy=false,status=''
+const t=(en,cn)=>zh?cn:en
+function show(id,value){$(id).textContent=value}
+function render(){
+  document.documentElement.lang=t('en','zh-CN')
+  show('lang',t('中文','English'))
+  show('title',t('Is your card price waived?','这张卡能免卡价吗？'))
+  show('intro',t('Check one Standard card. Eligible addresses get a one-time card price waiver using a draw slot or extra credit. Keeper prepayment and network gas still cost BNB.','查一张 Standard 卡。符合条件的地址首次可免一张卡价，消耗一次抽卡机会或额外额度。Keeper 预付和网络 Gas 仍需 BNB。'))
+  show('label',t('Public BSC address','BSC 公开地址'))
+  show('privacy',t('Only enter a public address. Never enter keys or recovery words. Checking an address sends it to bsc-dataseed.bnbchain.org. This page does not store it. No wallet connection or signature.','仅填公开地址。切勿输入私钥或助记词。点击查地址会把它发给 bsc-dataseed.bnbchain.org，页面不保存。无需连接钱包或签名。'))
+  show('check',t('Check address','查地址'))
+  show('example',t('Use an example','看示例报价'))
+  show('live',t('Open Standard offer ↗','查看正式抽卡条件 ↗'))
+  show('play',t('Play 3 free puzzles','免费练习三关'))
+  show('prior',t('Two real examples','查看两次实付'))
+  show('guide',t('Agent guide ↗','Agent 指南 ↗'))
+  $('play').href='./?lang='+t('en','zh')
+  $('prior').href='replay.html?lang='+t('en','zh')+'#fees'
+  show('warn',t('Always check the live quote and wallet preview. Draws are random. Settlement can fail. Accepted draws cannot be cancelled or refunded.','请再次核对正式报价与钱包预览。抽卡随机，结算可能失败，受理后不可取消或退款。'))
+  const messages={
+    reading:t('Checking a finalized BSC block…','正在核对已确认的 BSC 区块…'),
+    address:t('Enter a nonzero BSC address with 0x and 40 hex digits.','请填非零 BSC 地址，包含 0x 和 40 位十六进制字符。'),
+    deployment:t('Deployment changed. Check the official guide.','部署信息发生变化，请查看官方指南。'),
+    stale:t('Block or time mismatch. Refresh and check again.','区块或时间不匹配，请刷新后再查。'),
+    round:t('Round 1 is unavailable. Check the current packs in the game.','第一轮暂不可用，请到游戏中查看当前卡包。'),
+    expired:t('Quote expired. Check again for current terms.','报价已过期，请重新查询。'),
+    unknown:t('No verified quote. Check your quota and the game or retry later.','未能核实报价。请查看个人额度和卡包状态，或稍后重试。')
+  }
+  show('state',messages[status]||'')
+  for (const id of ['check','example','account'])$(id).disabled=busy
+  $('result').hidden=!result
+  if(!result)return
+  const q=result
+  show('scope',q.example?t('EXAMPLE ONLY · YOUR ELIGIBILITY IS UNKNOWN','仅为示例 · 无法说明你的资格'):t('ENTERED ADDRESS · ROUND 1','所填地址 · 第 1 轮'))
+  const names={
+    holder:t('Holder reward applies first','优先使用持币任务减免'),
+    streak:t('Streak reward applies first','优先使用连续签到减免'),
+    automatic:t('One-time card price waiver applies','可用一次性卡价减免'),
+    none:t('Standard card price applies','这张卡需要支付卡价')
+  }
+  show('outcome',names[q.source])
+  const rows=[
+    [t('Card price','卡价'),q.cardBNB+' BNB'],
+    [t('Keeper prepayment','Keeper 预付'),q.keeperBNB+' BNB'],
+    [t('Subtotal before network gas','小计（不含网络 Gas）'),q.subtotalBNB+' BNB'],
+    [t('Default agent reservation','Agent 默认预留'),q.defaultReservationBNB+' BNB'],
+    [t('Network gas','网络 Gas'),t('Extra · unknown','另付 · 未估算')]
+  ]
+  $('breakdown').replaceChildren(...rows.map(([name,val])=>{
+    const row=document.createElement('div')
+    for (const [tag,text] of [['dt',name],['dd',val]]){
+      const el=document.createElement(tag)
+      el.textContent=text
+      row.append(el)
+    }
+    return row
+  }))
+  const quota=q.source==='holder'||q.source==='streak'?t('This task reward includes its own draw.','该任务奖励自带抽卡次数。'):
+    q.extraCredits?t('Uses one extra credit.','会消耗一次额外额度。'):t('Uses one draw slot.','会消耗一次抽卡机会。')
+  show('details',quota+' '+t('The reservation includes a price buffer and three times the Keeper quote. Do not add it to the subtotal. Fees can change with gas price. Keeper health is unknown.','预留额包含卡价缓冲及三倍 Keeper 报价，请勿与小计相加。实际费用随 Gas Price 变化。未核实 Keeper 运行状态。'))
+  show('stamp','BSC #'+q.block+' · '+q.gasPriceGwei+' Gwei · '+q.at.slice(11,19)+' UTC')
+}
+let expiry
+function clear(){
+  clearTimeout(expiry)
+  result=null
+  status=''
+  render()
+}
+async function lookup(example){
+  if(busy)return
+  clear()
+  const input=$('account').value.trim()
+  if(example)$('account').value=''
+  if(!example && !input){status='address';render();return}
+  busy=true
+  status='reading'
+  render()
+  try{
+    result=await inspect(example?'':input)
+    status=''
+    expiry=setTimeout(()=>{result=null;status='expired';render()},60000)
+  }catch(e){
+    status=['address','stale','round','deployment'].includes(e.message)?e.message:'unknown'
+  }finally{busy=false;render()}
+}
+$('account').oninput=clear
+$('check').onclick=()=>lookup(false)
+$('example').onclick=()=>lookup(true)
+$('lang').onclick=()=>{zh=!zh;render()}
+window.addEventListener('pagehide',()=>{$('account').value='';clear()})
+render()

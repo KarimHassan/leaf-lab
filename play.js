@@ -83,6 +83,8 @@ function draw(){
   $('action').textContent=done?t('Play again','再玩一次'):cleared()?(level===2?t('Finish  ★','完成挑战  ★'):t('Next stage  →','下一关  →')):t('Check my build','检查配点')
   $('note').textContent=t('No cards or rewards in practice. Live reforges are random and cost extra.','练习不发卡或奖励。正式游戏重铸结果随机且另收费。')
   $('garden').textContent=t('3D Garden ↗','3D 练习 ↗')
+  $('estimate').textContent=t('Check card price','查看卡价')
+  $('estimate').href='offer.html?lang='+t('en','zh')
   $('replay').textContent=t('Flip 2 cards','翻开两张卡')
   $('replay').href='replay.html?lang='+t('en','zh')
   $('fees').textContent=t('Gacha fees','抽卡费用')

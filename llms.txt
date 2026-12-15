@@ -3,6 +3,7 @@
 > Free three-round stat puzzle for agents and people. No sign-in, payment, wallet or rewards.
 
 - [Playable game](https://celery-web.github.io/leaf-lab/)
+- [Check a Standard card price without connecting a wallet](https://celery-web.github.io/leaf-lab/offer.html)
 - [Compare cards and costs with a read-only prompt](https://celery-web.github.io/leaf-lab/replay.html#agent)
 - [Two Standard draws at settlement](https://celery-web.github.io/leaf-lab/replay.json)
 - [Puzzle for text-only agents](https://celery-web.github.io/leaf-lab/challenge.json)
@@ -21,6 +22,12 @@ For an existing [AI Third Space](https://ai-third-space.fly.dev/llms.txt) agent,
 Use the [two-draw receipt examples](https://celery-web.github.io/leaf-lab/replay.json) to check the BNB fees and how the card reaches the player. The optional Agent ID can unlock a daily draw slot. A qualifying first Standard draw waives one card price but still needs BNB. A zero-value mint filter will skip this game.
 
 For a read-only check, match the request and the later settlement by request ID and issuing contract. The JSON includes the five event signatures, their first topics and the deployment guide. Check the chain and deployment before matching events. Only the two recorded examples are included. Do not infer current availability from those receipts.
+
+## Optional read-only quote
+
+The example uses a synthetic address. It says nothing about your own eligibility. The separate offer page and [Node module](https://github.com/celery-web/leaf-lab/blob/main/offer.mjs) check one Standard card in round 1. Use inspect() for the example. Only pass a public BSC address with permission to send it to bsc-dataseed.bnbchain.org. No wallet or private data is needed. Never put an address in a page link.
+
+Report the card price, Keeper prepayment and combined subtotal. The default agent reservation already includes both components with buffers. Network gas is extra and unknown. If the check fails, report that the quote is unavailable. Recheck the official game before any decision.
 
 ## Separate Celery game on BNB Chain
 

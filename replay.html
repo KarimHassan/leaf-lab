@@ -55,7 +55,7 @@ details p{margin:10px 0 0;font-size:15px}
 </noscript>
 <div id="deck"><button class="pull" aria-pressed="false"></button><button class="pull" aria-pressed="false"></button></div>
 <p id="question" aria-live="polite"></p>
-<nav><a id="try" href="./">Play 3 free puzzles →</a><a id="compare" href="gacha.html">Compare fees</a></nav>
+<nav><a id="try" href="./">Play 3 free puzzles →</a><a id="estimate" href="offer.html">Check card price</a><a id="compare" href="gacha.html">Compare fees</a></nav>
 <p id="bottom">Eligible addresses get one first Standard card price waived. A draw uses a slot or extra credit. Keeper prepayment and gas cost BNB. Accepted draws are random and nonrefundable.</p>
 <a id="live" href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer">See Lifetime offer on Celery ↗</a>
 <details id="agent">
@@ -89,6 +89,8 @@ function render(){
   document.documentElement.lang=t('en','zh-CN')
   byId('lang').textContent=t('中文','English')
   byId('title').textContent=t('Two pulls. Which would you keep?','两张卡，你想养哪张？')
+  byId('estimate').textContent=t('Check card price','查看卡价')
+  byId('estimate').href='offer.html?lang='+t('en','zh')
   byId('info').textContent=t('Flip two real Standard draws from BNB Chain. This free replay shows the cards at settlement. No wallet, payments or new cards.','点开两张真实的 Standard 抽卡结果，查看结算时的属性。免费回放，无需钱包或付款，不发新卡。')
   let count=0
   buttons.forEach((btn,i)=>{

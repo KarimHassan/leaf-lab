@@ -42,7 +42,7 @@ for(const card of replay.cards){
 
 const offer='https://app.celery.trade/draw#lifetime-reward'
 for(const doc of [spec,replay])assert.equal(doc.liveGame.offer,offer)
-for(const file of ['index.html','replay.html','gacha.html']){
+for(const file of ['index.html','replay.html','gacha.html','offer.html']){
   const markup=readFileSync(new URL('./'+file,import.meta.url),'utf8')
   const links=[...markup.matchAll(/href="(https:\/\/app\.celery\.trade\/draw[^"]*)"/g)]
   assert.equal(links.length,file==='gacha.html'?2:1)
@@ -76,11 +76,16 @@ for (const file of ['index.html','llms.txt','README.md']) {
 
 const sitemap=readFileSync(new URL('./sitemap.xml',import.meta.url),'utf8')
 const urls=Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1])
-assert.equal(urls.length,3)
-for(const file of ['index.html','replay.html','gacha.html']){
+assert.equal(urls.length,4)
+for(const file of ['index.html','replay.html','gacha.html','offer.html']){
   const doc=readFileSync(new URL('./'+file,import.meta.url),'utf8')
   const url='https://celery-web.github.io/leaf-lab/'+(file==='index.html'?'':file)
   const meta=JSON.parse(doc.match(/<script type="application\/ld\+json">(.*)<\/script>/)[1])
+  if(file!=='offer.html')assert(doc.includes('href="offer.html'))
+  else {
+    assert(doc.includes("form-action 'none'") && !/<form|<script[^>]*src="https:/i.test(doc))
+    for(const item of [spec,replay])assert.equal(item.liveGame.readOnlyOffer,url)
+  }
   assert.equal(meta.url,url)
   assert.equal(meta.isAccessibleForFree,true)
   assert(urls.includes(url) && doc.includes('rel="canonical" href="'+url+'"'))
