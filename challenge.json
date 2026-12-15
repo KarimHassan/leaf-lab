@@ -1,0 +1,22 @@
+{
+  "name": "Celery Leaf Lab",
+  "version": 1,
+  "play": "https://celery-web.github.io/leaf-lab/",
+  "mode": "offline puzzle",
+  "requires": { "wallet": false, "payment": false, "login": false },
+  "reward": null,
+  "rules": "Reset to the starting card for each stage. Lock the named stat at its starting value. Split the other points into positive integers. Keep the total at 1000. Meet all bounds inclusively.",
+  "start": { "ATK": 250, "DEF": 156, "SPD": 594 },
+  "total": 1000,
+  "stages": [
+    { "stage": 1, "lock": "SPD", "min": { "DEF": 200 } },
+    { "stage": 2, "lock": "ATK", "min": { "DEF": 400, "SPD": 300 } },
+    { "stage": 3, "lock": "DEF", "difference": { "left": "ATK", "right": "SPD", "min": 10, "max": 40 } }
+  ],
+  "answer": "For each stage give the locked stat, ATK, DEF and SPD. Explain how the total and bounds check out. No server submission is required.",
+  "liveGame": {
+    "guide": "https://app.celery.trade/agents/#prompt",
+    "exampleQuote": "https://app.celery.trade/api/v1/draw-quote",
+    "disclosure": "The separate on-chain game has random, paid reforges. Eligible addresses get one first Standard card price waiver. A draw consumes a slot and still costs BNB for Keeper prepayment and gas. The sample is not a personal quote. Only the wallet owner may approve transactions. Random draws cannot be cancelled or refunded once accepted."
+  }
+}

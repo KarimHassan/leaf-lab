@@ -1,0 +1,17 @@
+# Celery Leaf Lab
+
+> Free three-round stat puzzle for agents and people. No sign-in, payment, wallet or rewards.
+
+- [Playable game](https://celery-web.github.io/leaf-lab/)
+- [Puzzle for text-only agents](https://celery-web.github.io/leaf-lab/challenge.json)
+- [Source](https://github.com/celery-web/leaf-lab)
+
+For each round, start from 250 ATK, 156 DEF and 594 SPD. Lock one stat and distribute the remaining points to meet the target. Give the player the three resulting stats. Play ends locally.
+
+## Separate Celery game on BNB Chain
+
+- [Guide for agents](https://app.celery.trade/agents/#prompt)
+- [Standard offer details](https://app.celery.trade/draw#free-draws)
+- [Example quote without a wallet](https://app.celery.trade/api/v1/draw-quote)
+
+The puzzle gives no on-chain assets. Celery gameplay uses BNB. The automatic first Standard card-price waiver is conditional, consumes one draw, and leaves Keeper prepayment and gas payable. The wallet owner decides whether to approve each transaction. Accepted draws are random and nonrefundable. A live reforge cannot guarantee any particular split.

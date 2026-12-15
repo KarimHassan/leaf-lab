@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {runInNewContext} from 'node:vm'
+
+const spec = JSON.parse(readFileSync(new URL('./challenge.json', import.meta.url)))
+const script = readFileSync(new URL('./play.js', import.meta.url), 'utf8')
+const rules = script.split('let zh=')[0] + '\n;({base,tags,levels})'
+const {base,tags,levels} = runInNewContext(rules, Object.create(null), {timeout:100})
+assert.equal(levels.length, spec.stages.length)
+assert.equal(base.reduce((a,b)=>a+b),spec.total)
+tags.forEach((tag,i)=>assert.equal(base[i], spec.start[tag]))
+for (const [i,stage] of spec.stages.entries()) {
+  assert.equal(stage.stage,i+1)
+  const level=levels[i]
+  assert.equal(stage.lock,tags[level.lock])
+  const [left,right]=tags.filter(t=>t!==stage.lock)
+  const remaining=spec.total-spec.start[stage.lock]
+  let valid=0
+  for(let n=1;n<remaining;n++){
+    const p={...spec.start,[left]:n,[right]:remaining-n}
+    const d=stage.difference
+    const diff=d ? p[d.left]-p[d.right] : 0
+    const ok=Object.entries(stage.min||{}).every(([key,min])=>p[key]>=min)
+      && (!d || (diff>=d.min && diff<=d.max))
+    assert.equal(ok,level.ok(tags.map(tag=>p[tag])))
+    if(ok) valid++
+  }
+  assert(valid>0 && valid<remaining-1)
+  console.log('Stage', i+1, 'valid splits', valid, 'of', remaining-1)
+}
