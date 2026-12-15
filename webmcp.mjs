@@ -1,0 +1,95 @@
+// Use the same two public files as text-only players. No account, cookies or game state.
+async function readRules(file) {
+  const response = await fetch(new URL(file, import.meta.url), {
+    credentials: 'omit', mode: 'same-origin', redirect: 'error'
+  })
+  if (!response.ok) throw new Error('Puzzle data unavailable')
+  return response.json()
+}
+
+const stats = ['ATK', 'DEF', 'SPD']
+const stat = { type: 'integer', minimum: 1, maximum: 998 }
+const object = (properties, required = []) => ({ type: 'object', properties, required, additionalProperties: false })
+
+export function gradeBuild(spec, {stage = 1, build} = {}) {
+  const task = spec.stages.find(s => s.stage === stage)
+  if (!task) throw new Error('Choose stage 1, 2 or 3.')
+  const result = {
+    rules: spec.rules, start: spec.start, task,
+    play: spec.play, practice: 'Free exercise. No account, wallet, card or prize.'
+  }
+  if (build === undefined) return result
+  if (!build || Object.keys(build).length !== 3 ||
+      !stats.every(k => Number.isInteger(build[k]) && build[k] >= 1 && build[k] <= 998)) {
+    throw new Error('Supply ATK, DEF and SPD as positive integers from 1 to 998.')
+  }
+  const total = stats.reduce((n, k) => n + build[k], 0)
+  const feedback = []
+  if (total !== spec.total) feedback.push('Total is ' + total + '. Aim for ' + spec.total + '.')
+  if (build[task.lock] !== spec.start[task.lock]) feedback.push('Keep ' + task.lock + ' at ' + spec.start[task.lock] + '.')
+  for (const [k, min] of Object.entries(task.min || {})) {
+    if (build[k] < min) feedback.push('Raise ' + k + ' to at least ' + min + '.')
+  }
+  const d = task.difference
+  if (d) {
+    result.lead = build[d.left] - build[d.right]
+    if (result.lead < d.min || result.lead > d.max) feedback.push('Aim for a lead of ' + d.min + ' to ' + d.max + '.')
+  }
+  return {...result, passed: feedback.length === 0, feedback}
+}
+
+export function pickCard(data, {choice} = {}) {
+  const {held, quality, positions, rules, play, mode} = data.setChallenge
+  const options = data.cards.map(({quality, position, ATK, DEF, SPD}, i) =>
+    ({choice: ['A', 'B'][i], quality, position, ATK, DEF, SPD}))
+  const result = {mode, play, quality, held, positions, rules, options}
+  if (choice === undefined) return result
+  const card = options.find(c => c.choice === choice)
+  if (!card) throw new Error('Choose A or B.')
+  const filled = new Set(held)
+  if (card.quality === quality) filled.add(card.position)
+  return {...result, choice, improved: filled.size > held.length,
+    missing: positions.filter(p => !filled.has(p)), occupied: filled.size}
+}
+
+export function compareCosts(data) {
+  const {tier, mode, cardPriceBNB, keeperPrepaymentBNB, liveGame} = data
+  const cards = data.cards.map(({position, quality, attachedBNB, returnedBNB, gas, totalCostBNB}) =>
+    ({position, quality, attachedBNB, returnedBNB, requestGasBNB: gas, totalCostBNB}))
+  return {tier, mode, cardPriceBNB, keeperPrepaymentBNB, cards, liveGame,
+    note: 'These are two settlement examples. Total = attached minus returned plus request gas. A new quote can differ.'}
+}
+
+export async function registerPuzzleTools(context, load = readRules) {
+  if (typeof context?.registerTool !== 'function') return
+  const tools = [
+    ['celery_play_card_puzzle', 'Play a free Celery Leaf Lab stat puzzle. Choose stage 1, 2 or 3 to see the goal. Supply a build to check it without changing the board.',
+      object({stage: {type: 'integer', enum: [1, 2, 3]},
+        build: object({ATK: stat, DEF: stat, SPD: stat}, stats)}), 'challenge.json', gradeBuild],
+    ['celery_pick_card', 'Play a free pixel card puzzle. Call without a choice to see two real pulls and a practice Bronze set. Try A or B to see which positions remain.',
+      object({choice: {type: 'string', enum: ['A', 'B']}}), 'replay.json', pickCard],
+    ['celery_compare_standard_draws', 'Compare two settled Celery Standard draws on BNB Chain, their card price waivers, Keeper fees, gas and returns. Shows the official offer link. Cannot determine eligibility or send a transaction.',
+      object({}), 'replay.json', compareCosts]
+  ]
+  for (const [name, description, inputSchema, file, run] of tools) {
+    const properties = {description, inputSchema}
+    const annotations = {readOnlyHint: true, consequentialHint: false}
+    await context.registerTool({
+      name, ...properties, annotations, naturalLanguageProperties: properties,
+      async execute(input = {}) {
+        try {
+          const result = run(await load(file), input)
+          return {content: [{type: 'text', text: JSON.stringify(result)}]}
+        } catch (error) {
+          return {isError: true, content: [{type: 'text', text: error.message}]}
+        }
+      }
+    })
+  }
+}
+
+if (typeof document !== 'undefined') {
+  const api = [globalThis.toolManager, document.modelContext, navigator.modelContext]
+    .find(context => typeof context?.registerTool === 'function')
+  registerPuzzleTools(api).catch(() => console.warn('Browser tools unavailable. Use challenge.json or replay.json.'))
+}

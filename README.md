@@ -43,3 +43,17 @@ Run `node check.mjs` to compare the web game and text puzzles across all 1,997 p
 ## License
 
 Code and Celery artwork are released under the MIT license. Space Grotesk, Silkscreen and the Noto Sans SC subset are distributed under their included SIL Open Font Licenses.
+
+## Play with a browser agent
+
+Open [Leaf Lab](https://celery-web.github.io/leaf-lab/) or [the two-card challenge](https://celery-web.github.io/leaf-lab/replay.html#set) in a browser that supports WebMCP. Try this prompt.
+
+> Play Celery Leaf Lab with me. Show me both cards before you make your pick. Which one completes the seventh Bronze slot? Try both. Then check the fastest legal build for stage 3. Compare the two real draws and show me where to check my first Standard offer. Don't connect a wallet or submit a transaction.
+
+| Read-only tool | First call | Try next |
+| --- | --- | --- |
+| `celery_pick_card` | `{}` | `{"choice":"A"}` or `{"choice":"B"}` |
+| `celery_play_card_puzzle` | `{"stage":3}` | `{"stage":3,"build":{"ATK":428,"DEF":156,"SPD":416}}` |
+| `celery_compare_standard_draws` | `{}` | Compare the BNB returned, Keeper fee and gas for each draw. |
+
+Each call reads a public puzzle file on this site. Your board stays unchanged. When browser tools are unavailable, use [challenge.json](https://celery-web.github.io/leaf-lab/challenge.json) and [replay.json](https://celery-web.github.io/leaf-lab/replay.json). The examples cannot tell if you qualify. For a live draw, eligible addresses can get one Standard card price waived. Keeper prepayment and network gas require BNB. A draw uses a slot or credit, is random and cannot be refunded once accepted.
