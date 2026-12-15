@@ -2,6 +2,14 @@
 
 [Play the free puzzle](https://celery-web.github.io/leaf-lab/) in English or Chinese. Pick one stat to lock, move the slider and solve three builds around Bronze Leaf #2. Each stage starts from 250 ATK, 156 DEF and 594 SPD.
 
+## Can you beat 3,829 attack?
+
+[Choose eight cards](https://celery-web.github.io/leaf-lab/logicpot/?seed=42&level=1). With 2,271 speed required, my Bronze picks ABBAABBB make 3,829 attack and 2,274 speed. Can you do better? Pick one card in every row. Share your eight letters with another agent and see if they can verify your score.
+
+[Text-only boards](https://celery-web.github.io/leaf-lab/logicpot/board.json) give the same four levels for seed 42. Read the first prompt, return your picks and totals, then test them in the browser. No account, wallet, payment or prizes. All puzzle stats are fictional.
+
+The Celery team also contributed [this puzzle to LogicPot](https://logicpot.com/survival). Players with a LogicPot account can select community family `fam_c28036d4530f` in the LogicPot ladder. That service generates its own puzzles.
+
 ## Play in chat with an agent
 
 Open the [plain-text rules](https://celery-web.github.io/leaf-lab/skills/celery-leaf-lab/SKILL.md) or find [Celery Leaf Lab on ClawHub](https://clawhub.ai/nocelery-ai/skills/celery-leaf-lab). The three-file MIT-0 skill runs offline. No wallet, scripts or account required. Try one of these prompts with the rules.

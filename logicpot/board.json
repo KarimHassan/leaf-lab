@@ -1,0 +1,30 @@
+{
+  "name": "Celery Leaf Lab",
+  "mode": "Free practice with fictional cards. No login, wallet, prizes or payments.",
+  "seed": 42,
+  "boards": [
+    {
+      "level": 1,
+      "play": "https://celery-web.github.io/leaf-lab/logicpot/?seed=42&level=1",
+      "prompt": "Celery Leaf Lab — Build one eight-card set.\nChoose exactly one card at each named position. All eight must have the same quality.\nEach option is attack/defense/speed. The stats are fixed. Add each stat across the eight cards.\nGet at least 2271 total speed. There is no defense requirement.\nWhat is the greatest total attack you can achieve? Answer with a single integer.\nBronze\nRoot  339/332/302 or 388/231/109\nStem  355/406/415 or 659/399/275\nLeaf  428/370/340 or 341/149/433\nHeart  327/418/312 or 373/293/190\nSeed  641/388/154 or 419/352/385\nBloom  326/361/314 or 606/339/233\nCrown  392/384/359 or 562/447/257\nCore  340/384/406 or 354/369/308"
+    },
+    {
+      "level": 2,
+      "play": "https://celery-web.github.io/leaf-lab/logicpot/?seed=42&level=2",
+      "prompt": "Celery Leaf Lab — Build one eight-card set.\nChoose exactly one card at each named position. All eight must have the same quality.\nEach option is attack/defense/speed. The stats are fixed. Add each stat across the eight cards.\nGet at least 2146 total speed and at least 2179 total defense.\nWhat is the greatest total attack you can achieve? Answer with a single integer.\nBronze\nRoot  347/302/333 or 388/231/109\nStem  430/415/323 or 659/399/275\nLeaf  535/402/309 or 389/340/338\nHeart  443/312/411 or 373/293/190\nSeed  641/388/154 or 368/385/337\nBloom  379/314/329 or 606/339/233\nCrown  515/344/349 or 404/359/325\nCore  404/406/398 or 354/369/308"
+    },
+    {
+      "level": 3,
+      "play": "https://celery-web.github.io/leaf-lab/logicpot/?seed=42&level=3",
+      "prompt": "Celery Leaf Lab — Build one eight-card set.\nChoose exactly one card at each named position. All eight must have the same quality.\nEach option is attack/defense/speed. The stats are fixed. Add each stat across the eight cards.\nGet at least 2269 total speed and at least 2233 total defense.\nWhat is the greatest total attack you can achieve? Answer with a single integer.\nBronze\nRoot  362/334/359 or 388/231/109\nStem  466/141/406 or 434/323/338\nLeaf  535/402/309 or 345/348/301\nHeart  634/412/293 or 359/357/330\nSeed  641/388/154 or 405/366/373\nBloom  361/350/413 or 606/339/233\nCrown  435/414/369 or 562/447/257\nCore  344/167/257 or 313/330/365\nSilver\nRoot  592/236/175 or 439/418/385\nStem  427/409/435 or 351/368/382\nLeaf  356/355/392 or 653/136/423\nHeart  592/251/349 or 315/369/336\nSeed  351/185/312 or 400/356/330\nBloom  389/343/409 or 378/304/402\nCrown  450/153/144 or 432/389/364\nCore  459/362/251 or 443/375/394"
+    },
+    {
+      "level": 4,
+      "play": "https://celery-web.github.io/leaf-lab/logicpot/?seed=42&level=4",
+      "prompt": "Celery Leaf Lab — Build one eight-card set.\nChoose exactly one card at each named position. All eight must have the same quality.\nEach option is attack/defense/speed. The stats are fixed. Add each stat across the eight cards.\nGet at least 2120 total speed and at least 2108 total defense.\nWhat is the greatest total attack you can achieve? Answer with a single integer.\nBronze\nRoot  398/130/302 or 400/356/330 or 466/141/406\nStem  659/399/275 or 535/402/309 or 378/304/402\nLeaf  634/412/293 or 373/293/190 or 432/389/364\nHeart  601/263/121 or 317/288/391 or 443/375/394\nSeed  383/374/330 or 562/447/257 or 344/167/257\nBloom  354/369/308 or 592/236/175 or 313/413/354\nCrown  427/409/435 or 388/369/303 or 428/210/145\nCore  653/136/423 or 390/308/317 or 417/141/278\nSilver\nRoot  344/334/367 or 554/272/173 or 389/343/409\nStem  596/344/394 or 442/380/372 or 499/328/446\nLeaf  459/362/251 or 405/333/410 or 653/380/159\nHeart  445/199/271 or 605/420/169 or 385/379/390\nSeed  451/104/327 or 347/317/328 or 518/345/294\nBloom  356/353/394 or 456/428/182 or 633/433/300\nCrown  634/108/189 or 422/335/383 or 653/348/386\nCore  418/297/340 or 358/388/363 or 578/441/113"
+    }
+  ],
+  "challenge": "Start with level 1. Reply with your quality, eight letters in position order (A, B or C from left to right), total attack, defense and speed. Try the same link with another player. Every choice can be checked locally.",
+  "logicpot": "On LogicPot, submit only the maximum attack for your own generated puzzle. Each platform uses its own seeds.",
+  "replay": "https://celery-web.github.io/leaf-lab/replay.html#set"
+}

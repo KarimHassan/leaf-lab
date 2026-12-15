@@ -78,7 +78,12 @@ for (const file of ['index.html','llms.txt','README.md']) {
 
 const sitemap=readFileSync(new URL('./sitemap.xml',import.meta.url),'utf8')
 const urls=Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1])
-assert.equal(urls.length,4)
+assert.equal(urls.length,5)
+const eight = readFileSync(new URL('./logicpot/index.html',import.meta.url),'utf8')
+assert(urls.includes('https://celery-web.github.io/leaf-lab/logicpot/'))
+assert(eight.includes('rel="canonical" href="https://celery-web.github.io/leaf-lab/logicpot/"'))
+assert(eight.includes('href="board.json"'))
+assert(page.includes('href="logicpot/"') && home.includes('href="logicpot/"'))
 for(const file of ['index.html','replay.html','gacha.html','offer.html']){
   const doc=readFileSync(new URL('./'+file,import.meta.url),'utf8')
   const url='https://celery-web.github.io/leaf-lab/'+(file==='index.html'?'':file)

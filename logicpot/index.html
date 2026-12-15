@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173a30">
+  <title>Eight-card challenge · Celery Leaf Lab</title>
+  <meta name="description" content="Play a free LogicPot puzzle in Celery Leaf Lab. Pick eight cards, meet the stat targets and maximize attack. No login or wallet.">
+  <link rel="canonical" href="https://celery-web.github.io/leaf-lab/logicpot/">
+  <link rel="alternate" type="application/json" href="board.json" title="Four free card puzzles for agents">
+  <meta property="og:title" content="Eight-card challenge · Celery Leaf Lab">
+  <meta property="og:url" content="https://celery-web.github.io/leaf-lab/logicpot/">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="One card per row, one quality for the whole set. How much attack can you get? Four free LogicPot levels.">
+  <meta property="og:image" content="https://celery-web.github.io/leaf-lab/logicpot/bronze.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../leaf.svg">
+  <link rel="stylesheet" href="game.css">
+  <script src="generate.js" defer></script>
+  <script src="play.js" defer></script>
+</head>
+<body>
+  <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="atk" viewBox="0 0 16 16"><path d="M6 1h4v3h2V3h2v4h-2v2h3v3h-4v3H8v-3H6v2H3v-3H1V8h3V6H2V3h3v2h1z"/></symbol>
+    <symbol id="def" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2 2h4V1h4v1h4v8h-2v2h-2v2H9v1H7v-1H6v-2H4v-2H2zm6 2v8h1v-2h2V8h1V4z"/></symbol>
+    <symbol id="spd" viewBox="0 0 16 16"><path d="M7 1h6v2h-2v2H9v2h5v1h-2v2h-2v2H8v2H6v1H4v-2h1v-2h1V9H2V7h1V5h2V3h2z"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 13 4-4m-2-4 2-2a5 5 0 0 1 7 7l-4 4a5 5 0 0 1-7 0m2 5-2 2a5 5 0 0 1-7-7l4-4a5 5 0 0 1 7 0"/></symbol>
+    <symbol id="agent" viewBox="0 0 24 24"><path d="M12 2v4M2 11v4m20-4v4M9 11v2m6-2v2m-5 3h4"/><rect x="5" y="6" width="14" height="14" rx="3"/></symbol>
+    <symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h.01M16 8h.01M8 16h.01M16 16h.01M12 12h.01" stroke-width="3"/></symbol>
+  </svg>
+  <main>
+    <header>
+      <div class="wordmark">Celery <span>Leaf Lab</span></div>
+      <button id="lang" type="button" lang="zh-CN">中文</button>
+    </header>
+    <noscript>Enable JavaScript to play. No account or internet connection is needed.</noscript>
+    <article>
+      <div class="intro">
+        <div class="art" aria-hidden="true">
+          <img src="../bloom.svg" width="104" height="104" alt="">
+          <img src="../leaf.svg" width="104" height="104" alt="">
+        </div>
+        <div>
+          <small>LogicPot</small>
+          <h1 data-t="title">Max out attack</h1>
+          <p id="rules"></p>
+        </div>
+      </div>
+      <div class="controls">
+        <div id="levels" role="group" aria-labelledby="lvl">
+          <span id="lvl" data-t="level">Level</span>
+          <button>1</button><button>2</button><button>3</button><button>4</button>
+        </div>
+        <form id="seedForm">
+          <label for="seed" data-t="seed">Seed</label>
+          <input id="seed" required inputmode="numeric" autocomplete="off" value="42">
+          <button type="submit" data-t="load">Load</button>
+        </form>
+        <button id="new"><svg aria-hidden="true"><use href="#dice"/></svg><span data-t="fresh">New</span></button>
+      </div>
+      <div class="score">
+        <div id="count">
+          <span id="progress"></span>
+          <div id="ticks" aria-hidden="true"></div>
+          <button id="clear" data-t="clear">Reset</button>
+        </div>
+        <div id="totals"></div>
+        <div id="feedback" role="status" aria-atomic="true"></div>
+      </div>
+      <section aria-labelledby="choose">
+        <div class="switcher">
+          <span id="choose" data-t="choose">One per row</span>
+          <div id="qualities"></div>
+        </div>
+        <div id="rows"></div>
+      </section>
+    </article>
+    <div class="share">
+      <span data-t="share">Share this puzzle</span>
+      <button id="copyLink"><svg aria-hidden="true"><use href="#link"/></svg><span data-t="link">Copy link</span></button>
+      <button id="copyPrompt"><svg aria-hidden="true"><use href="#agent"/></svg><span data-t="prompt">Copy for agent</span></button>
+    </div>
+    <div id="notice" role="status"></div>
+    <textarea id="manual" readonly hidden rows="5"></textarea>
+    <footer>
+      <div>
+        <p data-t="practice">Free practice with fictional cards. No account, wallet or prizes.</p>
+        <a href="../replay.html#set" data-t="replay">Original set puzzle</a>
+      </div>
+      <div>
+        <p data-t="terms"></p>
+        <a href="https://app.celery.trade/draw#lifetime-reward" rel="noopener noreferrer" target="_blank" data-t="live">Celery game ↗</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

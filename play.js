@@ -108,6 +108,8 @@ function draw(){
   $('garden').textContent=t('3D Garden ↗','3D 练习 ↗')
   $('estimate').textContent=t('Check card price','查看卡价')
   $('estimate').href='offer.html?lang='+t('en','zh')
+  $('eight').textContent=t('Build an eight-card set','挑战八张卡')
+  $('eight').href='logicpot/?lang='+t('en','zh')
   $('replay').textContent=t('Flip 2 cards','翻开两张卡')
   $('replay').href='replay.html?lang='+t('en','zh')
   $('fees').textContent=t('Gacha fees','抽卡费用')
