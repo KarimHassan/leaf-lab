@@ -39,3 +39,12 @@ for(const card of replay.cards){
   const art=readFileSync(new URL('./'+card.image,import.meta.url),'utf8')
   assert(art.includes('<title>Celery #'+card.id+'</title>'))
 }
+
+const offer='https://app.celery.trade/draw#lifetime-reward'
+for(const doc of [spec,replay])assert.equal(doc.liveGame.offer,offer)
+for(const file of ['index.html','replay.html','gacha.html']){
+  const markup=readFileSync(new URL('./'+file,import.meta.url),'utf8')
+  const links=[...markup.matchAll(/href="(https:\/\/app\.celery\.trade\/draw[^"]*)"/g)]
+  assert.equal(links.length,file==='gacha.html'?2:1)
+  for(const [,href] of links)assert.equal(href,offer)
+}

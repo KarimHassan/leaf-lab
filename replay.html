@@ -5,7 +5,7 @@
 <title>Flip two real Celery pulls • Leaf Lab</title>
 <meta name="description" content="See two Celery Standard cards at settlement. Flip Silver Bloom and Bronze Leaf, compare stats, then play three free puzzles. No wallet or payment.">
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <style>
 main{max-width:760px}h1{margin-bottom:12px}
 p{font:16px/1.5 Han,system-ui}
@@ -21,7 +21,7 @@ img{width:min(65%,130px);border:2px solid;border-radius:8px;margin:8px auto}
 nav{display:flex;gap:8px;flex-wrap:wrap}nav a:first-child{background:var(--mint)}
 #costs{font:15px/1.5 Han,system-ui}#costs a{border:0;text-decoration:underline;padding:0;background:transparent}
 #costs div{padding:8px 0;border-bottom:1px solid #abb6a0}
-#info{font-size:14px}#bottom{font-size:14px}
+#live{display:inline-block;background:var(--milk);margin-bottom:10px}#info{font-size:14px}#bottom{font-size:14px}
 </style>
 <main>
 <header><strong>celery<span>.</span></strong><button id="lang">中文</button></header>
@@ -31,6 +31,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap}nav a:first-child{background:var(--mint)
 <p id="question" aria-live="polite"></p>
 <nav><a id="try"></a><a id="compare"></a></nav>
 <p id="bottom"></p>
+<a id="live" href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer"></a>
 <div id="costs"></div>
 <footer>Celery · BNB Chain · Standard <a href="replay.json">Agent JSON ↗</a></footer>
 </main>
@@ -57,9 +58,10 @@ function render(){
   byId('question').textContent=count===2?t('Bloom hits harder. Leaf moves faster. Can you raise Leaf’s defense to 200 and keep all 594 speed?','花朵攻击更高，叶子速度更快。能保住叶子的 594 速度，把防御提到 200 吗？'):t('Flip both cards to compare attack, defense and speed.','翻开两张卡，对比攻击、防御和速度。')
   byId('try').textContent=t('Play 3 free puzzles →','免费挑战三关 →')
   byId('try').href='index.html?lang='+t('en','zh')
-  byId('compare').textContent=t('Check first-draw costs','查看首抽费用')
+  byId('compare').textContent=t('Compare fees','对比费用')
   byId('compare').href='gacha.html?lang='+t('en','zh')
-  byId('bottom').textContent=t('Both card prices were waived. Each used a draw and cost 0.0000474 BNB in Keeper prepayment plus the request gas below. Check current eligibility and fees before playing. Live draws are random and nonrefundable. Two examples cannot predict outcomes, cost or timing.','这两笔都免卡价，各消耗一次机会，Keeper 预付均为 0.0000474 BNB，另付下方请求 Gas。请先核对个人资格和实时报价。正式抽卡随机，受理后不可退款。两笔案例不能预测结果、费用或时间。')
+  byId('bottom').textContent=t('Both card prices were waived. Each used a draw and cost 0.0000474 BNB in Keeper prepayment plus the request gas below. For one Standard card, check Lifetime offer. Eligible wallets get one automatic card-price waiver using a slot or credit. Keeper and gas still cost BNB. Live draws are random and nonrefundable. Two examples cannot predict outcomes, cost or timing.','这两笔都免卡价，各消耗一次机会，Keeper 预付均为 0.0000474 BNB，另付下方请求 Gas。选一张 Standard，符合条件首次免卡价，消耗一次机会或额外额度。仍需 BNB 支付 Keeper 和 Gas。正式抽卡随机，受理后不可退款。两笔案例不能预测结果、费用或时间。')
+  byId('live').textContent=t('See Lifetime offer on Celery ↗','查看 Celery 首抽条件 ↗')
   byId('costs').innerHTML=records.map(r=>'<div>#'+r.id+' · '+r.seconds+t('s',' 秒')+' · Gas '+r.gas+' BNB · <a href="https://bscscan.com/tx/'+r.request+'">'+t('Request','请求')+'</a> / <a href="https://bscscan.com/tx/'+r.settlement+'">'+t('Settlement','结算')+'</a></div>').join('')
 }
 for(const btn of buttons)btn.onclick=()=>{btn.setAttribute('aria-pressed',btn.getAttribute('aria-pressed')==='false');render()}

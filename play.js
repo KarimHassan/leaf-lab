@@ -48,8 +48,8 @@ function draw(){
   const [a,b]=moving()
   $('controls').hidden=done
   $('next').hidden=!done
-  $('packs').textContent=t('View Celery card packs ↗','查看 Celery 卡包 ↗')
-  $('cost').textContent=t('Optional on-chain game. Check one Standard card. If eligible, the first card price is waived. Keeper and gas still cost BNB. Draws are random and nonrefundable.', '正式游戏可选。查看一张 Standard 卡，符合条件的地址首次免一张卡价。Keeper 预付和网络 Gas 仍需 BNB。随机抽卡，受理后不可退款。')
+  $('packs').textContent=t('See Lifetime offer ↗','查看首抽条件 ↗')
+  $('cost').textContent=t('Optional on-chain game. Check one Standard card. Eligible addresses get one first card price waiver. It uses a slot or extra credit. Keeper and gas still cost BNB. Draws are random and nonrefundable.', '正式游戏可选。查看一张 Standard 卡，符合条件的地址首次免一张卡价，消耗一次机会或额外额度。Keeper 预付和网络 Gas 仍需 BNB。随机抽卡，受理后不可退款。')
   $('split').disabled=done || lock<0
   $('caption').textContent=lock<0?t('Pick a stat above to unlock the slider.','选好属性后就能移动滑块。'):tags[a]+' ↔ '+tags[b]+'   ·   '+(1000-base[lock])+t(' points to split',' 点可分配')
   $('advice').textContent=done?t('You can replay for free or check the live game below.','再来一次免费练习，或者查看正式游戏。'):

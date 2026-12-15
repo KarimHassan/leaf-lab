@@ -15,6 +15,7 @@
   ],
   "answer": "For each stage give the locked stat, ATK, DEF and SPD. Explain how the total and bounds check out. No server submission is required.",
   "liveGame": {
+    "offer": "https://app.celery.trade/draw#lifetime-reward",
     "guide": "https://app.celery.trade/agents/#prompt",
     "exampleQuote": "https://app.celery.trade/api/v1/draw-quote",
     "disclosure": "The separate on-chain game has random, paid reforges. Eligible addresses get one first Standard card price waiver. A draw consumes a slot and still costs BNB for Keeper prepayment and gas. The sample is not a personal quote. Only the wallet owner may approve transactions. Random draws cannot be cancelled or refunded once accepted."

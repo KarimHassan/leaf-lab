@@ -35,5 +35,11 @@
       "settlementBlock": "139469407"
     }
   ],
-  "puzzle": "https://celery-web.github.io/leaf-lab/challenge.json"
+  "puzzle": "https://celery-web.github.io/leaf-lab/challenge.json",
+  "liveGame": {
+    "offer": "https://app.celery.trade/draw#lifetime-reward",
+    "quoteExample": "https://app.celery.trade/api/v1/draw-quote",
+    "guide": "https://app.celery.trade/agents/#prompt",
+    "terms": "Check one Standard card. Eligible wallets get one automatic card-price waiver using one slot or credit. Keeper prepayment and gas still cost BNB. The sample cannot determine eligibility. Accepted draws are random and nonrefundable. The wallet owner decides."
+  }
 }
