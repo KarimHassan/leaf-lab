@@ -32,6 +32,8 @@ for (const [i,stage] of spec.stages.entries()) {
 const replay=JSON.parse(readFileSync(new URL('./replay.json',import.meta.url)))
 const page=readFileSync(new URL('./replay.html',import.meta.url),'utf8')
 assert.deepEqual(JSON.parse(page.match(/^const records=(.*)$/m)[1]), replay.cards)
+const prices=JSON.parse(page.match(/^const examplePrices=(.*)$/m)[1])
+assert.deepEqual(prices,{cardPriceBNB:replay.cardPriceBNB,keeperPrepaymentBNB:replay.keeperPrepaymentBNB})
 const leaf=replay.cards.find(c=>c.position==='Leaf')
 for(const tag of tags)assert.equal(leaf[tag],spec.start[tag])
 for(const card of replay.cards){

@@ -31,6 +31,18 @@ test('every legal slider position agrees with the three tasks', () => {
 
 test('choices are independent and the fee examples match the replay', () => {
   assert.equal(pickCard(cards).held.length, 6)
+  assert.equal(pickCard(cards).receipt, undefined)
+  for(const [i,choice] of ['A','B'].entries()) {
+    const receipt = pickCard(cards,{choice}).receipt
+    const card = cards.cards[i]
+    assert.equal(receipt.id, card.id)
+    assert.equal(receipt.cardPriceBNB, '0')
+    assert.equal(receipt.keeperPrepaymentBNB, cards.keeperPrepaymentBNB)
+    assert.equal(receipt.requestGasBNB, card.gas)
+    assert.equal(receipt.totalCostBNB, card.totalCostBNB)
+    assert.equal(receipt.requestURL, 'https://bscscan.com/tx/' + card.request)
+    assert.equal(receipt.settlementURL, 'https://bscscan.com/tx/' + card.settlement)
+  }
   assert.deepEqual(pickCard(cards,{choice:'B'}).missing,['Bloom'])
   assert.equal(pickCard(cards,{choice:'A'}).occupied,6)
   assert.throws(()=>pickCard(cards,{choice:'C'}))

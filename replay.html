@@ -26,7 +26,7 @@ p{font:16px/1.5 Han,system-ui}
 .pull:hover{transform:translateY(-2px)}
 .pull:first-child[aria-pressed=true]{background:#e4edfd}.pull:last-child[aria-pressed=true]{background:#ffdab2}
 .pull strong{font:clamp(60px,13vw,104px) Pixel;margin:20px auto}
-img{width:min(65%,130px);border:2px solid;border-radius:8px;margin:8px auto}
+img{width:min(65%,130px);aspect-ratio:1;border:2px solid;border-radius:8px;margin:8px auto}
 .pull small{font:13px Pixel,Han}.pull b{font-size:clamp(14px,3vw,23px)}
 .stats{display:flex;width:100%;justify-content:space-evenly;font-size:clamp(13px,2.4vw,18px);margin-top:9px}.stats i{font:12px Space;color:#2f5448;display:block}
 nav{display:flex;gap:8px;flex-wrap:wrap}nav a:first-child{background:var(--mint)}
@@ -49,6 +49,14 @@ details p{margin:10px 0 0;font-size:15px}
 #spots .need{background:#fff0dd;border:1px dashed #925527}
 #spots .add{background:var(--mint);border:1px solid var(--ink)}
 #set #verdict{font-weight:600;color:#19563e;margin-top:8px}
+#ticket{border-top:1px dashed #8d9a86;margin-top:10px;padding-top:10px;font-size:14px}
+#ticket dl{margin:6px 0;display:grid;grid-template-columns:auto auto;gap:4px 6px;align-items:center}
+#ticket dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#ticket dt{font:14px Han,system-ui}
+#ticket dt:last-of-type,#ticket dd:last-of-type{border-top:1px solid #8d9a86;padding-top:5px;font-weight:700}
+#ticket a{display:inline-block;font-size:14px;padding:5px 8px;margin:3px 4px 0 0}
+#ticket a:first-of-type{background:var(--mint)}
+#ticket #scope{font-size:13px;color:#365245}
 @media(max-width:500px){#spots{grid-template-columns:repeat(4,1fr)}}
 </style>
 <main>
@@ -60,6 +68,7 @@ details p{margin:10px 0 0;font-size:15px}
 <article>
 <h2>Silver Bloom or Bronze Leaf?</h2>
 <p>Silver Bloom #1 had 458 attack, 326 defense and 388 speed. Bronze Leaf #2 had 250 attack, 156 defense and 594 speed.</p>
+<p>Try a Bronze set with six positions filled. Only Leaf and Bloom are missing. Pick the card that fills a gap. All eight positions need the same quality.</p>
 <p>Each request sent 0.0001422 BNB, returned 0.0000948 BNB and paid 0.0000474 BNB to the Keeper. Both card prices were zero. Including request gas, the totals were 0.0000752852 BNB for Bloom and 0.0000724402 BNB for Leaf. Your own quote may differ.</p>
 <p lang="zh-CN">免费回放，无需钱包或付款，不发新卡。白银花朵和青铜叶子的卡价都为零。Keeper 预付和网络 Gas 合计分别为 0.0000752852 BNB 和 0.0000724402 BNB。请核对个人报价。</p>
 </article>
@@ -72,6 +81,13 @@ details p{margin:10px 0 0;font-size:15px}
 <div id="spots"></div>
 <div class="pair"><button id="a" aria-pressed="false"></button><button id="b" aria-pressed="false"></button></div>
 <p id="verdict" role="status"></p>
+<div id="ticket" hidden aria-live="polite">
+<b id="ticketTitle"></b>
+<dl id="lines" aria-labelledby="ticketTitle"></dl>
+<p id="scope"></p>
+<a id="checkOffer" href="offer.html"></a>
+<a id="proof" target="_blank" rel="noopener noreferrer"></a>
+</div>
 </div>
 <nav><a id="try" href="./">Play 3 free puzzles →</a><a id="estimate" href="offer.html">Check card price</a><a id="compare" href="gacha.html">Compare fees</a></nav>
 <p id="bottom">Eligible addresses get one first Standard card price waived. A draw uses a slot or extra credit. Keeper prepayment and gas cost BNB. Accepted draws are random and nonrefundable.</p>
@@ -100,10 +116,38 @@ let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).st
 const t=(en,cn)=>zh?cn:en
 const titles=()=>[t('Silver Bloom','白银花朵'),t('Bronze Leaf','青铜叶子')]
 const buttons=[...document.querySelectorAll('.pull')]
+const examplePrices={"cardPriceBNB":"0","keeperPrepaymentBNB":"0.0000474"}
+function showReceipt(card){
+  const ticket=byId('ticket')
+  ticket.hidden=!card
+  if(!card)return
+  byId('ticketTitle').textContent=titles()[choice]+' #'+card.id+t(' · Draw cost in BNB',' · 本次抽卡费用 · BNB')
+  const amounts=[
+    [t('Card price waived','已免卡价'),examplePrices.cardPriceBNB],
+    [t('Keeper prepayment','Keeper 预付'),examplePrices.keeperPrepaymentBNB],
+    [t('Request gas','请求 Gas'),card.gas],
+    [t('Total spent','实付合计'),card.totalCostBNB]
+  ]
+  byId('lines').replaceChildren(...amounts.flatMap(([name,amount])=>{
+    const dt=document.createElement('dt'),dd=document.createElement('dd')
+    dt.textContent=name
+    dd.textContent=amount
+    return [dt,dd]
+  }))
+  byId('scope').textContent=t(
+    'Of '+card.attachedBNB+' BNB sent, '+card.returnedBNB+' came back in the same request. Your price and fees can differ.',
+    '请求附带 '+card.attachedBNB+' BNB，当笔退回 '+card.returnedBNB+' BNB。你的卡价和费用可能不同。')
+  byId('checkOffer').textContent=t('Check a new quote','查看当前报价')
+  byId('checkOffer').href='offer.html?lang='+t('en','zh')
+  byId('proof').textContent=t('View request ↗','查看请求 ↗')
+  byId('proof').href='https://bscscan.com/tx/'+card.request
+}
 function setPuzzle(active){
   const panel=byId('set')
   panel.hidden=!active
-  if(!active){choice=null;return}
+  if(!active)choice=null
+  showReceipt(records[choice])
+  if(!active)return
   const missing=missingPositions(practice,records[choice])
   const progress=(8-missing.length)+'/8'
   byId('challenge').textContent=t('Your practice set · Bronze '+progress,'练习套装 · 青铜 '+progress)
@@ -150,7 +194,7 @@ function render(){
       '<strong>?</strong><b>'+t('Tap to reveal','点击翻开')+'</b>')
   })
   setPuzzle(count===2)
-  byId('question').textContent=count===2?t('Bloom hits harder. Leaf moves faster. Can you raise Leaf’s defense to 200 and keep all 594 speed?','花朵攻击更高，叶子速度更快。能保住叶子的 594 速度，把防御提到 200 吗？'):t('Flip both cards to compare attack, defense and speed.','翻开两张卡，对比攻击、防御和速度。')
+  byId('question').textContent=count===2?t('Pick A or B below to see how it fits and what the draw cost.','在下方选 A 或 B，查看套装进度和抽卡实付。'):t('Flip both cards to compare attack, defense and speed.','翻开两张卡，对比攻击、防御和速度。')
   byId('try').textContent=t('Play 3 free puzzles →','免费挑战三关 →')
   byId('try').href='index.html?lang='+t('en','zh')
   byId('compare').textContent=t('Compare fees','对比费用')
@@ -181,5 +225,5 @@ if(location.hash==='#fees')byId('fees').open=true
 render()
 if(location.hash==='#set')requestAnimationFrame(()=>byId('deck').scrollIntoView())
 </script>
-<script type="module" src="webmcp.mjs?v=3"></script>
+<script type="module" src="webmcp.mjs?v=4"></script>
 </html>

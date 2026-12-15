@@ -77,14 +77,18 @@ export function pickCard(data, {choice} = {}) {
   if (!card) throw new Error('Choose A or B.')
   const filled = new Set(held)
   if (card.quality === quality) filled.add(card.position)
+  const cost = compareCosts(data)
   return {...result, choice, improved: filled.size > held.length,
+    receipt: {...cost.cards[options.indexOf(card)], cardPriceBNB: cost.cardPriceBNB,
+      keeperPrepaymentBNB: cost.keeperPrepaymentBNB, note: cost.note},
     missing: positions.filter(p => !filled.has(p)), occupied: filled.size}
 }
 
 export function compareCosts(data) {
   const {tier, mode, cardPriceBNB, keeperPrepaymentBNB, liveGame} = data
-  const cards = data.cards.map(({position, quality, attachedBNB, returnedBNB, gas, totalCostBNB}) =>
-    ({position, quality, attachedBNB, returnedBNB, requestGasBNB: gas, totalCostBNB}))
+  const cards = data.cards.map(({id, position, quality, attachedBNB, returnedBNB, gas, totalCostBNB, request, settlement}) =>
+    ({id, position, quality, attachedBNB, returnedBNB, requestGasBNB: gas, totalCostBNB,
+      requestURL: 'https://bscscan.com/tx/' + request, settlementURL: 'https://bscscan.com/tx/' + settlement}))
   return {tier, mode, cardPriceBNB, keeperPrepaymentBNB, cards, liveGame,
     note: 'These are two settlement examples. Total = attached minus returned plus request gas. A new quote can differ.'}
 }
@@ -133,7 +137,7 @@ export async function registerPuzzleTools(context, load = readRules) {
         relayDefense: {type:'integer', minimum:150, maximum:160},
         goal: {type:'string',enum:['speed','attack']},
         build: object({ATK: stat, DEF: stat, SPD: stat}, stats)}), 'challenge.json', gradeBuild],
-    ['celery_pick_card', 'Play a free pixel card puzzle. Call without a choice to see two real pulls and a practice Bronze set. Try A or B to see which positions remain.',
+    ['celery_pick_card', 'Play a free pixel card puzzle. Call without a choice to see two real pulls and a practice Bronze set. Try A or B for the missing positions and the chosen card’s actual draw costs and receipts.',
       object({choice: {type: 'string', enum: ['A', 'B']}}), 'replay.json', pickCard],
     ['celery_compare_standard_draws', 'Compare two settled Celery Standard draws on BNB Chain, their card price waivers, Keeper fees, gas and returns. Shows the official offer link. Cannot determine eligibility or send a transaction.',
       object({}), 'replay.json', compareCosts]

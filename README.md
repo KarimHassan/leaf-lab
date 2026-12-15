@@ -54,7 +54,7 @@ Open [Leaf Lab](https://celery-web.github.io/leaf-lab/) or [the two-card challen
 
 | Read-only tool | First call | Try next |
 | --- | --- | --- |
-| `celery_pick_card` | `{}` | `{"choice":"A"}` or `{"choice":"B"}` |
+| `celery_pick_card` | `{}` | `{"choice":"A"}` or `{"choice":"B"}` shows the missing positions, real draw costs and both BscScan receipts for that card. |
 | `celery_play_card_puzzle` | `{"stage":3}` | `{"stage":3,"build":{"ATK":428,"DEF":156,"SPD":416}}` |
 | `celery_compare_standard_draws` | `{}` | Compare the BNB returned, Keeper fee and gas for each draw. |
 | `celery_standard_quote` | `{}` | Show the current public example before using Binance Agentic Wallet. Compare the card price, Keeper fee and default reservation. |
