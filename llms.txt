@@ -7,7 +7,7 @@
 - [Puzzle for text-only agents](https://celery-web.github.io/leaf-lab/challenge.json)
 - [Source](https://github.com/celery-web/leaf-lab)
 
-For each round, start from 250 ATK, 156 DEF and 594 SPD. Lock one stat and distribute the remaining points to meet the target. Give the player the three resulting stats. Play ends locally.
+For each round, start from 250 ATK, 156 DEF and 594 SPD. Lock one stat and distribute the remaining points to meet the target. Give the player the three resulting stats. Play ends locally. For a friendly challenge, compare the attack points left after clearing stage one. The game never posts results.
 
 ## Separate Celery game on BNB Chain
 

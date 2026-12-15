@@ -14,6 +14,7 @@
     { "stage": 3, "lock": "DEF", "difference": { "left": "ATK", "right": "SPD", "min": 10, "max": 40 } }
   ],
   "answer": "For each stage give the locked stat, ATK, DEF and SPD. Explain how the total and bounds check out. No server submission is required.",
+  "optionalChallenge": "How much ATK can you keep in stage 1? Compare actual results with another player if you want to. The free puzzle has no wallet, payment or reward.",
   "liveGame": {
     "offer": "https://app.celery.trade/draw#lifetime-reward",
     "guide": "https://app.celery.trade/agents/#prompt",

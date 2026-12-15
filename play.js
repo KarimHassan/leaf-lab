@@ -7,6 +7,7 @@ const levels = [
   {title:['A close race','势均力敌'],goal:['Keep 156 DEF. Give ATK a 10–40 point lead over SPD.','防御保持 156，攻击比速度高 10 到 40 点。'],ok:([a,d,s])=>d===156 && a-s>=10 && a-s<=40,lock:1}
 ]
 let zh=(new URLSearchParams(location.search).get('lang') || navigator.language).startsWith('zh'), level=0, lock=-1, points=[...base], done=false, hint=false
+let firstAttack=null
 const t=(a,b)=>zh?b:a
 const moving=()=>[0,1,2].filter(i=>i!==lock)
 const cleared=()=>lock===levels[level].lock && levels[level].ok(points)
@@ -31,6 +32,11 @@ function select(i){
 function draw(){
   document.documentElement.lang=t('en','zh-CN')
   const task=levels[level]
+  $('invite').hidden=firstAttack===null
+  $('copy').textContent=t('Copy my round 1 challenge','复制我的第一关挑战')
+  $('notice').textContent=''
+  $('manual').hidden=true
+  $('manual').setAttribute('aria-label',t('Challenge text','挑战内容'))
   $('free').textContent=t('Free puzzle · No wallet','免费解谜 · 无需钱包')
   $('lang').textContent=t('中文','English')
   $('total').textContent=t('1,000 POINTS','1,000 属性点')
@@ -75,13 +81,35 @@ $('split').oninput=()=>{
   draw()
 }
 $('lang').onclick=()=>{zh=!zh;draw()}
-$('reset').onclick=()=>{done=false;level=0;select(-1)}
+$('reset').onclick=()=>{done=false;level=0;firstAttack=null;select(-1)}
 $('action').onclick=()=>{
   if(done) return $('reset').click()
   if(!cleared()){hint=true;draw();return}
+  if(level===0)firstAttack=points[0]
   if(level===2){done=true;draw();return}
   level++
   select(-1)
   $('stats').firstChild.focus({preventScroll:true})
+}
+function challengeText(){
+  const goal=firstAttack===206?t('Can you match it?', '你能做到吗？'):t('Can you beat it?', '你能更高吗？')
+  return t(
+    '🍃 Celery Leaf Lab · Round 1\nI kept 594 speed and reached at least 200 defense with '+firstAttack+' attack left. '+goal+' Split 1,000 points. Free puzzle, no wallet or rewards.',
+    '🍃 Celery 叶子第一关\n总共 1,000 点，我保住了 594 速度，防御至少 200，还剩 '+firstAttack+' 攻击。'+goal+' 免费练习，无需钱包，无奖励。'
+  )+'\nhttps://celery-web.github.io/leaf-lab/?lang='+t('en','zh')
+}
+$('copy').onclick=async()=>{
+  if(firstAttack===null)return
+  const text=challengeText()
+  try{
+    await navigator.clipboard.writeText(text)
+    $('notice').textContent=t('Copied','已复制')
+    $('manual').hidden=true
+  }catch{
+    $('manual').value=text
+    $('manual').hidden=false
+    $('manual').select()
+    $('notice').textContent=t('Select and copy below','请手动复制')
+  }
 }
 draw()
