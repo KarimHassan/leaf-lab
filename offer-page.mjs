@@ -1,3 +1,4 @@
+import {offerQuestion} from './offer-question.mjs'
 import {inspect} from './offer.mjs?v=3'
 const $=id=>document.getElementById(id)
 let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
@@ -34,6 +35,15 @@ function render(){
   show('state',messages[status]||'')
   for (const id of ['check','example','account'])$(id).disabled=busy
   $('result').hidden=!result
+  $('ask').hidden=false
+  show('why',t('Ask an agent about BNB costs','请 Agent 说明 BNB 费用'))
+  show('copyQ',t('Copy for my agent','复制给 Agent'))
+  show('policy',result?t('The prompt includes the quote and block number. Your address stays out of the text.','只复制报价、区块和问题，不含地址。'):t('Use a public example. Check a quote above to include its amounts without your address.','当前使用公开示例。上方查询后可以复制报价，不含地址。'))
+  const text=offerQuestion(zh,result)
+  if($('question').value!==text){
+    $('question').value=text
+    show('copied','')
+  }
   if(!result)return
   const q=result
   show('scope',q.example?t('EXAMPLE ONLY · YOUR ELIGIBILITY IS UNKNOWN','仅为示例 · 无法说明你的资格'):t('ENTERED ADDRESS · ROUND 1','所填地址 · 第 1 轮'))
@@ -104,5 +114,18 @@ $('account').oninput=clear
 $('check').onclick=()=>lookup(false)
 $('example').onclick=()=>lookup(true)
 $('lang').onclick=()=>{zh=!zh;render()}
+$('copyQ').onclick=async()=>{
+  const box=$('question')
+  const snapshot=box.value
+  try{
+    await navigator.clipboard.writeText(snapshot)
+    if(box.value===snapshot)show('copied',t('Copied','已复制'))
+  }catch{
+    box.focus()
+    box.select()
+    show('copied',t('Select and copy the text','请手动复制'))
+  }
+}
+if(location.hash==='#ask')$('ask').open=true
 window.addEventListener('pagehide',()=>{$('account').value='';clear()})
 render()

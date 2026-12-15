@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="style.css?v=10">
 <style>
 @font-face{font-family:OfferHan;src:url(offer-cn.ttf);font-weight:100 900;font-display:swap}
-html:lang(zh-CN) body,html:lang(zh-CN) body *{font-family:OfferHan,system-ui,sans-serif!important}main .links{max-width:100%;justify-content:flex-start}
+html:lang(zh-CN) body,html:lang(zh-CN) body *{font-family:OfferHan,Han,system-ui,sans-serif!important}main .links{max-width:100%;justify-content:flex-start}
 main{max-width:695px}body{font-family:system-ui,sans-serif}header,.cta,h1,h2,dd{font-family:Space,system-ui,sans-serif}
 article{background:var(--milk);border:3px solid var(--ink);border-radius:18px;padding:clamp(15px,4vw,28px);box-shadow:4px 5px var(--ink)}
 h1{margin:0;font-size:clamp(29px,5vw,45px);line-height:1.05;letter-spacing:-.05em}h2{font-size:21px;margin:8px 0 4px}
@@ -35,8 +35,12 @@ button,a{font:700 14px system-ui,sans-serif;display:inline-block;padding:9px 12p
 dl{margin:10px 0}dl div{border-bottom:1px solid #d5deca;padding:7px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:15px}
 dd{margin:0;overflow-wrap:anywhere;font-weight:700}#stamp{overflow-wrap:anywhere}
 footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:13px}
+#ask{border-top:2px dashed #93a68b;padding-top:12px;margin:16px 0 0}
+#ask summary{font-weight:700;cursor:pointer}
+#question{font:15px/1.45 system-ui,sans-serif;border:1px solid #9db59c;border-radius:8px;background:#fff;color:var(--ink);padding:10px;width:100%;resize:vertical}
+#copied{font-size:14px}
 </style>
-<script type="module" src="offer-page.mjs?v=3"></script>
+<script type="module" src="offer-page.mjs?v=4"></script>
 </head>
 <body>
 <main>
@@ -63,6 +67,12 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 <small id="stamp"></small>
 </div>
 </div>
+<details id="ask" hidden>
+<summary id="why">Ask an agent about BNB costs</summary>
+<p id="policy"></p>
+<textarea id="question" readonly rows="6" aria-labelledby="why"></textarea>
+<div class="links"><button id="copyQ">Copy for my agent</button><span id="copied" role="status"></span></div>
+</details>
 </article>
 <p id="warn">Always check the live quote and wallet preview. Draws are random. Settlement can fail. Accepted draws cannot be cancelled or refunded.</p>
 <nav class="links"><a id="live" class="cta" href="https://app.celery.trade/draw#lifetime-reward">Open Standard offer ↗</a><a id="play" href="./">Play 3 free puzzles</a></nav>

@@ -35,6 +35,8 @@ For a real card, check [your Standard offer](https://app.celery.trade/draw#lifet
 [Play the speed relay](https://celery-web.github.io/leaf-lab/?relay=155). Defense is fixed at 155. Keep attack 10 to 40 points above speed while maximizing speed. After solving, pick a different defense from 150 through 160 and copy the next challenge for a friend. You can also play with just the relay rules in [challenge.json](https://celery-web.github.io/leaf-lab/challenge.json). No registration, wallet, payment or prize.
 
 - [Playable game](https://celery-web.github.io/leaf-lab/)
+- [Ask your agent to explain the costs](https://celery-web.github.io/leaf-lab/offer.html?lang=en#ask) · [请 Agent 说明费用](https://celery-web.github.io/leaf-lab/offer.html?lang=zh#ask)
+
 - [Check a Standard card price without connecting a wallet](https://celery-web.github.io/leaf-lab/offer.html)
 - [Compare cards and costs with a read-only prompt](https://celery-web.github.io/leaf-lab/replay.html#agent)
 - [Two Standard draws at settlement](https://celery-web.github.io/leaf-lab/replay.json)

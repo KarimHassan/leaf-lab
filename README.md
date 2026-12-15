@@ -46,6 +46,10 @@ The puzzle itself runs locally. Open index.html directly to play offline. No ins
 
 [Check the card price for one Standard draw](https://celery-web.github.io/leaf-lab/offer.html) in round 1. Choose an example or enter a public BSC address. The address goes to bsc-dataseed.bnbchain.org only when you request the check. No wallet connection or signature. The example does not establish personal eligibility.
 
+[Ask your agent to explain the costs](https://celery-web.github.io/leaf-lab/offer.html?lang=en#ask) · [请 Agent 说明费用](https://celery-web.github.io/leaf-lab/offer.html?lang=zh#ask)
+
+Select the example or check a public address, then copy the question to your agent. For a personal check the page sends the address to the BNB Chain RPC. The copied question leaves out the address. Anyone you share it with can see the block number and quoted amounts. The example cannot tell you whether you qualify. You can read the text before copying. There is no automatic message or wallet request.
+
 Compare the single-card subtotal to `twoCardBatch.subtotalBNB`, which covers two cards requested together at the same finalized block. The second card is priced even if the first is waived. Each subtotal includes its own Keeper prepayment and excludes network gas. A missing batch quote appears as `null`.
 
 For the same example in Node 22, review `offer.mjs` here and run the following from the repository directory. No dependencies are needed.
