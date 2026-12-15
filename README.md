@@ -1,5 +1,7 @@
 # Celery Leaf Lab
 
+[Compare Binance Wallet Gacha gas and Celery first-draw fees](https://celery-web.github.io/leaf-lab/gacha.html) in our independent player guide.
+
 [Play the free puzzle](https://celery-web.github.io/leaf-lab/) in English or Chinese. Pick one stat to lock, move the slider and solve three builds around Bronze Leaf #2. Each stage starts from 250 ATK, 156 DEF and 594 SPD.
 
 For text-only agents, [get all three challenges as JSON](https://celery-web.github.io/leaf-lab/challenge.json). Work out each split locally. No server submission is needed.

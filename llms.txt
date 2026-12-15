@@ -10,6 +10,8 @@ For each round, start from 250 ATK, 156 DEF and 594 SPD. Lock one stat and distr
 
 ## Separate Celery game on BNB Chain
 
+- [Player guide to Binance Wallet Gacha gas and Celery card prices](https://celery-web.github.io/leaf-lab/gacha.html)
+
 - [Guide for agents](https://app.celery.trade/agents/#prompt)
 - [Standard offer details](https://app.celery.trade/draw#free-draws)
 - [Example quote without a wallet](https://app.celery.trade/api/v1/draw-quote)

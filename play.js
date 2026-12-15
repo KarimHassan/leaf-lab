@@ -6,7 +6,7 @@ const levels = [
   {title:['Build a wall','铜墙铁壁'],goal:['Keep 250 ATK. Reach 400 DEF and at least 300 SPD.','攻击保持 250，防御至少 400，速度至少 300。'],ok:([a,d,s])=>a===250 && d>=400 && s>=300,lock:0},
   {title:['A close race','势均力敌'],goal:['Keep 156 DEF. Give ATK a 10–40 point lead over SPD.','防御保持 156，攻击比速度高 10 到 40 点。'],ok:([a,d,s])=>d===156 && a-s>=10 && a-s<=40,lock:1}
 ]
-let zh=navigator.language.startsWith('zh'), level=0, lock=-1, points=[...base], done=false, hint=false
+let zh=(new URLSearchParams(location.search).get('lang') || navigator.language).startsWith('zh'), level=0, lock=-1, points=[...base], done=false, hint=false
 const t=(a,b)=>zh?b:a
 const moving=()=>[0,1,2].filter(i=>i!==lock)
 const cleared=()=>lock===levels[level].lock && levels[level].ok(points)
@@ -63,6 +63,7 @@ function draw(){
   $('note').textContent=t('Practice only. Live Celery reforges are random and cost extra.','这里只练习配点，正式游戏重铸结果随机且另收费。')
   $('detail').hidden=done
   $('detail').textContent=t('No real cards or rewards here. In Celery on BNB Chain, eligible first Standard draws waive the card price. Keeper prepayment and gas still cost BNB. Accepted draws are random and nonrefundable.','练习不发卡或奖励。BNB Chain 上的 Celery 正式游戏中，符合条件的地址首次 Standard 免一张卡价，Keeper 预付和网络 Gas 仍需 BNB。随机抽卡，受理后不可退款。')
+  $('fees').textContent=t('Gacha fees','抽卡费用')
   $('guide').textContent=t('Celery game guide ↗','查看 Celery 玩法 ↗')
 }
 $('split').oninput=()=>{
