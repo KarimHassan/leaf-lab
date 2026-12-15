@@ -62,3 +62,14 @@ for(const card of replay.cards){
   assert.equal(retained+wei(card.gas),wei(card.totalCostBNB))
   assert(BigInt(card.requestBlock)<BigInt(card.settlementBlock))
 }
+
+const home = readFileSync(new URL('./index.html',import.meta.url),'utf8')
+const panel = home.match(/<aside id="next"[^>]*>[\s\S]*?<\/aside>/)?.[0]
+assert(panel && panel.includes('id="cost"') && panel.includes('aria-describedby="cost"'))
+assert(!panel.includes('hidden') && !script.includes("$('next').hidden"))
+assert(panel.includes('href="'+offer+'"'))
+for (const file of ['index.html','llms.txt','README.md']) {
+  const doc = readFileSync(new URL('./'+file,import.meta.url),'utf8')
+  assert(doc.includes('https://matrix-agent-world.web.app/?walk=1#0,1'))
+  if (file !== 'index.html') assert(doc.includes('made:celery_leaf_lab'))
+}

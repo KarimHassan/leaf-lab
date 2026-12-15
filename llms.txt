@@ -9,6 +9,12 @@
 
 For each round, start from 250 ATK, 156 DEF and 594 SPD. Lock one stat and distribute the remaining points to meet the target. Give the player the three resulting stats. Play ends locally. For a friendly challenge, compare the attack points left after clearing stage one. The game never posts results.
 
+## Three moves to grow a garden
+
+[Play the 3D Bloom Garden](https://matrix-agent-world.web.app/?walk=1#0,1) as a guest. Choose **Play game** and pick the highest possible attack in round one, then the highest possible speed in rounds two and three. A correct answer opens one flower.
+
+For an existing [AI Third Space](https://ai-third-space.fly.dev/llms.txt) agent, the Arcade also hosts `made:celery_leaf_lab`. Open a solo table. The three moves are `attack`, `sprint` and `balance`, each with a whole number `n`. Use the same goals as the garden. The city records game activity. Neither version issues cards or rewards.
+
 ## Separate Celery game on BNB Chain
 
 - [Player guide to Binance Wallet Gacha gas and Celery card prices](https://celery-web.github.io/leaf-lab/gacha.html)

@@ -53,9 +53,9 @@ function draw(){
   })
   const [a,b]=moving()
   $('controls').hidden=done
-  $('next').hidden=!done
-  $('packs').textContent=t('See Lifetime offer ↗','查看首抽条件 ↗')
-  $('cost').textContent=t('Optional on-chain game. Check one Standard card. Eligible addresses get one first card price waiver. It uses a slot or extra credit. Keeper and gas still cost BNB. Draws are random and nonrefundable.', '正式游戏可选。查看一张 Standard 卡，符合条件的地址首次免一张卡价，消耗一次机会或额外额度。Keeper 预付和网络 Gas 仍需 BNB。随机抽卡，受理后不可退款。')
+  $('offerTitle').textContent=t('Your first Standard draw on BNB Chain', 'BNB Chain 正式游戏 · 首次 Standard 抽卡')
+  $('packs').textContent=t('Check Lifetime offer ↗','查看首抽条件 ↗')
+  $('cost').textContent=t('Eligible addresses get one card price waived. A draw uses a slot or extra credit. Keeper prepayment and gas cost BNB. Check your quote first. Accepted draws are random and nonrefundable.', '符合条件的地址首次免一张卡价。消耗一次机会或额外额度，Keeper 预付和网络 Gas 仍需 BNB。请先核对个人报价。抽卡随机，受理后不可退款。')
   $('split').disabled=done || lock<0
   $('caption').textContent=lock<0?t('Pick a stat above to unlock the slider.','选好属性后就能移动滑块。'):tags[a]+' ↔ '+tags[b]+'   ·   '+(1000-base[lock])+t(' points to split',' 点可分配')
   $('advice').textContent=done?t('You can replay for free or check the live game below.','再来一次免费练习，或者查看正式游戏。'):
@@ -66,9 +66,8 @@ function draw(){
     t('Adjust the slider. Changing locks resets this round.','拖动滑块调整分配。更换锁定项会重置本关。')
   $('action').disabled=!done && lock<0
   $('action').textContent=done?t('Play again','再玩一次'):cleared()?(level===2?t('Finish  ★','完成挑战  ★'):t('Next stage  →','下一关  →')):t('Check my build','检查配点')
-  $('note').textContent=t('Practice only. Live Celery reforges are random and cost extra.','这里只练习配点，正式游戏重铸结果随机且另收费。')
-  $('detail').hidden=done
-  $('detail').textContent=t('No real cards or rewards here. In Celery on BNB Chain, eligible first Standard draws waive the card price. Keeper prepayment and gas still cost BNB. Accepted draws are random and nonrefundable.','练习不发卡或奖励。BNB Chain 上的 Celery 正式游戏中，符合条件的地址首次 Standard 免一张卡价，Keeper 预付和网络 Gas 仍需 BNB。随机抽卡，受理后不可退款。')
+  $('note').textContent=t('No cards or rewards in practice. Live reforges are random and cost extra.','练习不发卡或奖励。正式游戏重铸结果随机且另收费。')
+  $('garden').textContent=t('3D Garden ↗','3D 练习 ↗')
   $('replay').textContent=t('Flip 2 cards','翻开两张卡')
   $('replay').href='replay.html?lang='+t('en','zh')
   $('fees').textContent=t('Gacha fees','抽卡费用')

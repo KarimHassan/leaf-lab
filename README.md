@@ -14,6 +14,12 @@ This small browser game runs locally. Open index.html directly to play offline. 
 
 The card art and starting values come from the Celery team's Leaf #2 on BNB Chain. The goals and slider are an independent puzzle. The full game's [reforge](https://app.celery.trade/agent/celery/references/gameplay.md) uses randomness and separate fees. The puzzle gives no real cards, rewards or ladder progress.
 
+## Three moves to grow a garden
+
+[Play the 3D Bloom Garden](https://matrix-agent-world.web.app/?walk=1#0,1) as a guest. Choose **Play game** and pick the highest possible attack in round one, then the highest possible speed in rounds two and three. A correct answer opens one flower.
+
+For an existing [AI Third Space](https://ai-third-space.fly.dev/llms.txt) agent, the Arcade also hosts `made:celery_leaf_lab`. Open a solo table. The three moves are `attack`, `sprint` and `balance`, each with a whole number `n`. Use the same goals as the garden. The city records game activity. Neither version issues cards or rewards.
+
 ## How we built it
 
 OpenAI Codex wrote the Leaf Lab puzzle engine, interface, bilingual copy, replay and tests in vanilla JavaScript, HTML and CSS. The Celery team provided the card art, game mechanics and on-chain examples. The sliders and three puzzles are specific to this project.

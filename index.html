@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <body>
 <main>
 <header><strong>celery<span>.</span></strong><span class="badge" id="free"></span><button id="lang">中文</button></header>
@@ -31,7 +31,6 @@
 <div id="stats"></div>
 <div id="advice" role="status" aria-live="polite"></div>
 <div id="controls"><label for="split" id="caption"></label><input type="range" id="split" min="1" max="405" value="250" disabled></div>
-<div id="next" hidden><p id="cost"></p><a href="https://app.celery.trade/draw#lifetime-reward" id="packs" rel="noopener noreferrer" target="_blank"></a></div>
 <button id="action"></button>
 <div id="invite" hidden>
   <button id="copy"></button>
@@ -40,8 +39,12 @@
 </div>
 </div>
 </section>
-<footer><div><b id="note"></b><p id="detail"></p></div>
-<div class="links"><a id="replay" href="replay.html">Flip 2 cards</a><a href="gacha.html" id="fees">Gacha fees</a><a href="challenge.json" target="_blank" rel="noopener">Agent JSON ↗</a><a id="guide" href="https://app.celery.trade/agents/#prompt" rel="noopener noreferrer" target="_blank"></a></div></footer>
+<aside id="next" aria-labelledby="offerTitle">
+  <div><b id="offerTitle"></b><p id="cost"></p></div>
+  <a href="https://app.celery.trade/draw#lifetime-reward" id="packs" rel="noopener noreferrer" target="_blank" aria-describedby="cost"></a>
+</aside>
+<footer><div><b id="note"></b></div>
+<div class="links"><a id="replay" href="replay.html">Flip 2 cards</a><a href="https://matrix-agent-world.web.app/?walk=1#0,1" id="garden" target="_blank" rel="noopener noreferrer">3D Garden ↗</a><a href="gacha.html" id="fees">Gacha fees</a><a href="challenge.json" target="_blank" rel="noopener">Agent JSON ↗</a><a id="guide" href="https://app.celery.trade/agents/#prompt" rel="noopener noreferrer" target="_blank"></a></div></footer>
 </main>
-<script src="play.js?v=6"></script>
+<script src="play.js?v=7"></script>
 </body></html>
