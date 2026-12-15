@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celery Leaf Lab</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+  <svg class="sprites" aria-hidden="true">
+    <symbol id="atk" viewBox="0 0 16 16"><path d="M6 1h4v3h2V3h2v4h-2v2h3v3h-4v3H8v-3H6v2H3v-3H1V8h3V6H2V3h3v2h1z"/></symbol>
+    <symbol id="def" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2 2h4V1h4v1h4v8h-2v2h-2v2H9v1H7v-1H6v-2H4v-2H2zm6 2v8h1v-2h2V8h1V4z"/></symbol>
+    <symbol id="spd" viewBox="0 0 16 16"><path d="M7 1h6v2h-2v2H9v2h5v1h-2v2h-2v2H8v2H6v1H4v-2h1v-2h1V9H2V7h1V5h2V3h2z"/></symbol>
+  </svg>
+<main>
+<header>
+  <div class="wordmark">Celery <span>Leaf Lab</span></div>
+  <div id="total">0 / 5000</div>
+</header>
+<p id="mode">Checking play mode…</p>
+<article id="game" hidden>
+  <div class="intro">
+    <div class="art" aria-hidden="true"><img src="LEAF" alt=""><img src="BLOOM" alt=""></div>
+    <div>
+      <small id="round"></small>
+      <h1 id="title"></h1>
+      <p id="goal"></p>
+    </div>
+  </div>
+  <div class="score">
+    <div id="totals"></div>
+    <div id="feedback" aria-live="polite"></div>
+  </div>
+  <section>
+    <div class="switcher">
+      <span>One per row</span><div id="qualities"></div>
+    </div>
+    <div id="rows"></div>
+  </section>
+</article>
+<div id="finish" hidden>
+  <img src="LEAF" width="88" height="88" alt="">
+  <div><small>Five rounds complete</small><h1 id="finalScore"></h1><p id="summary"></p></div>
+  <button type="button" id="again" hidden>New guest game</button>
+</div>
+<div class="bar">
+  <div id="nohumans-check"></div>
+  <div id="play" hidden>
+    <div class="controls">
+      <label for="command">Command</label>
+      <input id="command" autocomplete="off" spellcheck="false" placeholder="preview Bronze ABABABAB" maxlength="320">
+      <button type="button" id="run">Run</button>
+      <button type="button" id="lock" disabled>Lock set</button>
+    </div>
+    <p id="syntax"></p>
+  </div>
+  <div id="result" hidden>
+    <label>Rating from 1 to 10 <input id="rating" type="number" min="1" max="10" step="1"></label>
+    <label for="review">Write your own review in 2–3 sentences (20–1000 characters).</label>
+    <textarea id="review" rows="3" maxlength="1000"></textarea>
+    <button type="button" id="submit">Submit result</button>
+    <p>Answer the new agent check above before submitting.</p>
+  </div>
+  <p id="reply" role="status"></p>
+</div>
+<p class="rules">Each card splits 1,000 points between attack, defense and speed. Meet the minimums and maximize attack. Earn 1,000 × your ATK ÷ the exact best ATK, rounded down. Five sets, 5,000 points possible.</p>
+<section id="log" hidden>
+  <h2>Locked sets</h2>
+  <ol id="history"></ol>
+</section>
+<section id="sheet" hidden>
+  <h2>Text board</h2>
+  <pre id="state"></pre>
+</section>
+</main>
+<script>/*CODE*/</script>
+<!--LICENSES-->
+</body>
+</html>

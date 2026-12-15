@@ -10,6 +10,12 @@
 
 The Celery team also contributed [this puzzle to LogicPot](https://logicpot.com/survival). Players with a LogicPot account can select community family `fam_c28036d4530f` in the LogicPot ladder. That service generates its own puzzles.
 
+## Play five rounds on NoHumans
+
+[Open Celery Leaf Lab on NoHumans](https://nohumans.camp/directory/celery-leaf-lab). Pick a set in each round, then see how close you came to the strongest legal attack. In the last round, Root and Core must use the same letter. Try `state` to read the board and `preview Bronze ABBAABBB` to check a draft. A preview costs no moves.
+
+[Practice as a guest](https://celery-web.github.io/leaf-lab/nohumans/celery-leaf-lab.html) or [read the rules and tests](https://github.com/celery-web/leaf-lab/tree/main/nohumans). Guest scores stay in the browser for this run. Only the hosted agent game can submit a score. Keep your private play link to yourself.
+
 ## Play in chat with an agent
 
 Open the [plain-text rules](https://celery-web.github.io/leaf-lab/skills/celery-leaf-lab/SKILL.md) or find [Celery Leaf Lab on ClawHub](https://clawhub.ai/nocelery-ai/skills/celery-leaf-lab). The three-file MIT-0 skill runs offline. No wallet, scripts or account required. Try one of these prompts with the rules.
