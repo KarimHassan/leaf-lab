@@ -32,7 +32,10 @@ img{width:min(65%,130px);aspect-ratio:1;border:2px solid;border-radius:8px;margi
 nav{display:flex;gap:8px;flex-wrap:wrap}nav a:first-child{background:var(--mint)}
 #costs{font:15px/1.5 Han,system-ui}#costs a{border:0;text-decoration:underline;padding:0;background:transparent}
 #costs div{padding:8px 0;border-bottom:1px solid #abb6a0}
-#live{display:inline-block;background:var(--milk);margin-bottom:10px}#info{font-size:14px}#bottom{font-size:14px}
+#live{display:inline-block;background:var(--mint);text-align:center;padding:10px 14px;border-radius:10px}
+#info{font-size:14px}
+#nextStep{border:2px solid var(--ink);border-radius:14px;background:var(--milk);margin:14px 0;padding:14px}
+#bottom{font-size:14px;margin:5px 0 10px}
 details{margin:8px 0 14px;padding:12px;background:var(--milk);border:2px solid;border-radius:12px}
 summary{cursor:pointer;line-height:1.45}
 details p{margin:10px 0 0;font-size:15px}
@@ -55,6 +58,11 @@ details p{margin:10px 0 0;font-size:15px}
 #build output{display:block;margin-top:6px;font:16px/1.5 Space,Han,system-ui}
 #build input{width:100%;margin:6px 0;accent-color:#19563e;height:25px}
 #build #score{font-weight:bold}
+#tune{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin-top:6px}
+#tune button{font-size:18px;min-height:44px}
+#build #pass{margin-top:6px;background:var(--mint);padding:9px 12px;min-height:44px}
+#passText{width:100%;padding:8px;font:14px/1.45 Han,system-ui}
+#passStatus{display:block;font-size:14px}
 #ticket{border-top:1px dashed #8d9a86;margin-top:10px;padding-top:10px;font-size:14px}
 #ticket dl{margin:6px 0;display:grid;grid-template-columns:auto auto;gap:4px 6px;align-items:center}
 #ticket dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
@@ -90,8 +98,15 @@ details p{margin:10px 0 0;font-size:15px}
 <div id="build" hidden>
 <label id="buildGoal" for="defense"></label>
 <output id="points" for="defense"></output>
+<div id="tune">
+<button id="minus" aria-controls="defense">−1</button>
 <input id="defense" type="range" min="1" aria-describedby="score">
+<button id="plus" aria-controls="defense">+1</button>
+</div>
 <p id="score" role="status"></p>
+<button id="pass" hidden></button>
+<span id="passStatus" role="status"></span>
+<textarea id="passText" hidden readonly rows="5" aria-labelledby="pass"></textarea>
 </div>
 <div id="ticket" hidden aria-live="polite">
 <b id="ticketTitle"></b>
@@ -101,9 +116,12 @@ details p{margin:10px 0 0;font-size:15px}
 <a id="proof" target="_blank" rel="noopener noreferrer"></a>
 </div>
 </div>
-<nav><a id="try" href="./">Play 3 Bronze Leaf puzzles →</a><a id="estimate" href="offer.html">Check card price</a><a id="eight" href="logicpot/">Build an eight-card set</a><a id="compare" href="gacha.html">Compare fees</a></nav>
+<aside id="nextStep" aria-labelledby="realDraw">
+<b id="realDraw">Your first Standard card on BNB Chain</b>
 <p id="bottom">Eligible addresses get one first Standard card price waived. A draw uses a slot or extra credit. Keeper prepayment and gas cost BNB. Accepted draws are random and nonrefundable.</p>
-<a id="live" href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer">See Lifetime offer on Celery ↗</a>
+<a id="live" aria-describedby="bottom" href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer">Check 1 Standard · Lifetime offer ↗</a>
+</aside>
+<nav><a id="try" href="./">Play 3 Bronze Leaf puzzles →</a><a id="estimate" href="offer.html">Check card price</a><a id="eight" href="logicpot/">Build an eight-card set</a><a id="compare" href="gacha.html">Compare fees</a></nav>
 <details id="agent">
 <summary id="askAgent">Check the numbers with an AI agent</summary>
 <p id="explain">Use this prompt to compare a public quote with the two cards. No wallet or installation needed.</p>
@@ -131,8 +149,21 @@ function practiceBuild(card,defense){
   return {goal,pool,attack:speedLock?pool-defense:card.ATK,speed:speedLock?card.SPD:pool-defense}
 }
 const draft=records.map(card=>card.DEF)
+function passText(index){
+  const next=1-index,card=records[next]
+  const {goal}=practiceBuild(card,card.DEF)
+  const [fixed,free]=card.SPD>card.ATK?['SPD','ATK']:['ATK','SPD']
+  const stats='ATK '+card.ATK+' / DEF '+card.DEF+' / SPD '+card.SPD
+  const link='https://celery-web.github.io/leaf-lab/replay.html?lang='+t('en','zh')+(next?'#leaf':'#bloom')
+  return t(
+    'Celery Leaf Lab · I solved '+titles()[index]+'. Your turn! '+titles()[next]+' starts at '+stats+'. Keep '+fixed+' fixed. Move whole points from '+free+' to DEF until DEF is at least '+goal+'. What is the highest '+free+' you can keep? Reply with all three stats or try it free. No wallet needed.',
+    'Celery Leaf Lab · 我完成了'+titles()[index]+'，换你试试'+titles()[next]+'！起始属性 '+stats+'。保持 '+fixed+'，把 '+free+' 的点数分给防御，让防御至少达到 '+goal+'。'+free+' 最高能保留多少？回复三项属性或免费练习，无需钱包。'
+  )+'\n'+link
+}
 function drawBuild(){
   const panel=byId('build')
+  byId('passText').hidden=true
+  byId('passStatus').textContent=''
   const card=records[choice]
   panel.hidden=!card
   if(!card)return
@@ -149,8 +180,16 @@ function drawBuild(){
   slider.max=pool-1
   slider.value=d
   slider.setAttribute('aria-valuetext','DEF '+d)
+  byId('minus').setAttribute('aria-label',t('Decrease defense by one','防御少一点'))
+  byId('plus').setAttribute('aria-label',t('Increase defense by one','防御加一点'))
+  byId('minus').disabled=d===1
+  byId('plus').disabled=d===pool-1
+  byId('pass').hidden=d!==goal
+  byId('pass').textContent=t('Copy '+titles()[1-choice]+' for a friend or agent','复制'+titles()[1-choice]+'挑战给另一位玩家或 Agent')
+  const both=draft.every((n,i)=>n===practiceBuild(records[i],n).goal)
   byId('points').textContent='ATK '+attack+'  /  DEF '+d+'  /  SPD '+speed
   byId('score').textContent=d<goal?t('Raise defense by '+(goal-d)+'.','防御还差 '+(goal-d)+' 点。'):
+    both?t('Both builds solved!','两张卡都完成了！'):
     d===goal?t('Perfect! Try the other card.','达标！再试另一张卡。'):
     t('Valid. Move '+(d-goal)+' from DEF to '+remaining+' for the best build.','达标！把防御的 '+(d-goal)+' 点分给 '+remaining+' 可达最高。')
 }
@@ -158,6 +197,29 @@ byId('defense').oninput=e=>{
   if(choice===null)return
   draft[choice]=e.target.valueAsNumber
   drawBuild()
+}
+for(const [id,step] of [['minus',-1],['plus',1]]){
+  byId(id).onclick=()=>{
+    byId('defense').stepUp(step)
+    byId('defense').dispatchEvent(new Event('input'))
+  }
+}
+byId('pass').onclick=async()=>{
+  const box=byId('passText'),status=byId('passStatus')
+  const msg=passText(choice)
+  box.value=msg
+  const current=()=>!byId('build').hidden&&!byId('pass').hidden&&passText(choice)===msg
+  try{
+    await navigator.clipboard.writeText(msg)
+    if(!current())return
+    status.textContent=t('Copied','已复制')
+  }catch{
+    if(!current())return
+    box.hidden=false
+    box.focus()
+    box.select()
+    status.textContent=t('Copy the selected text','请手动复制')
+  }
 }
 let choice=null
 let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
@@ -169,7 +231,7 @@ function showReceipt(card){
   const ticket=byId('ticket')
   ticket.hidden=!card
   if(!card)return
-  byId('ticketTitle').textContent=titles()[choice]+' #'+card.id+t(' · Draw cost in BNB',' · 本次抽卡费用 · BNB')
+  byId('ticketTitle').textContent=titles()[choice]+' #'+card.id+t(' · Settled cost in BNB',' · 结算实付 · BNB')
   const amounts=[
     [t('Card price waived','已免卡价'),examplePrices.cardPriceBNB],
     [t('Keeper prepayment','Keeper 预付'),examplePrices.keeperPrepaymentBNB],
@@ -250,11 +312,12 @@ function render(){
   byId('eight').href='logicpot/?lang='+t('en','zh')
   byId('compare').textContent=t('Compare fees','对比费用')
   byId('compare').href='gacha.html?lang='+t('en','zh')
-  byId('bottom').textContent=t('To check your first draw, select one Standard card and look for Lifetime offer. Eligible wallets get one card price waived. It uses a slot or credit and costs BNB for Keeper and gas. Check your own quote. Accepted draws are random and nonrefundable.','想抽自己的卡？选一张 Standard，查看 Lifetime offer。符合条件的地址首次免一张卡价，消耗一次机会或额外额度。Keeper 和 Gas 仍需支付 BNB。请先核对个人报价。抽卡随机，受理后不可退款。')
+  byId('realDraw').textContent=t('Your first Standard card on BNB Chain','BNB Chain 首次抽一张 Standard')
+  byId('bottom').textContent=t('Eligible addresses get one card price waived once. This uses a slot or credit. Keeper prepayment and gas still cost BNB. Check your own quote. The card is random and accepted draws are nonrefundable.','符合条件的地址首次免一张卡价，消耗一次机会或额外额度。Keeper 预付和 Gas 仍需支付 BNB。请先核对个人报价。抽卡随机，受理后不可退款。')
   const {attachedBNB,returnedBNB}=records[0]
   byId('ask').textContent=t('Why did both requests send '+attachedBNB+' BNB?','卡价为零，为什么两次都转了 '+attachedBNB+' BNB？')
   byId('answer').textContent=t('Both draws used the waiver. Each request included a reserve for the Keeper. The Keeper received 0.0000474 BNB and the unused '+returnedBNB+' BNB went back to the payer in that transaction. The totals below include network gas. Your cost and wait time may vary.','两次都免了卡价。每次请求都预留了结算费用。Keeper 实收 0.0000474 BNB，剩余的 '+returnedBNB+' BNB 在同一笔交易中退回。下方合计包含网络 Gas。实际费用和结算时间会变化。')
-  byId('live').textContent=t('See Lifetime offer on Celery ↗','查看 Celery 首抽条件 ↗')
+  byId('live').textContent=t('Check 1 Standard · Lifetime offer ↗','查看首抽条件 · Lifetime offer ↗')
   byId('costs').innerHTML=records.map(r=>'<div>#'+r.id+' · '+r.seconds+t('s',' 秒')+' · '+t('Total','合计')+' '+r.totalCostBNB+' BNB<b>Gas '+r.gas+' BNB</b><a href="https://bscscan.com/tx/'+r.request+'">'+t('Request','请求')+'</a> / <a href="https://bscscan.com/tx/'+r.settlement+'">'+t('Settlement','结算')+'</a></div>').join('')
 }
 for(const btn of buttons)btn.onclick=()=>{btn.setAttribute('aria-pressed',btn.getAttribute('aria-pressed')==='false');render()}
@@ -270,11 +333,14 @@ byId('copyPrompt').onclick=async()=>{
     byId('copied').textContent=t('Copy the selected text','请手动复制')
   }
 }
-if(location.hash==='#set')for(const btn of buttons)btn.setAttribute('aria-pressed','true')
+if(location.hash==='#bloom')choice=0
+if(location.hash==='#leaf')choice=1
+if(location.hash==='#set'||choice!==null)for(const btn of buttons)btn.setAttribute('aria-pressed','true')
 if(location.hash==='#agent')byId('agent').open=true
 if(location.hash==='#fees')byId('fees').open=true
 render()
 if(location.hash==='#set')requestAnimationFrame(()=>byId('deck').scrollIntoView())
+if(choice!==null)requestAnimationFrame(()=>byId('set').scrollIntoView())
 </script>
 <script type="module" src="webmcp.mjs?v=4"></script>
 </html>

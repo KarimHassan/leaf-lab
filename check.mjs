@@ -239,3 +239,26 @@ assert.deepEqual(events.EntropyBlockSelected.data,['blockHash'])
 assert.equal(events.EntropyBlockSelected.emitter,'settlementQueue')
 assert.equal(events.TraitsMinted.emitter,'nft')
 console.log('Receipt fields and contract roles checked for 14 event types')
+
+// A solved card hands the other puzzle to a friend without sharing any player data.
+const handoff=page.match(/function passText\(index\)[\s\S]*?\n}/)[0]
+for (const lang of ['zh','en']) {
+  const t=(en,zh)=>lang==='zh'?zh:en
+  const titles=()=>[t('Silver Bloom','白银花朵'), t('Bronze Leaf','青铜叶子')]
+  const share=runInNewContext(handoff+'\n;passText',{records:replay.cards,practiceBuild,t,titles},{timeout:100})
+  for(const current of [0,1]){
+    const other=replay.cards[1-current]
+    const {goal}=practiceBuild(other,other.DEF)
+    const text=share(current)
+    assert(text.includes(titles()[1-current]))
+    assert(text.includes('ATK '+other.ATK+' / DEF '+other.DEF+' / SPD '+other.SPD))
+    assert(text.includes(String(goal)))
+    assert(!/0x|0\.000/.test(text))
+    const target='https://celery-web.github.io/leaf-lab/replay.html?lang='+lang+'#'+other.position.toLowerCase()
+    assert.deepEqual(text.match(/https:\/\/\S+/g),[target])
+    assert(page.includes("location.hash==='#"+other.position.toLowerCase()+"')choice="+(1-current)))
+  }
+}
+assert(page.includes('aria-describedby="bottom"'))
+assert(page.indexOf('<aside id="nextStep"')<page.indexOf('<nav>'))
+console.log('Both puzzle handoffs and links checked in English and Chinese')
