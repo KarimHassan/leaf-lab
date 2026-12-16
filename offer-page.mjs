@@ -1,4 +1,4 @@
-import {offerQuestion} from './offer-question.mjs'
+import {offerQuestion} from './offer-question.mjs?v=2'
 import {inspect} from './offer.mjs?v=3'
 const $=id=>document.getElementById(id)
 let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')

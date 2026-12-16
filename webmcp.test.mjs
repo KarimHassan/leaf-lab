@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {gradeBuild, pickCard, compareCosts, registerPuzzleTools, quoteSummary} from './webmcp.mjs'
+import {gradeBuild, pickCard, compareCosts, registerPuzzleTools, quoteSummary, publicQuote} from './webmcp.mjs'
 
 const data = file => JSON.parse(readFileSync(new URL(file, import.meta.url)))
 const spec = data('challenge.json')
@@ -55,7 +55,7 @@ function example() {
   const keeperPrepayment = {bnb:'0.0000474',bnbWei:'47400000000000'}
   const transactionValueBeforeGas = {bnb:'0.0001422',bnbWei:'142200000000000'}
   return {
-    schema:'celery.draw-quote.v1', chainId:56, round:{tier:'Standard'}, block:{number:'139551070'},
+    schema:'celery.draw-quote.v1', chainId:56, round:{tier:'Standard'}, block:{number:'139551070',timestamp:Math.floor(Date.now()/1000)},
     agentIdRequired:false, example:{quantity:1, cardPrice, keeperPrepayment, cardPlusKeeper:{...keeperPrepayment},
       agentDefaultReservation:{transactionValueBeforeGas}}
   }
@@ -81,7 +81,7 @@ test('public sample keeps reserve and fees separate and rejects inconsistent val
 test('four read-only tools work without wallet, network or UI state', async () => {
   const tools = new Map()
   await registerPuzzleTools(undefined)
-  await registerPuzzleTools({registerTool(t) {tools.set(t.name,t)}}, file => file === 'public-quote' ? example() : data(file))
+  await registerPuzzleTools({registerTool(t) {tools.set(t.name,t)}}, data, () => quoteSummary(example()))
   assert.equal(tools.size,4)
   for (const tool of tools.values()) {
     assert.equal(tool.annotations.readOnlyHint, true)
@@ -157,4 +157,76 @@ test('both card builds agree with the replay slider and only perfect moves get a
     assert.equal((await play.execute({choice:'A',build})).isError,true)
   }
   assert.throws(()=>pickCard(cards,{build:{ATK:458,DEF:380,SPD:162}}))
+})
+
+const rpcExample = () => ({
+  example:true, chainId:56, round:1, quantity:1, pack:'Standard', block:139595466,
+  at:new Date(Math.floor(Date.now()/1000)*1000).toISOString(), cardBNB:'0', keeperBNB:'0.0000474',
+  subtotalBNB:'0.0000474', defaultReservationBNB:'0.0001422'
+})
+
+test('use only the public API on success and refuse invalid or restricted responses', async t => {
+  let response, calls = 0
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(url,'https://app.celery.trade/api/v1/draw-quote')
+    assert.equal(options.credentials,'omit')
+    assert.equal(options.redirect,'error')
+    return response
+  })
+  const run = () => publicQuote(() => {calls++; return rpcExample()})
+  response = Response.json(example())
+  assert.equal((await run()).source, 'https://app.celery.trade/api/v1/draw-quote')
+  for(const status of [400,401,403,404,429,500]) {
+    response = new Response(null,{status})
+    await assert.rejects(run(),/unavailable/)
+  }
+  for(const block of [0,-1,Date.now(),Math.floor(Date.now()/1000)-121]) {
+    const invalid = example()
+    invalid.block.timestamp = block
+    response = Response.json(invalid)
+    await assert.rejects(run(),/timestamp/)
+  }
+  const inconsistent = example()
+  inconsistent.example.keeperPrepayment.bnbWei = '1'
+  response = Response.json(inconsistent)
+  await assert.rejects(run(),/wei/)
+  response = new Response('<html></html>')
+  await assert.rejects(run())
+  assert.equal(calls,0)
+})
+
+test('only a timeout or transient gateway error triggers a fresh synthetic read', async t => {
+  let status, calls = 0
+  t.mock.method(globalThis,'fetch',async () => {
+    if(status==='timeout') throw new DOMException('expired','TimeoutError')
+    return new Response(null,{status})
+  })
+  for(status of [502,503,504,'timeout']) {
+    const report = await publicQuote((...args) => {
+      assert.deepEqual(args,[])
+      calls++
+      return rpcExample()
+    })
+    assert.equal(report.source,'https://bsc-dataseed.bnbchain.org/')
+    assert.equal(report.totalBeforeGasBNB,'0.0000474')
+    assert.equal(report.block,'139595466')
+    assert.match(report.example,/No personal/)
+    assert.match(report.fees,/gas costs extra/)
+    assert.ok(!JSON.stringify(report).includes('0x'))
+  }
+  assert.equal(calls,4)
+})
+
+test('failed or suspect reads do not return amounts to an agent', async t => {
+  t.mock.method(globalThis,'fetch',async () => new Response(null,{status:503}))
+  for(const invalid of [{example:false},{round:2},{chainId:1},{quantity:2},{at:'invalid'},
+    {at:'2020-01-01T00:00:00Z'},{subtotalBNB:'0'},{defaultReservationBNB:'0.05'},{keeperBNB:'0'}]) {
+    await assert.rejects(publicQuote(()=>({...rpcExample(), ...invalid})), /No verified Standard/)
+  }
+  const tools = new Map()
+  await registerPuzzleTools({registerTool(tool){tools.set(tool.name,tool)}})
+  const result = await tools.get('celery_standard_quote').execute({publicAddress:'ignored'})
+  assert.equal(result.isError,true)
+  assert.match(result.content[0].text,/Retry later/)
+  assert.doesNotMatch(result.content[0].text,/\d|ignored/)
 })

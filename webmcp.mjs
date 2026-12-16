@@ -1,18 +1,53 @@
+import {inspect} from './offer.mjs?v=3'
+
+const publicAPI = 'https://app.celery.trade/api/v1/draw-quote'
+const node = 'https://bsc-dataseed.bnbchain.org/'
+
 // Use the same two public files as text-only players. No account, cookies or game state.
 async function readRules(file) {
-  if (file === 'public-quote') {
-    const response = await fetch('https://app.celery.trade/api/v1/draw-quote', {
-      credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
-      signal: AbortSignal.timeout(8000), cache: 'no-store'
-    })
-    if (!response.ok) throw new Error('Public quote unavailable. No estimate returned.')
-    return response.json()
-  }
   const response = await fetch(new URL(file, import.meta.url), {
     credentials: 'omit', mode: 'same-origin', redirect: 'error'
   })
   if (!response.ok) throw new Error('Puzzle data unavailable')
   return response.json()
+}
+
+// Only an explicit quote request reaches the network outside Leaf Lab.
+// Never substitute a second quote for an invalid payload or an access denial.
+export async function publicQuote(readExample = inspect) {
+  const signal = AbortSignal.timeout(6000)
+  let response
+  try {
+    response = await fetch(publicAPI, {
+      credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
+      signal, cache: 'no-store'
+    })
+    if (response.ok) return quoteSummary(await response.json())
+  } catch (error) {
+    if (!signal.aborted && error.name !== 'TimeoutError') throw error
+  }
+  if (response && !signal.aborted && ![502,503,504].includes(response.status)) {
+    throw new Error('Public quote unavailable. No estimate returned.')
+  }
+  try {
+    // Zero arguments always selects the public synthetic example in offer.mjs.
+    const q = await readExample()
+    if (!q.example || q.chainId !== 56 || q.round !== 1 || q.quantity !== 1 ||
+        q.pack !== 'Standard' || !Number.isSafeInteger(q.block) || q.block <= 0) throw new Error()
+    const timestamp = Date.parse(q.at) / 1000
+    checkTime(timestamp)
+    return summary(node, String(q.block), timestamp, q.cardBNB, q.keeperBNB,
+      q.subtotalBNB, q.defaultReservationBNB, false)
+  } catch {
+    throw new Error('No verified Standard example from Celery or BNB Chain. Retry later. Do not use a past draw as a quote.')
+  }
+}
+
+function checkTime(timestamp) {
+  const age = Math.floor(Date.now() / 1000) - timestamp
+  if (!Number.isSafeInteger(timestamp) || age < -30 || age > 120) {
+    throw new Error('Quote timestamp missing or outside the allowed range.')
+  }
 }
 
 const stats = ['ATK', 'DEF', 'SPD']
@@ -117,33 +152,45 @@ export function compareCosts(data) {
     note: 'These are two settlement examples. Total = attached minus returned plus request gas. A new quote can differ.'}
 }
 
+function wei(value) {
+  if (typeof value !== 'string' || !/^\d{1,8}(?:\.\d{1,18})?$/.test(value)) throw new Error('Invalid BNB amount.')
+  const [whole, fraction = ''] = value.split('.')
+  return BigInt(whole + fraction.padEnd(18,'0'))
+}
+
 export function quoteSummary(q) {
   const e = q.example
   const reserve = e?.agentDefaultReservation
   const amount = v => {
-    if (typeof v?.bnb !== 'string' || !/^\d{1,8}(?:\.\d{1,18})?$/.test(v.bnb)) throw new Error('Invalid BNB amount.')
-    const [whole, fraction = ''] = v.bnb.split('.')
-    if (BigInt(whole + fraction.padEnd(18, '0')).toString() !== v.bnbWei) throw new Error('BNB and wei differ.')
+    if (wei(v?.bnb).toString() !== v.bnbWei) throw new Error('BNB and wei differ.')
     return v.bnb
   }
   const block = q.block?.number
   if (q.schema !== 'celery.draw-quote.v1' || q.chainId !== 56 ||
       q.round?.tier !== 'Standard' || e?.quantity !== 1 ||
-      typeof block !== 'string' || !/^\d{1,18}$/.test(block) ||
+      typeof block !== 'string' || !/^[1-9]\d{0,17}$/.test(block) ||
       typeof q.agentIdRequired !== 'boolean') throw new Error('Expected one BNB Chain Standard card.')
   const cardBNB = amount(e.cardPrice)
   const keeperBNB = amount(e.keeperPrepayment)
   const totalBeforeGasBNB = amount(e.cardPlusKeeper)
   const defaultReservationBeforeGasBNB = amount(reserve?.transactionValueBeforeGas)
-  if (BigInt(e.cardPrice.bnbWei) + BigInt(e.keeperPrepayment.bnbWei) !== BigInt(e.cardPlusKeeper.bnbWei) ||
-      BigInt(e.cardPlusKeeper.bnbWei) > BigInt(reserve.transactionValueBeforeGas.bnbWei)) {
+  checkTime(q.block.timestamp)
+  return summary(publicAPI, block, q.block.timestamp, cardBNB, keeperBNB,
+    totalBeforeGasBNB, defaultReservationBeforeGasBNB, q.agentIdRequired)
+}
+
+function summary(source, block, timestamp, cardBNB, keeperBNB, totalBeforeGasBNB,
+                 defaultReservationBeforeGasBNB, agentIdRequired) {
+  const card = wei(cardBNB), keeper = wei(keeperBNB)
+  if (keeper <= 0n || card + keeper !== wei(totalBeforeGasBNB) ||
+      card * 102n / 100n + keeper * 3n !== wei(defaultReservationBeforeGasBNB)) {
     throw new Error('Quote amounts disagree.')
   }
   return {
-    source: 'https://app.celery.trade/api/v1/draw-quote',
+    source, at: new Date(timestamp * 1000).toISOString(),
     example: 'One Standard card on BNB Chain at the given block. No personal eligibility check.',
     block, cardBNB, keeperBNB, totalBeforeGasBNB, defaultReservationBeforeGasBNB,
-    agentIdRequired: q.agentIdRequired,
+    agentIdRequired,
     fees: 'The default reservation replaces the subtotal. Do not add them together. Network gas costs extra BNB and is unknown here. Confirm the exact fees in your own wallet.',
     terms: 'Eligible wallets can get one Standard card price waived. This uses a slot or credit. The draw is random and nonrefundable once accepted. Settlement service availability is unverified.',
     guide: 'https://app.celery.trade/agent/celery/references/quickstart.md',
@@ -151,11 +198,11 @@ export function quoteSummary(q) {
   }
 }
 
-export async function registerPuzzleTools(context, load = readRules) {
+export async function registerPuzzleTools(context, load = readRules, quote = publicQuote) {
   if (typeof context?.registerTool !== 'function') return
   const tools = [
-    ['celery_standard_quote', 'Get a public gacha price example for one Celery Standard card on BNB Chain. Compare the Keeper fee and default reservation before using Binance Agentic Wallet. Read-only, no wallet connection, personal quote or transaction.',
-      object({}), 'public-quote', quoteSummary],
+    ['celery_standard_quote', 'Get a public price example for one Celery Standard card. On a service timeout or gateway outage, read the synthetic example from the BNB Chain public node. Compare the Keeper fee and default reservation before using Binance Agentic Wallet. Read-only, no wallet connection, personal quote or transaction.',
+      object({}), null, quote],
     ['celery_play_card_puzzle', 'Play a free Celery Leaf Lab stat puzzle. Choose stage 1, 2 or 3, or set relayDefense and goal to maximize attack or speed. Supply a build to check it without changing the board.',
       object({stage: {type: 'integer', enum: [1, 2, 3]},
         relayDefense: {type:'integer', minimum:150, maximum:160},
@@ -173,7 +220,7 @@ export async function registerPuzzleTools(context, load = readRules) {
       name, ...properties, annotations, naturalLanguageProperties: properties,
       async execute(input = {}) {
         try {
-          const result = run(await load(file), input)
+          const result = file ? run(await load(file), input) : await run()
           return {content: [{type: 'text', text: JSON.stringify(result)}]}
         } catch (error) {
           return {isError: true, content: [{type: 'text', text: error.message}]}

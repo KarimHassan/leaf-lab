@@ -7,8 +7,8 @@ export function offerQuestion(zh, q) {
   )
   const label = t('Celery Standard on BNB Chain', 'BNB Chain 上的 Celery Standard')
   const example = t(
-    'Read https://app.celery.trade/api/v1/draw-quote and use the public example only. Give the block number. My own eligibility is unknown.',
-    '请只查 https://app.celery.trade/api/v1/draw-quote 的公开示例，列出区块。示例不能确认我的资格。'
+    'Read https://app.celery.trade/api/v1/draw-quote and use the public example only. Give the block number. If the quote fails, say so and skip amounts. My own eligibility is unknown.',
+    '请只查 https://app.celery.trade/api/v1/draw-quote 的公开示例，列出区块。查询失败时请说明，跳过金额。示例不能确认我的资格。'
   )
   const explain = t(
     'Explain in plain English which fee can be waived for one card, which BNB amounts still apply and how the reservation differs from the cost. Keep network gas separate. Explain one way to use the card after settlement. Stop there.',

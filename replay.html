@@ -287,8 +287,8 @@ function render(){
   byId('copied').textContent=''
   const links='https://celery-web.github.io/leaf-lab/replay.json + https://app.celery.trade/api/v1/draw-quote'
   byId('prompt').value=t(
-    'Use only these public sources. '+links+'\nCompare the two Celery cards and tell me which has higher speed. Use setChallenge to decide which card fits the Bronze set and what is missing next. Show the card price, amount sent, excess returned, Keeper prepayment, request gas and total spent. Compare with the current Standard example at its block. Flag missing gas estimates. Explain why this cannot verify my eligibility. No wallet access, installs, signatures or transactions.',
-    '仅查看这两份公开数据。'+links+'\n比较 Celery 两张卡的速度，按 setChallenge 选出能补青铜套装的卡并说明还缺什么。分别列出卡价、随交易附带金额、退回金额、Keeper 预付款、请求 Gas 和实付合计。对比当前 Standard 示例及对应区块，标明未估算的 Gas。说明示例不能验证个人资格。不要连接钱包、安装程序、签名或发起交易。'
+    'Use only these public sources. '+links+'\nCompare the two Celery cards and tell me which has higher speed. Use setChallenge to decide which card fits the Bronze set and what is missing next. Show the card price, amount sent, excess returned, Keeper prepayment, request gas and total spent. Compare with the current Standard example at its block. If the quote is unavailable, report that and keep the settled amounts separate. Flag missing gas estimates. Explain why this cannot verify my eligibility. No wallet access, installs, signatures or transactions.',
+    '仅查看这两份公开数据。'+links+'\n比较 Celery 两张卡的速度，按 setChallenge 选出能补青铜套装的卡并说明还缺什么。分别列出卡价、随交易附带金额、退回金额、Keeper 预付款、请求 Gas 和实付合计。对比当前 Standard 示例及对应区块，若当前报价不可用，请说明，不能用实付记录代替。标明未估算的 Gas。说明示例不能验证个人资格。不要连接钱包、安装程序、签名或发起交易。'
   )
   document.documentElement.lang=t('en','zh-CN')
   byId('lang').textContent=t('中文','English')
@@ -342,5 +342,5 @@ render()
 if(location.hash==='#set')requestAnimationFrame(()=>byId('deck').scrollIntoView())
 if(choice!==null)requestAnimationFrame(()=>byId('set').scrollIntoView())
 </script>
-<script type="module" src="webmcp.mjs?v=5"></script>
+<script type="module" src="webmcp.mjs?v=6"></script>
 </html>
