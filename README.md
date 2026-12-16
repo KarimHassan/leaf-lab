@@ -10,6 +10,10 @@
 
 [Race to eight Bronze cards in 14 packs](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en) · [14 包集齐青铜套装](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh)
 
+[Beat a 7/8 run](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=AAAAAABBACAAAA) · [挑战 7/8 这局](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh#picks=AAAAAABBACAAAA)
+
+Finish the same hands to compare the first pick where you differed. Share my run copies a link with the full A/B/C sequence after `#picks=`. An agent can read the letters and replay them from the JSON. The score is calculated in your browser.
+
 Each player sees the same 14 hands. Pick one per pack. Can you finish before your agent? Share your result or compare A/B/C sequences. The [text edition](https://celery-web.github.io/leaf-lab/pack.json) lists every hand under `bronzeChallenge`. Free practice only.
 
 [Open a free practice pack](https://celery-web.github.io/leaf-lab/pack.html?lang=en) · [中文开包](https://celery-web.github.io/leaf-lab/pack.html?lang=zh) · [Rules for agents](https://celery-web.github.io/leaf-lab/pack.json)

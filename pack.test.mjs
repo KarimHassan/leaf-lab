@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {picture} from './pack-art.mjs'
-import {qualities,positions,weights,card,decode,deal,album,add,race,raceScore} from './pack.mjs'
+import {qualities,positions,weights,card,decode,deal,album,add,race,raceScore,sharedRace,compareRace} from './pack.mjs'
 const read=file=>readFileSync(new URL(file,import.meta.url),'utf8')
 const spec=JSON.parse(read('pack.json'))
 test('all 800 codes have exact weights at each position',()=>{
@@ -103,4 +103,24 @@ test('the fee shortcut preserves the shared hand and review links open separatel
       assert.match(link,/rel="noopener noreferrer"/)
     }
   }
+})
+
+test('a shared result is a complete legal run and never a supplied score',()=>{
+  const hash='#picks=ACAAAACBBC'
+  assert.deepEqual(sharedRace(hash),{picks:'ACAAAACBBC',filled:8})
+  assert.deepEqual(sharedRace('#picks=AAAAAABBACAAAA'),{picks:'AAAAAABBACAAAA',filled:7})
+  for(const bad of [null,'','#picks=',hash+'A',hash+'&n=8',hash+'%00','#picks=abcd','#picks=ABA','#picks=002-485-742','#picks='+'C'.repeat(15)]){
+    assert.equal(sharedRace(bad),null)
+  }
+})
+test('a race compares the first different pick, unique slots and finish time',()=>{
+  const fast='ACAAAACBBC',late='AAAAAACBACAAAB',partial='AAAAAABBACAAAA'
+  assert.deepEqual(compareRace(fast,late),{first:2,lead:1})
+  assert.deepEqual(compareRace(late,partial),{first:7,lead:1})
+  assert.deepEqual(compareRace(partial,fast),{first:2,lead:-1})
+  assert.deepEqual(compareRace(fast,fast),{first:null,lead:0})
+  assert.deepEqual(compareRace(fast,'ACBAAACBBC'),{first:3,lead:0})
+  assert.equal(compareRace(fast,'AA'),null)
+  assert.equal(compareRace('AA',partial),null)
+  assert.equal(sharedRace(new URL(spec.bronzeChallenge.challenge).hash).filled,7)
 })

@@ -43,3 +43,18 @@ export function raceScore(picks){
   const filled=album(set,0).filter(Boolean).length
   return {filled,done:filled===8||picks.length===race.length}
 }
+
+// Only a finished sequence can be a target. Never accept a claimed score.
+export function sharedRace(hash){
+  if(typeof hash!=='string'||!hash.startsWith('#picks='))return null
+  const picks=hash.slice(7)
+  const score=raceScore(picks)
+  return score?.done?{picks,filled:score.filled}:null
+}
+
+export function compareRace(mine,other){
+  const a=raceScore(mine),b=raceScore(other)
+  if(!a?.done||!b?.done)return null
+  const i=Array.from(mine).findIndex((letter,j)=>letter!==other[j])
+  return {first:i<0?null:i+1,lead:Math.sign((a.filled-b.filled)||(other.length-mine.length))}
+}

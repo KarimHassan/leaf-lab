@@ -11,7 +11,7 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="Agent guide">
 <link rel="alternate" type="application/json" href="pack.json" title="Pack rules for agents">
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="pack.css?v=4">
+<link rel="stylesheet" href="pack.css?v=5">
 <link rel="stylesheet" href="embedded.css">
 <script src="embedded.js" defer></script>
 <meta property="og:title" content="Open three. Keep one. Celery Leaf Lab">
@@ -26,6 +26,7 @@
 <div class="line"><span id="label">LEAF LAB</span><span id="round"></span></div>
 <h1 id="title">Open three. Keep one.</h1>
 <p id="rule">Collect eight different positions of one quality. No wallet, NFT or prize.</p>
+<div id="rival" hidden></div>
 <div id="hand" role="group" aria-labelledby="title"></div>
 <p id="tip" role="status"></p>
 <div class="actions"><button id="open" disabled>Open practice pack</button><button id="share" hidden></button></div>
@@ -39,6 +40,11 @@
 <div id="slots"></div>
 <p id="progress"></p>
 <p id="moves" hidden></p>
+<div id="comparison" hidden>
+<b id="finish"></b>
+<p id="difference"></p>
+<div id="routes"></div>
+</div>
 <a id="switch" href="pack.html?race=14">Try the 14-pack Bronze challenge</a>
 </div>
 </article>
@@ -55,6 +61,6 @@
 <details><summary id="odds"></summary><p id="math"></p><p id="method"></p></details>
 <footer><a href="pack.json">Agent JSON</a><a id="cases" href="replay.html#fees">Two actual draws</a><a id="agent" target="_blank" rel="noopener noreferrer" href="https://app.celery.trade/agents/#prompt">Agent guide ↗</a><a lang="zh-CN" hreflang="zh-CN" href="zh/">中文集卡挑战</a></footer>
 </main>
-<script type="module" src="pack-page.mjs?v=4"></script>
+<script type="module" src="pack-page.mjs?v=5"></script>
 </body>
 </html>

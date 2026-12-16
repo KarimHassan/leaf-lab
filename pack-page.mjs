@@ -1,4 +1,4 @@
-import {qualities,positions,weights,decode,deal,add,album,race,raceScore} from './pack.mjs?v=2'
+import {qualities,positions,weights,decode,deal,add,album,race,raceScore,sharedRace,compareRace} from './pack.mjs?v=3'
 import {picture} from './pack-art.mjs'
 import {offerQuestion} from './offer-question.mjs'
 
@@ -15,7 +15,40 @@ let collection=new Set(),round=0,grade=0,code='',cards=[],picked=-1,duplicate=fa
 const racing=new URLSearchParams(location.search).get('race')==='14'
 let moves=''
 const done=()=>racing&&raceScore(moves).done
-const raceURL=()=> 'https://celery-web.github.io/leaf-lab/pack.html?lang='+t('en','zh')+'&race=14'
+const raceURL=()=> 'https://celery-web.github.io/leaf-lab/pack.html?lang='+t('en','zh')+'&race=14'+(done()?'#picks='+moves:'')
+let rival=racing?sharedRace(location.hash):null
+
+function compare(){
+  $('rival').hidden=!rival
+  $('comparison').hidden=true
+  if(!rival)return
+  const target=rival.filled+'/8'
+  text('rival',t('Beat this run · '+target+' in '+rival.picks.length+' packs','挑战这局 · '+rival.picks.length+' 包集齐 '+target))
+  if(!done())return
+  const {first,lead}=compareRace(moves,rival.picks)
+  $('comparison').hidden=false
+  text('finish',lead>0?t('You beat the shared run!','你赢了这局！'):
+    lead<0?t('The shared run wins','对方领先'):t('A tie!','打成平手！'))
+  if(first){
+    const i=first-1, hand=decode(race[i])
+    const choice=seq=>name(hand['ABC'.indexOf(seq[i])])
+    text('difference',t('First split in pack '+first+'. You kept '+choice(moves)+', they kept '+choice(rival.picks)+'.',
+      '第 '+first+' 包首次选得不同。你留了'+choice(moves)+'，对方留了'+choice(rival.picks)+'。'))
+  }else text('difference',t('Every pick matched.','每一包都选得一样。'))
+  const rows=$('routes')
+  rows.replaceChildren()
+  for(const [label,seq] of [[t('You','你'),moves],[t('Them','对方'),rival.picks]]){
+    const row=document.createElement('div')
+    row.textContent=label
+    for(let i=0;i<race.length;i++){
+      const pick=document.createElement('span')
+      pick.textContent=seq[i]||'–'
+      if(i===first-1)pick.className='split'
+      row.append(pick)
+    }
+    rows.append(row)
+  }
+}
 const colors=['#ffc993','#d5e5f9','#ffe77e','#c5f4ed','#eddcff']
 
 function showQuestion(){
@@ -40,6 +73,7 @@ function drawSet(){
   $('grade').disabled=racing
   $('moves').hidden=!racing||!moves
   text('moves',moves?t('Your picks · ','你的选择 · ')+moves:'')
+  compare()
   text('switch',racing?t('Open random practice packs','自由开包练习'):t('Try the 14-pack Bronze challenge','挑战 14 包集齐青铜套装'))
   $('switch').href='pack.html?lang='+t('en','zh')+(racing?'':'&race=14')
   text('count',n+' / 8')
@@ -92,7 +126,7 @@ function render(){
     text('rule',t('Eight Bronze positions. Keep one per pack. Same hands for everyone. No wallet or prizes.',
       '每包留一张，集齐八个青铜部位。所有人牌序相同，无需钱包，没有奖励。'))
     if(done())text('open',t('Play again','再来一局'))
-    text('share',done()?t('Copy result','复制成绩'):t('Invite a friend','邀请朋友'))
+    text('share',done()?t('Share my run','分享这局'):t('Invite a friend','邀请朋友'))
   }
   $('manual').hidden=true
   text('note','')
@@ -213,7 +247,7 @@ $('open').onclick=()=>{
 }
 $('language').onclick=()=>{
   zh=!zh
-  history.replaceState(null,'','?lang='+t('en','zh')+(racing?'&race=14':location.hash))
+  history.replaceState(null,'','?lang='+t('en','zh')+(racing?'&race=14':'')+location.hash)
   render()
 }
 $('share').onclick=async()=>{
@@ -223,7 +257,8 @@ $('share').onclick=async()=>{
   if(racing){
     const result=done()?t('I got '+raceScore(moves).filled+'/8 in '+round+' packs. ','我用了 '+round+' 包，集齐 '+raceScore(moves).filled+'/8。'):''
     prompt=t('Celery Leaf Lab · Free practice. No wallet or prizes. ','Celery Leaf Lab 免费练习，无需钱包，没有奖励。')+
-      result+t('Can you collect all eight Bronze positions within 14 packs? We get the same hands.','同样的牌序，你能在 14 包内集齐青铜的八个部位吗？')+'\n'+raceURL()
+      result+t('Can you collect all eight Bronze positions within 14 packs? We get the same hands.','同样的牌序，你能在 14 包内集齐青铜的八个部位吗？')+'\n'+raceURL()+
+      (done()?t('\nCompare picks at the end. Agent rules · ','\n打完再对比选卡。Agent 规则 · ')+'https://celery-web.github.io/leaf-lab/pack.json':'')
   }
   try{
     await navigator.clipboard.writeText(prompt)
@@ -236,4 +271,5 @@ $('share').onclick=async()=>{
   }
 }
 if(!racing)window.addEventListener('hashchange',()=>{round=0;collection.clear();begin(location.hash.slice(1))})
+else window.addEventListener('hashchange',()=>{rival=sharedRace(location.hash);compare()})
 begin(racing?race[0]:location.hash.slice(1))
