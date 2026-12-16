@@ -87,11 +87,11 @@ The puzzle gives no on-chain assets. Celery gameplay uses BNB. The automatic fir
 
 Open [Leaf Lab](https://celery-web.github.io/leaf-lab/) or [the two-card challenge](https://celery-web.github.io/leaf-lab/replay.html#set) in a browser that supports WebMCP. Try this prompt.
 
-> Play Celery Leaf Lab with me. Show me both cards before you make your pick. Which one completes the seventh Bronze slot? Try both. Then check the fastest legal build for stage 3. Compare the two real draws and show me where to check my first Standard offer. Don't connect a wallet or submit a transaction.
+> Play Celery Leaf Lab with me. Let me choose A or B and try its build first. Grade it without giving away the best split. Pass the other challenge to me when I solve it. Which one completes the seventh Bronze slot? Try both. Then check the fastest legal build for stage 3. Compare the two real draws and show me where to check my first Standard offer. Don't connect a wallet or submit a transaction.
 
 | Read-only tool | First call | Try next |
 | --- | --- | --- |
-| `celery_pick_card` | `{}` | `{"choice":"A"}` or `{"choice":"B"}` shows the missing positions, real draw costs and both BscScan receipts for that card. |
+| `celery_pick_card` | `{}` | `{"choice":"A"}` or `{"choice":"B"}` shows the missing positions, a puzzle and both BscScan receipts. Include a build to grade it, e.g. `{"choice":"A","build":{"ATK":458,"DEF":381,"SPD":333}}`. Find the best split to get the other card’s link. |
 | `celery_play_card_puzzle` | `{"stage":3}` | `{"stage":3,"build":{"ATK":428,"DEF":156,"SPD":416}}` |
 | `celery_compare_standard_draws` | `{}` | Compare the BNB returned, Keeper fee and gas for each draw. |
 | `celery_standard_quote` | `{}` | Show the current public example before using Binance Agentic Wallet. Compare the card price, Keeper fee and default reservation. |

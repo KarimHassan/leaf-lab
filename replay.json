@@ -5,6 +5,23 @@
   "units": "gas is request gas cost in BNB. seconds are based on block timestamps.",
   "cardPriceBNB": "0",
   "keeperPrepaymentBNB": "0.0000474",
+  "buildChallenges": {
+    "rules": "Free practice. Keep the locked stat and split the remaining points into positive whole numbers. Reach the defense goal and maximize the other stat. These builds never change the real cards.",
+    "A": {
+      "total": 1172,
+      "lock": "ATK",
+      "minDEF": 380,
+      "maximize": "SPD",
+      "play": "https://celery-web.github.io/leaf-lab/replay.html#bloom"
+    },
+    "B": {
+      "total": 1000,
+      "lock": "SPD",
+      "minDEF": 200,
+      "maximize": "ATK",
+      "play": "https://celery-web.github.io/leaf-lab/replay.html#leaf"
+    }
+  },
   "setChallenge": {
     "play": "https://celery-web.github.io/leaf-lab/replay.html#set",
     "mode": "Free practice with six imaginary Bronze cards. No claims or rewards.",

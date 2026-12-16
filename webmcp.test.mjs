@@ -115,3 +115,46 @@ test('relay seats match browser optima for even and odd defense values', () => {
     assert.throws(()=>gradeBuild(spec,input))
   }
 })
+
+test('both card builds agree with the replay slider and only perfect moves get a handoff', async () => {
+  const tools = new Map()
+  await registerPuzzleTools({registerTool(t){tools.set(t.name,t)}}, file => data(file))
+  const play=tools.get('celery_pick_card')
+  assert.equal(play.annotations.readOnlyHint,true)
+  assert.deepEqual(play.inputSchema.properties.build.required,['ATK','DEF','SPD'])
+  for(const [choice,index,lock,other,min,link] of [
+    ['A',0,'ATK','SPD',380,'#leaf'],['B',1,'SPD','ATK',200,'#bloom']
+  ]) {
+    const card=cards.cards[index]
+    const total=card.ATK+card.DEF+card.SPD
+    const first=pickCard(cards,{choice})
+    assert.equal(first.puzzle.total,total)
+    assert.equal(total,index===0?1172:1000)
+    assert.equal(first.puzzle.lock,lock)
+    assert.equal(first.puzzle.minDEF,min)
+    assert.equal(first.puzzle.maximize,other)
+    assert.equal(first.puzzle.next,undefined)
+    for (let d=1;d<total-card[lock];d++) {
+      const build={[lock]:card[lock],DEF:d,[other]:total-card[lock]-d}
+      const {puzzle}=pickCard(cards,{choice,build})
+      assert.equal(puzzle.valid,d>=min)
+      assert.equal(puzzle.perfect,d===min)
+      if(d===min) {
+        const response=await play.execute({choice,build})
+        const result=JSON.parse(response.content[0].text)
+        assert.equal(result.puzzle.next.play,'https://celery-web.github.io/leaf-lab/replay.html'+link)
+        assert.equal(result.puzzle.next.choice,index?'A':'B')
+      } else {
+        assert(puzzle.feedback.length)
+        assert.equal(puzzle.next,undefined)
+      }
+    }
+  }
+  for(const build of [{ATK:457,DEF:380,SPD:335},{ATK:458,DEF:380,SPD:330}]) {
+    assert.equal(pickCard(cards,{choice:'A',build}).puzzle.valid,false)
+  }
+  for(const build of [{ATK:459.5,DEF:380,SPD:160.5}, {ATK:459}, null, {ATK:458,DEF:380,SPD:334,extra:1}]) {
+    assert.equal((await play.execute({choice:'A',build})).isError,true)
+  }
+  assert.throws(()=>pickCard(cards,{build:{ATK:458,DEF:380,SPD:162}}))
+})

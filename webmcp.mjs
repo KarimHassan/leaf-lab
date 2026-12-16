@@ -18,6 +18,12 @@ async function readRules(file) {
 const stats = ['ATK', 'DEF', 'SPD']
 const stat = { type: 'integer', minimum: 1, maximum: 998 }
 const object = (properties, required = []) => ({ type: 'object', properties, required, additionalProperties: false })
+function validateBuild(build) {
+  if (!build || Object.keys(build).length !== 3 ||
+      !stats.every(k => Number.isInteger(build[k]) && build[k] >= 1 && build[k] <= 998)) {
+    throw new Error('Supply ATK, DEF and SPD as positive integers from 1 to 998.')
+  }
+}
 
 export function gradeBuild(spec, {stage, build, relayDefense, goal} = {}) {
   const relay = relayDefense !== undefined
@@ -44,10 +50,7 @@ export function gradeBuild(spec, {stage, build, relayDefense, goal} = {}) {
     result.start = {ATK: spec.start.ATK, DEF: relayDefense, SPD: spec.total - spec.start.ATK - relayDefense}
   }
   if (build === undefined) return result
-  if (!build || Object.keys(build).length !== 3 ||
-      !stats.every(k => Number.isInteger(build[k]) && build[k] >= 1 && build[k] <= 998)) {
-    throw new Error('Supply ATK, DEF and SPD as positive integers from 1 to 998.')
-  }
+  validateBuild(build)
   const total = stats.reduce((n, k) => n + build[k], 0)
   const feedback = []
   if (total !== spec.total) feedback.push('Total is ' + total + '. Aim for ' + spec.total + '.')
@@ -67,18 +70,39 @@ export function gradeBuild(spec, {stage, build, relayDefense, goal} = {}) {
   return {...result, passed: feedback.length === 0, feedback}
 }
 
-export function pickCard(data, {choice} = {}) {
+export function pickCard(data, {choice, build} = {}) {
   const {held, quality, positions, rules, play, mode} = data.setChallenge
   const options = data.cards.map(({quality, position, ATK, DEF, SPD}, i) =>
     ({choice: ['A', 'B'][i], quality, position, ATK, DEF, SPD}))
   const result = {mode, play, quality, held, positions, rules, options}
-  if (choice === undefined) return result
+  if (choice === undefined) {
+    if(build!==undefined)throw new Error('Choose A or B before grading a build.')
+    return result
+  }
   const card = options.find(c => c.choice === choice)
   if (!card) throw new Error('Choose A or B.')
   const filled = new Set(held)
   if (card.quality === quality) filled.add(card.position)
   const cost = compareCosts(data)
-  return {...result, choice, improved: filled.size > held.length,
+  const challenge = data.buildChallenges[choice]
+  const next = choice === 'A' ? 'B' : 'A'
+  const total=stats.reduce((sum,key)=>sum+card[key],0)
+  if (total!==challenge.total) throw new Error('Card and challenge totals differ.')
+  const puzzle = {...challenge, rules:data.buildChallenges.rules}
+  if (build !== undefined) {
+    validateBuild(build)
+    const {lock,minDEF,maximize}=challenge
+    const feedback=[]
+    if (stats.reduce((sum,key)=>sum+build[key],0)!==total) feedback.push('Keep the total at '+total+'.')
+    if (build[lock]!==card[lock]) feedback.push('Keep '+lock+' at '+card[lock]+'.')
+    if (build.DEF<minDEF) feedback.push('Raise DEF to at least '+minDEF+'.')
+    puzzle.valid=feedback.length===0
+    puzzle.perfect=puzzle.valid && build.DEF===minDEF
+    if(puzzle.valid && !puzzle.perfect) feedback.push('Try moving a point from DEF to '+maximize+'.')
+    puzzle.feedback=feedback
+    if(puzzle.perfect) puzzle.next={choice:next, ...data.buildChallenges[next]}
+  }
+  return {...result, choice, puzzle, improved: filled.size > held.length,
     receipt: {...cost.cards[options.indexOf(card)], cardPriceBNB: cost.cardPriceBNB,
       keeperPrepaymentBNB: cost.keeperPrepaymentBNB, note: cost.note},
     missing: positions.filter(p => !filled.has(p)), occupied: filled.size}
@@ -137,8 +161,8 @@ export async function registerPuzzleTools(context, load = readRules) {
         relayDefense: {type:'integer', minimum:150, maximum:160},
         goal: {type:'string',enum:['speed','attack']},
         build: object({ATK: stat, DEF: stat, SPD: stat}, stats)}), 'challenge.json', gradeBuild],
-    ['celery_pick_card', 'Play a free pixel card puzzle. Call without a choice to see two real pulls and a practice Bronze set. Try A or B for the missing positions and the chosen card’s actual draw costs and receipts.',
-      object({choice: {type: 'string', enum: ['A', 'B']}}), 'replay.json', pickCard],
+    ['celery_pick_card', 'Play a free pixel card puzzle. Try A or B for a stat challenge, missing set positions and actual draw receipts. Add an ATK, DEF and SPD build to grade it and unlock the other challenge for a friend.',
+      object({choice: {type: 'string', enum: ['A', 'B']}, build: object({ATK:stat, DEF:stat, SPD:stat}, stats)}), 'replay.json', pickCard],
     ['celery_compare_standard_draws', 'Compare two settled Celery Standard draws on BNB Chain, their card price waivers, Keeper fees, gas and returns. Shows the official offer link. Cannot determine eligibility or send a transaction.',
       object({}), 'replay.json', compareCosts]
   ]
