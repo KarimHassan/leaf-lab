@@ -11,6 +11,7 @@ import vm from 'node:vm'
 const path = new URL('celery-leaf-lab.html', import.meta.url)
 const html = await readFile(path, 'utf8')
 assert.ok(Buffer.byteLength(html)<5000000)
+assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+">/)
 assert.doesNotMatch(html.replace(/<!--[^]*?-->/g,''), /<form\b|<a\b|<script src|https?:|fetch\(|localStorage|sessionStorage|WebSocket|wallet|payment|tracker|nh[apk]_/i)
 const engine = await readFile(new URL('engine.js',import.meta.url),'utf8')
 assert.ok(html.includes(engine))
