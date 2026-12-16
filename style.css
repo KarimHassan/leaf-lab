@@ -17,6 +17,13 @@ button:active,a:active{transform:translateY(2px)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ba4393;outline-offset:3px}
 button:disabled{opacity:.55;cursor:default}
 .badge{margin-left:auto;font-size:13px}
+#albumChallenge:not([hidden]){display:flex;align-items:center;justify-content:center;gap:12px;min-height:42px;background:var(--mint);box-shadow:2px 2px var(--ink)}
+#albumChallenge::before{content:'';width:11px;height:15px;border:2px solid;border-radius:3px;background:var(--milk);box-shadow:-3px 0 #ffba78,-5px 0 var(--ink);transform:rotate(9deg)}
+#albumChallenge:hover{background:#e3ffa6}
+@media(max-width:760px){
+  header{flex-wrap:wrap;gap:8px}
+  #albumChallenge{width:100%;font-size:15px}
+}
 section{background:var(--milk);border:3px solid var(--ink);display:grid;grid-template-columns:39% 1fr;box-shadow:5px 6px var(--ink);border-radius:21px;overflow:hidden}
 .art{background-color:#173a30;background-image:linear-gradient(#36604b55 1px,transparent 1px),linear-gradient(90deg,#36604b55 1px,transparent 1px);background-size:25px 25px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:30px;border-right:3px solid var(--ink);padding:35px 16px}
 .logo{font:76px/.75 Pixel;color:var(--mint);letter-spacing:-9px;position:relative;text-shadow:4px 5px #0f251c;padding-right:8px}

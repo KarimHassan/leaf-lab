@@ -66,6 +66,11 @@ function exercise() {
   for (const lang of ['en','zh-CN']) {
     byId('reset').click()
     if (document.documentElement.lang !== lang) byId('lang').click()
+    const link = byId('albumChallenge')
+    const dest = new URL(link.href)
+    check(link.getBoundingClientRect().bottom <= 170 && link.offsetWidth > 0, 'pack race above puzzles')
+    check(dest.pathname.endsWith('/pack.html') && dest.searchParams.get('race') === '14', 'fixed deck')
+    check(dest.searchParams.get('lang') === lang.slice(0,2), 'pack language')
     check(warning.hidden && slider.disabled, 'initial state')
     rows[0].click()
     adjust(400)
@@ -113,6 +118,7 @@ try {
       if (await run(`location.href===${JSON.stringify(url.href)} && document.readyState==='complete' && !!document.querySelector('.stat')`)) break
     }
     if (defense) {
+      assert.ok(await run("document.getElementById('albumChallenge').hidden"))
       assert.ok(await run(`document.getElementById('lockWarning').hidden && document.getElementById('split').max === '${999-defense}' &&
         document.getElementById('bounds').textContent.includes('${999-defense}') && document.getElementById('caption').textContent.includes('${1000-defense}')`))
     } else {

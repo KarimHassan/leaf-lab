@@ -107,6 +107,10 @@ function draw(){
   $('manual').setAttribute('aria-label',t('Challenge text','挑战内容'))
   $('free').textContent=t('Free puzzle · No wallet','免费解谜 · 无需钱包')
   $('lang').textContent=t('中文','English')
+  const albumChallenge = $('albumChallenge')
+  albumChallenge.hidden = relay !== null
+  albumChallenge.textContent = t('Play the 14-pack challenge →','和 AI 比一比 · 14 包集卡挑战 →')
+  albumChallenge.href = 'pack.html?race=14&lang='+t('en','zh')
   $('total').textContent=t('1,000 POINTS','1,000 属性点')
   $('reset').textContent=t('Restart','重新开始')
   $('steps').innerHTML=t('STAGE ','第 ')+(level+1)+' / 3 '+levels.map((_,i)=>'<i class="'+(i<=level?'on':'')+'"></i>').join('')
