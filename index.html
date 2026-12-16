@@ -19,7 +19,7 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="Celery Leaf Lab for agents">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Celery Leaf Lab","url":"https://celery-web.github.io/leaf-lab/","image":"https://celery-web.github.io/leaf-lab/leaf-challenge.png","isAccessibleForFree":true,"description":"Split 1,000 points across attack, defense and speed. Play three free rounds or swap goals with a friend or an AI agent. No wallet or signup.","inLanguage":["en","zh-CN"],"author":{"@type":"Organization","name":"Celery","url":"https://app.celery.trade/"},"gamePlatform":"Web browser","genre":["Puzzle","Card game"],"playMode":"https://schema.org/SinglePlayer"}</script>
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <body>
 <main>
 <header><strong>celery<span>.</span></strong><span class="badge" id="free"></span><button id="lang">中文</button></header>
@@ -47,8 +47,9 @@
 <div class="top"><div id="steps"></div><button id="reset"></button></div>
 <h1 id="name"></h1><div id="goal"></div>
 <div id="stats"></div>
+<div id="lockWarning" hidden></div>
 <div id="advice" role="status" aria-live="polite"></div>
-<div id="controls"><label for="split" id="caption"></label><input type="range" id="split" min="1" max="405" value="250" disabled></div>
+<div id="controls"><label for="split" id="caption"></label><span id="bounds" hidden></span><input type="range" id="split" min="1" max="405" step="1" value="250" aria-describedby="bounds" disabled></div>
 <button id="action"></button>
 <div id="swap" hidden>
   <b id="score"></b>
@@ -78,6 +79,6 @@
   <p style="font:12px/1.5 monospace;overflow-wrap:anywhere">xrpgames-verify=vwEtl8PPDHsYE7EYp6ui5I6Z</p>
 </details>
 </main>
-<script src="play.js?v=12"></script>
+<script src="play.js?v=13"></script>
 <script type="module" src="webmcp.mjs?v=4"></script>
 </body></html>

@@ -200,3 +200,24 @@ for (const quality of ['Bronze','Silver'])for (const position of practice.positi
 console.log('Set puzzle tested across both qualities and all eight positions')
 const quoteMarkup=readFileSync(new URL('./offer.html',import.meta.url),'utf8')
 for(const hash of ['set','fees'])assert(quoteMarkup.includes('href="replay.html#'+hash+'"'))
+
+// Recreate the two stat choices with all legal slider positions.
+const mini=page.match(/function practiceBuild[\s\S]*?\n}/)[0]
+const practiceBuild=runInNewContext(mini+'\n;practiceBuild',Object.create(null),{timeout:100})
+for(const c of replay.cards){
+  const lock=c.position==='Leaf'?'SPD':'ATK'
+  const total=c.ATK+c.DEF+c.SPD
+  const {pool,goal}=practiceBuild(c,c.DEF)
+  assert.equal(pool,total-c[lock])
+  const solutions=[]
+  for(let d=1;d<pool;d++){
+    const {attack,speed}=practiceBuild(c,d)
+    assert.equal(attack+speed+d,total)
+    assert.equal(lock==='SPD'?speed:attack,c[lock])
+    assert.ok(speed>=1 && attack>=1)
+    if(d>=goal)solutions.push([attack,d,speed])
+  }
+  solutions.sort((a,b)=>b[lock==='SPD'?0:2]-a[lock==='SPD'?0:2])
+  assert.deepEqual(solutions[0],lock==='SPD'?[206,200,594]:[458,380,334])
+}
+console.log('Both card choices preserve their stats and have a unique best build')

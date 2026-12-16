@@ -46,6 +46,7 @@ if(relay){
   document.title='Celery Leaf Lab · DEF '+relay
 }
 const t=(a,b)=>zh?b:a
+const budget=()=>1000-base[lock]
 const moving=()=>[0,1,2].filter(i=>i!==lock)
 const cleared=()=>lock===levels[level].lock && levels[level].ok(points)
 for(const [i,tag] of tags.entries()){
@@ -61,7 +62,7 @@ function select(i){
   points=[...base]
   hint=false
   if(i>=0){
-    $('split').max=999-base[i]
+    $('split').max=budget()-1
     $('split').value=base[moving()[0]]
   }
   draw()
@@ -81,12 +82,20 @@ function draw(){
   $('steps').innerHTML=t('STAGE ','第 ')+(level+1)+' / 3 '+levels.map((_,i)=>'<i class="'+(i<=level?'on':'')+'"></i>').join('')
   $('name').textContent=done?t('Leaf is ready!','叶子毕业啦！'):task.title[+zh]
   $('goal').textContent=done?t('Three builds solved. You kept 1,000 points in every round.','三关全部通过，每套配点都保留了 1,000 点。'):task.goal[+zh]
+  const canSwitch=lock>=0 && !done && !relay
+  const changed=canSwitch && points.some((n,i)=>n!==base[i])
+  $('lockWarning').hidden=!canSwitch
+  $('lockWarning').textContent=t('Switching locks or unlocking resets your split.','更换锁定项或解锁会重置本关配点。')
+  $('stats').classList.toggle('changed',changed)
   Array.from($('stats').children).forEach((row,i)=>{
+    if(canSwitch)row.setAttribute('aria-describedby','lockWarning')
+    else row.removeAttribute('aria-describedby')
     row.setAttribute('aria-pressed',String(i===lock))
     row.disabled=done || Boolean(relay)
     row.querySelector('span').textContent=points[i]
     row.querySelector('i').style.width=points[i]/10+'%'
-    row.querySelector('small').textContent=i===lock?t('Locked','已锁定'):t('Lock','锁定')
+    row.querySelector('small').textContent=changed?(i===lock?t('Unlock','解锁'):t('Switch','更换')):
+      i===lock?t('Locked','已锁定'):t('Lock','锁定')
   })
   const [a,b]=moving()
   $('controls').hidden=done
@@ -94,14 +103,21 @@ function draw(){
   $('packs').textContent=t('Check Lifetime offer ↗','查看首抽条件 ↗')
   $('cost').textContent=t('Eligible addresses get one card price waived. A draw uses a slot or extra credit. Keeper prepayment and gas cost BNB. Check your quote first. Accepted draws are random and nonrefundable.', '符合条件的地址首次免一张卡价。消耗一次机会或额外额度，Keeper 预付和网络 Gas 仍需 BNB。请先核对个人报价。抽卡随机，受理后不可退款。')
   $('split').disabled=done || lock<0
-  $('caption').textContent=lock<0?t('Pick a stat above to unlock the slider.','选好属性后就能移动滑块。'):tags[a]+' ↔ '+tags[b]+'   ·   '+(1000-base[lock])+t(' points to split',' 点可分配')
+  $('caption').textContent=lock<0?t('Pick a stat above to unlock the slider.','选好属性后就能移动滑块。'):
+    tags[a]+' + '+tags[b]+' = '+budget()+t(' points',' 点')
+  $('bounds').hidden=lock<0
+  $('bounds').textContent=lock<0?'':t(
+    'Each needs at least 1 point. Max '+tags[a]+' is '+$('split').max+'.',
+    '两项都至少留 1 点，'+tags[a]+' 最多 '+$('split').max+' 点。')
+  if(lock>=0)$('split').setAttribute('aria-valuetext',tags[a]+' '+points[a]+', '+tags[b]+' '+points[b])
+  else $('split').removeAttribute('aria-valuetext')
   $('advice').textContent=done?t('You can replay for free or check the live game below.','再来一次免费练习，或者查看正式游戏。'):
     lock<0?t('Lock one stat. Then slide to split the remaining points.','锁定一项属性，再拖动滑块分配剩余点数。'):
     level===2 && lock===1?raceFeedback(points,zh):
     cleared()?t('Perfect fit! Your build meets every target.','达标啦！这套配点满足了所有条件。'):
-    hint?(lock!==task.lock?t('Try locking ','试试锁定 ')+tags[task.lock]+t('. Changing locks resets this round.','。更换锁定项会重置本关。'):
+    hint?(lock!==task.lock?t('Try locking ','试试锁定 ')+tags[task.lock]+t('.','。'):
       [t('Move the slider left to give DEF more points.','向左拖动，给防御多分一些点。'),t('Aim for 400–450 DEF.','试着把防御调到 400 到 450 之间。')][level]):
-    t('Adjust the slider. Changing locks resets this round.','拖动滑块调整分配。更换锁定项会重置本关。')
+    t('Slide right for more '+tags[a]+', left for more '+tags[b]+'.','向左拖动提高 '+tags[b]+'，反向提高 '+tags[a]+'。')
   $('action').disabled=!done && lock<0
   $('action').textContent=done?t('Play again','再玩一次'):cleared()?(level===2?t('Finish  ★','完成挑战  ★'):t('Next stage  →','下一关  →')):t('Check my build','检查配点')
   $('note').textContent=t('No cards or rewards in practice. Live reforges are random and cost extra.','练习不发卡或奖励。正式游戏重铸结果随机且另收费。')
@@ -137,9 +153,10 @@ function draw(){
   $('guide').textContent=t('Celery game guide ↗','查看 Celery 玩法 ↗')
 }
 $('split').oninput=()=>{
+  if(done || lock<0)return
   const [a,b]=moving()
   points[a]=+$('split').value
-  points[b]=1000-base[lock]-points[a]
+  points[b]=budget()-points[a]
   draw()
 }
 $('lang').onclick=()=>{zh=!zh;draw()}

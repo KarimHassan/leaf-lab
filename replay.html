@@ -49,6 +49,12 @@ details p{margin:10px 0 0;font-size:15px}
 #spots .need{background:#fff0dd;border:1px dashed #925527}
 #spots .add{background:var(--mint);border:1px solid var(--ink)}
 #set #verdict{font-weight:600;color:#19563e;margin-top:8px}
+#build{margin:10px 0;padding:12px;border-radius:10px;background:#e4edfd}
+#build[data-position="Leaf"]{background:#ffdfbb}
+#build label{font-size:16px;line-height:1.45;display:block}
+#build output{display:block;margin-top:6px;font:16px/1.5 Space,Han,system-ui}
+#build input{width:100%;margin:6px 0;accent-color:#19563e;height:25px}
+#build #score{font-weight:bold}
 #ticket{border-top:1px dashed #8d9a86;margin-top:10px;padding-top:10px;font-size:14px}
 #ticket dl{margin:6px 0;display:grid;grid-template-columns:auto auto;gap:4px 6px;align-items:center}
 #ticket dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
@@ -81,6 +87,12 @@ details p{margin:10px 0 0;font-size:15px}
 <div id="spots"></div>
 <div class="pair"><button id="a" aria-pressed="false"></button><button id="b" aria-pressed="false"></button></div>
 <p id="verdict" role="status"></p>
+<div id="build" hidden>
+<label id="buildGoal" for="defense"></label>
+<output id="points" for="defense"></output>
+<input id="defense" type="range" min="1" aria-describedby="score">
+<p id="score" role="status"></p>
+</div>
 <div id="ticket" hidden aria-live="polite">
 <b id="ticketTitle"></b>
 <dl id="lines" aria-labelledby="ticketTitle"></dl>
@@ -89,7 +101,7 @@ details p{margin:10px 0 0;font-size:15px}
 <a id="proof" target="_blank" rel="noopener noreferrer"></a>
 </div>
 </div>
-<nav><a id="try" href="./">Play 3 free puzzles →</a><a id="estimate" href="offer.html">Check card price</a><a id="eight" href="logicpot/">Build an eight-card set</a><a id="compare" href="gacha.html">Compare fees</a></nav>
+<nav><a id="try" href="./">Play 3 Bronze Leaf puzzles →</a><a id="estimate" href="offer.html">Check card price</a><a id="eight" href="logicpot/">Build an eight-card set</a><a id="compare" href="gacha.html">Compare fees</a></nav>
 <p id="bottom">Eligible addresses get one first Standard card price waived. A draw uses a slot or extra credit. Keeper prepayment and gas cost BNB. Accepted draws are random and nonrefundable.</p>
 <a id="live" href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer">See Lifetime offer on Celery ↗</a>
 <details id="agent">
@@ -110,6 +122,42 @@ function missingPositions(game,card){
   const held=new Set(game.held)
   if(card && card.quality===game.quality)held.add(card.position)
   return game.positions.filter(k=>!held.has(k))
+}
+// Allocate the remaining points after locking the chosen card's strongest stat.
+function practiceBuild(card,defense){
+  const speedLock=card.SPD>card.ATK
+  const pool=card.ATK+card.DEF+card.SPD-(speedLock?card.SPD:card.ATK)
+  const goal=speedLock?200:380
+  return {goal,pool,attack:speedLock?pool-defense:card.ATK,speed:speedLock?card.SPD:pool-defense}
+}
+const draft=records.map(card=>card.DEF)
+function drawBuild(){
+  const panel=byId('build')
+  const card=records[choice]
+  panel.hidden=!card
+  if(!card)return
+  panel.dataset.position=card.position
+  const d=draft[choice]
+  const {goal,pool,attack,speed}=practiceBuild(card,d)
+  const locked=card.SPD>card.ATK?'SPD':'ATK'
+  const remaining=locked==='SPD'?'ATK':'SPD'
+  const stat=locked+' '+card[locked]
+  byId('buildGoal').textContent=t(
+    titles()[choice]+' · Keep '+stat+'. Reach at least '+goal+' DEF with as much '+remaining+' as possible.',
+    titles()[choice]+' · 保持 '+stat+'，防御至少 '+goal+'，让 '+remaining+' 达到最高。')
+  const slider=byId('defense')
+  slider.max=pool-1
+  slider.value=d
+  slider.setAttribute('aria-valuetext','DEF '+d)
+  byId('points').textContent='ATK '+attack+'  /  DEF '+d+'  /  SPD '+speed
+  byId('score').textContent=d<goal?t('Raise defense by '+(goal-d)+'.','防御还差 '+(goal-d)+' 点。'):
+    d===goal?t('Perfect! Try the other card.','达标！再试另一张卡。'):
+    t('Valid. Move '+(d-goal)+' from DEF to '+remaining+' for the best build.','达标！把防御的 '+(d-goal)+' 点分给 '+remaining+' 可达最高。')
+}
+byId('defense').oninput=e=>{
+  if(choice===null)return
+  draft[choice]=e.target.valueAsNumber
+  drawBuild()
 }
 let choice=null
 let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
@@ -146,6 +194,7 @@ function setPuzzle(active){
   const panel=byId('set')
   panel.hidden=!active
   if(!active)choice=null
+  drawBuild()
   showReceipt(records[choice])
   if(!active)return
   const missing=missingPositions(practice,records[choice])
@@ -194,8 +243,8 @@ function render(){
       '<strong>?</strong><b>'+t('Tap to reveal','点击翻开')+'</b>')
   })
   setPuzzle(count===2)
-  byId('question').textContent=count===2?t('Pick A or B below to see how it fits and what the draw cost.','在下方选 A 或 B，查看套装进度和抽卡实付。'):t('Flip both cards to compare attack, defense and speed.','翻开两张卡，对比攻击、防御和速度。')
-  byId('try').textContent=t('Play 3 free puzzles →','免费挑战三关 →')
+  byId('question').textContent=count===2?t('Pick A or B to try its stat puzzle, check your set and see the draw cost.','选 A 或 B 练习配点，查看套装进度和抽卡实付。'):t('Flip both cards to compare attack, defense and speed.','翻开两张卡，对比攻击、防御和速度。')
+  byId('try').textContent=t('Play 3 Bronze Leaf puzzles →','青铜叶子免费三关 →')
   byId('try').href='index.html?lang='+t('en','zh')
   byId('eight').textContent=t('Build an eight-card set','挑战八张卡')
   byId('eight').href='logicpot/?lang='+t('en','zh')

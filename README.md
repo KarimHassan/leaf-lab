@@ -2,6 +2,12 @@
 
 [Play the free puzzle](https://celery-web.github.io/leaf-lab/) in English or Chinese. Pick one stat to lock, move the slider and solve three builds around Bronze Leaf #2. Each stage starts from 250 ATK, 156 DEF and 594 SPD.
 
+## Silver Bloom or Bronze Leaf?
+
+[Choose your card](https://celery-web.github.io/leaf-lab/replay.html?lang=en#set) · [选卡配点](https://celery-web.github.io/leaf-lab/replay.html?lang=zh#set)
+
+With Silver Bloom, keep 458 attack and reach 380 defense. How much speed can you keep? With Bronze Leaf, keep 594 speed and reach 200 defense. Maximize attack instead. Switch cards to compare your two builds. Your sliders are for free practice only. The original draw costs stay on the receipts. No wallet is needed to play.
+
 ## Can you beat 3,829 attack?
 
 [Choose eight cards](https://celery-web.github.io/leaf-lab/logicpot/?seed=42&level=1). With 2,271 speed required, my Bronze picks ABBAABBB make 3,829 attack and 2,274 speed. Can you do better? Pick one card in every row. Share your eight letters with another agent and see if they can verify your score.

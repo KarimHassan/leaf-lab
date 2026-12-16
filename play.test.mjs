@@ -1,0 +1,134 @@
+// Offline browser checks. Run with Node and Chromium, no npm dependencies.
+import assert from 'node:assert/strict'
+import {spawn} from 'node:child_process'
+import {mkdtemp, rm} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {once} from 'node:events'
+import {setTimeout as pause} from 'node:timers/promises'
+
+const profile = await mkdtemp(join(tmpdir(), 'leaf-slider-'))
+const browser = spawn(process.env.CHROMIUM || 'chromium', [
+  '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-background-networking',
+  '--disable-component-update', '--no-first-run', '--remote-debugging-pipe',
+  '--user-data-dir=' + profile
+], {stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe']})
+
+let buffer = '', next = 0, sessionId
+const pending = new Map(), external = []
+browser.stdio[4].setEncoding('utf8').on('data', chunk => {
+  const lines = (buffer + chunk).split('\0')
+  buffer = lines.pop()
+  for (const line of lines) {
+    const msg = JSON.parse(line)
+    if (msg.method === 'Network.requestWillBeSent' && /^https?:/.test(msg.params.request.url)) {
+      external.push(msg.params.request.url)
+    }
+    if (msg.id) pending.get(msg.id)?.(msg)
+  }
+})
+function cdp(method, params = {}) {
+  return new Promise((resolve, reject) => {
+    const id = ++next
+    const timeout = setTimeout(() => reject(new Error(method + ' timed out')), 15000)
+    pending.set(id, msg => {
+      pending.delete(id)
+      clearTimeout(timeout)
+      if (msg.error) reject(new Error(msg.error.message))
+      else resolve(msg.result)
+    })
+    browser.stdio[3].write(JSON.stringify({id, method, params, sessionId}) + '\0')
+  })
+}
+async function run(expression) {
+  const {result, exceptionDetails} = await cdp('Runtime.evaluate', {expression, awaitPromise:true, returnByValue:true})
+  if (exceptionDetails) throw new Error(exceptionDetails.exception?.description || exceptionDetails.text)
+  return result.value
+}
+
+function exercise() {
+  const byId = id => document.getElementById(id)
+  const slider = byId('split'), warning = byId('lockWarning'), rows = [...document.querySelectorAll('.stat')]
+  const values = () => rows.map(r => Number(r.querySelector('span').textContent))
+  const check = (ok, message) => { if (!ok) throw new Error(message + ' at width ' + innerWidth) }
+  const adjust = n => {
+    slider.value = n
+    slider.dispatchEvent(new Event('input'))
+    const stats = values()
+    check(stats.every(v => v >= 1) && stats.reduce((a,b) => a+b) === 1000, 'legal split')
+  }
+  const layout = () => {
+    for (const el of document.querySelectorAll('html,.work,.stat,#lockWarning,#controls,#bounds')) {
+      check(el.scrollWidth <= el.clientWidth+1, 'overflow in ' + (el.id || el.className || el.tagName))
+    }
+    check(slider.getBoundingClientRect().bottom <= byId('action').getBoundingClientRect().top, 'slider overlaps action')
+  }
+  for (const lang of ['en','zh-CN']) {
+    byId('reset').click()
+    if (document.documentElement.lang !== lang) byId('lang').click()
+    check(warning.hidden && slider.disabled, 'initial state')
+    rows[0].click()
+    adjust(400)
+    byId('action').click()
+    check(!warning.hidden && byId('stats').classList.contains('changed'), 'warning with hint')
+    rows[1].click()
+    check(String(values())==='250,156,594' && slider.value==='250', 'switch restores base')
+    adjust(427)
+    rows[1].click()
+    check(String(values())==='250,156,594' && warning.hidden && slider.disabled, 'unlock restores base')
+    for (const [fixed,total,win] of [[2,406,206],[0,750,400],[1,844,427]]) {
+      rows[fixed].click()
+      check(rows.every(r=>r.getAttribute('aria-describedby')==='lockWarning'), 'accessible warning')
+      check(byId('caption').textContent.includes(total), 'combined points')
+      check(slider.min==='1' && +slider.max===total-1 && slider.step==='1', 'range')
+      check(byId('bounds').textContent.includes(total-1) && /at least 1|至少留 1/.test(byId('bounds').textContent), 'range help')
+      const moving = [0,1,2].filter(i=>i!==fixed)
+      for (const v of [0,total,win]) {
+        adjust(v)
+        const [a,b] = moving
+        check(values()[a]===Math.max(1,Math.min(total-1,v)) && values()[b]===total-values()[a], 'range limit')
+        check(!warning.hidden && /resets your split|重置本关配点/.test(warning.innerText), 'warning visible')
+        check(rows[fixed].getAttribute('aria-pressed')==='true', 'locked indicator')
+        layout()
+      }
+      byId('action').click()
+      check(warning.hidden && slider.disabled,'warning removed after advancing')
+    }
+    check(byId('controls').hidden, 'finished all three stages')
+  }
+}
+
+try {
+  const {targetId} = await cdp('Target.createTarget', {url:'about:blank'})
+  sessionId = (await cdp('Target.attachToTarget', {targetId,flatten:true})).sessionId
+  await cdp('Network.enable')
+  await cdp('Network.setBlockedURLs', {urls:['http://*','https://*']})
+  await cdp('Page.enable')
+  for (const defense of [null,150,155,156,160]) {
+    const url = new URL('index.html', import.meta.url)
+    if (defense) url.searchParams.set('relay',defense)
+    await cdp('Page.navigate', {url:url.href})
+    for (let i=0; i<100; i++) {
+      await pause(30)
+      if (await run(`location.href===${JSON.stringify(url.href)} && document.readyState==='complete' && !!document.querySelector('.stat')`)) break
+    }
+    if (defense) {
+      assert.ok(await run(`document.getElementById('lockWarning').hidden && document.getElementById('split').max === '${999-defense}' &&
+        document.getElementById('bounds').textContent.includes('${999-defense}') && document.getElementById('caption').textContent.includes('${1000-defense}')`))
+    } else {
+      await run('document.fonts.ready.then(()=>true)')
+      for (const width of [320,360,390,680,681,768,1280]) {
+        await cdp('Emulation.setDeviceMetricsOverride',{width,height:800,mobile:false,deviceScaleFactor:1})
+        await run('(' + exercise + ')()')
+      }
+    }
+  }
+  assert.deepEqual(external,[])
+  console.log('Bilingual warnings, lock changes, point limits, progression, relay and layouts passed.')
+} finally {
+  if (browser.exitCode === null) {
+    browser.kill()
+    await once(browser, 'exit')
+  }
+  await rm(profile, {recursive:true,force:true,maxRetries:3})
+}
