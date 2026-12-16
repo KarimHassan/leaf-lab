@@ -48,6 +48,7 @@
     "rules": "Separate on-chain game. Each draw assigns a random card. Eligible addresses may waive the Standard card price once. A slot or credit is used. Keeper prepayment and gas require BNB. Accepted requests are nonrefundable. Practice sets do not transfer."
   },
   "bronzeChallenge": {
+    "browserTool": "celery_bronze_challenge",
     "challenge": "https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=AAAAAABBACAAAA",
     "share": "Append #picks= followed by your complete uppercase A/B/C sequence to the play URL. The letters are visible in the link. Recompute each run from its picks. Compare unique Bronze positions first, then fewer packs. After both runs finish, compare the earliest pack where the letters differ. A shared result is a puzzle, not proof of a player or a prize.",
     "play": "https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en",

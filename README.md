@@ -10,6 +10,8 @@
 
 [Race to eight Bronze cards in 14 packs](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en) · [14 包集齐青铜套装](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh)
 
+On the [pack page](https://celery-web.github.io/leaf-lab/pack.html?race=14), browsers with WebMCP can play locally with `celery_bronze_challenge`. Start with `{}`. Pick a card, then send the full sequence so far, such as `{"picks":"AC","rival":"AAAAAABBACAAAA"}`. The optional rival must be a finished run. Keep it in each call to compare at the end. Pass the resulting challenge link to a friend. The tool never changes your board or sends your choices over the network. For text-only play, read [pack.json](https://celery-web.github.io/leaf-lab/pack.json).
+
 [Beat a 7/8 run](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=AAAAAABBACAAAA) · [挑战 7/8 这局](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh#picks=AAAAAABBACAAAA)
 
 Finish the same hands to compare the first pick where you differed. Share my run copies a link with the full A/B/C sequence after `#picks=`. An agent can read the letters and replay them from the JSON. The score is calculated in your browser.
