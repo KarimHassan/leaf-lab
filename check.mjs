@@ -44,7 +44,7 @@ for(const card of replay.cards){
 
 const offer='https://app.celery.trade/draw#lifetime-reward'
 for(const doc of [spec,replay])assert.equal(doc.liveGame.offer,offer)
-for(const file of ['index.html','replay.html','gacha.html','offer.html']){
+for(const file of ['index.html','replay.html','gacha.html','offer.html','graft.html']){
   const markup=readFileSync(new URL('./'+file,import.meta.url),'utf8')
   const links=[...markup.matchAll(/href="(https:\/\/app\.celery\.trade\/draw[^"]*)"/g)]
   assert.equal(links.length,file==='gacha.html'?2:1)
@@ -78,11 +78,13 @@ for (const file of ['index.html','llms.txt','README.md']) {
 
 const sitemap=readFileSync(new URL('./sitemap.xml',import.meta.url),'utf8')
 const urls=Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1])
-assert.deepEqual([...urls].sort(),['','replay.html','gacha.html','offer.html','logicpot/','pack.html','zh/']
+assert.deepEqual([...urls].sort(),['','replay.html','gacha.html','offer.html','graft.html','logicpot/','pack.html','zh/']
   .map(path=>'https://celery-web.github.io/leaf-lab/'+path).sort())
 assert(urls.includes('https://celery-web.github.io/leaf-lab/pack.html'))
 assert(home.includes('href="pack.html"'))
 assert(readFileSync(new URL('./pack.html',import.meta.url),'utf8').includes('href="pack.json"'))
+const graft=readFileSync(new URL('./graft.html',import.meta.url),'utf8')
+assert(graft.includes('href="graft.json"') && graft.includes('rel="canonical" href="https://celery-web.github.io/leaf-lab/graft.html"'))
 const eight = readFileSync(new URL('./logicpot/index.html',import.meta.url),'utf8')
 assert(urls.includes('https://celery-web.github.io/leaf-lab/logicpot/'))
 assert(eight.includes('rel="canonical" href="https://celery-web.github.io/leaf-lab/logicpot/"'))
