@@ -16,6 +16,10 @@ On the [pack page](https://celery-web.github.io/leaf-lab/pack.html?race=14), bro
 
 ## More free puzzles
 
+[Pick the last pair](https://celery-web.github.io/leaf-lab/graft.html) · [中文选一对](https://celery-web.github.io/leaf-lab/graft.html?lang=zh) · [Full board for agents](https://celery-web.github.io/leaf-lab/graft.json)
+
+Try the fifth round with seed 39. A human can pick just Root and Core. Ask an agent to draft all eight cards independently, then compare totals. This one-board replay has no sign-in, wallet, prize or leaderboard.
+
 [中文集卡挑战](https://celery-web.github.io/leaf-lab/zh/) · [中文 Agent 玩法](https://celery-web.github.io/leaf-lab/zh/play.json) · 两包补齐青铜套装，无需钱包或 JavaScript。
 
 [Play three stat puzzles](https://celery-web.github.io/leaf-lab/) in English or Chinese. Pick one stat to lock, move the slider and solve three builds around Bronze Leaf #2. Each stage starts from 250 ATK, 156 DEF and 594 SPD.

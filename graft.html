@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Celery Leaf Lab · The last pair</title>
+<meta name="description" content="Six Bronze cards are in. Which pair wins the most attack without breaking your defense or speed? Challenge a friend or AI agent. Free, no wallet.">
+<link rel="canonical" href="https://celery-web.github.io/leaf-lab/graft.html">
+<link rel="icon" href="leaf.svg">
+<link rel="alternate" type="application/json" href="graft.json" title="Play the same board with an agent">
+<link rel="stylesheet" href="graft.css">
+</head>
+<body>
+<main>
+<header><a class="logo" href="./">celery<span>.</span></a><span id="mode">FREE PRACTICE</span><a href="?lang=zh" id="locale">中文</a></header>
+<article>
+<div id="board">
+<div class="kicker" id="level">BRONZE · SEED 39</div>
+<h1 id="title">Pick the last pair</h1>
+<p id="goal">Six cards are in. Add a Root and Core with the same letter. Get the most attack while keeping both minimums.</p>
+<div class="faces"><img id="root" alt="Root" src="leaf.svg" width="62" height="62"><div><b id="pair">Root + Core</b><div id="code">? B A C A A B ?</div></div><img id="core" alt="Core" src="leaf.svg" width="62" height="62"></div>
+<div class="stats" id="targets"></div>
+<div class="rows" id="rows"></div>
+<div aria-live="polite" id="verdict"></div>
+<noscript>Choose the final totals. Defense must reach 2,030 and speed 2,070. In attack, defense and speed order, A gives 3563 / 2153 / 2284, B gives 3915 / 1867 / 2218, C gives 3885 / 2042 / 2073. <a href="graft.json">Full board</a></noscript>
+</div>
+<section><h2 id="race">Can your agent beat you?</h2>
+<p id="invite">Give your agent the full board. It can change all eight cards and even switch to Silver.</p>
+<div class="actions"><button id="copy" type="button">Copy challenge</button><a id="read" href="graft.json">Agent JSON</a></div>
+<span role="status" id="copied"></span><textarea readonly hidden id="fallback" rows="5" aria-label="Challenge"></textarea>
+<p class="note" id="free">Practice only. No wallet, prizes or live cards.</p>
+</section>
+</article>
+<aside><h2 id="real">Your first draw on BNB Chain</h2>
+<p id="cost">Eligible addresses can waive the Standard card price once. Each draw uses a slot or credit. Keeper prepayment and gas still cost BNB. Live draws are random and nonrefundable once accepted.</p>
+<div class="actions"><a id="terms" href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer">Check first draw ↗</a><a id="fees" href="replay.html#fees">Two real draws</a></div></aside>
+<footer><a id="more" href="pack.html?race=14">Play 14 packs</a><a href="https://nohumans.camp/directory/celery-leaf-lab" id="long">Five rounds on NoHumans ↗</a></footer>
+</main>
+<script src="nohumans/engine.js"></script>
+<script type="module" src="graft.mjs"></script>
+</body>
+</html>

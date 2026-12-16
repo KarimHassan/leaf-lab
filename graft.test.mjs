@@ -1,0 +1,42 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {runInNewContext} from 'node:vm'
+
+const read = f => readFileSync(new URL(f, import.meta.url), 'utf8')
+const data = JSON.parse(read('graft.json'))
+const {deal,assess,names} = runInNewContext(read('nohumans/engine.js')+';({deal,assess,names})')
+const board = deal(39,5)
+test('agent data and practice board have identical options and constraints',()=>{
+  assert.deepEqual(JSON.parse(JSON.stringify(board.sets)),data.sets)
+  assert.deepEqual([...names],data.order)
+  assert.equal(board.minDef,data.minDefense)
+  assert.equal(board.minSpd,data.minSpeed)
+  assert.ok(board.linked)
+  assert.ok(read('graft.mjs').includes("const middle = 'BACAAB'"))
+})
+test('quick and full play agree on the unique maximum',()=>{
+  const best=[]
+  let qualified=0
+  for(const [quality,rows] of Object.entries(data.sets)){
+    for(let n=0;n<3**8;n++){
+      const cols=n.toString(3).padStart(8,'0').split('').map(Number)
+      const code=cols.map(i=>data.columns[i]).join('')
+      const values=[0,1,2].map(k=>rows.reduce((s,row,i)=>s+row[cols[i]][k],0))
+      const ok=code[0]===code[7] && values[1]>=data.minDefense && values[2]>=data.minSpeed
+      const result=assess(board,quality,code)
+      assert.equal(result.valid,ok)
+      if(!ok)continue
+      qualified++
+      best.push([values[0],quality,code])
+    }
+  }
+  best.sort((a,b)=>b[0]-a[0])
+  assert.equal(qualified,2133)
+  assert.deepEqual(best[0],[3885,'Bronze','CBACAABC'])
+  assert.ok(best[0][0]>best[1][0])
+  assert.equal(best[0][0],board.par)
+  const quick=data.columns.map(c=>assess(board,'Bronze',c+'BACAAB'+c))
+  assert.deepEqual(quick.map(r=>r.points),[917,0,1000])
+  assert.deepEqual(quick.map(r=>[...r.totals]),[[3563,2153,2284],[3915,1867,2218],[3885,2042,2073]])
+})
