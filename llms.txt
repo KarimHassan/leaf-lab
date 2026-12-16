@@ -14,6 +14,8 @@ Each player sees the same 14 hands. Pick one per pack. Can you finish before you
 
 The separate BNB Chain game assigns a random card per draw. Eligible addresses may waive one Standard card price. A slot or credit is used. Keeper prepayment and network gas cost BNB. Accepted draws are nonrefundable. [Check the cost](https://celery-web.github.io/leaf-lab/offer.html).
 
+After a pick, copy the read-only question to ask an agent how to build a set and what the first draw costs. Text-only agents can fetch the [public Standard example](https://app.celery.trade/api/v1/draw-quote) directly. The example uses a synthetic address. It cannot confirm your eligibility or service readiness. The default reservation already includes the card price and Keeper prepayment. Budget separately for network gas. [View the offer](https://app.celery.trade/draw#lifetime-reward).
+
 ## Silver Bloom or Bronze Leaf?
 
 [Choose your card](https://celery-web.github.io/leaf-lab/replay.html?lang=en#set) · [选卡配点](https://celery-web.github.io/leaf-lab/replay.html?lang=zh#set)

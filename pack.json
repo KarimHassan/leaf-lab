@@ -41,6 +41,9 @@
   "liveGame": {
     "guide": "https://app.celery.trade/agents/#prompt",
     "quote": "https://celery-web.github.io/leaf-lab/offer.html",
+    "publicExample": "https://app.celery.trade/api/v1/draw-quote",
+    "offer": "https://app.celery.trade/draw#lifetime-reward",
+    "exampleScope": "Read-only GET for one Standard draw at a synthetic address. No wallet or account required. The example cannot confirm personal eligibility or service readiness. The default reservation includes the card price and Keeper prepayment. Network gas is extra.",
     "rules": "Separate on-chain game. Each draw assigns a random card. Eligible addresses may waive the Standard card price once. A slot or credit is used. Keeper prepayment and gas require BNB. Accepted requests are nonrefundable. Practice sets do not transfer."
   },
   "bronzeChallenge": {

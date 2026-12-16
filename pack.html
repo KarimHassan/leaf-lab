@@ -11,7 +11,7 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="Agent guide">
 <link rel="alternate" type="application/json" href="pack.json" title="Pack rules for agents">
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="pack.css?v=2">
+<link rel="stylesheet" href="pack.css?v=3">
 <meta property="og:title" content="Open three. Keep one. Celery Leaf Lab">
 <meta property="og:description" content="Pick a pixel card and challenge a friend with the same pack. Free practice, no wallet or prizes.">
 <meta property="og:image" content="https://celery-web.github.io/leaf-lab/pack-preview.png">
@@ -41,12 +41,17 @@
 </article>
 <aside>
 <b id="live">Draw on BNB Chain</b>
-<p id="cost">The separate on-chain game gives you the random card drawn. Eligible addresses get a one-time Standard card-price waiver. Keeper prepayment and gas cost BNB.</p>
+<p id="cost">The live game assigns one random card per draw. Eligible addresses get a one-time Standard card-price waiver. A draw uses a slot or credit. Keeper prepayment and gas cost BNB. Accepted draws are nonrefundable.</p>
 <div class="actions"><a id="check" href="offer.html">Check the cost</a><a id="game" href="https://app.celery.trade/draw#lifetime-reward">View Standard offer ↗</a></div>
+<div id="ask" hidden>
+<label id="ask-title" for="ask-text"></label>
+<textarea id="ask-text" rows="4" readonly></textarea>
+<div class="actions"><button id="ask-copy"></button><span id="ask-status" role="status"></span></div>
+</div>
 </aside>
 <details><summary id="odds"></summary><p id="math"></p><p id="method"></p></details>
 <footer><a href="pack.json">Agent JSON</a><a id="cases" href="replay.html#fees">Two actual draws</a><a id="agent" href="https://app.celery.trade/agents/#prompt">Agent guide ↗</a></footer>
 </main>
-<script type="module" src="pack-page.mjs?v=2"></script>
+<script type="module" src="pack-page.mjs?v=3"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 import {qualities,positions,weights,decode,deal,add,album,race,raceScore} from './pack.mjs?v=2'
 import {picture} from './pack-art.mjs'
+import {offerQuestion} from './offer-question.mjs'
 
 const $=id=>document.getElementById(id)
 const lang=new URLSearchParams(location.search).get('lang')
@@ -16,6 +17,21 @@ let moves=''
 const done=()=>racing&&raceScore(moves).done
 const raceURL=()=> 'https://celery-web.github.io/leaf-lab/pack.html?lang='+t('en','zh')+'&race=14'
 const colors=['#ffc993','#d5e5f9','#ffe77e','#c5f4ed','#eddcff']
+
+function showQuestion(){
+  $('ask').hidden=picked===-1
+  text('ask-status','')
+  $('ask-text').value=''
+  if(picked===-1)return
+  const card=name(cards[picked])
+  text('ask-title',t('Ask your agent about '+card+' and first draw costs','问问 Agent，'+card+'怎么玩，首抽花多少？'))
+  text('ask-copy',t('Copy read-only question','复制只读提问'))
+  const pickedCard=t(
+    'I picked '+card+' in free practice. It does not transfer. If I drew one on-chain, how would I build a matching set? The real draw is random and nonrefundable once accepted.',
+    '我在免费练习里选了'+card+'，练习卡无法带入正式游戏。如果正式抽到这张，怎么凑成一套？正式抽卡随机，受理后不可退款。')
+  $('ask-text').value=[pickedCard,offerQuestion(zh)].join('\n')
+  $('ask-text').scrollTop=0
+}
 
 function drawSet(){
   const slots=album(collection,grade)
@@ -88,6 +104,7 @@ function render(){
   text('check',t('Check the cost','先看费用'))
   $('check').href='offer.html?lang='+language
   text('game',t('View Standard offer ↗','查看 Standard 首抽条件 ↗'))
+  showQuestion()
   text('cases',t('Two actual draws','两笔实抽案例'))
   $('cases').href='replay.html?lang='+language+'#fees'
   $('brand').href='./?lang='+language
@@ -159,6 +176,20 @@ function begin(s){
 }
 
 $('grade').onchange=()=>{grade=Number($('grade').value);drawSet()}
+$('ask-copy').onclick=async()=>{
+  const field=$('ask-text')
+  const prompt=field.value
+  if(!prompt)return
+  try{
+    await navigator.clipboard.writeText(prompt)
+    if(prompt===field.value)text('ask-status',t('Copied. Paste it into your chat.','已复制，粘贴给你的 Agent 即可。'))
+  }catch{
+    if(prompt!==field.value)return
+    field.focus()
+    field.select()
+    text('ask-status',t('Copy the selected question.','请手动复制选中的提问。'))
+  }
+}
 $('open').onclick=()=>{
   if(round&&picked===-1)return
   if(racing){
