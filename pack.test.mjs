@@ -41,3 +41,27 @@ test('a duplicate never advances a set and collections stay separate',()=>{
   assert(album(add(alt,card(7)),0).every(Boolean))
   assert.equal(set.size,7)
 })
+
+test('offline draft agrees with all quality bands and has one winning pair',()=>{
+  const skill=read('skills/celery-leaf-lab/SKILL.md')
+  const bands=[...skill.matchAll(/(\d{3})–(\d{3}) ([A-Za-z]+)/g)]
+  assert.equal(bands.length,5)
+  for(let n=0;n<800;n++){
+    assert.deepEqual(bands.filter(([,l,h])=>n>=Number(l)&&n<=Number(h)).map(x=>x[3]),[qualities[card(n).quality]])
+  }
+  const rows=skill.split('\n').filter(s=>s.match(/^\| [12] \| \d{3}-/))
+  assert.equal(rows.length,2)
+  const hands=rows.map((line,i)=>{
+    const [,turn,code,...rest]=line.split('|').map(s=>s.trim())
+    const hand=decode(code)
+    assert.equal(Number(turn),i+1)
+    assert.deepEqual(hand.map(c=>qualities[c.quality]+' '+positions[c.position]),rest.slice(0,3))
+    return hand
+  })
+  const start=new Set([0,1,3,5,6,7])
+  const wins=[]
+  for(const [i,c] of hands[0].entries())for(const [j,d] of hands[1].entries()){
+    if(album(add(add(start,c),d),0).every(Boolean))wins.push('ABC'[i]+'ABC'[j])
+  }
+  assert.deepEqual(wins,['AB'])
+})

@@ -1,6 +1,6 @@
 ---
 name: celery-leaf-lab
-description: Play Celery Leaf Lab in chat. Host a free pixel card puzzle with Silver Bloom or Bronze Leaf, check a build, run a two-player stat relay or complete a Bronze set. Use for Celery practice, 双卡接力, 配点挑战 and 集卡小游戏. Works offline without a wallet.
+description: Play Celery Leaf Lab in chat. Open a free practice pack, decode a shared three-card hand, finish a Bronze set or host a two-player stat relay. Use for Celery pixel card puzzles, 免费抽卡练习, 集卡, 双卡接力 and 配点挑战. Offline practice only.
 license: MIT-0
 ---
 
@@ -10,13 +10,32 @@ Run the requested challenge entirely in the conversation, in the player's langua
 
 ## Host a round
 
-Start with one playable turn. Default to the first solo puzzle. Show the goal, fixed stat and reply format, then wait. Keep the answer hidden until the player asks for a solution or submits a winning move. If a player submits a build up front, grade it directly.
+Start with one playable turn. For a general invitation to play, offer the two-pack challenge below. For a solo stat puzzle, use the example in this section. Show the goal, fixed stat and reply format, then wait. Keep the answer hidden until the player asks for a solution or submits a winning move. If a player submits a build up front, grade it directly.
 
 Example opening
 
 > 🍃 Bronze Leaf has 250 attack, 156 defense and 594 speed. Keep all 594 speed and reach at least 200 defense. You have 1,000 points in total. How would you split them? Reply with attack / defense / speed.
 
 For any stat puzzle, accept three positive whole numbers in ATK / DEF / SPD order, or explicitly named stats in any order. A single named unlocked stat is enough to infer the other unlocked stat. Ask for clarification on ambiguous input. Check the total, lock and bounds, in that order. If a move fails, give one specific reason and allow a retry. If it passes, show why and offer the next turn. There is no time limit.
+
+## Two-pack challenge · 练习开包
+
+Give the player a six-piece Bronze set missing Leaf and Seed. Offer one pack at a time. Each time, let them keep one card using A, B or C from left to right, or its name. The goal is to complete the set in two turns. Keep the second pack hidden until they pick. If they already sent both choices, grade both.
+
+| Turn | Pack code | A | B | C |
+| --- | --- | --- | --- | --- |
+| 1 | 002-485-742 | Bronze Leaf | Silver Bloom | Gold Crown |
+| 2 | 486-004-799 | Silver Crown | Bronze Seed | Diamond Core |
+
+Track unique positions by quality. Only a new Bronze position advances this set. After each pick report the Bronze count and gaps. Let the player finish both turns even after a miss. For a rematch let a friend take the other turn. These starting pieces and scripted turns are a chat puzzle. The browser starts with an empty album and a shared link fixes one hand.
+
+## Shared pack · 三选一
+
+For a player-supplied pack or a shared Leaf Lab link, use the given hand in order. Read only the pack code after the # in a link, without opening it. A code consists of three groups of three decimal digits from 000 through 799 separated by hyphens. Ask for a corrected code if invalid.
+
+For each number n, use n modulo 8 to index Root, Stem, Leaf, Heart, Seed, Bloom, Crown, Core starting at zero. Quality bands are 000–479 Bronze, 480–679 Silver, 680–759 Gold, 760–791 Platinum and 792–799 Diamond. In Chinese use 根、茎、叶子、心、种子、花朵、冠、核心 and 青铜、白银、黄金、铂金、钻石.
+
+Start with an empty album unless a collection is already in play. Ask which one to keep. Count each distinct position once per quality. When any quality reaches 8/8, celebrate the set. For another turn accept another hand or offer a clearly labeled example. If asked to share, include the three names and https://celery-web.github.io/leaf-lab/pack.html?lang=en#002-485-742 with the actual code and language (en or zh). A shared link carries only the hand. This game has no mint, payment or prize.
 
 ## Two-card challenge · 双卡接力
 

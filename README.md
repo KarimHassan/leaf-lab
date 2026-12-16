@@ -34,6 +34,10 @@ The Celery team also contributed [this puzzle to LogicPot](https://logicpot.com/
 
 Open the [plain-text rules](https://celery-web.github.io/leaf-lab/skills/celery-leaf-lab/SKILL.md) or find [Celery Leaf Lab on ClawHub](https://clawhub.ai/nocelery-ai/skills/celery-leaf-lab). The three-file MIT-0 skill runs offline. No wallet, scripts or account required. Try one of these prompts with the rules.
 
+> I have six Bronze pieces and need Leaf and Seed. Run the two-pack challenge. Show one hand at a time and wait for A, B or C.
+
+> 和我玩免费集卡练习。开包 002-485-742，先让我选一张，再告诉我还缺哪些部位。
+
 > Start a Bronze set challenge. Show me two cards and wait for my pick. After I choose, tell me which slot I still need. Then give me a speed challenge to pass to a friend.
 
 > 和我玩一局青铜集套。先给我看两张卡，等我选完再告诉我还缺哪个位置。最后给我一道速度题，让我发给朋友挑战。
