@@ -66,6 +66,8 @@ test('public sample keeps reserve and fees separate and rejects inconsistent val
   const report = quoteSummary(q)
   assert.equal(report.totalBeforeGasBNB, '0.0000474')
   assert.equal(report.defaultReservationBeforeGasBNB,'0.0001422')
+  assert.equal(report.unusedAtQuoteBNB,'0.0000948')
+  assert.equal(report.networkGasBNB,null)
   assert.equal(report.agentIdRequired,false)
   assert.throws(() => quoteSummary({...q, chainId:1}))
   assert.throws(() => quoteSummary({...q, round:{tier:'Premium'}}))
@@ -211,6 +213,8 @@ test('only a timeout or transient gateway error triggers a fresh synthetic read'
     assert.equal(report.totalBeforeGasBNB,'0.0000474')
     assert.equal(report.block,'139595466')
     assert.match(report.example,/No personal/)
+    assert.equal(report.unusedAtQuoteBNB,'0.0000948')
+    assert.equal(report.networkGasBNB,null)
     assert.match(report.fees,/gas costs extra/)
     assert.ok(!JSON.stringify(report).includes('0x'))
   }

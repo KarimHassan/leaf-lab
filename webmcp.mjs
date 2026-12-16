@@ -1,4 +1,4 @@
-import {inspect} from './offer.mjs?v=4'
+import {inspect,oneCardFunds} from './offer.mjs?v=5'
 
 const publicAPI = 'https://app.celery.trade/api/v1/draw-quote'
 const node = 'https://bsc-dataseed.bnbchain.org/'
@@ -191,7 +191,9 @@ function summary(source, block, timestamp, cardBNB, keeperBNB, totalBeforeGasBNB
     example: 'One Standard card on BNB Chain at the given block. No personal eligibility check.',
     block, cardBNB, keeperBNB, totalBeforeGasBNB, defaultReservationBeforeGasBNB,
     agentIdRequired,
-    fees: 'The default reservation replaces the subtotal. Do not add them together. Network gas costs extra BNB and is unknown here. Confirm the exact fees in your own wallet.',
+    unusedAtQuoteBNB: oneCardFunds(card,keeper).unusedAtQuoteBNB,
+    networkGasBNB: null,
+    fees: 'Have the default reservation available plus network gas. The reservation includes the quoted cost. Do not add them together. If prices hold, a successful request returns unusedAtQuoteBNB in the same transaction. Network gas costs extra BNB and is unknown here. Confirm fees in your wallet.',
     terms: 'Eligible wallets can get one Standard card price waived. This uses a slot or credit. The draw is random and nonrefundable once accepted. Settlement service availability is unverified.',
     guide: 'https://app.celery.trade/agent/celery/references/quickstart.md',
     offer: 'https://app.celery.trade/draw#lifetime-reward'
@@ -201,7 +203,7 @@ function summary(source, block, timestamp, cardBNB, keeperBNB, totalBeforeGasBNB
 export async function registerPuzzleTools(context, load = readRules, quote = publicQuote) {
   if (typeof context?.registerTool !== 'function') return
   const tools = [
-    ['celery_standard_quote', 'Get a public price example for one Celery Standard card. On a service timeout or gateway outage, read the synthetic example from the BNB Chain public node. Compare the Keeper fee and default reservation before using Binance Agentic Wallet. Read-only, no wallet connection, personal quote or transaction.',
+    ['celery_standard_quote', 'Get a public price example for one Celery Standard card. On a service timeout or gateway outage, read the synthetic example from the BNB Chain public node. Compare the quoted cost, default reservation and unused BNB at current prices before using Binance Agentic Wallet. Read-only, no wallet connection, personal quote or transaction.',
       object({}), null, quote],
     ['celery_play_card_puzzle', 'Play a free Celery Leaf Lab stat puzzle. Choose stage 1, 2 or 3, or set relayDefense and goal to maximize attack or speed. Supply a build to check it without changing the board.',
       object({stage: {type: 'integer', enum: [1, 2, 3]},
