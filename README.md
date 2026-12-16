@@ -52,6 +52,8 @@ For text-only agents, [get all three challenges as JSON](https://celery-web.gith
 
 The puzzle itself runs locally. Open index.html directly to play offline. No installation, wallet, payment or account is required. It stores no player data and makes no blockchain requests.
 
+[Invitation rewards](https://celery-web.github.io/leaf-lab/offer.html#invites) · The offer check uses a claimed holder reward first, then a streak reward, an invitation reward and finally the one-time automatic waiver. A claimed invitation reward covers one Standard card price and includes its own draw slot with no expiry. Binding is permanent. Each friend counts once after a draw that includes a paid card settles after binding. Check the saved terms in the [game guide](https://app.celery.trade/agent/celery/references/gameplay.md). Keeper prepayment and network gas still require BNB.
+
 [Check the card price for one Standard draw](https://celery-web.github.io/leaf-lab/offer.html) in round 1. Choose an example or enter a public BSC address. The address goes to bsc-dataseed.bnbchain.org only when you request the check. No wallet connection or signature. The example does not establish personal eligibility.
 
 [Ask your agent to explain the costs](https://celery-web.github.io/leaf-lab/offer.html?lang=en#ask) · [请 Agent 说明费用](https://celery-web.github.io/leaf-lab/offer.html?lang=zh#ask)

@@ -13,10 +13,11 @@ export function units(amount,scale=18){
   const text=amount.toString().padStart(scale+1,'0')
   return (text.slice(0,-scale)+'.'+text.slice(-scale)).replace(/\.?0+$/,'')
 }
-export function kind(status,streak){
+export function kind(status,streak,invite){
+  check(typeof invite==='bigint' && invite>=0n && invite<2n**256n)
   const [,,,eligible,,automaticUsed,holder]=status
   check([eligible,automaticUsed,holder,streak].every(isBool))
-  const source=holder?'holder':streak?'streak':automaticUsed?'none':'automatic'
+  const source=holder?'holder':streak?'streak':invite?'invite':automaticUsed?'none':'automatic'
   check((source!=='none')===Boolean(eligible))
   return source
 }
@@ -80,9 +81,10 @@ export async function inspect(publicAddress=''){
     [mintPause,taskPause,queuePause,retired].every(n=>n===0n),'round')
   const settlement=n=>read(queue,'0xaee48253',[0x624194c7n<<224n,n,gas],1)
   // A final remaining slot can still be quoted even if the two-card call reverts.
-  const [status,[,streak],cost,[keeper],[gatewayPaused],pair]=await Promise.all([
+  const [status,[,streak],[invite],cost,[keeper],[gatewayPaused],pair]=await Promise.all([
     read(tasks,'0x3d23ff9b',[buyer],7), // freeStandardStatus(address)
     read(tasks,'0x244e6367',[buyer],2), // streakStatus(address)
+    read(tasks,'0x94b0e239',[buyer],1), // inviteFreeCredits(address), claimed balance only
     read(mint,'0x8b6839f1',[buyer,1,1],10), // quoteMint(address,uint32,uint32)
     settlement(1), read(gateway,'0x5c975abb',[],1),
     r[2]-r[4]>=2n ? Promise.all([read(mint,'0x8b6839f1',[buyer,1,2],10),settlement(2)])
@@ -90,10 +92,11 @@ export async function inspect(publicAddress=''){
   ])
   const again=await rpc('eth_getBlockByNumber',[head.number,false])
   check(again.hash===head.hash && again.number===head.number,'stale')
-  const source=kind(status,streak)
+  const source=kind(status,streak,invite)
   const [day,,usd,card,,,,,,credits]=cost
   check(day===ts/86400n && day===status[0] && credits<=1n && cost[8]===r[6])
   check((card===0n)===(source!=='none') && (usd===0n)===(card===0n))
+  if(['holder','streak','invite'].includes(source))check(credits===0n)
   check(keeper>0n && isBool(gatewayPaused))
   check(!gatewayPaused || !card,'round')
   const twoCardBatch=pair && !gatewayPaused ? comparePair(cost,pair[0],keeper,pair[1][0]) : null
@@ -101,7 +104,7 @@ export async function inspect(publicAddress=''){
   return {
     example:buyer.toLowerCase()===example,chainId,block:Number(BigInt(head.number)),
     at:new Date(Number(ts)*1000).toISOString(),round:1,quantity:1,pack:'Standard',source,
-    automaticUsed:Boolean(status[5]),extraCredits:Number(credits),gasPriceGwei:units(BigInt(gas),9),
+    inviteFreeCredits:invite.toString(),automaticUsed:Boolean(status[5]),extraCredits:Number(credits),gasPriceGwei:units(BigInt(gas),9),
     cardBNB:units(card),keeperBNB:units(keeper),subtotalBNB:units(card+keeper),
     defaultReservationBNB:units(reserve),networkGasBNB:null,keeperHealth:'unknown',twoCardBatch,
     note:'Network gas is extra. A read cannot guarantee execution or settlement. Recheck the live quote before deciding. Random draws cannot be cancelled or refunded once accepted.'

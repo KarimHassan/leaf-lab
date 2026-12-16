@@ -11,14 +11,15 @@ test('card and Keeper amounts use exact decimals',()=>{
 })
 
 test('a claimed reward takes precedence over the lifetime waiver',()=>{
-  for(const holder of [0n,1n])for(const streak of [0n,1n])for(const used of [0n,1n]){
-    const eligible=holder||streak||1n-used
+  for(const holder of [0n,1n])for(const streak of [0n,1n])for(const used of [0n,1n])for(const invite of [0n,1n,5n,2n**96n]){
+    const eligible=holder||streak||(invite?1n:1n-used)
     const status=[1n,0n,100n,eligible,holder,used,holder]
-    assert.equal(kind(status,streak),holder?'holder':streak?'streak':used?'none':'automatic')
+    assert.equal(kind(status,streak,invite),holder?'holder':streak?'streak':invite?'invite':used?'none':'automatic')
     status[3]=1n-eligible
-    assert.throws(()=>kind(status,streak))
+    assert.throws(()=>kind(status,streak,invite))
   }
-  assert.throws(()=>kind([1n,0n,1n,1n,0n,0n,0n],2n))
+  assert.throws(()=>kind([1n,0n,1n,1n,0n,0n,0n],2n,0n))
+  for(const bad of [-1n,2n**256n,undefined,'0'])assert.throws(()=>kind([1n,0n,1n,1n,0n,0n,0n],0n,bad))
 })
 
 test('invalid input and an unrecognized deployment send no address to a node',async t=>{

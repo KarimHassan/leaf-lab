@@ -1,5 +1,5 @@
 import {offerQuestion} from './offer-question.mjs?v=2'
-import {inspect} from './offer.mjs?v=3'
+import {inspect} from './offer.mjs?v=4'
 const $=id=>document.getElementById(id)
 let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
 let result=null,busy=false,status=''
@@ -22,6 +22,8 @@ function render(){
   show('guide',t('Agent guide ↗','Agent 指南 ↗'))
   $('play').href='./?lang='+t('en','zh')
   $('prior').href='replay.html?lang='+t('en','zh')+'#fees'
+  show('inviteTitle',t('How do invitation rewards work?','邀请奖励怎么算？'))
+  show('inviteRules',t('Binding is permanent. A friend counts once when a draw containing at least one paid card settles after binding. A waived card alone does not count. The inviter can claim a Standard waiver with its own slot. Claimed rewards never expire. Check the terms saved at binding. Keeper prepayment and gas still cost BNB.','绑定不可更改。绑定后，好友有一笔至少包含一张付卡价卡牌的抽卡完成结算，才算一次有效邀请。只抽免卡价的卡不算。邀请人可按绑定时保存的规则领取 Standard 免卡价奖励。奖励自带次数，永久有效。仍需 BNB 预付 Keeper 并支付网络 Gas。'))
   show('warn',t('Always check the live quote and wallet preview. Draws are random. Settlement can fail. Accepted draws cannot be cancelled or refunded.','请再次核对正式报价与钱包预览。抽卡随机，结算可能失败，受理后不可取消或退款。'))
   const messages={
     reading:t('Checking a finalized BSC block…','正在核对已确认的 BSC 区块…'),
@@ -50,6 +52,7 @@ function render(){
   const names={
     holder:t('Holder reward applies first','优先使用持币任务减免'),
     streak:t('Streak reward applies first','优先使用连续签到减免'),
+    invite:t('Invitation reward applies','使用邀请奖励免卡价'),
     automatic:t('One-time card price waiver applies','可用一次性卡价减免'),
     none:t('Standard card price applies','这张卡需要支付卡价')
   }
@@ -71,6 +74,8 @@ function render(){
     return row
   }))
   table('breakdown',rows)
+  show('balance',q.example?'':t('Claimed invitation rewards available · '+q.inviteFreeCredits,'已领取且可用的邀请奖励 · '+q.inviteFreeCredits))
+  $('balance').hidden=q.example
   const pair=q.twoCardBatch
   show('pairTitle',t('2 cards in one request','一次抽 2 张'))
   table('batch',pair?[
@@ -81,7 +86,8 @@ function render(){
     [t('Extra vs. 1 card before gas','比 1 张高（不含 Gas）'),'+'+pair.additionalBNBBeforeGas+' BNB']
   ]:[])
   show('pairNote',pair?t('At most one waiver per request. Network gas is extra for either choice.','免卡价时仅免一张。抽 1 张或 2 张仍需另付网络 Gas。'):t('Two-card quote unavailable. Check your quota and refresh.','暂无两张报价。请核对额度后刷新。'))
-  const quota=q.source==='holder'||q.source==='streak'?t('This task reward includes its own draw.','该任务奖励自带抽卡次数。'):
+  const quota=q.source==='invite'?t('Your invitation reward includes its own slot and never expires.','邀请奖励自带一次抽卡机会，永久有效。'):
+    q.source==='holder'||q.source==='streak'?t('This task reward includes its own draw.','该任务奖励自带抽卡次数。'):
     q.extraCredits?t('Uses one extra credit.','会消耗一次额外额度。'):t('Uses one draw slot.','会消耗一次抽卡机会。')
   show('details',t('For 1 card · ','抽 1 张 · ')+quota+' '+t('The reservation includes a price buffer and three times the Keeper quote. Do not add it to the subtotal. Fees can change with gas price. Keeper health is unknown.','预留额包含卡价缓冲及三倍 Keeper 报价，请勿与小计相加。实际费用随 Gas Price 变化。未核实 Keeper 运行状态。'))
   show('stamp','BSC #'+q.block+' · '+q.gasPriceGwei+' Gwei · '+q.at.slice(11,19)+' UTC')
@@ -126,6 +132,7 @@ $('copyQ').onclick=async()=>{
     show('copied',t('Select and copy the text','请手动复制'))
   }
 }
+if(location.hash==='#invites')$('invites').open=true
 if(location.hash==='#ask')$('ask').open=true
 window.addEventListener('pagehide',()=>{$('account').value='';clear()})
 render()

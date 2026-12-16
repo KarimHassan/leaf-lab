@@ -1,4 +1,4 @@
-import {inspect} from './offer.mjs?v=3'
+import {inspect} from './offer.mjs?v=4'
 
 const publicAPI = 'https://app.celery.trade/api/v1/draw-quote'
 const node = 'https://bsc-dataseed.bnbchain.org/'

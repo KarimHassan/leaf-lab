@@ -40,7 +40,7 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 #question{font:15px/1.45 system-ui,sans-serif;border:1px solid #9db59c;border-radius:8px;background:#fff;color:var(--ink);padding:10px;width:100%;resize:vertical}
 #copied{font-size:14px}
 </style>
-<script type="module" src="offer-page.mjs?v=5"></script>
+<script type="module" src="offer-page.mjs?v=6"></script>
 </head>
 <body>
 <main>
@@ -60,6 +60,7 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 <div id="result" hidden>
 <small id="scope"></small><h2 id="outcome"></h2>
 <dl id="breakdown"></dl>
+<p id="balance" hidden></p>
 <h2 id="pairTitle"></h2>
 <dl id="batch"></dl>
 <p id="pairNote"></p>
@@ -67,6 +68,8 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 <small id="stamp"></small>
 </div>
 </div>
+<details id="invites"><summary id="inviteTitle">How do invitation rewards work?</summary>
+<p id="inviteRules">An invitation reward includes a Standard card-price waiver and a draw slot. Keeper prepayment and network gas still cost BNB.</p></details>
 <details id="ask" hidden>
 <summary id="why">Ask an agent about BNB costs</summary>
 <p id="policy"></p>
