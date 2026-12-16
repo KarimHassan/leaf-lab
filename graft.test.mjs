@@ -40,3 +40,13 @@ test('quick and full play agree on the unique maximum',()=>{
   assert.deepEqual(quick.map(r=>r.points),[917,0,1000])
   assert.deepEqual(quick.map(r=>[...r.totals]),[[3563,2153,2284],[3915,1867,2218],[3885,2042,2073]])
 })
+test('offline chat offers the same three final totals and scores as the browser',()=>{
+  const section=read('skills/celery-leaf-lab/SKILL.md').split('## The last pair')[1].split('## ')[0]
+  const rows=[...section.matchAll(/^\| ([ABC]) \| (\d+) \| (\d+) \| (\d+) \|$/gm)]
+  assert.deepEqual(rows.map(r=>r[1]),data.columns)
+  for(const [,letter,...numbers] of rows){
+    const choice=assess(board,'Bronze',letter+'BACAAB'+letter)
+    assert.deepEqual(numbers.map(Number),[...choice.totals])
+    assert.ok(section.includes(letter+' scores '+choice.points+'/1000'))
+  }
+})

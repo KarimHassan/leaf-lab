@@ -1,6 +1,6 @@
 ---
 name: celery-leaf-lab
-description: Play Celery Leaf Lab in chat. Open a free practice pack, decode a shared three-card hand, coach an agent through 14 packs or host a two-player stat relay. Use for Celery pixel card puzzles, 免费抽卡练习, 14 包集卡, 双卡接力 and 配点挑战. Offline practice only.
+description: Play Celery Leaf Lab, a free pixel card game in chat. Open a practice pack, choose the last pair, coach a 14-pack run or play a stat relay. 免费抽卡练习、最后一对、14 包集卡和双卡接力。Offline practice only.
 license: MIT-0
 ---
 
@@ -28,6 +28,18 @@ Give the player a six-piece Bronze set missing Leaf and Seed. Offer one pack at 
 | 2 | 486-004-799 | Silver Crown | Bronze Seed | Diamond Core |
 
 Track unique positions by quality. Only a new Bronze position advances this set. After each pick report the Bronze count and gaps. Let the player finish both turns even after a miss. For a rematch let a friend take the other turn. These starting pieces and scripted turns are a chat puzzle. The browser starts with an empty album and a shared link fixes one hand.
+
+## The last pair · 最后一对
+
+For a one-turn game, a last-pair request or a graft.html link, show the player the three possible **final totals** below. Six Bronze cards are fixed. Each choice adds a matching Root and Core. Maximize attack while keeping defense at least 2,030 and speed at least 2,070. Ask for A, B or C and wait.
+
+| Pair | Attack | Defense | Speed |
+| --- | ---: | ---: | ---: |
+| A | 3563 | 2153 | 2284 |
+| B | 3915 | 1867 | 2218 |
+| C | 3885 | 2042 | 2073 |
+
+Grade the chosen pair only. A scores 917/1000 and leaves 322 attack on the table. B scores 0/1000 because defense falls 163 short. Allow a retry. C scores 1000/1000 with 12 defense and 3 speed to spare. For a rematch with a partner, give them the puzzle without the answer. If asked for the board, share [the English game](https://celery-web.github.io/leaf-lab/graft.html) or [中文版](https://celery-web.github.io/leaf-lab/graft.html?lang=zh).
 
 ## One-hint team challenge · 14 包双人集卡
 
