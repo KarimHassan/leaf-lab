@@ -66,3 +66,16 @@ html:lang(ja) .piece span{font-size:clamp(11px,1.8vw,15px)}
 html:lang(ja) .piece b{font-size:clamp(13px,2vw,18px)}
 html:lang(ja) #paid dl{grid-template-columns:minmax(0,1fr) auto}
 @media(max-width:400px){html:lang(ja) #paid img{display:none}html:lang(ja) #paid{font-size:12px}html:lang(ja) #paid .line b{font-size:17px}}
+
+#duel{background:var(--yellow)}
+#match{margin:14px auto 0;max-width:480px;color:var(--ink);background:var(--cream);padding:12px;border-radius:12px}
+#match p{margin:0 0 8px}
+#code-label{display:block;margin:12px auto 5px}
+#ai-code,#plain-hand{padding:9px;border:2px solid var(--ink);border-radius:8px;color:var(--ink);font:16px monospace;min-width:0}
+#ai-code{flex:1 1 140px;max-width:222px}
+#plain-hand{width:100%;margin-top:8px}
+#load-code{background:var(--lime)}
+#ai-status:not(:empty){margin:10px 0 0}
+#ai-status:empty{display:none}
+#ai-code[aria-invalid=true]{border-color:#a33924}
+@media(max-width:530px){#desk .actions button:not(#open){font-size:14px;padding:9px 11px}}

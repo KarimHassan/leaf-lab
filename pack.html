@@ -11,7 +11,7 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="Agent guide">
 <link rel="alternate" type="application/json" href="pack.json" title="Pack rules for agents">
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="pack.css?v=7">
+<link rel="stylesheet" href="pack.css?v=8">
 <link rel="stylesheet" href="embedded.css">
 <script src="embedded.js" defer></script>
 <meta property="og:title" content="Open three. Keep one. Celery Leaf Lab">
@@ -29,7 +29,15 @@
 <div id="rival" hidden></div>
 <div id="hand" role="group" aria-labelledby="title"></div>
 <p id="tip" role="status"></p>
-<div class="actions"><button id="open" disabled>Open practice pack</button><button id="share" hidden></button></div>
+<div class="actions"><button id="open" disabled>Open practice pack</button><button id="duel" type="button" aria-expanded="false" aria-controls="match" hidden>Race your AI</button><button id="share" hidden></button></div>
+<section id="match" aria-labelledby="duel" hidden>
+<p id="duel-guide"></p>
+<button id="send-hand" type="button"></button>
+<textarea id="plain-hand" readonly hidden rows="4"></textarea>
+<label for="ai-code" id="code-label"></label>
+<div class="actions"><input id="ai-code" type="text" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-describedby="ai-status" placeholder="ABC…"><button type="button" id="load-code"></button></div>
+<p role="status" id="ai-status"></p>
+</section>
 <button id="fees" type="button" aria-controls="live-offer" hidden>First draw costs · BNB ↓</button>
 <textarea id="manual" rows="4" readonly hidden aria-label="Share text"></textarea>
 <span id="note" role="status"></span>
@@ -71,7 +79,7 @@
 <details><summary id="odds"></summary><p id="math"></p><p id="method"></p></details>
 <footer><a href="graft.html" target="_blank" rel="noopener noreferrer">Root + Core ↗</a><a href="pack.json">Agent JSON</a><a id="agent" target="_blank" rel="noopener noreferrer" href="https://app.celery.trade/agents/#prompt">Agent guide ↗</a><a lang="zh-CN" hreflang="zh-CN" href="zh/">中文集卡挑战</a></footer>
 </main>
-<script type="module" src="pack-page.mjs?v=11"></script>
+<script type="module" src="pack-page.mjs?v=12"></script>
 <script type="module" src="bronze-tool.mjs?v=2"></script>
 </body>
 </html>

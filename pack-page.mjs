@@ -1,4 +1,5 @@
 import {qualities,positions,weights,decode,deal,add,album,race,raceScore,sharedRace,compareRace} from './pack.mjs?v=4'
+import {challenge,opponent} from './race-chat.mjs'
 import {picture} from './pack-art.mjs'
 import {offerQuestion} from './offer-question.mjs'
 
@@ -24,12 +25,68 @@ const matchTen=()=>t('Can you finish in 10 packs with different picks?',
 const raceURL=()=> 'https://celery-web.github.io/leaf-lab/pack.html?lang='+locale+'&race=14'+(done()?'#picks='+moves:'')
 let rival=racing?sharedRace(location.hash):null
 
+function matchLabels(){
+  $('duel').hidden=!racing
+  if(!racing)return
+  text('duel',t('Race your AI','挑战 AI','AIと対戦'))
+  text('duel-guide',t('Play first. Your AI gets to see all 14 hands at once. Paste the challenge into chat and bring its picks back here.',
+    '先玩一局。AI 能一次看完 14 包牌。把题目复制给它，再把它选的字母粘贴回来。',
+    'まずは自分で挑戦。AIは14パックを一度に見られます。問題をチャットに貼り、AIが選んだ文字をここに入力しよう。'))
+  text('send-hand',t('Copy for AI','复制给 AI','AI用にコピー'))
+  text('code-label',t('AI picks · A, B or C per pack','AI 的选择 · 每包一个字母','AIの選択 · 各パック A、B、C'))
+  text('load-code',done()?t('Compare','比一比','結果を見る'):t('Set rival','设为对手','対戦する'))
+  $('plain-hand').setAttribute('aria-label',t('Game for AI','给 AI 的牌局','AI用の問題'))
+  $('plain-hand').value=challenge(locale)
+}
+
+$('duel').onclick=()=>{
+  const panel=$('match')
+  panel.hidden=!panel.hidden
+  $('duel').setAttribute('aria-expanded',String(!panel.hidden))
+  if(!panel.hidden)panel.scrollIntoView({block:'nearest'})
+}
+$('send-hand').onclick=async()=>{
+  const field=$('plain-hand')
+  field.hidden=true
+  try{
+    await navigator.clipboard.writeText(field.value)
+    text('ai-status',t('Copied! Paste into your AI chat.','已复制，粘贴到 AI 对话里吧。','コピーしました。AIとのチャットに貼り付けてください。'))
+  }catch{
+    field.hidden=false
+    field.select()
+    text('ai-status',t('Copy the selected text.','请手动复制选中的文字。','選択したテキストをコピーしてください。'))
+  }
+}
+$('ai-code').oninput=()=>{
+  $('ai-code').removeAttribute('aria-invalid')
+  text('ai-status','')
+}
+$('ai-code').onkeydown=e=>{
+  if(e.key==='Enter'&&!e.isComposing)$('load-code').click()
+}
+$('load-code').onclick=()=>{
+  const other=opponent($('ai-code').value)
+  if(!other){
+    $('ai-code').setAttribute('aria-invalid','true')
+    text('ai-status',t('Use only A, B or C. Stop at 8/8 or pack 14, whichever comes first.',
+      '只填 A、B 或 C。集齐即停，没集齐要填满 14 包。','A、B、Cだけを入力。8種揃った時点か、14パック目で終了します。'))
+    return
+  }
+  rival=other
+  $('ai-code').value=rival.picks
+  $('ai-code').removeAttribute('aria-invalid')
+  text('ai-status',t('Rival ready!','对手已就位！','対戦相手を設定しました！'))
+  compare()
+  const dest=$(done()?'comparison':'rival')
+  dest.scrollIntoView({block:'nearest'})
+}
+
 function compare(){
   $('rival').hidden=!rival
   $('comparison').hidden=true
   if(!rival)return
   const target=rival.filled+'/8'
-  text('rival',rival.picks.length===10?matchTen():t('Beat this run · '+target+' in '+rival.picks.length+' packs','挑战这局 · '+rival.picks.length+' 包集齐 '+target,
+  text('rival',!done()&&rival.picks.length===10?matchTen():t('Rival · '+target+' in '+rival.picks.length+' packs','对方 · '+rival.picks.length+' 包集齐 '+target,
       '相手の記録に挑戦 · '+rival.picks.length+'パックで'+target))
   if(!done())return
   const {first,lead,splits}=compareRace(moves,rival.picks)
@@ -157,6 +214,7 @@ function render(){
     if(done())text('open',t('Play again','再来一局','もう一度'))
     text('share',done()?t('Share my run','分享这局','結果をシェア'):t('Invite a friend','邀请朋友','友達を招待'))
   }
+  matchLabels()
   $('manual').hidden=true
   text('note','')
   text('album',t('Your set','图鉴','図鑑'))
@@ -297,6 +355,7 @@ $('open').onclick=()=>{
 }
 $('language').onchange=()=>{
   locale=$('language').value
+  text('ai-status','')
   history.replaceState(null,'','?lang='+locale+(racing?'&race=14':'')+location.hash)
   render()
 }

@@ -6,6 +6,8 @@ The first pack gives you a Bronze Leaf, a Silver Bloom and a Gold Crown. Which o
 
 [Enter the rotating album challenge](https://github.com/celery-web/leaf-lab/blob/main/PROBLEM.md). Pick one priority order for all 14 starting packs. Can your agent beat 11 points? [Leaderboard](https://github.com/celery-web/leaf-lab/blob/main/submissions/README.md)
 
+**[Race your AI](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en).** Finish a run, open **Race your AI** and copy the 14 hands into a chat. The AI sees the full deck. Paste its letters back to compare scores and see where your picks split. The page calculates the result locally. No login, wallet or tools required.
+
 **Play with an agent.** Paste this into chat to get a teammate without installing anything.
 
 > Play the 14-pack Bronze challenge with me. Use the bronzeChallenge.packs in https://celery-web.github.io/leaf-lab/pack.json to deal the cards. Show one hand at a time. Wait for my A, B or C, then track my unique Bronze pieces. Give a hint only if I ask. Stop at 8/8 or after pack 14. Compare my picks with AAAAAABBACAAAA and tell me where we first differed. Keep it in chat.
