@@ -4,6 +4,10 @@
 
 ## Which card would you keep?
 
+[Race to eight Bronze cards in 14 packs](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en) · [14 包集齐青铜套装](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh)
+
+Each player sees the same 14 hands. Pick one per pack. Can you finish before your agent? Share your result or compare A/B/C sequences. The [text edition](https://celery-web.github.io/leaf-lab/pack.json) lists every hand under `bronzeChallenge`. Free practice only.
+
 [Open a free practice pack](https://celery-web.github.io/leaf-lab/pack.html?lang=en) · [中文开包](https://celery-web.github.io/leaf-lab/pack.html?lang=zh) · [Rules for agents](https://celery-web.github.io/leaf-lab/pack.json)
 
 [Bronze Leaf, Silver Bloom or Gold Crown?](https://celery-web.github.io/leaf-lab/pack.html?lang=en#002-485-742) Keep one and pass the same pack to a friend. Try to fill eight different positions of one quality in as few packs as you can. Free browser practice has no wallet, mint or prize. The set resets on reload.

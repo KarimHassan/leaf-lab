@@ -1,4 +1,4 @@
-import {qualities,positions,weights,decode,deal,add,album} from './pack.mjs'
+import {qualities,positions,weights,decode,deal,add,album,race,raceScore} from './pack.mjs?v=2'
 import {picture} from './pack-art.mjs'
 
 const $=id=>document.getElementById(id)
@@ -11,12 +11,21 @@ const name=c=>q(c.quality)+t(' ','')+p(c.position)
 const text=(id,str)=>{$(id).textContent=str}
 const handURL=()=> 'https://celery-web.github.io/leaf-lab/pack.html?lang='+t('en','zh')+'#'+code
 let collection=new Set(),round=0,grade=0,code='',cards=[],picked=-1,duplicate=false
+const racing=new URLSearchParams(location.search).get('race')==='14'
+let moves=''
+const done=()=>racing&&raceScore(moves).done
+const raceURL=()=> 'https://celery-web.github.io/leaf-lab/pack.html?lang='+t('en','zh')+'&race=14'
 const colors=['#ffc993','#d5e5f9','#ffe77e','#c5f4ed','#eddcff']
 
 function drawSet(){
   const slots=album(collection,grade)
   const n=slots.filter(Boolean).length
   $('grade').value=String(grade)
+  $('grade').disabled=racing
+  $('moves').hidden=!racing||!moves
+  text('moves',moves?t('Your picks · ','你的选择 · ')+moves:'')
+  text('switch',racing?t('Open random practice packs','自由开包练习'):t('Try the 14-pack Bronze challenge','挑战 14 包集齐青铜套装'))
+  $('switch').href='pack.html?lang='+t('en','zh')+(racing?'':'&race=14')
   text('count',n+' / 8')
   $('slots').replaceChildren(...slots.map((have,i)=>{
     const slot=document.createElement('div')
@@ -35,6 +44,12 @@ function drawSet(){
     slot.append(p(i))
     return slot
   }))
+  if(racing){
+    const gaps=slots.flatMap((filled,i)=>filled?[]:[p(i)])
+    text('progress',n===8?t('Bronze set complete in '+round+' packs! Can a friend beat you?',round+' 包集齐青铜套装！朋友能比你更快吗？'):
+      t('Missing · ','还缺 · ')+gaps.join(t(', ','、')))
+    return
+  }
   text('progress',n===8?t('Full '+q(grade)+' set in '+round+' packs! Try a second quality.',round+' 包集齐'+q(grade)+'套装！试试其他品质。'):
     t('Fill all eight '+q(grade)+' spaces. Duplicates count once. Reloading clears your sets.',
     '集齐'+q(grade)+'的八个部位。重复卡只计一次，刷新页面会清空图鉴。'))
@@ -55,6 +70,14 @@ function render(){
   $('open').hidden=!!round&&picked===-1
   $('share').hidden=!round
   text('share',t('Copy challenge','复制挑战给朋友'))
+  if(racing){
+    text('title',t('Bronze in 14 packs','14 包集齐青铜套装'))
+    text('round',t('PACK ','第 ')+round+' / 14')
+    text('rule',t('Eight Bronze positions. Keep one per pack. Same hands for everyone. No wallet or prizes.',
+      '每包留一张，集齐八个青铜部位。所有人牌序相同，无需钱包，没有奖励。'))
+    if(done())text('open',t('Play again','再来一局'))
+    text('share',done()?t('Copy result','复制成绩'):t('Invite a friend','邀请朋友'))
+  }
   $('manual').hidden=true
   text('note','')
   text('album',t('Your set','图鉴'))
@@ -73,6 +96,12 @@ function render(){
   text('math',qualities.map((_,i)=>q(i)+' '+weights[i]+'%').join(' · '))
   text('method',t('This practice game uses Standard round 1 quality weights at BSC block 139608474. Each of the three cards is sampled independently in your browser. Each position has a 1 in 8 chance. Shared packs are fixed. Only quality and position are simulated. Nothing carries over to the live game.',
     '练习采用 BSC 区块 139608474 的 Standard 第 1 轮品质权重。三张卡在浏览器内独立抽取，每个部位概率为八分之一。分享链接里的卡组固定。仅模拟品质和部位，无法带入正式游戏。'))
+  if(racing){
+    text('odds',t('How does this challenge work?','挑战怎么玩？'))
+    text('math',t('This puzzle uses a fixed sequence of 14 practice packs. Every pick counts.','挑战使用固定的 14 包练习卡。每包必须选一张。'))
+    text('method',t('Only new Bronze positions count toward your set. Try to finish in as few packs as possible. Refresh to start over. No cards transfer to the live game.',
+      '只有新的青铜部位可以补齐套装。用尽量少的卡包完成挑战。刷新会重新开始，练习卡无法带入正式游戏。'))
+  }
   const hand=$('hand')
   hand.replaceChildren()
   for(let i=0;i<3;i++){
@@ -83,10 +112,10 @@ function render(){
     img.alt=''
     if(c){
       btn.style.setProperty('--hue',colors[c.quality])
-      title.textContent=q(c.quality)
+      title.textContent=(racing?'ABC'[i]+' · ':'')+q(c.quality)
       img.src=picture(c.quality,c.position)
       pos.textContent=p(c.position)
-      btn.setAttribute('aria-label',name(c))
+      btn.setAttribute('aria-label',(racing?'ABC'[i]+' ':'')+name(c))
       btn.addEventListener('click',()=>pick(i))
     }else{
       title.textContent='celery.'
@@ -101,13 +130,20 @@ function render(){
     picked<0?t('Tap the card you want to keep.','点一张你想留下的卡。'):
     name(cards[picked])+(duplicate?t(' is a duplicate. Try another pack.','已收集过，再开一包吧。'):
     t(' added to your set!','已加入图鉴！')))
+  if(racing&&picked!==-1){
+    const n=raceScore(moves).filled
+    text('tip',done()?(n===8?t('All eight!','集齐了！'):t('Finished with '+n+' of 8. Try again?', '本局集齐 '+n+' / 8，再试一次？')):
+      cards[picked].quality!==0?t('Kept '+name(cards[picked])+'. Bronze set unchanged.', '留下'+name(cards[picked])+'，青铜进度不变。'):
+      duplicate?t('Already collected.','已收集过。'):t('New Bronze piece!','收集到新青铜部位！'))
+  }
   drawSet()
 }
 
 function pick(i){
   if(picked!==-1||!cards[i])return
   picked=i
-  grade=cards[i].quality
+  if(racing)moves+='ABC'[i]
+  grade=racing?0:cards[i].quality
   const next=add(collection,cards[i])
   duplicate=next.size===collection.size
   collection=next
@@ -125,22 +161,33 @@ function begin(s){
 $('grade').onchange=()=>{grade=Number($('grade').value);drawSet()}
 $('open').onclick=()=>{
   if(round&&picked===-1)return
+  if(racing){
+    if(done()){moves='';collection.clear();round=0}
+    begin(race[round])
+    $('hand').firstElementChild.focus({preventScroll:true})
+    return
+  }
   begin(deal())
   history.replaceState(null,'',handURL().slice(handURL().indexOf('?')))
   $('hand').firstElementChild.focus({preventScroll:true})
 }
 $('language').onclick=()=>{
   zh=!zh
-  history.replaceState(null,'','?lang='+t('en','zh')+location.hash)
+  history.replaceState(null,'','?lang='+t('en','zh')+(racing?'&race=14':location.hash))
   render()
 }
 $('share').onclick=async()=>{
   const chosen=picked<0?'':t('I kept '+name(cards[picked])+'. ','我留了'+name(cards[picked])+'。')
-  const prompt=t('Celery Leaf Lab · free practice. No wallet or prizes. ','Celery Leaf Lab 免费练习，无需钱包，没有奖励。')+
+  let prompt=t('Celery Leaf Lab · free practice. No wallet or prizes. ','Celery Leaf Lab 免费练习，无需钱包，没有奖励。')+
     cards.map(name).join(' / ')+'. '+chosen+t('You need eight different positions of one quality. Which one would you keep and why?','目标是集齐同品质的八个部位。你留哪张？为什么？')+'\n'+handURL()
+  if(racing){
+    const result=done()?t('I got '+raceScore(moves).filled+'/8 in '+round+' packs. ','我用了 '+round+' 包，集齐 '+raceScore(moves).filled+'/8。'):''
+    prompt=t('Celery Leaf Lab · Free practice. No wallet or prizes. ','Celery Leaf Lab 免费练习，无需钱包，没有奖励。')+
+      result+t('Can you collect all eight Bronze positions within 14 packs? We get the same hands.','同样的牌序，你能在 14 包内集齐青铜的八个部位吗？')+'\n'+raceURL()
+  }
   try{
     await navigator.clipboard.writeText(prompt)
-    text('note',t('Copied! Your friend gets the same three cards.','已复制！朋友会看到同样三张卡。'))
+    text('note',racing?t('Challenge copied!','已复制挑战！'):t('Copied! Your friend gets the same three cards.','已复制！朋友会看到同样三张卡。'))
   }catch{
     $('manual').hidden=false
     $('manual').value=prompt
@@ -148,5 +195,5 @@ $('share').onclick=async()=>{
     text('note',t('Select and copy the challenge above.','请手动复制上面的挑战。'))
   }
 }
-window.addEventListener('hashchange',()=>{round=0;collection.clear();begin(location.hash.slice(1))})
-begin(location.hash.slice(1))
+if(!racing)window.addEventListener('hashchange',()=>{round=0;collection.clear();begin(location.hash.slice(1))})
+begin(racing?race[0]:location.hash.slice(1))

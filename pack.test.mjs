@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {picture} from './pack-art.mjs'
-import {qualities,positions,weights,card,decode,deal,album,add} from './pack.mjs'
+import {qualities,positions,weights,card,decode,deal,album,add,race,raceScore} from './pack.mjs'
 const read=file=>readFileSync(new URL(file,import.meta.url),'utf8')
 const spec=JSON.parse(read('pack.json'))
 test('all 800 codes have exact weights at each position',()=>{
@@ -64,4 +64,28 @@ test('offline draft agrees with all quality bands and has one winning pair',()=>
     if(album(add(add(start,c),d),0).every(Boolean))wins.push('ABC'[i]+'ABC'[j])
   }
   assert.deepEqual(wins,['AB'])
+})
+
+test('fixed race is solvable in ten hands, with replayable late and losing routes',()=>{
+  assert.equal(race.length,14)
+  assert.deepEqual(race,spec.bronzeChallenge.packs)
+  let states=new Map([[0,'']])
+  const winning=[]
+  for(const [i,code] of race.entries()){
+    const next=new Map()
+    for(const [mask,path] of states)for(const [j,c] of decode(code).entries()){
+      const m=mask|(c.quality===0?1<<c.position:0)
+      const seq=path+'ABC'[j]
+      const result=raceScore(seq)
+      assert.equal(result.filled,m.toString(2).replace(/0/g,'').length)
+      assert.equal(result.done,m===255||i===13)
+      if(m===255)winning.push(seq)
+      else next.set(m,seq)
+    }
+    states=next
+  }
+  assert.equal(winning[0].length,10)
+  assert(winning.some(seq=>seq.length===14))
+  assert.deepEqual(raceScore('A'.repeat(14)),{filled:5,done:true})
+  for(const s of ['AA0',null,'C'.repeat(15),winning[0]+'A'])assert.equal(raceScore(s),null)
 })

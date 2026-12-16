@@ -11,7 +11,7 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="Agent guide">
 <link rel="alternate" type="application/json" href="pack.json" title="Pack rules for agents">
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="pack.css">
+<link rel="stylesheet" href="pack.css?v=2">
 <meta property="og:title" content="Open three. Keep one. Celery Leaf Lab">
 <meta property="og:description" content="Pick a pixel card and challenge a friend with the same pack. Free practice, no wallet or prizes.">
 <meta property="og:image" content="https://celery-web.github.io/leaf-lab/pack-preview.png">
@@ -35,6 +35,8 @@
 <div class="line"><label id="album" for="grade">Your set</label> <select id="grade"></select><span id="count">0 / 8</span></div>
 <div id="slots"></div>
 <p id="progress"></p>
+<p id="moves" hidden></p>
+<a id="switch" href="pack.html?race=14">Try the 14-pack Bronze challenge</a>
 </div>
 </article>
 <aside>
@@ -45,6 +47,6 @@
 <details><summary id="odds"></summary><p id="math"></p><p id="method"></p></details>
 <footer><a href="pack.json">Agent JSON</a><a id="cases" href="replay.html#fees">Two actual draws</a><a id="agent" href="https://app.celery.trade/agents/#prompt">Agent guide ↗</a></footer>
 </main>
-<script type="module" src="pack-page.mjs"></script>
+<script type="module" src="pack-page.mjs?v=2"></script>
 </body>
 </html>

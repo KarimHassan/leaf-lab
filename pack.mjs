@@ -26,3 +26,20 @@ export function add(collection,c){
 export function album(collection,q){
   return positions.map((_,i)=>collection.has(q*8+i))
 }
+
+// A curated sequence so friends can compare strategies on identical hands.
+export const race=Object.freeze([
+  '002-485-742','317-148-360','756-772-559','300-163-036','728-612-588',
+  '289-689-348','468-048-463','565-187-769','441-389-018','251-657-414',
+  '197-132-051','747-757-276','724-612-542','033-232-707'
+])
+export function raceScore(picks){
+  if(typeof picks!=='string'||picks.length>race.length||/[^ABC]/.test(picks))return null
+  let set=new Set()
+  for(const [i,c] of Array.from(picks).entries()){
+    if(album(set,0).every(Boolean))return null
+    set=add(set,decode(race[i])['ABC'.indexOf(c)])
+  }
+  const filled=album(set,0).filter(Boolean).length
+  return {filled,done:filled===8||picks.length===race.length}
+}
