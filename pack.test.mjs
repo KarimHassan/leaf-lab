@@ -89,3 +89,18 @@ test('fixed race is solvable in ten hands, with replayable late and losing route
   assert.deepEqual(raceScore('A'.repeat(14)),{filled:5,done:true})
   for(const s of ['AA0',null,'C'.repeat(15),winning[0]+'A'])assert.equal(raceScore(s),null)
 })
+
+test('the fee shortcut preserves the shared hand and review links open separately',()=>{
+  const page=read('pack.html')
+  assert.match(page,/<button id="fees" type="button" aria-controls="live-offer" hidden>/)
+  assert.match(page,/<aside id="live-offer" aria-labelledby="live" tabindex="-1">/)
+  for(const html of [page,read('zh/index.html')]){
+    const links=html.match(/<a [^>]*href="(?:https:\/\/app\.celery\.trade\/(?:draw|agents)|(?:\.\.\/)?offer\.html)[^>]*>/g)
+    assert.equal(links.length,3)
+    assert(links.some(link=>link.includes('href="'+spec.liveGame.offer+'"')))
+    for(const link of links){
+      assert.match(link,/target="_blank"/)
+      assert.match(link,/rel="noopener noreferrer"/)
+    }
+  }
+})

@@ -11,7 +11,7 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="Agent guide">
 <link rel="alternate" type="application/json" href="pack.json" title="Pack rules for agents">
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="pack.css?v=3">
+<link rel="stylesheet" href="pack.css?v=4">
 <meta property="og:title" content="Open three. Keep one. Celery Leaf Lab">
 <meta property="og:description" content="Pick a pixel card and challenge a friend with the same pack. Free practice, no wallet or prizes.">
 <meta property="og:image" content="https://celery-web.github.io/leaf-lab/pack-preview.png">
@@ -27,6 +27,7 @@
 <div id="hand" role="group" aria-labelledby="title"></div>
 <p id="tip" role="status"></p>
 <div class="actions"><button id="open" disabled>Open practice pack</button><button id="share" hidden></button></div>
+<button id="fees" type="button" aria-controls="live-offer" hidden>First draw costs · BNB ↓</button>
 <textarea id="manual" rows="4" readonly hidden aria-label="Share text"></textarea>
 <span id="note" role="status"></span>
 <noscript>Enable JavaScript to draw, or read the <a href="pack.json">text game</a>.</noscript>
@@ -39,10 +40,10 @@
 <a id="switch" href="pack.html?race=14">Try the 14-pack Bronze challenge</a>
 </div>
 </article>
-<aside>
+<aside id="live-offer" aria-labelledby="live" tabindex="-1">
 <b id="live">Draw on BNB Chain</b>
 <p id="cost">The live game assigns one random card per draw. Eligible addresses get a one-time Standard card-price waiver. A draw uses a slot or credit. Keeper prepayment and gas cost BNB. Accepted draws are nonrefundable.</p>
-<div class="actions"><a id="check" href="offer.html">Check the cost</a><a id="game" href="https://app.celery.trade/draw#lifetime-reward">View Standard offer ↗</a></div>
+<div class="actions"><a id="check" target="_blank" rel="noopener noreferrer" href="offer.html">Check the cost</a><a id="game" aria-describedby="cost" target="_blank" rel="noopener noreferrer" href="https://app.celery.trade/draw#lifetime-reward">View Standard offer ↗</a></div>
 <div id="ask" hidden>
 <label id="ask-title" for="ask-text"></label>
 <textarea id="ask-text" rows="4" readonly></textarea>
@@ -50,8 +51,8 @@
 </div>
 </aside>
 <details><summary id="odds"></summary><p id="math"></p><p id="method"></p></details>
-<footer><a href="pack.json">Agent JSON</a><a id="cases" href="replay.html#fees">Two actual draws</a><a id="agent" href="https://app.celery.trade/agents/#prompt">Agent guide ↗</a><a lang="zh-CN" hreflang="zh-CN" href="zh/">中文集卡挑战</a></footer>
+<footer><a href="pack.json">Agent JSON</a><a id="cases" href="replay.html#fees">Two actual draws</a><a id="agent" target="_blank" rel="noopener noreferrer" href="https://app.celery.trade/agents/#prompt">Agent guide ↗</a><a lang="zh-CN" hreflang="zh-CN" href="zh/">中文集卡挑战</a></footer>
 </main>
-<script type="module" src="pack-page.mjs?v=3"></script>
+<script type="module" src="pack-page.mjs?v=4"></script>
 </body>
 </html>

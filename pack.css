@@ -40,3 +40,6 @@ p{margin:6px 0;font:15px/1.45 Garden,system-ui,sans-serif}
 #ask-text{display:block;width:100%;margin:8px 0 0;padding:9px;border:1px solid #9caa8d;border-radius:7px;background:#f7faef;color:var(--ink);font:15px/1.45 Garden,system-ui,sans-serif;resize:vertical}
 #ask-copy{background:var(--ink);color:var(--cream)}
 #ask-status{font-size:14px}
+#fees{margin:12px auto -6px;padding:7px 11px;border:0;background:transparent;color:var(--lime);font:15px Space,Garden,sans-serif;text-decoration:underline;text-underline-offset:4px}
+#live-offer{scroll-margin-top:12px}
+#live-offer:focus-visible{outline:2px solid var(--ink);border-radius:12px}

@@ -101,6 +101,8 @@ function render(){
   text('live',t('Draw on BNB Chain','在 BNB Chain 正式抽卡'))
   text('cost',t('The live game assigns one random card per draw. An eligible address can waive the Standard card price once. A draw uses a slot or credit. Keeper prepayment and network gas still cost BNB. Accepted draws are nonrefundable.',
     '正式游戏每抽随机获得一张卡，无法三选一。符合条件的地址可免一次 Standard 卡价，消耗一次额度或额外次数。仍需用 BNB 预付 Keeper 费用并支付网络 Gas。请求受理后不可退款。'))
+  $('fees').hidden=picked===-1
+  text('fees',t('First draw costs · BNB ↓','正式首抽费用 · BNB ↓'))
   text('check',t('Check the cost','先看费用'))
   $('check').href='offer.html?lang='+language
   text('game',t('View Standard offer ↗','查看 Standard 首抽条件 ↗'))
@@ -173,6 +175,13 @@ function begin(s){
   round+=cards.length?1:0
   picked=-1
   render()
+}
+
+// The URL fragment stores the pack. A normal anchor would reset the album.
+$('fees').onclick=()=>{
+  const offer=$('live-offer')
+  offer.focus({preventScroll:true})
+  offer.scrollIntoView({block:'start'})
 }
 
 $('grade').onchange=()=>{grade=Number($('grade').value);drawSet()}
