@@ -1,4 +1,4 @@
-import {qualities,positions,weights,decode,deal,add,album,race,raceScore,sharedRace,compareRace} from './pack.mjs?v=3'
+import {qualities,positions,weights,decode,deal,add,album,race,raceScore,sharedRace,compareRace} from './pack.mjs?v=4'
 import {picture} from './pack-art.mjs'
 import {offerQuestion} from './offer-question.mjs'
 
@@ -17,6 +17,10 @@ let collection=new Set(),round=0,grade=0,code='',cards=[],picked=-1,duplicate=fa
 const racing=new URLSearchParams(location.search).get('race')==='14'
 let moves=''
 const done=()=>racing&&raceScore(moves).done
+// In this deck, packs 3 and 5 contain no Bronze. Ten is the fastest finish.
+const fastest=()=>done()&&moves.length===10
+const matchTen=()=>t('Can you finish in 10 packs with different picks?',
+  '同样用 10 包集齐，你能有几次选得不同？','違う選び方で同じ10パックで揃えられる？')
 const raceURL=()=> 'https://celery-web.github.io/leaf-lab/pack.html?lang='+locale+'&race=14'+(done()?'#picks='+moves:'')
 let rival=racing?sharedRace(location.hash):null
 
@@ -25,14 +29,19 @@ function compare(){
   $('comparison').hidden=true
   if(!rival)return
   const target=rival.filled+'/8'
-  text('rival',t('Beat this run · '+target+' in '+rival.picks.length+' packs','挑战这局 · '+rival.picks.length+' 包集齐 '+target,
+  text('rival',rival.picks.length===10?matchTen():t('Beat this run · '+target+' in '+rival.picks.length+' packs','挑战这局 · '+rival.picks.length+' 包集齐 '+target,
       '相手の記録に挑戦 · '+rival.picks.length+'パックで'+target))
   if(!done())return
-  const {first,lead}=compareRace(moves,rival.picks)
+  const {first,lead,splits}=compareRace(moves,rival.picks)
   $('comparison').hidden=false
   text('finish',lead>0?t('You beat the shared run!','你赢了这局！','相手の記録を超えた！'):
     lead<0?t('The shared run wins','对方领先','相手の勝ち'):t('A tie!','打成平手！','引き分け！'))
-  if(first){
+  if(first && fastest() && !lead){
+    const list=splits.join(t(', ','、','、'))
+    text('finish',t('Both finished in 10 packs!','双方都在第 10 包集齐！','二人とも10パックでコンプリート！'))
+    text('difference',t('Different picks in '+splits.length+' of 10. Packs '+list+'.',
+      '共 '+splits.length+' 次选得不同，在第 '+list+' 包。','選択が違うのは全'+splits.length+'回。第'+list+'パック。'))
+  }else if(first){
     const i=first-1, hand=decode(race[i])
     const choice=seq=>name(hand['ABC'.indexOf(seq[i])])
     text('difference',t('First split in pack '+first+'. You kept '+choice(moves)+', they kept '+choice(rival.picks)+'.',
@@ -47,7 +56,7 @@ function compare(){
     for(let i=0;i<race.length;i++){
       const pick=document.createElement('span')
       pick.textContent=seq[i]||'–'
-      if(i===first-1)pick.className='split'
+      if(splits.includes(i+1))pick.className='split'
       row.append(pick)
     }
     rows.append(row)
@@ -108,7 +117,8 @@ function drawSet(){
   }))
   if(racing){
     const gaps=slots.flatMap((filled,i)=>filled?[]:[p(i)])
-    text('progress',n===8?t('Bronze set complete in '+round+' packs! Can a friend beat you?',round+' 包集齐青铜套装！朋友能比你更快吗？',
+    text('progress',fastest()?t('Fastest finish! Invite a partner to match your 10 packs.','最快纪录！邀请搭档也用 10 包集齐。','最速クリア！友達も10パックで揃えられる？'):
+      n===8?t('Bronze set complete in '+round+' packs! Can a friend beat you?',round+' 包集齐青铜套装！朋友能比你更快吗？',
       round+'パックでブロンズが揃った！友達に挑戦してもらおう。'):
       t('Missing · ','还缺 · ','あと必要なカード · ')+gaps.join(t(', ','、','、')))
     return
@@ -299,8 +309,8 @@ $('share').onclick=async()=>{
       round+'パックで'+raceScore(moves).filled+'/8でした。'):''
     prompt=t('Celery Leaf Lab · Free practice. No wallet or prizes. ','Celery Leaf Lab 免费练习，无需钱包，没有奖励。',
       'Celery Leaf Lab の無料練習。ウォレット不要、賞品なし。')+
-      result+t('Can you collect all eight Bronze positions within 14 packs? We get the same hands.','同样的牌序，你能在 14 包内集齐青铜的八个部位吗？',
-      '14パックでブロンズ全8種を集められる？同じカードで勝負しよう。')+'\n'+raceURL()+
+      result+(fastest()?matchTen():t('Can you collect all eight Bronze positions within 14 packs? We get the same hands.','同样的牌序，你能在 14 包内集齐青铜的八个部位吗？',
+      '14パックでブロンズ全8種を集められる？同じカードで勝負しよう。'))+'\n'+raceURL()+
       (done()?t('\nCompare picks at the end. Agent rules · ','\n打完再对比选卡。Agent 规则 · ',
       '\n最後に選んだカードを比べよう。AI向けルール（英語） · ')+'https://celery-web.github.io/leaf-lab/pack.json':'')
   }

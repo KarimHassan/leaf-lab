@@ -24,7 +24,7 @@ test('WebMCP sees one independent choice at a time and a verifiable link on comp
     assert.equal(result.liveGame.guide,rules.liveGame.guide)
   }
   assert.deepEqual(bronzeRun({picks:target}).missing, ['Core'])
-  assert.deepEqual(bronzeRun({picks:fast,rival:target}).comparison,{firstDifferentPack:2,outcome:'win'})
+  assert.deepEqual(bronzeRun({picks:fast,rival:target}).comparison,{firstDifferentPack:2,differentPacks:[2,7,9],outcome:'win'})
   assert.equal(bronzeRun({picks:target,rival:fast}).comparison.outcome,'loss')
   assert.equal(bronzeRun({picks:fast,rival:fast}).comparison.outcome,'tie')
   assert.equal(bronzeRun().options[0].position,'Leaf')
@@ -49,4 +49,10 @@ test('the pack page stays offline with or without WebMCP', async () => {
   assert.equal(tool.annotations.consequentialHint,false)
   assert.equal((await tool.execute({picks:'X'})).isError,true)
   assert.equal(JSON.parse((await tool.execute({picks:fast})).content[0].text).filled,8)
+})
+
+test('the agent sees exactly the common packs where picks differ',()=>{
+  assert.deepEqual(bronzeRun({picks:'ACBCBACBBC',rival:fast}).comparison,
+    {firstDifferentPack:3,differentPacks:[3,4,5],outcome:'tie'})
+  assert.deepEqual(bronzeRun({picks:fast,rival:fast}).comparison.differentPacks,[])
 })

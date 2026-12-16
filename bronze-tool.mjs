@@ -1,4 +1,4 @@
-import {race, raceScore, compareRace, decode, positions, qualities} from './pack.mjs?v=3'
+import {race, raceScore, compareRace, decode, positions, qualities} from './pack.mjs?v=4'
 
 const play = 'https://celery-web.github.io/leaf-lab/pack.html?race=14'
 const letters = 'ABC'
@@ -32,8 +32,8 @@ export function bronzeRun(input = {}) {
   }
   result.challenge = play + '#picks=' + picks
   if (rival !== undefined) {
-    const {first, lead} = compareRace(picks, rival)
-    result.comparison = {firstDifferentPack: first, outcome: ['loss','tie','win'][lead+1]}
+    const {first, lead, splits} = compareRace(picks, rival)
+    result.comparison = {firstDifferentPack: first, differentPacks: splits, outcome: ['loss','tie','win'][lead+1]}
   }
   result.liveGame = {
     rules: 'Separate random draw. Eligible wallets can have one Standard card price waived. A slot or credit is used. Keeper prepayment and gas cost BNB. Accepted draws are nonrefundable.',

@@ -55,6 +55,9 @@ export function sharedRace(hash){
 export function compareRace(mine,other){
   const a=raceScore(mine),b=raceScore(other)
   if(!a?.done||!b?.done)return null
-  const i=Array.from(mine).findIndex((letter,j)=>letter!==other[j])
-  return {first:i<0?null:i+1,lead:Math.sign((a.filled-b.filled)||(other.length-mine.length))}
+  const splits=[]
+  for(let i=0;i<Math.min(mine.length,other.length);i++){
+    if(mine[i]!==other[i])splits.push(i+1)
+  }
+  return {first:splits[0]??null,splits,lead:Math.sign((a.filled-b.filled)||(other.length-mine.length))}
 }

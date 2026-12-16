@@ -130,12 +130,34 @@ test('a shared result is a complete legal run and never a supplied score',()=>{
 })
 test('a race compares the first different pick, unique slots and finish time',()=>{
   const fast='ACAAAACBBC',late='AAAAAACBACAAAB',partial='AAAAAABBACAAAA'
-  assert.deepEqual(compareRace(fast,late),{first:2,lead:1})
-  assert.deepEqual(compareRace(late,partial),{first:7,lead:1})
-  assert.deepEqual(compareRace(partial,fast),{first:2,lead:-1})
-  assert.deepEqual(compareRace(fast,fast),{first:null,lead:0})
-  assert.deepEqual(compareRace(fast,'ACBAAACBBC'),{first:3,lead:0})
+  assert.deepEqual(compareRace(fast,late),{first:2,splits:[2,9],lead:1})
+  assert.deepEqual(compareRace(late,partial),{first:7,splits:[7,14],lead:1})
+  assert.deepEqual(compareRace(partial,fast),{first:2,splits:[2,7,9],lead:-1})
+  assert.deepEqual(compareRace(fast,fast),{first:null,splits:[],lead:0})
+  assert.deepEqual(compareRace(fast,'ACBAAACBBC'),{first:3,splits:[3],lead:0})
   assert.equal(compareRace(fast,'AA'),null)
   assert.equal(compareRace('AA',partial),null)
   assert.equal(sharedRace(new URL(spec.bronzeChallenge.challenge).hash).filled,7)
+})
+
+test('ten-pack partners can split three times including the same Seed in two columns',()=>{
+  const sets=new Map([['',0]])
+  for(const [i,hand] of race.slice(0,10).entries()){
+    const cards=decode(hand)
+    for(const [path,mask] of [...sets]){
+      sets.delete(path)
+      for(const [j,c] of cards.entries()){
+        const next=mask|(c.quality===0?1<<c.position:0)
+        if(next.toString(2).replaceAll('0','').length+9-i>=8)sets.set(path+'ABC'[j],next)
+      }
+    }
+  }
+  const winners=[...sets.keys()]
+  assert.equal(winners.length,18)
+  for(const mine of winners){
+    const choices=winners.map(other=>compareRace(mine,other))
+    assert.equal(Math.max(...choices.map(t=>t.splits.length)),3)
+    assert.equal(choices.filter(t=>t.splits.length===3).length,4)
+  }
+  assert.deepEqual(compareRace('ACBCBACBBC','ACAAAACBBC'),{first:3,splits:[3,4,5],lead:0})
 })
