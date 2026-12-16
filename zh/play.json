@@ -1,0 +1,21 @@
+{
+  "name": "Celery 中文集卡挑战",
+  "url": "https://celery-web.github.io/leaf-lab/zh/",
+  "mode": "免费练习，无需钱包，不发放链上卡牌或奖励。",
+  "goal": "青铜套装已有六个部位，只缺青铜叶子和青铜种子。两包各选一张，按顺序用两个字母作答。重复部位不计，其他品质无法补位。",
+  "hands": [
+    {"code": "002-004-742", "A": "青铜叶子", "B": "青铜种子", "C": "黄金冠"},
+    {"code": "486-002-799", "A": "白银冠", "B": "青铜叶子", "C": "钻石核心"}
+  ],
+  "race": "https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh",
+  "live": {
+    "chain": "BNB Chain",
+    "chainId": 56,
+    "rules": "正式抽卡的结果随机，不能三选一。符合条件的地址首次抽 Standard 可免一张卡价，消耗一次机会或额外额度。Keeper 预付和网络 Gas 仍需 BNB。结算可能失败，受理后不可取消或退款。",
+    "agent": "支持 Binance Agentic Wallet。Agent ID 可选，任务 39 可增加一次当日抽卡机会，不免除费用。",
+    "guide": "https://app.celery.trade/agents/#prompt",
+    "publicExample": "https://app.celery.trade/api/v1/draw-quote",
+    "scope": "只读示例，无需钱包。仅适用于示例地址，不能确认个人资格或结算服务状态。",
+    "offer": "https://app.celery.trade/draw#lifetime-reward"
+  }
+}

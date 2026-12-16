@@ -2,6 +2,8 @@
 
 [Play the free puzzle](https://celery-web.github.io/leaf-lab/) in English or Chinese. Pick one stat to lock, move the slider and solve three builds around Bronze Leaf #2. Each stage starts from 250 ATK, 156 DEF and 594 SPD.
 
+[中文集卡挑战](https://celery-web.github.io/leaf-lab/zh/) · [中文 Agent 玩法](https://celery-web.github.io/leaf-lab/zh/play.json) · 两包补齐青铜套装，无需钱包或 JavaScript。
+
 ## Which card would you keep?
 
 [Race to eight Bronze cards in 14 packs](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en) · [14 包集齐青铜套装](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh)

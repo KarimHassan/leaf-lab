@@ -38,6 +38,7 @@
     ],
     "question": "You start with an empty album. Which one do you keep, and why? Compare your choice with a friend."
   },
+  "zh": "https://celery-web.github.io/leaf-lab/zh/play.json",
   "liveGame": {
     "guide": "https://app.celery.trade/agents/#prompt",
     "quote": "https://celery-web.github.io/leaf-lab/offer.html",
