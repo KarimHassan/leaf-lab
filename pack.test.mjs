@@ -1,0 +1,43 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {picture} from './pack-art.mjs'
+import {qualities,positions,weights,card,decode,deal,album,add} from './pack.mjs'
+const read=file=>readFileSync(new URL(file,import.meta.url),'utf8')
+const spec=JSON.parse(read('pack.json'))
+test('all 800 codes have exact weights at each position',()=>{
+  assert.deepEqual([spec.qualities,spec.positions,spec.percent],[qualities,positions,weights])
+  const counts=qualities.map(()=>positions.map(()=>0))
+  for(let i=0;i<800;i++){
+    const c=card(i)
+    counts[c.quality][c.position]++
+  }
+  assert.deepEqual(counts,weights.map(w=>Array(8).fill(w)))
+  for(const i of [-1,0.8,800,NaN])assert.throws(()=>card(i))
+})
+test('shared example matches the agent file and artwork',()=>{
+  const hand=decode(new URL(spec.example.play).hash.slice(1))
+  assert.deepEqual(hand.map(c=>qualities[c.quality]+' '+positions[c.position]),spec.example.hand)
+  for(const c of hand.slice(0,2)){
+    const svg=decodeURIComponent(picture(c.quality,c.position).split(',')[1])
+    assert.equal(svg,read(positions[c.position].toLowerCase()+'.svg').trim().replace(/<title>.*?<\/title>/,''))
+  }
+  assert.equal(new Set(qualities.flatMap((_,i)=>positions.map((_,j)=>picture(i,j)))).size,40)
+})
+test('rejection sampling and invalid pack codes',()=>{
+  const samples=[65535,64800,64799,800,0]
+  assert.equal(deal(()=>samples.shift()),'799-000-000')
+  for(const s of [null,'','%23','800-000-000','1-2-3','003-003-003-001','000-001-002\n','420-500-799?x']){
+    assert.equal(decode(s),null)
+  }
+})
+test('a duplicate never advances a set and collections stay separate',()=>{
+  let set=new Set()
+  for(let i=0;i<7;i++)set=add(set,card(i))
+  const alt=add(add(set,card(8)),card(487))
+  assert.equal(alt.size,8)
+  assert.deepEqual(album(alt,0),[true,true,true,true,true,true,true,false])
+  assert.deepEqual(album(alt,1),[false,false,false,false,false,false,false,true])
+  assert(album(add(alt,card(7)),0).every(Boolean))
+  assert.equal(set.size,7)
+})

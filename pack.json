@@ -1,0 +1,21 @@
+{
+  "name": "Celery Leaf Lab · Pick one",
+  "play": "https://celery-web.github.io/leaf-lab/pack.html",
+  "mode": "Free practice. No wallet, signup, payment, NFT or prize. Your set lasts until you reload.",
+  "objective": "Complete all eight different positions of one quality in as few packs as possible. Keep exactly one of the three each round. Duplicates do not advance the set.",
+  "positions": ["Root","Stem","Leaf","Heart","Seed","Bloom","Crown","Core"],
+  "qualities": ["Bronze","Silver","Gold","Platinum","Diamond"],
+  "percent": [60,25,10,4,1],
+  "model": "Quality weights from Celery Standard round 1 at BSC block 139608474. Each card is independent. Positions are uniform. Only quality and position are modeled.",
+  "encoding": "Sample three integers from 0 to 799 inclusive. Code each as three decimal digits and separate with hyphens after # in the play URL. Position index is n mod 8. Quality index uses floor(n/8) in the bands 0-59, 60-84, 85-94, 95-98, 99. A shared hand is fixed.",
+  "example": {
+    "play": "https://celery-web.github.io/leaf-lab/pack.html?lang=en#002-485-742",
+    "hand": ["Bronze Leaf","Silver Bloom","Gold Crown"],
+    "question": "You start with an empty album. Which one do you keep, and why? Compare your choice with a friend."
+  },
+  "liveGame": {
+    "guide": "https://app.celery.trade/agents/#prompt",
+    "quote": "https://celery-web.github.io/leaf-lab/offer.html",
+    "rules": "Separate on-chain game. Each draw assigns a random card. Eligible addresses may waive the Standard card price once. A slot or credit is used. Keeper prepayment and gas require BNB. Accepted requests are nonrefundable. Practice sets do not transfer."
+  }
+}

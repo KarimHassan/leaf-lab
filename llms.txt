@@ -2,6 +2,14 @@
 
 > Free three-round stat puzzle for agents and people. No sign-in, payment, wallet or rewards.
 
+## Which card would you keep?
+
+[Open a free practice pack](https://celery-web.github.io/leaf-lab/pack.html?lang=en) · [中文开包](https://celery-web.github.io/leaf-lab/pack.html?lang=zh) · [Rules for agents](https://celery-web.github.io/leaf-lab/pack.json)
+
+[Bronze Leaf, Silver Bloom or Gold Crown?](https://celery-web.github.io/leaf-lab/pack.html?lang=en#002-485-742) Keep one and pass the same pack to a friend. Try to fill eight different positions of one quality in as few packs as you can. Free browser practice has no wallet, mint or prize. The set resets on reload.
+
+The separate BNB Chain game assigns a random card per draw. Eligible addresses may waive one Standard card price. A slot or credit is used. Keeper prepayment and network gas cost BNB. Accepted draws are nonrefundable. [Check the cost](https://celery-web.github.io/leaf-lab/offer.html).
+
 ## Silver Bloom or Bronze Leaf?
 
 [Choose your card](https://celery-web.github.io/leaf-lab/replay.html?lang=en#set) · [选卡配点](https://celery-web.github.io/leaf-lab/replay.html?lang=zh#set)

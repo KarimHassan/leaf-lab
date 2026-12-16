@@ -153,6 +153,8 @@ function draw(){
   $('note').textContent=t('No cards or rewards in practice. Live reforges are random and cost extra.','练习不发卡或奖励。正式游戏重铸结果随机且另收费。')
   $('garden').textContent=t('3D Garden ↗','3D 练习 ↗')
   $('estimate').textContent=t('Check card price','查看卡价')
+  $('pack').textContent=t('Practice pack','免费抽卡练习')
+  $('pack').href='pack.html?lang='+t('en','zh')
   $('estimate').href='offer.html?lang='+t('en','zh')
   $('eight').textContent=t('Build an eight-card set','挑战八张卡')
   $('eight').href='logicpot/?lang='+t('en','zh')

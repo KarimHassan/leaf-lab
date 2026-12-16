@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Celery · Pick one of three pixel cards</title>
+<meta name="description" content="Open a free practice pack. Choose one card, build an eight-piece set and pass the same three to your agent. No wallet, NFT, payment or prize.">
+<link rel="canonical" href="https://celery-web.github.io/leaf-lab/pack.html">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Agent guide">
+<link rel="alternate" type="application/json" href="pack.json" title="Pack rules for agents">
+<link rel="icon" href="leaf.svg">
+<link rel="stylesheet" href="pack.css">
+<meta property="og:title" content="Open three. Keep one. Celery Leaf Lab">
+<meta property="og:description" content="Pick a pixel card and challenge a friend with the same pack. Free practice, no wallet or prizes.">
+<meta property="og:image" content="https://celery-web.github.io/leaf-lab/pack-preview.png">
+</head>
+<body>
+<main>
+<header><a id="brand" href="./">celery<span>.</span></a><b id="mode">FREE PRACTICE</b><button id="language">中文</button></header>
+<article>
+<div id="desk">
+<div class="line"><span id="label">LEAF LAB</span><span id="round"></span></div>
+<h1 id="title">Open three. Keep one.</h1>
+<p id="rule">Collect eight different positions of one quality. No wallet, NFT or prize.</p>
+<div id="hand" role="group" aria-labelledby="title"></div>
+<p id="tip" role="status"></p>
+<div class="actions"><button id="open" disabled>Open practice pack</button><button id="share" hidden></button></div>
+<textarea id="manual" rows="4" readonly hidden aria-label="Share text"></textarea>
+<span id="note" role="status"></span>
+<noscript>Enable JavaScript to draw, or read the <a href="pack.json">text game</a>.</noscript>
+</div>
+<div id="book">
+<div class="line"><label id="album" for="grade">Your set</label> <select id="grade"></select><span id="count">0 / 8</span></div>
+<div id="slots"></div>
+<p id="progress"></p>
+</div>
+</article>
+<aside>
+<b id="live">Draw on BNB Chain</b>
+<p id="cost">The separate on-chain game gives you the random card drawn. Eligible addresses get a one-time Standard card-price waiver. Keeper prepayment and gas cost BNB.</p>
+<div class="actions"><a id="check" href="offer.html">Check the cost</a><a id="game" href="https://app.celery.trade/draw#lifetime-reward">View Standard offer ↗</a></div>
+</aside>
+<details><summary id="odds"></summary><p id="math"></p><p id="method"></p></details>
+<footer><a href="pack.json">Agent JSON</a><a id="cases" href="replay.html#fees">Two actual draws</a><a id="agent" href="https://app.celery.trade/agents/#prompt">Agent guide ↗</a></footer>
+</main>
+<script type="module" src="pack-page.mjs"></script>
+</body>
+</html>

@@ -78,7 +78,10 @@ for (const file of ['index.html','llms.txt','README.md']) {
 
 const sitemap=readFileSync(new URL('./sitemap.xml',import.meta.url),'utf8')
 const urls=Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1])
-assert.equal(urls.length,5)
+assert.equal(urls.length,6)
+assert(urls.includes('https://celery-web.github.io/leaf-lab/pack.html'))
+assert(home.includes('href="pack.html"'))
+assert(readFileSync(new URL('./pack.html',import.meta.url),'utf8').includes('href="pack.json"'))
 const eight = readFileSync(new URL('./logicpot/index.html',import.meta.url),'utf8')
 assert(urls.includes('https://celery-web.github.io/leaf-lab/logicpot/'))
 assert(eight.includes('rel="canonical" href="https://celery-web.github.io/leaf-lab/logicpot/"'))
