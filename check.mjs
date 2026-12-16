@@ -262,3 +262,22 @@ for (const lang of ['zh','en']) {
 assert(page.includes('aria-describedby="bottom"'))
 assert(page.indexOf('<aside id="nextStep"')<page.indexOf('<nav>'))
 console.log('Both puzzle handoffs and links checked in English and Chinese')
+
+
+// Compare the offline host's starting cards and goals with the public replay.
+const chat=readFileSync(new URL('./skills/celery-leaf-lab/SKILL.md',import.meta.url),'utf8')
+for (const [i,key] of ['A','B'].entries()) {
+  const row=chat.split('\n').find(line=>line.startsWith('| '+key+' · '))
+  const [,title,start,total,lock,goal,objective]=row.split('|').map(v=>v.trim())
+  const card=replay.cards[i]
+  const task=replay.buildChallenges[key]
+  assert(title.includes(card.quality+' '+card.position))
+  assert.deepEqual(start.split(' / ').map(Number),[card.ATK,card.DEF,card.SPD])
+  assert.equal(Number(total),card.ATK+card.DEF+card.SPD)
+  assert.equal(lock,task.lock+' '+card[task.lock])
+  assert.equal(Number(goal),task.minDEF)
+  assert.equal(objective,task.maximize)
+  assert(chat.includes(task.play))
+  assert.equal(Number(total)-card[task.lock]-Number(goal),i===0?334:206)
+}
+console.log('Chat card goals checked against both settlement records and the browser challenges')

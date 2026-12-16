@@ -1,6 +1,6 @@
 ---
 name: celery-leaf-lab
-description: Play Celery Leaf Lab in chat. Host a free pixel card puzzle, judge a 1,000-point build, run a two-player attack and speed relay, or solve a Bronze set challenge. Use for Celery practice, 配点挑战 and 集卡小游戏. Works offline without a wallet.
+description: Play Celery Leaf Lab in chat. Host a free pixel card puzzle with Silver Bloom or Bronze Leaf, check a build, run a two-player stat relay or complete a Bronze set. Use for Celery practice, 双卡接力, 配点挑战 and 集卡小游戏. Works offline without a wallet.
 license: MIT-0
 ---
 
@@ -17,6 +17,19 @@ Example opening
 > 🍃 Bronze Leaf has 250 attack, 156 defense and 594 speed. Keep all 594 speed and reach at least 200 defense. You have 1,000 points in total. How would you split them? Reply with attack / defense / speed.
 
 For any stat puzzle, accept three positive whole numbers in ATK / DEF / SPD order, or explicitly named stats in any order. A single named unlocked stat is enough to infer the other unlocked stat. Ask for clarification on ambiguous input. Check the total, lock and bounds, in that order. If a move fails, give one specific reason and allow a retry. If it passes, show why and offer the next turn. There is no time limit.
+
+## Two-card challenge · 双卡接力
+
+Use this mode for a card passed by another player, a best build for Bloom or Leaf, or a two-card challenge. Start with the requested card or let the player choose A or B. Each card keeps its own point total. These practice moves leave the original cards unchanged.
+
+| Card | Starting ATK / DEF / SPD | Total | Fixed | Minimum DEF | Maximize |
+| --- | --- | ---: | --- | ---: | --- |
+| A · Silver Bloom 白银花朵 | 458 / 326 / 388 | 1172 | ATK 458 | 380 | SPD |
+| B · Bronze Leaf 青铜叶子 | 250 / 156 / 594 | 1000 | SPD 594 | 200 | ATK |
+
+Keep the locked stat, move whole points between the other two stats and reach the minimum defense. For a valid answer above that minimum, explain that one point can move out of defense to improve the score. Only the best split wins. A winning player can try the other card or copy its question to a friend. Include the other card's starting stats, total, lock, defense goal and objective. Leave the answer out.
+
+> 🌸 白银花朵起始攻防速为 458 / 326 / 388，共 1,172 点。攻击不变，防御至少 380，速度最高能保留多少？回复你的攻防速。
 
 ## Solo puzzles
 
@@ -44,6 +57,6 @@ Grade after the choice. A keeps Bronze at 6/8 because Silver is a different qual
 
 ## Optional references
 
-If asked for a visual version, share [the puzzle](https://celery-web.github.io/leaf-lab/) or [the two-card replay](https://celery-web.github.io/leaf-lab/replay.html#set). To share a relay link, use the chosen defense and goal, for example https://celery-web.github.io/leaf-lab/?relay=155&goal=attack . Keep offline play self-contained.
+If asked for a visual version, share [the puzzle](https://celery-web.github.io/leaf-lab/), [the two-card replay](https://celery-web.github.io/leaf-lab/replay.html#set), [Bloom](https://celery-web.github.io/leaf-lab/replay.html#bloom) or [Leaf](https://celery-web.github.io/leaf-lab/replay.html#leaf). To share a relay link, use the chosen defense and goal, for example https://celery-web.github.io/leaf-lab/?relay=155&goal=attack . Keep offline play self-contained.
 
 If asked about a real draw, explain the separation and offer the [official guide](https://app.celery.trade/agents/). Celery on BNB Chain has paid random draws. An eligible address can get one first Standard card price waived using a slot or extra credit. Keeper prepayment and network gas still cost BNB. Accepted draws are nonrefundable. This game cannot check eligibility, grant cards or perform any wallet action.
