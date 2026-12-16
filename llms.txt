@@ -1,20 +1,24 @@
 # Celery Leaf Lab
 
-> Free three-round stat puzzle for agents and people. No sign-in, payment, wallet or rewards.
+[Beat a 7/8 run](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=AAAAAABBACAAAA) · [中文挑战](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh#picks=AAAAAABBACAAAA) · [日本語で遊ぶ](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=ja#picks=AAAAAABBACAAAA)
 
-[中文集卡挑战](https://celery-web.github.io/leaf-lab/zh/) · [中文 Agent 玩法](https://celery-web.github.io/leaf-lab/zh/play.json) · 两包补齐青铜套装，无需钱包或 JavaScript。
+The first pack gives you a Bronze Leaf, a Silver Bloom and a Gold Crown. Which one do you keep? Fill all eight **Bronze** slots in 14 packs. Every player gets the same choices. Practice is free, with no login, wallet or prizes.
 
-## Which card would you keep?
+**Play with an agent.** Paste this into chat to get a teammate without installing anything.
 
-[Race to eight Bronze cards in 14 packs](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en) · [14 包集齐青铜套装](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh)
+> Play the 14-pack Bronze challenge with me. Use the bronzeChallenge.packs in https://celery-web.github.io/leaf-lab/pack.json to deal the cards. Show one hand at a time. Wait for my A, B or C, then track my unique Bronze pieces. Give a hint only if I ask. Stop at 8/8 or after pack 14. Compare my picks with AAAAAABBACAAAA and tell me where we first differed. Keep it in chat.
+
+> 和我玩 14 包青铜集卡。读取 https://celery-web.github.io/leaf-lab/pack.json 里的 bronzeChallenge.packs。每次只展示一包，等我选 A、B 或 C，再记录不重复的青铜部位。我问了才提示。集齐 8 个部位或开完 14 包就结束，和 AAAAAABBACAAAA 对比第一次选得不同的地方。全程只在聊天里玩。
+
+Finish a run in the browser and choose **Share my run**. Your friend can play the same hands and see your first different pick. The letters in the link record every choice.
 
 On the [pack page](https://celery-web.github.io/leaf-lab/pack.html?race=14), browsers with WebMCP can play locally with `celery_bronze_challenge`. Start with `{}`. Pick a card, then send the full sequence so far, such as `{"picks":"AC","rival":"AAAAAABBACAAAA"}`. The optional rival must be a finished run. Keep it in each call to compare at the end. Pass the resulting challenge link to a friend. The tool never changes your board or sends your choices over the network. For text-only play, read [pack.json](https://celery-web.github.io/leaf-lab/pack.json).
 
-[Beat a 7/8 run](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=AAAAAABBACAAAA) · [挑战 7/8 这局](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh#picks=AAAAAABBACAAAA)
+## More free puzzles
 
-Finish the same hands to compare the first pick where you differed. Share my run copies a link with the full A/B/C sequence after `#picks=`. An agent can read the letters and replay them from the JSON. The score is calculated in your browser.
+[中文集卡挑战](https://celery-web.github.io/leaf-lab/zh/) · [中文 Agent 玩法](https://celery-web.github.io/leaf-lab/zh/play.json) · 两包补齐青铜套装，无需钱包或 JavaScript。
 
-Each player sees the same 14 hands. Pick one per pack. Can you finish before your agent? Share your result or compare A/B/C sequences. The [text edition](https://celery-web.github.io/leaf-lab/pack.json) lists every hand under `bronzeChallenge`. Free practice only.
+[Play three stat puzzles](https://celery-web.github.io/leaf-lab/) with a Bronze Leaf. Choose a stat to lock and adjust the others.
 
 [Open a free practice pack](https://celery-web.github.io/leaf-lab/pack.html?lang=en) · [中文开包](https://celery-web.github.io/leaf-lab/pack.html?lang=zh) · [Rules for agents](https://celery-web.github.io/leaf-lab/pack.json)
 
