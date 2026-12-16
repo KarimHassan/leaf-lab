@@ -11,8 +11,8 @@ export function offerQuestion(zh, q) {
     '请只查 https://app.celery.trade/api/v1/draw-quote 的公开示例，列出区块。查询失败时请说明，跳过金额。示例不能确认我的资格。'
   )
   const explain = t(
-    'Explain in plain English which fee can be waived for one card, which BNB amounts still apply and how the reservation differs from the cost. Keep network gas separate. Explain one way to use the card after settlement. Stop there.',
-    '请用中文说明抽一张卡能免哪部分、仍需支付哪些 BNB、预留金额与实付有什么区别。另列网络 Gas。再说说结算后的卡牌玩法。'
+    'Explain in plain English which fee can be waived for one card, which BNB amounts still apply and how much BNB to have ready for the default request plus separate network gas. Show what comes back if prices hold. Never add the quoted cost to the reservation. Explain one way to use the card after settlement. Stop there.',
+    '请用中文说明抽一张卡能免哪部分、仍需支付哪些 BNB、默认请求的钱包余额需包含哪些费用、报价不变时退回多少。请勿将卡价和 Keeper 预付重复加到预留金额上。另列网络 Gas。再说说结算后的卡牌玩法。'
   )
   if (!q) return [label, guard, example, explain].join('\n')
   const context = q.example

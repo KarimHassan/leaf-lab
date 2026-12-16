@@ -13,6 +13,14 @@ export function units(amount,scale=18){
   const text=amount.toString().padStart(scale+1,'0')
   return (text.slice(0,-scale)+'.'+text.slice(-scale)).replace(/\.?0+$/,'')
 }
+// Funds needed up front and the quoted cost both exclude the wallet's separate gas charge.
+export function oneCardFunds(card,keeper){
+  check(typeof card==='bigint' && card>=0n && typeof keeper==='bigint' && keeper>0n)
+  const quote=card+keeper
+  const reserve=card*102n/100n+keeper*3n
+  return {subtotalBNB:units(quote),defaultReservationBNB:units(reserve),
+    unusedAtQuoteBNB:units(reserve-quote),networkGasBNB:null}
+}
 export function kind(status,streak,invite){
   check(typeof invite==='bigint' && invite>=0n && invite<2n**256n)
   const [,,,eligible,,automaticUsed,holder]=status
@@ -100,13 +108,12 @@ export async function inspect(publicAddress=''){
   check(keeper>0n && isBool(gatewayPaused))
   check(!gatewayPaused || !card,'round')
   const twoCardBatch=pair && !gatewayPaused ? comparePair(cost,pair[0],keeper,pair[1][0]) : null
-  const reserve=card*102n/100n+keeper*3n
   return {
     example:buyer.toLowerCase()===example,chainId,block:Number(BigInt(head.number)),
     at:new Date(Number(ts)*1000).toISOString(),round:1,quantity:1,pack:'Standard',source,
     inviteFreeCredits:invite.toString(),automaticUsed:Boolean(status[5]),extraCredits:Number(credits),gasPriceGwei:units(BigInt(gas),9),
-    cardBNB:units(card),keeperBNB:units(keeper),subtotalBNB:units(card+keeper),
-    defaultReservationBNB:units(reserve),networkGasBNB:null,keeperHealth:'unknown',twoCardBatch,
+    cardBNB:units(card),keeperBNB:units(keeper),...oneCardFunds(card,keeper),
+    keeperHealth:'unknown',twoCardBatch,
     note:'Network gas is extra. A read cannot guarantee execution or settlement. Recheck the live quote before deciding. Random draws cannot be cancelled or refunded once accepted.'
   }
 }

@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {inspect,kind,units,comparePair} from './offer.mjs'
+import {inspect,kind,units,comparePair,oneCardFunds} from './offer.mjs'
 
 test('card and Keeper amounts use exact decimals',()=>{
   assert.equal(units(0n),'0')
@@ -54,4 +54,16 @@ test('one waiver, one two-card batch and two different prepaid fees',()=>{
   assert.throws(()=>batch(one,pair.with(3,0n)))
   assert.throws(()=>batch(one,pair.with(2,0n)))
   assert.throws(()=>comparePair(one,pair,5n,4n))
+})
+
+test('wallet funding includes the quoted cost, excluding separate network gas',()=>{
+  assert.deepEqual(oneCardFunds(0n,47400000000000n),{
+    defaultReservationBNB:'0.0001422',subtotalBNB:'0.0000474',unusedAtQuoteBNB:'0.0000948',networkGasBNB:null
+  })
+  assert.deepEqual(oneCardFunds(101n,11n),{
+    defaultReservationBNB:'0.000000000000000136',subtotalBNB:'0.000000000000000112',
+    unusedAtQuoteBNB:'0.000000000000000024',networkGasBNB:null
+  })
+  assert.throws(()=>oneCardFunds(-1n,1n))
+  assert.throws(()=>oneCardFunds(1n,0n))
 })

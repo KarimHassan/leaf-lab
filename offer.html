@@ -18,6 +18,7 @@
 <link rel="icon" href="leaf.svg">
 <link rel="stylesheet" href="style.css?v=10">
 <style>
+@font-face{font-family:OfferHan;src:url(funds-cn.ttf);font-weight:100 900;font-display:swap;unicode-range:U+2026,U+4E45,U+5219,U+53CB,U+5C06,U+6539,U+6548,U+6C38,U+7ED1,U+8DF3,U+9080,U+9886}
 @font-face{font-family:OfferHan;src:url(offer-cn.ttf);font-weight:100 900;font-display:swap}
 html:lang(zh-CN) body,html:lang(zh-CN) body *{font-family:OfferHan,Han,system-ui,sans-serif!important}main .links{max-width:100%;justify-content:flex-start}
 main{max-width:695px}body{font-family:system-ui,sans-serif}header,.cta,h1,h2,dd{font-family:Space,system-ui,sans-serif}
@@ -30,6 +31,9 @@ label{font-weight:700;display:block;margin:18px 0 6px}
 button,a{font:700 14px system-ui,sans-serif;display:inline-block;padding:9px 12px}
 .links{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
 .cta{background:var(--mint);font-size:16px}#privacy,#warn,#details,footer{font:14px/1.4 system-ui,sans-serif}
+#funds{margin:13px 0;padding:14px 16px;border:2px solid var(--ink);border-radius:12px;background:#e7f8c3}
+#upfront{display:block;letter-spacing:normal;margin:3px 0 5px;font:700 clamp(18px,4vw,23px)/1.2 Space,system-ui;overflow-wrap:anywhere}
+#funds p{margin:0;font-size:14px;overflow-wrap:anywhere}
 #result{border-top:2px dashed #93a68b;margin-top:18px;padding-top:12px}
 #state:empty{display:none}#state{background:#ffebbd;padding:10px;border-radius:9px}
 dl{margin:10px 0}dl div{border-bottom:1px solid #d5deca;padding:7px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:15px}
@@ -40,7 +44,7 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 #question{font:15px/1.45 system-ui,sans-serif;border:1px solid #9db59c;border-radius:8px;background:#fff;color:var(--ink);padding:10px;width:100%;resize:vertical}
 #copied{font-size:14px}
 </style>
-<script type="module" src="offer-page.mjs?v=6"></script>
+<script type="module" src="offer-page.mjs?v=7"></script>
 </head>
 <body>
 <main>
@@ -59,12 +63,17 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 <p id="state"></p>
 <div id="result" hidden>
 <small id="scope"></small><h2 id="outcome"></h2>
+<div id="funds" aria-labelledby="fundTitle">
+<small id="fundTitle"></small>
+<strong id="upfront"></strong>
+<p id="included"></p>
+</div>
 <dl id="breakdown"></dl>
+<p id="details"></p>
 <p id="balance" hidden></p>
 <h2 id="pairTitle"></h2>
 <dl id="batch"></dl>
 <p id="pairNote"></p>
-<p id="details"></p>
 <small id="stamp"></small>
 </div>
 </div>

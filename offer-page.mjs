@@ -1,5 +1,5 @@
-import {offerQuestion} from './offer-question.mjs?v=2'
-import {inspect} from './offer.mjs?v=4'
+import {offerQuestion} from './offer-question.mjs?v=3'
+import {inspect} from './offer.mjs?v=5'
 const $=id=>document.getElementById(id)
 let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
 let result=null,busy=false,status=''
@@ -57,12 +57,14 @@ function render(){
     none:t('Standard card price applies','这张卡需要支付卡价')
   }
   show('outcome',t('1 card · ','1 张 · ')+names[q.source])
+  show('fundTitle',t('1 CARD · WALLET BALANCE FOR THE DEFAULT REQUEST','抽 1 张 · 默认请求需要的钱包余额'))
+  show('upfront',q.defaultReservationBNB+t(' BNB + network gas',' BNB + 网络 Gas'))
+  show('included',t('This amount already includes the card and Keeper. Use your wallet preview for gas.','预留额已包含卡价和 Keeper 预付。网络 Gas 请看钱包预览。'))
   const rows=[
     [t('Card price','卡价'),q.cardBNB+' BNB'],
     [t('Keeper prepayment','Keeper 预付'),q.keeperBNB+' BNB'],
-    [t('Subtotal before network gas','小计（不含网络 Gas）'),q.subtotalBNB+' BNB'],
-    [t('Default agent reservation','Agent 默认预留'),q.defaultReservationBNB+' BNB'],
-    [t('Network gas','网络 Gas'),t('Extra · unknown','另付 · 未估算')]
+    [t('Quoted cost before gas','预计花费（不含 Gas）'),q.subtotalBNB+' BNB'],
+    [t('Returned if prices hold','报价不变时退回'),q.unusedAtQuoteBNB+' BNB']
   ]
   const table=(id,items)=>$(id).replaceChildren(...items.map(([name,val])=>{
     const row=document.createElement('div')
@@ -89,7 +91,7 @@ function render(){
   const quota=q.source==='invite'?t('Your invitation reward includes its own slot and never expires.','邀请奖励自带一次抽卡机会，永久有效。'):
     q.source==='holder'||q.source==='streak'?t('This task reward includes its own draw.','该任务奖励自带抽卡次数。'):
     q.extraCredits?t('Uses one extra credit.','会消耗一次额外额度。'):t('Uses one draw slot.','会消耗一次抽卡机会。')
-  show('details',t('For 1 card · ','抽 1 张 · ')+quota+' '+t('The reservation includes a price buffer and three times the Keeper quote. Do not add it to the subtotal. Fees can change with gas price. Keeper health is unknown.','预留额包含卡价缓冲及三倍 Keeper 报价，请勿与小计相加。实际费用随 Gas Price 变化。未核实 Keeper 运行状态。'))
+  show('details',t('For 1 card · ','抽 1 张 · ')+quota+' '+t('The agent sets aside 102% of the card price and 3× the Keeper quote. If the request succeeds, unused BNB comes back in the same transaction. Gas costs extra. Prices may change. Keeper health is unknown.','Agent 默认预留卡价的 102% 和三倍 Keeper 报价。请求受理后，多余的 BNB 在同一笔交易内退回。网络 Gas 另付。报价会变，未核实 Keeper 运行状态。'))
   show('stamp','BSC #'+q.block+' · '+q.gasPriceGwei+' Gwei · '+q.at.slice(11,19)+' UTC')
 }
 let expiry
