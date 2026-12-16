@@ -1,6 +1,19 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {inspect,kind,units,comparePair,oneCardFunds} from './offer.mjs'
+import {limits,inspect,kind,units,comparePair,oneCardFunds} from './offer.mjs'
+
+test('reserved cards and holder claims use separate limits',()=>{
+  const round=[0n,0n,1000000n,20n,4n,2n]
+  const status=[1n,40n,100n,1n,0n,0n,0n]
+  assert.deepEqual(limits(round,status),{standardCardsLeft:'999996',standardSupply:'1000000',holderClaimsToday:40,holderDailyLimit:100,holderClaimsLeft:60})
+  for(const cap of [40n,15n,0n]){
+    status[2]=cap
+    assert.equal(limits(round,status).holderClaimsLeft,0)
+    assert.equal(kind(status,0n,0n),'automatic')
+  }
+  assert.throws(()=>limits(round,[1n,65536n,20n]))
+  assert.throws(()=>limits([0n,0n,9n,0n,2n,3n],status))
+})
 
 test('card and Keeper amounts use exact decimals',()=>{
   assert.equal(units(0n),'0')

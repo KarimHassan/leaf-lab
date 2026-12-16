@@ -1,5 +1,5 @@
 import {offerQuestion} from './offer-question.mjs?v=3'
-import {inspect} from './offer.mjs?v=5'
+import {inspect} from './offer.mjs?v=6'
 const $=id=>document.getElementById(id)
 let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
 let result=null,busy=false,status=''
@@ -10,6 +10,8 @@ function render(){
   show('lang',t('中文','English'))
   show('title',t('Is your card price waived?','这张卡能免卡价吗？'))
   show('intro',t('Compare one card with a pair. Eligible addresses can waive the first Standard card price once using a draw slot or extra credit. The second card costs extra. Keeper prepayment and network gas still cost BNB.','比一比一次抽 1 张和 2 张。符合条件的地址首次可免一张 Standard 卡价，消耗一次抽卡机会或额外额度。第二张要付卡价。Keeper 预付和网络 Gas 仍需 BNB。'))
+  show('practice',t('Open a free practice pack · no wallet','免费开练习包 · 无需钱包'))
+  $('practice').href='pack.html?lang='+t('en','zh')
   show('label',t('Public BSC address','BSC 公开地址'))
   show('privacy',t('Only enter a public address. Never enter keys or recovery words. Checking an address sends it to bsc-dataseed.bnbchain.org. This page does not store it. No wallet connection or signature.','仅填公开地址。切勿输入私钥或助记词。点击查地址会把它发给 bsc-dataseed.bnbchain.org，页面不保存。无需连接钱包或签名。'))
   show('check',t('Check address','查地址'))
@@ -78,6 +80,15 @@ function render(){
   table('breakdown',rows)
   show('balance',q.example?'':t('Claimed invitation rewards available · '+q.inviteFreeCredits,'已领取且可用的邀请奖励 · '+q.inviteFreeCredits))
   $('balance').hidden=q.example
+  const {standardCardsLeft,standardSupply,holderClaimsToday,holderDailyLimit,holderClaimsLeft}=q.limits
+  const count=n=>BigInt(n).toLocaleString('en-US')
+  show('capTitle',t('How many cards and task 40 claims are left?','剩余卡牌和任务 40 名额各有多少？'))
+  table('counts',[
+    [t('Standard cards left in round 1','第 1 轮 Standard 剩余卡牌'),count(standardCardsLeft)+' / '+count(standardSupply)],
+    [t('Task 40 claims left today (UTC)','任务 40 今日剩余名额（UTC）'),count(holderClaimsLeft)+' / '+count(holderDailyLimit)]
+  ])
+  show('capNote',t('Players claimed '+count(holderClaimsToday)+' holder rewards today. The daily cap applies only to task 40. Eligible addresses can still get their one-time automatic waiver when those claims run out. A slot or credit is required. Keeper and gas cost BNB.',
+    '今天已领取 '+count(holderClaimsToday)+' 份持币奖励。每日名额只限制任务 40。即使名额用完，符合条件的地址仍可享一次首抽免卡价，消耗一次抽卡机会或额外额度。Keeper 和 Gas 仍需 BNB。'))
   const pair=q.twoCardBatch
   show('pairTitle',t('2 cards in one request','一次抽 2 张'))
   table('batch',pair?[

@@ -20,6 +20,7 @@
 <style>
 @font-face{font-family:OfferHan;src:url(funds-cn.ttf);font-weight:100 900;font-display:swap;unicode-range:U+2026,U+4E45,U+5219,U+53CB,U+5C06,U+6539,U+6548,U+6C38,U+7ED1,U+8DF3,U+9080,U+9886}
 @font-face{font-family:OfferHan;src:url(offer-cn.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:OfferHan;src:url(limits-cn.ttf);font-weight:100 900;font-display:swap;unicode-range:U+4EAB,U+4ECA,U+5373,U+5404,U+5929,U+9650}
 html:lang(zh-CN) body,html:lang(zh-CN) body *{font-family:OfferHan,Han,system-ui,sans-serif!important}main .links{max-width:100%;justify-content:flex-start}
 main{max-width:695px}body{font-family:system-ui,sans-serif}header,.cta,h1,h2,dd{font-family:Space,system-ui,sans-serif}
 article{background:var(--milk);border:3px solid var(--ink);border-radius:18px;padding:clamp(15px,4vw,28px);box-shadow:4px 5px var(--ink)}
@@ -43,8 +44,11 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 #ask summary{font-weight:700;cursor:pointer}
 #question{font:15px/1.45 system-ui,sans-serif;border:1px solid #9db59c;border-radius:8px;background:#fff;color:var(--ink);padding:10px;width:100%;resize:vertical}
 #copied{font-size:14px}
+#practice{display:inline-block;text-decoration:none;font-size:15px;line-height:1.4}
+#limits{margin:13px 0;padding:10px;border-radius:10px;background:#edf3e6}
+#limits summary{cursor:pointer;font-weight:700}#capNote{font-size:14px;margin-bottom:0}
 </style>
-<script type="module" src="offer-page.mjs?v=7"></script>
+<script type="module" src="offer-page.mjs?v=8"></script>
 </head>
 <body>
 <main>
@@ -54,6 +58,7 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 <small>BNB CHAIN / STANDARD × 1 · × 2</small>
 <h1 id="title">Is your card price waived?</h1>
 <p id="intro">Compare one card with a pair. Eligible addresses can waive the first Standard card price once using a draw slot or extra credit. The second card costs extra. Keeper prepayment and network gas still cost BNB.</p>
+<a class="cta" id="practice" href="pack.html">Open a free practice pack · no wallet</a>
 <noscript><p>Enable JavaScript for this optional read-only check. The agent guide below works without it.</p></noscript>
 <label for="account" id="label">Public BSC address</label>
 <input id="account" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="0x…" aria-describedby="privacy">
@@ -71,6 +76,10 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 <dl id="breakdown"></dl>
 <p id="details"></p>
 <p id="balance" hidden></p>
+<details id="limits">
+<summary id="capTitle">Which limit applies?</summary>
+<dl id="counts"></dl><p id="capNote"></p>
+</details>
 <h2 id="pairTitle"></h2>
 <dl id="batch"></dl>
 <p id="pairNote"></p>

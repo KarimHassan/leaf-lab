@@ -21,6 +21,17 @@ export function oneCardFunds(card,keeper){
   return {subtotalBNB:units(quote),defaultReservationBNB:units(reserve),
     unusedAtQuoteBNB:units(reserve-quote),networkGasBNB:null}
 }
+// Global round supply and task 40 claims have distinct denominators.
+// Governance can lower a cap below the number of claims already made.
+export function limits(round,status){
+  const [,,supply,,reserved,settled]=round
+  const [,claims,cap]=status
+  check([supply,reserved,settled,claims,cap].every(x=>typeof x==='bigint' && x>=0n))
+  check(settled<=reserved && reserved<=supply && cap<=65535n && claims<=65535n)
+  return {standardCardsLeft:String(supply-reserved),standardSupply:String(supply),
+    holderClaimsToday:Number(claims),holderDailyLimit:Number(cap),
+    holderClaimsLeft:Number(cap>claims?cap-claims:0n)}
+}
 export function kind(status,streak,invite){
   check(typeof invite==='bigint' && invite>=0n && invite<2n**256n)
   const [,,,eligible,,automaticUsed,holder]=status
@@ -113,7 +124,7 @@ export async function inspect(publicAddress=''){
     at:new Date(Number(ts)*1000).toISOString(),round:1,quantity:1,pack:'Standard',source,
     inviteFreeCredits:invite.toString(),automaticUsed:Boolean(status[5]),extraCredits:Number(credits),gasPriceGwei:units(BigInt(gas),9),
     cardBNB:units(card),keeperBNB:units(keeper),...oneCardFunds(card,keeper),
-    keeperHealth:'unknown',twoCardBatch,
+    limits:limits(r,status),keeperHealth:'unknown',twoCardBatch,
     note:'Network gas is extra. A read cannot guarantee execution or settlement. Recheck the live quote before deciding. Random draws cannot be cancelled or refunded once accepted.'
   }
 }
