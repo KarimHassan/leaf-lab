@@ -34,6 +34,14 @@ const page=readFileSync(new URL('./replay.html',import.meta.url),'utf8')
 assert.deepEqual(JSON.parse(page.match(/^const records=(.*)$/m)[1]), replay.cards)
 const prices=JSON.parse(page.match(/^const examplePrices=(.*)$/m)[1])
 assert.deepEqual(prices,{cardPriceBNB:replay.cardPriceBNB,keeperPrepaymentBNB:replay.keeperPrepaymentBNB})
+const paidSource=page.match(/function paidSummary[\s\S]*?\n}/)[0]
+for(const zh of [true,false]){
+  const summary=runInNewContext(paidSource+'\n;paidSummary',{t:(en,cn)=>zh?cn:en},{timeout:100})
+  for(const card of replay.cards){
+    const text=summary(card).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()
+    assert.equal(text,(zh?'已免卡价 实付含 Gas ':'Card price waived Total incl. gas ')+card.totalCostBNB+' BNB')
+  }
+}
 const leaf=replay.cards.find(c=>c.position==='Leaf')
 for(const tag of tags)assert.equal(leaf[tag],spec.start[tag])
 for(const card of replay.cards){

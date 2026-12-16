@@ -30,6 +30,9 @@ p{font:16px/1.5 Han,system-ui}
 .pull strong{font:clamp(60px,13vw,104px) Pixel;margin:20px auto}
 img{width:min(65%,130px);aspect-ratio:1;border:2px solid;border-radius:8px;margin:8px auto}
 .pull small{font:13px Pixel,Han}.pull b{font-size:clamp(14px,3vw,23px)}
+.paid{width:100%;margin-top:10px;padding-top:8px;border-top:1px dashed #5f7667;font:clamp(12px,2vw,15px)/1.4 Han,system-ui}
+.paid span{display:block}
+.paid .amount{font:clamp(13px,2.8vw,20px)/1.4 Space,system-ui;font-variant-numeric:tabular-nums}
 .stats{display:flex;width:100%;justify-content:space-evenly;font-size:clamp(13px,2.4vw,18px);margin-top:9px}.stats i{font:12px Space;color:#2f5448;display:block}
 nav{display:flex;gap:8px;flex-wrap:wrap}nav a:first-child{background:var(--mint)}
 #costs{font:15px/1.5 Han,system-ui}#costs a{border:0;text-decoration:underline;padding:0;background:transparent}
@@ -69,7 +72,7 @@ details p{margin:10px 0 0;font-size:15px}
 #ticket dl{margin:6px 0;display:grid;grid-template-columns:auto auto;gap:4px 6px;align-items:center}
 #ticket dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 #ticket dt{font:14px Han,system-ui}
-#ticket dt:last-of-type,#ticket dd:last-of-type{border-top:1px solid #8d9a86;padding-top:5px;font-weight:700}
+#ticket dt:nth-of-type(2),#ticket dd:nth-of-type(2){font-weight:700;color:#19563e;padding-bottom:5px;border-bottom:1px solid #8d9a86}
 #ticket a{display:inline-block;font-size:14px;padding:5px 8px;margin:3px 4px 0 0}
 #ticket a:first-of-type{background:var(--mint)}
 #ticket #scope{font-size:13px;color:#365245}
@@ -229,6 +232,11 @@ const t=(en,cn)=>zh?cn:en
 const titles=()=>[t('Silver Bloom','白银花朵'),t('Bronze Leaf','青铜叶子')]
 const buttons=[...document.querySelectorAll('.pull')]
 const examplePrices={"cardPriceBNB":"0","keeperPrepaymentBNB":"0.0000474"}
+function paidSummary(card){
+  return '<span class="paid">'+t('Card price waived','已免卡价')+
+    '<span>'+t('Total incl. gas','实付含 Gas')+'</span>'+
+    '<span class="amount">'+card.totalCostBNB+' BNB</span></span>'
+}
 function showReceipt(card){
   const ticket=byId('ticket')
   ticket.hidden=!card
@@ -236,9 +244,9 @@ function showReceipt(card){
   byId('ticketTitle').textContent=titles()[choice]+' #'+card.id+t(' · Settled cost in BNB',' · 结算实付 · BNB')
   const amounts=[
     [t('Card price waived','已免卡价'),examplePrices.cardPriceBNB],
+    [t('Total incl. gas','实付含 Gas'),card.totalCostBNB],
     [t('Keeper prepayment','Keeper 预付'),examplePrices.keeperPrepaymentBNB],
-    [t('Request gas','请求 Gas'),card.gas],
-    [t('Total spent','实付合计'),card.totalCostBNB]
+    [t('Request gas','请求 Gas'),card.gas]
   ]
   byId('lines').replaceChildren(...amounts.flatMap(([name,amount])=>{
     const dt=document.createElement('dt'),dd=document.createElement('dd')
@@ -303,7 +311,7 @@ function render(){
     const card=records[i],up=btn.getAttribute('aria-pressed')==='true'
     if(up)count++
     btn.innerHTML='<small>STANDARD #'+card.id+'</small>'+(up?
-      '<img src="'+card.image+'" alt=""><b>'+titles()[i]+'</b><span class="stats"><span><i>ATK</i>'+card.ATK+'</span><span><i>DEF</i>'+card.DEF+'</span><span><i>SPD</i>'+card.SPD+'</span></span>':
+      '<img src="'+card.image+'" alt=""><b>'+titles()[i]+'</b><span class="stats"><span><i>ATK</i>'+card.ATK+'</span><span><i>DEF</i>'+card.DEF+'</span><span><i>SPD</i>'+card.SPD+'</span></span>'+paidSummary(card):
       '<strong>?</strong><b>'+t('Tap to reveal','点击翻开')+'</b>')
   })
   setPuzzle(count===2)
