@@ -4,6 +4,8 @@
 
 [中文集卡挑战](https://celery-web.github.io/leaf-lab/zh/) · [中文 Agent 玩法](https://celery-web.github.io/leaf-lab/zh/play.json) · 两包补齐青铜套装，无需钱包或 JavaScript。
 
+[![Play Celery Leaf Lab on Joystumble](https://joystumble.com/badge/g45dkfad.svg)](https://joystumble.com/g/g45dkfad)
+
 ## Which card would you keep?
 
 [Race to eight Bronze cards in 14 packs](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en) · [14 包集齐青铜套装](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh)
@@ -128,3 +130,7 @@ Open [Leaf Lab](https://celery-web.github.io/leaf-lab/) or [the two-card challen
 | `celery_standard_quote` | `{}` | Show the current public example before using Binance Agentic Wallet. Compare the card price, Keeper fee and default reservation. |
 
 The quote tool fetches [one public example](https://app.celery.trade/api/v1/draw-quote) without cookies or a personal wallet address. On a six-second timeout or HTTP 502, 503 or 504 it checks the pinned deployment from celery-pub.github.io and reads the same synthetic example for round 1 at a finalized block via bsc-dataseed.bnbchain.org. Report the returned source, block and time. If the check fails, show the quote as unavailable. Never substitute a past receipt. Network gas is extra. The other three tools read local puzzle files. Your board stays unchanged. When browser tools are unavailable, use [challenge.json](https://celery-web.github.io/leaf-lab/challenge.json) and [replay.json](https://celery-web.github.io/leaf-lab/replay.json). The examples cannot tell if you qualify. For a live draw, eligible addresses can get one Standard card price waived. Keeper prepayment and network gas require BNB. A draw uses a slot or credit, is random and cannot be refunded once accepted.
+
+## Game directory artwork
+
+[Celery cover, 222 × 277 PNG](celery-card-cover.png) features the Bronze Leaf and Silver Bloom cards used in the puzzles.
