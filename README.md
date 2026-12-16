@@ -120,7 +120,7 @@ Run `node check.mjs` to compare the web game and text puzzles across all 1,997 p
 
 ## License
 
-The chat skill under `skills/celery-leaf-lab/` uses MIT-0. The browser code and Celery artwork use MIT. Space Grotesk, Silkscreen and the Noto Sans SC subset are distributed under their included SIL Open Font Licenses.
+The chat skill under `skills/celery-leaf-lab/` uses MIT-0. The browser code and Celery artwork use MIT. Space Grotesk, Silkscreen and the Noto Sans SC and [Noto Sans JP](https://github.com/google/fonts/tree/main/ofl/notosansjp) subsets are distributed under their included SIL Open Font Licenses.
 
 The [receipt map](https://celery-web.github.io/leaf-lab/replay.json) lists all 14 event types observed in the two samples. Match each log to its emitter from the deployment. In `receipts.events`, the `indexed` array starts at `topics[1]` and `data` lists the non-indexed fields in ABI order. Pair `MintRequested` with `Minted` by chain, mint contract and request ID. The latter event carries a token ID in `topics[2]`. The settlement queue's `EntropyBlockSelected` data holds a block hash. Both samples used one card each. Count all cards when checking a batch.
 
@@ -142,3 +142,7 @@ The quote tool fetches [one public example](https://app.celery.trade/api/v1/draw
 ## Game directory artwork
 
 [Celery cover, 222 × 277 PNG](celery-card-cover.png) features the Bronze Leaf and Silver Bloom cards used in the puzzles.
+
+### 日本語でプレイ
+
+[14パックで全8種](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=ja)で、毎回3枚のうち1枚を選びます。ブロンズの8種を揃えて、友達と選び方を比べよう。無料練習はウォレット不要で、NFTや賞品はありません。別の本編では初回のカード代が免除されてもKeeper手数料とガス代にBNBが必要です。

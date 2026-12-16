@@ -4,18 +4,20 @@ import {offerQuestion} from './offer-question.mjs'
 
 const $=id=>document.getElementById(id)
 const lang=new URLSearchParams(location.search).get('lang')
-let zh=lang==='zh'||(lang!=='en'&&navigator.language.startsWith('zh'))
-const t=(en,cn)=>zh?cn:en
-const q=i=>t(qualities[i],['青铜','白银','黄金','铂金','钻石'][i])
-const p=i=>t(positions[i],['根','茎','叶子','心','种子','花朵','冠','核心'][i])
-const name=c=>q(c.quality)+t(' ','')+p(c.position)
+const preferred=lang||navigator.language
+let locale=/^ja\b/i.test(preferred)?'ja':/^zh\b/i.test(preferred)?'zh':'en'
+const t=(en,cn,jp)=>locale==='ja'?jp:locale==='zh'?cn:en
+const q=i=>t(qualities[i],['青铜','白银','黄金','铂金','钻石'][i],['ブロンズ','シルバー','ゴールド','プラチナ','ダイヤ'][i])
+const p=i=>t(positions[i],['根','茎','叶子','心','种子','花朵','冠','核心'][i],
+      ['根','茎','葉','ハート','種','花','王冠','コア'][i])
+const name=c=>q(c.quality)+t(' ','','の')+p(c.position)
 const text=(id,str)=>{$(id).textContent=str}
-const handURL=()=> 'https://celery-web.github.io/leaf-lab/pack.html?lang='+t('en','zh')+'#'+code
+const handURL=()=> 'https://celery-web.github.io/leaf-lab/pack.html?lang='+locale+'#'+code
 let collection=new Set(),round=0,grade=0,code='',cards=[],picked=-1,duplicate=false
 const racing=new URLSearchParams(location.search).get('race')==='14'
 let moves=''
 const done=()=>racing&&raceScore(moves).done
-const raceURL=()=> 'https://celery-web.github.io/leaf-lab/pack.html?lang='+t('en','zh')+'&race=14'+(done()?'#picks='+moves:'')
+const raceURL=()=> 'https://celery-web.github.io/leaf-lab/pack.html?lang='+locale+'&race=14'+(done()?'#picks='+moves:'')
 let rival=racing?sharedRace(location.hash):null
 
 function compare(){
@@ -23,21 +25,23 @@ function compare(){
   $('comparison').hidden=true
   if(!rival)return
   const target=rival.filled+'/8'
-  text('rival',t('Beat this run · '+target+' in '+rival.picks.length+' packs','挑战这局 · '+rival.picks.length+' 包集齐 '+target))
+  text('rival',t('Beat this run · '+target+' in '+rival.picks.length+' packs','挑战这局 · '+rival.picks.length+' 包集齐 '+target,
+      '相手の記録に挑戦 · '+rival.picks.length+'パックで'+target))
   if(!done())return
   const {first,lead}=compareRace(moves,rival.picks)
   $('comparison').hidden=false
-  text('finish',lead>0?t('You beat the shared run!','你赢了这局！'):
-    lead<0?t('The shared run wins','对方领先'):t('A tie!','打成平手！'))
+  text('finish',lead>0?t('You beat the shared run!','你赢了这局！','相手の記録を超えた！'):
+    lead<0?t('The shared run wins','对方领先','相手の勝ち'):t('A tie!','打成平手！','引き分け！'))
   if(first){
     const i=first-1, hand=decode(race[i])
     const choice=seq=>name(hand['ABC'.indexOf(seq[i])])
     text('difference',t('First split in pack '+first+'. You kept '+choice(moves)+', they kept '+choice(rival.picks)+'.',
-      '第 '+first+' 包首次选得不同。你留了'+choice(moves)+'，对方留了'+choice(rival.picks)+'。'))
-  }else text('difference',t('Every pick matched.','每一包都选得一样。'))
+      '第 '+first+' 包首次选得不同。你留了'+choice(moves)+'，对方留了'+choice(rival.picks)+'。',
+      '初めて選択が分かれたのは'+first+'パック目。あなたは'+choice(moves)+'、相手は'+choice(rival.picks)+'。'))
+  }else text('difference',t('Every pick matched.','每一包都选得一样。','すべて同じカードを選びました。'))
   const rows=$('routes')
   rows.replaceChildren()
-  for(const [label,seq] of [[t('You','你'),moves],[t('Them','对方'),rival.picks]]){
+  for(const [label,seq] of [[t('You','你','自分'),moves],[t('Them','对方','相手'),rival.picks]]){
     const row=document.createElement('div')
     row.textContent=label
     for(let i=0;i<race.length;i++){
@@ -51,18 +55,26 @@ function compare(){
 }
 const colors=['#ffc993','#d5e5f9','#ffe77e','#c5f4ed','#eddcff']
 
+const questionJP=[
+  '公開情報の確認だけをお願いします。アドレスや秘密鍵を求めたり、ウォレットの接続、インストール、署名、取引の送信をしたりしないでください。',
+  'BNB Chain の Celery Standard について https://app.celery.trade/api/v1/draw-quote の公開例だけを参照し、ブロック番号を示してください。私の利用資格は不明です。取得できなければ金額を推測しないでください。',
+  'カード1枚分で免除される費用と、必要なBNB、事前に用意する額、見積もりどおりなら戻る額を日本語で説明してください。ガス代は別に示し、前払いを二重に加算しないでください。'
+].join('\n')
+
 function showQuestion(){
   $('ask').hidden=picked===-1
   text('ask-status','')
   $('ask-text').value=''
   if(picked===-1)return
   const card=name(cards[picked])
-  text('ask-title',t('Ask your agent about '+card+' and first draw costs','问问 Agent，'+card+'怎么玩，首抽花多少？'))
-  text('ask-copy',t('Copy read-only question','复制只读提问'))
+  text('ask-title',t('Ask your agent about '+card+' and first draw costs','问问 Agent，'+card+'怎么玩，首抽花多少？',
+      card+'と初回費用をAIに聞く'))
+  text('ask-copy',t('Copy read-only question','复制只读提问','質問をコピー'))
   const pickedCard=t(
     'I picked '+card+' in free practice. It does not transfer. If I drew one on-chain, how would I build a matching set? The real draw is random and nonrefundable once accepted.',
-    '我在免费练习里选了'+card+'，练习卡无法带入正式游戏。如果正式抽到这张，怎么凑成一套？正式抽卡随机，受理后不可退款。')
-  $('ask-text').value=[pickedCard,offerQuestion(zh)].join('\n')
+    '我在免费练习里选了'+card+'，练习卡无法带入正式游戏。如果正式抽到这张，怎么凑成一套？正式抽卡随机，受理后不可退款。',
+      '無料練習で'+card+'を選びました。練習カードは本編に移せません。本編でこのカードが出たら、どうやってセットを揃えますか？本編はランダムで、受付後の返金はありません。')
+  $('ask-text').value=[pickedCard,locale==='ja'?questionJP:offerQuestion(locale==='zh')].join('\n')
   $('ask-text').scrollTop=0
 }
 
@@ -72,10 +84,10 @@ function drawSet(){
   $('grade').value=String(grade)
   $('grade').disabled=racing
   $('moves').hidden=!racing||!moves
-  text('moves',moves?t('Your picks · ','你的选择 · ')+moves:'')
+  text('moves',moves?t('Your picks · ','你的选择 · ','選んだカード · ')+moves:'')
   compare()
-  text('switch',racing?t('Open random practice packs','自由开包练习'):t('Try the 14-pack Bronze challenge','挑战 14 包集齐青铜套装'))
-  $('switch').href='pack.html?lang='+t('en','zh')+(racing?'':'&race=14')
+  text('switch',racing?t('Open random practice packs','自由开包练习','ランダムパックで練習'):t('Try the 14-pack Bronze challenge','挑战 14 包集齐青铜套装','14パックでブロンズを集める'))
+  $('switch').href='pack.html?lang='+locale+(racing?'':'&race=14')
   text('count',n+' / 8')
   $('slots').replaceChildren(...slots.map((have,i)=>{
     const slot=document.createElement('div')
@@ -83,7 +95,7 @@ function drawSet(){
     if(have){
       const img=new Image()
       img.src=picture(grade,i)
-      img.alt=t('Collected ','已收集')
+      img.alt=t('Collected ','已收集','入手済み ')
       slot.append(img)
     }else{
       const empty=document.createElement('span')
@@ -96,69 +108,81 @@ function drawSet(){
   }))
   if(racing){
     const gaps=slots.flatMap((filled,i)=>filled?[]:[p(i)])
-    text('progress',n===8?t('Bronze set complete in '+round+' packs! Can a friend beat you?',round+' 包集齐青铜套装！朋友能比你更快吗？'):
-      t('Missing · ','还缺 · ')+gaps.join(t(', ','、')))
+    text('progress',n===8?t('Bronze set complete in '+round+' packs! Can a friend beat you?',round+' 包集齐青铜套装！朋友能比你更快吗？',
+      round+'パックでブロンズが揃った！友達に挑戦してもらおう。'):
+      t('Missing · ','还缺 · ','あと必要なカード · ')+gaps.join(t(', ','、','、')))
     return
   }
-  text('progress',n===8?t('Full '+q(grade)+' set in '+round+' packs! Try a second quality.',round+' 包集齐'+q(grade)+'套装！试试其他品质。'):
+  text('progress',n===8?t('Full '+q(grade)+' set in '+round+' packs! Try a second quality.',round+' 包集齐'+q(grade)+'套装！试试其他品质。',
+      round+'パックで'+q(grade)+'が揃った！ほかのレア度にも挑戦しよう。'):
     t('Fill all eight '+q(grade)+' spaces. Duplicates count once. Reloading clears your sets.',
-    '集齐'+q(grade)+'的八个部位。重复卡只计一次，刷新页面会清空图鉴。'))
+    '集齐'+q(grade)+'的八个部位。重复卡只计一次，刷新页面会清空图鉴。',
+      q(grade)+'の全8種を集めよう。重複は1枚として数えます。再読み込みで図鑑はリセットされます。'))
 }
 
 function render(){
-  const language=t('en','zh')
-  document.documentElement.lang=t('en','zh-CN')
-  document.title=t('Celery · Pick one of three pixel cards','Celery · 三选一像素卡包')
-  text('mode',t('FREE PRACTICE','免费练习'))
-  text('language',t('中文','EN'))
+  const linkedLocale=locale==='ja'?'en':locale
+  document.documentElement.lang=t('en','zh-CN','ja')
+  document.title=t('Celery · Pick one of three pixel cards','Celery · 三选一像素卡包','Celery · 3枚から1枚を選ぼう')
+  text('mode',t('FREE PRACTICE','免费练习','無料練習'))
+  $('language').value=locale
+  $('language').setAttribute('aria-label',t('Language','语言','言語'))
+  $('manual').setAttribute('aria-label',t('Share text','分享文字','シェア用テキスト'))
   text('label','LEAF LAB')
-  text('round',t('PACK ','第 ')+Math.max(1,round)+t('',' 包'))
-  text('title',t('Open three. Keep one.','翻开三张，留一张'))
-  text('rule',t('Collect eight different positions of one quality. No wallet, NFT or prize.','收集同品质的八个部位。无需钱包，不铸造 NFT，没有奖励。'))
-  text('open',round?t('Next pack','下一包'):t('Open practice pack','免费开练习包'))
+  text('round',t('PACK ','第 ','パック ')+Math.max(1,round)+t('',' 包',''))
+  text('title',t('Open three. Keep one.','翻开三张，留一张','3枚から1枚を選ぼう'))
+  text('rule',t('Collect eight different positions of one quality. No wallet, NFT or prize.','收集同品质的八个部位。无需钱包，不铸造 NFT，没有奖励。',
+      '同じレア度の8種を集めよう。ウォレット不要。NFTや賞品はありません。'))
+  text('open',round?t('Next pack','下一包','次のパック'):t('Open practice pack','免费开练习包','練習パックを開ける'))
   $('open').disabled=false
   $('open').hidden=!!round&&picked===-1
   $('share').hidden=!round
-  text('share',t('Copy challenge','复制挑战给朋友'))
+  text('share',t('Copy challenge','复制挑战给朋友','挑戦リンクをコピー'))
   if(racing){
-    text('title',t('Bronze in 14 packs','14 包集齐青铜套装'))
-    text('round',t('PACK ','第 ')+round+' / 14')
+    text('title',t('Bronze in 14 packs','14 包集齐青铜套装','14パックで全8種'))
+    text('round',t('PACK ','第 ','パック ')+round+' / 14')
     text('rule',t('Eight Bronze positions. Keep one per pack. Same hands for everyone. No wallet or prizes.',
-      '每包留一张，集齐八个青铜部位。所有人牌序相同，无需钱包，没有奖励。'))
-    if(done())text('open',t('Play again','再来一局'))
-    text('share',done()?t('Share my run','分享这局'):t('Invite a friend','邀请朋友'))
+      '每包留一张，集齐八个青铜部位。所有人牌序相同，无需钱包，没有奖励。',
+      '毎回3枚から1枚を選び、ブロンズを8種集めよう。カードの順番は全員同じ。ウォレット不要、賞品なし。'))
+    if(done())text('open',t('Play again','再来一局','もう一度'))
+    text('share',done()?t('Share my run','分享这局','結果をシェア'):t('Invite a friend','邀请朋友','友達を招待'))
   }
   $('manual').hidden=true
   text('note','')
-  text('album',t('Your set','图鉴'))
+  text('album',t('Your set','图鉴','図鑑'))
   $('grade').replaceChildren(...qualities.map((_,i)=>new Option(q(i),String(i))))
-  text('live',t('Draw on BNB Chain','在 BNB Chain 正式抽卡'))
+  text('live',t('Draw on BNB Chain','在 BNB Chain 正式抽卡','BNB Chain の本編'))
   text('cost',t('The live game assigns one random card per draw. An eligible address can waive the Standard card price once. A draw uses a slot or credit. Keeper prepayment and network gas still cost BNB. Accepted draws are nonrefundable.',
-    '正式游戏每抽随机获得一张卡，无法三选一。符合条件的地址可免一次 Standard 卡价，消耗一次额度或额外次数。仍需用 BNB 预付 Keeper 费用并支付网络 Gas。请求受理后不可退款。'))
+    '正式游戏每抽随机获得一张卡，无法三选一。符合条件的地址可免一次 Standard 卡价，消耗一次额度或额外次数。仍需用 BNB 预付 Keeper 费用并支付网络 Gas。请求受理后不可退款。',
+      '本編では1回につきランダムに1枚が出ます。条件を満たすアドレスは初回のStandardカード1枚分が無料。抽選枠またはクレジットを1回分使い、Keeperへの前払いとネットワークのガス代にはBNBが必要です。受付後の返金はできません。'))
   $('fees').hidden=picked===-1
-  text('fees',t('First draw costs · BNB ↓','正式首抽费用 · BNB ↓'))
-  text('check',t('Check the cost','先看费用'))
-  $('check').href='offer.html?lang='+language
-  text('game',t('View Standard offer ↗','查看 Standard 首抽条件 ↗'))
+  text('fees',t('First draw costs · BNB ↓','正式首抽费用 · BNB ↓','本編の初回費用を見る ↓'))
+  text('check',t('Check the cost','先看费用','費用を確認（英語）'))
+  $('check').href='offer.html?lang='+linkedLocale
+  text('game',t('View Standard offer ↗','查看 Standard 首抽条件 ↗','初回の条件を見る ↗'))
   showQuestion()
-  text('paid-title',t('Two first draws · actual costs','两笔首抽实付'))
-  text('cases',t('Receipts ↗','查看两笔费用 ↗'))
-  text('bloom',t('Silver Bloom','白银花朵'))
-  text('leaf',t('Bronze Leaf','青铜叶子'))
+  text('paid-title',t('Two first draws · actual costs','两笔首抽实付','初回の実費例'))
+  text('cases',t('Receipts ↗','查看两笔费用 ↗','取引記録（英語）↗'))
+  text('bloom',t('Silver Bloom','白银花朵','シルバーの花'))
+  text('leaf',t('Bronze Leaf','青铜叶子','ブロンズの葉'))
   text('paid-note',t('Both paid only Keeper and gas. Your fees may vary.',
-    '两笔都免了卡价，实付为 Keeper 和 Gas。费用会变。'))
-  $('cases').href='replay.html?lang='+language+'#fees'
-  $('brand').href='./?lang='+language
-  text('agent',t('Agent guide ↗','Agent 指南 ↗'))
-  text('odds',t('How do practice packs work?','练习包怎么抽？'))
+    '两笔都免了卡价，实付为 Keeper 和 Gas。费用会变。',
+      'どちらもカード代は無料で、支払ったのはKeeper手数料とガス代です。金額は変動します。'))
+  $('cases').href='replay.html?lang='+linkedLocale+'#fees'
+  $('brand').href='./?lang='+linkedLocale
+  text('agent',t('Agent guide ↗','Agent 指南 ↗','AIガイド（英語）↗'))
+  text('odds',t('How do practice packs work?','练习包怎么抽？','練習パックの仕組み'))
   text('math',qualities.map((_,i)=>q(i)+' '+weights[i]+'%').join(' · '))
   text('method',t('This practice game uses Standard round 1 quality weights at BSC block 139608474. Each of the three cards is sampled independently in your browser. Each position has a 1 in 8 chance. Shared packs are fixed. Only quality and position are simulated. Nothing carries over to the live game.',
-    '练习采用 BSC 区块 139608474 的 Standard 第 1 轮品质权重。三张卡在浏览器内独立抽取，每个部位概率为八分之一。分享链接里的卡组固定。仅模拟品质和部位，无法带入正式游戏。'))
+    '练习采用 BSC 区块 139608474 的 Standard 第 1 轮品质权重。三张卡在浏览器内独立抽取，每个部位概率为八分之一。分享链接里的卡组固定。仅模拟品质和部位，无法带入正式游戏。',
+      'BSCのブロック139608474時点のStandard第1ラウンドの確率で、ブラウザ上で3枚を個別に抽選します。各部位は8分の1。共有パックは固定です。再現するのはレア度と部位だけで、本編には引き継げません。'))
   if(racing){
-    text('odds',t('How does this challenge work?','挑战怎么玩？'))
-    text('math',t('This puzzle uses a fixed sequence of 14 practice packs. Every pick counts.','挑战使用固定的 14 包练习卡。每包必须选一张。'))
+    text('odds',t('How does this challenge work?','挑战怎么玩？','遊び方'))
+    text('math',t('This puzzle uses a fixed sequence of 14 practice packs. Every pick counts.','挑战使用固定的 14 包练习卡。每包必须选一张。',
+      '全員が同じ14パックを順に開けます。各パックで必ず1枚選んでください。'))
     text('method',t('Only new Bronze positions count toward your set. Try to finish in as few packs as possible. Refresh to start over. No cards transfer to the live game.',
-      '只有新的青铜部位可以补齐套装。用尽量少的卡包完成挑战。刷新会重新开始，练习卡无法带入正式游戏。'))
+      '只有新的青铜部位可以补齐套装。用尽量少的卡包完成挑战。刷新会重新开始，练习卡无法带入正式游戏。',
+      'まだ持っていないブロンズを選ぶと図鑑が埋まります。少ないパックで揃えよう。再読み込みで最初から。本編への引き継ぎはありません。'))
   }
   const hand=$('hand')
   hand.replaceChildren()
@@ -184,15 +208,16 @@ function render(){
     btn.append(title,img,pos)
     hand.append(btn)
   }
-  text('tip',!round?t('Which set will you finish first?','你会先集齐哪一套？'):
-    picked<0?t('Tap the card you want to keep.','点一张你想留下的卡。'):
-    name(cards[picked])+(duplicate?t(' is a duplicate. Try another pack.','已收集过，再开一包吧。'):
-    t(' added to your set!','已加入图鉴！')))
+  text('tip',!round?t('Which set will you finish first?','你会先集齐哪一套？','どのレア度から揃える？'):
+    picked<0?t('Tap the card you want to keep.','点一张你想留下的卡。','残したいカードを選ぼう。'):
+    name(cards[picked])+(duplicate?t(' is a duplicate. Try another pack.','已收集过，再开一包吧。','は入手済み。次のパックへ！'):
+    t(' added to your set!','已加入图鉴！','を図鑑に追加！')))
   if(racing&&picked!==-1){
     const n=raceScore(moves).filled
-    text('tip',done()?(n===8?t('All eight!','集齐了！'):t('Finished with '+n+' of 8. Try again?', '本局集齐 '+n+' / 8，再试一次？')):
-      cards[picked].quality!==0?t('Kept '+name(cards[picked])+'. Bronze set unchanged.', '留下'+name(cards[picked])+'，青铜进度不变。'):
-      duplicate?t('Already collected.','已收集过。'):t('New Bronze piece!','收集到新青铜部位！'))
+    text('tip',done()?(n===8?t('All eight!','集齐了！','全8種コンプリート！'):t('Finished with '+n+' of 8. Try again?', '本局集齐 '+n+' / 8，再试一次？','結果は'+n+'/8。もう一度挑戦する？')):
+      cards[picked].quality!==0?t('Kept '+name(cards[picked])+'. Bronze set unchanged.', '留下'+name(cards[picked])+'，青铜进度不变。',
+      name(cards[picked])+'を選択。ブロンズの図鑑は変わりません。'):
+      duplicate?t('Already collected.','已收集过。','このカードは入手済み。'):t('New Bronze piece!','收集到新青铜部位！','新しいブロンズを入手！'))
   }
   drawSet()
 }
@@ -230,12 +255,12 @@ $('ask-copy').onclick=async()=>{
   if(!prompt)return
   try{
     await navigator.clipboard.writeText(prompt)
-    if(prompt===field.value)text('ask-status',t('Copied. Paste it into your chat.','已复制，粘贴给你的 Agent 即可。'))
+    if(prompt===field.value)text('ask-status',t('Copied. Paste it into your chat.','已复制，粘贴给你的 Agent 即可。','コピーしました。AIに貼り付けてください。'))
   }catch{
     if(prompt!==field.value)return
     field.focus()
     field.select()
-    text('ask-status',t('Copy the selected question.','请手动复制选中的提问。'))
+    text('ask-status',t('Copy the selected question.','请手动复制选中的提问。','選択した質問をコピーしてください。'))
   }
 }
 // Picking and advancing move focus to the next action. A held Enter
@@ -257,29 +282,36 @@ $('open').onclick=()=>{
   history.replaceState(null,'',handURL().slice(handURL().indexOf('?')))
   $('hand').firstElementChild.focus({preventScroll:true})
 }
-$('language').onclick=()=>{
-  zh=!zh
-  history.replaceState(null,'','?lang='+t('en','zh')+(racing?'&race=14':'')+location.hash)
+$('language').onchange=()=>{
+  locale=$('language').value
+  history.replaceState(null,'','?lang='+locale+(racing?'&race=14':'')+location.hash)
   render()
 }
 $('share').onclick=async()=>{
-  const chosen=picked<0?'':t('I kept '+name(cards[picked])+'. ','我留了'+name(cards[picked])+'。')
-  let prompt=t('Celery Leaf Lab · free practice. No wallet or prizes. ','Celery Leaf Lab 免费练习，无需钱包，没有奖励。')+
-    cards.map(name).join(' / ')+'. '+chosen+t('You need eight different positions of one quality. Which one would you keep and why?','目标是集齐同品质的八个部位。你留哪张？为什么？')+'\n'+handURL()
+  const chosen=picked<0?'':t('I kept '+name(cards[picked])+'. ','我留了'+name(cards[picked])+'。',
+      '私が選んだのは'+name(cards[picked])+'。')
+  let prompt=t('Celery Leaf Lab · free practice. No wallet or prizes. ','Celery Leaf Lab 免费练习，无需钱包，没有奖励。',
+      'Celery Leaf Lab の無料練習。ウォレット不要、賞品なし。')+
+    cards.map(name).join(' / ')+t('. ','。','。')+chosen+t('You need eight different positions of one quality. Which one would you keep and why?','目标是集齐同品质的八个部位。你留哪张？为什么？',
+      '同じレア度の8種を集めます。どれを選ぶ？理由も聞かせて。')+'\n'+handURL()
   if(racing){
-    const result=done()?t('I got '+raceScore(moves).filled+'/8 in '+round+' packs. ','我用了 '+round+' 包，集齐 '+raceScore(moves).filled+'/8。'):''
-    prompt=t('Celery Leaf Lab · Free practice. No wallet or prizes. ','Celery Leaf Lab 免费练习，无需钱包，没有奖励。')+
-      result+t('Can you collect all eight Bronze positions within 14 packs? We get the same hands.','同样的牌序，你能在 14 包内集齐青铜的八个部位吗？')+'\n'+raceURL()+
-      (done()?t('\nCompare picks at the end. Agent rules · ','\n打完再对比选卡。Agent 规则 · ')+'https://celery-web.github.io/leaf-lab/pack.json':'')
+    const result=done()?t('I got '+raceScore(moves).filled+'/8 in '+round+' packs. ','我用了 '+round+' 包，集齐 '+raceScore(moves).filled+'/8。',
+      round+'パックで'+raceScore(moves).filled+'/8でした。'):''
+    prompt=t('Celery Leaf Lab · Free practice. No wallet or prizes. ','Celery Leaf Lab 免费练习，无需钱包，没有奖励。',
+      'Celery Leaf Lab の無料練習。ウォレット不要、賞品なし。')+
+      result+t('Can you collect all eight Bronze positions within 14 packs? We get the same hands.','同样的牌序，你能在 14 包内集齐青铜的八个部位吗？',
+      '14パックでブロンズ全8種を集められる？同じカードで勝負しよう。')+'\n'+raceURL()+
+      (done()?t('\nCompare picks at the end. Agent rules · ','\n打完再对比选卡。Agent 规则 · ',
+      '\n最後に選んだカードを比べよう。AI向けルール（英語） · ')+'https://celery-web.github.io/leaf-lab/pack.json':'')
   }
   try{
     await navigator.clipboard.writeText(prompt)
-    text('note',racing?t('Challenge copied!','已复制挑战！'):t('Copied! Your friend gets the same three cards.','已复制！朋友会看到同样三张卡。'))
+    text('note',racing?t('Challenge copied!','已复制挑战！','挑戦リンクをコピーしました！'):t('Copied! Your friend gets the same three cards.','已复制！朋友会看到同样三张卡。','コピーしました！友達にも同じ3枚が出ます。'))
   }catch{
     $('manual').hidden=false
     $('manual').value=prompt
     $('manual').select()
-    text('note',t('Select and copy the challenge above.','请手动复制上面的挑战。'))
+    text('note',t('Select and copy the challenge above.','请手动复制上面的挑战。','上のテキストを選択してコピーしてください。'))
   }
 }
 if(!racing)window.addEventListener('hashchange',()=>{round=0;collection.clear();begin(location.hash.slice(1))})
