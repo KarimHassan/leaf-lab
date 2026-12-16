@@ -1,7 +1,7 @@
 // Offline browser checks. Run with Node and Chromium, no npm dependencies.
 import assert from 'node:assert/strict'
 import {spawn} from 'node:child_process'
-import {mkdtemp, rm} from 'node:fs/promises'
+import {mkdtemp, readFile, rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {once} from 'node:events'
@@ -123,6 +123,24 @@ try {
       }
     }
   }
+  // Exercise the player restrictions without contacting a third party.
+  const embedded = await readFile(new URL('embedded.js', import.meta.url),'utf8')
+  assert.equal(await run(`(async()=>{
+    const frame=document.createElement('iframe')
+    frame.sandbox='allow-scripts allow-same-origin'
+    frame.referrerPolicy='no-referrer'
+    const ready=new Promise(resolve=>{frame.onload=resolve})
+    frame.srcdoc='<a target="_blank" href="https://app.celery.trade/draw#lifetime-reward">Offer</a><script>'+${JSON.stringify(embedded)}+'</script>'
+    document.body.append(frame)
+    await ready
+    const doc=frame.contentDocument
+    doc.querySelector('a').click()
+    const box=doc.querySelector('dialog[open]')
+    const field=box.querySelector('textarea')
+    if(field.value!==doc.querySelector('a').href||field.selectionEnd!==field.value.length||!field.readOnly)return false
+    box.querySelector('button').click()
+    return !box.open
+  })()`),true)
   assert.deepEqual(external,[])
   console.log('Bilingual warnings, lock changes, point limits, progression, relay and layouts passed.')
 } finally {
