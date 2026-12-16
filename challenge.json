@@ -22,7 +22,7 @@
     "swap": {
       "speed": "https://celery-web.github.io/leaf-lab/?relay=156&goal=speed",
       "attack": "https://celery-web.github.io/leaf-lab/?relay=156&goal=attack",
-      "rules": "Use the same defense and lead constraints for both seats. One player maximizes speed, the other maximizes attack. Swap objectives or share the other challenge after finishing. No clock or account."
+      "rules": "Use the same defense and lead constraints for both seats. One player maximizes speed, the other maximizes attack. After finishing, pass the other objective to a friend. Put your optimal ATK, DEF and SPD in the link fragment as #from=ATK-DEF-SPD using numbers. The other player sees both builds after finishing and can share the pair. No clock or account."
     }
   },
   "liveGame": {

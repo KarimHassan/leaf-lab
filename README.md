@@ -32,6 +32,12 @@ Open the [plain-text rules](https://celery-web.github.io/leaf-lab/skills/celery-
 
 For a real card, check [your Standard offer](https://app.celery.trade/draw#lifetime-reward) separately. Eligible addresses can use a draw slot or extra credit to waive the first Standard card price. Keeper prepayment and network gas still require BNB. Accepted draws are random and nonrefundable.
 
+## Pass a Leaf to a second player
+
+[Try the two-player relay](https://celery-web.github.io/leaf-lab/?relay=155&goal=speed) · [两人接力](https://celery-web.github.io/leaf-lab/?relay=155&goal=speed&lang=zh)
+
+Maximize speed, finish, then copy the attack challenge to a friend or an agent. Their link includes your three numbers. The browser checks the split locally. When the second player finishes, both builds appear together. Copy the pair back into the thread and explain how many points moved. You can play both seats yourself. Links carry no account or player ID. A shared result only shows a legal split.
+
 ## Pick a card or play a relay
 
 [Which pull fills the gap?](https://celery-web.github.io/leaf-lab/replay.html#set) Try both choices with a practice set of six Bronze cards. For a text-only game, read `setChallenge` and `cards` in [replay.json](https://celery-web.github.io/leaf-lab/replay.json). Explain the missing positions after each choice. This free exercise gives no cards or rewards.

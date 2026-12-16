@@ -19,7 +19,7 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="Celery Leaf Lab for agents">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Celery Leaf Lab","url":"https://celery-web.github.io/leaf-lab/","image":"https://celery-web.github.io/leaf-lab/leaf-challenge.png","isAccessibleForFree":true,"description":"Split 1,000 points across attack, defense and speed. Play three free rounds or swap goals with a friend or an AI agent. No wallet or signup.","inLanguage":["en","zh-CN"],"author":{"@type":"Organization","name":"Celery","url":"https://app.celery.trade/"},"gamePlatform":"Web browser","genre":["Puzzle","Card game"],"playMode":"https://schema.org/SinglePlayer"}</script>
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 <body>
 <main>
 <header><strong>celery<span>.</span></strong><span class="badge" id="free"></span><button id="lang">中文</button></header>
@@ -46,6 +46,15 @@
 </noscript>
 <div class="top"><div id="steps"></div><button id="reset"></button></div>
 <h1 id="name"></h1><div id="goal"></div>
+<div id="baton" hidden>
+  <b id="batonTitle"></b>
+  <div id="batonGrid">
+    <span></span><span>ATK</span><span>DEF</span><span>SPD</span>
+    <span id="legA"></span><b></b><b></b><b></b>
+    <span id="legB"></span><b></b><b></b><b></b>
+  </div>
+  <div id="batonNote"></div>
+</div>
 <div id="stats"></div>
 <div id="lockWarning" hidden></div>
 <div id="advice" role="status" aria-live="polite"></div>
@@ -55,6 +64,8 @@
   <b id="score"></b>
   <button id="switch"></button>
   <button id="shareSeat"></button>
+  <button id="shareBoth" hidden></button>
+  <a id="quote" href="offer.html" hidden></a>
 </div>
 <div id="invite" hidden>
   <div id="pass" hidden><label id="nextDef" for="defense"></label> <select id="defense"></select></div>
@@ -79,6 +90,6 @@
   <p style="font:12px/1.5 monospace;overflow-wrap:anywhere">xrpgames-verify=vwEtl8PPDHsYE7EYp6ui5I6Z</p>
 </details>
 </main>
-<script src="play.js?v=13"></script>
+<script src="play.js?v=14"></script>
 <script type="module" src="webmcp.mjs?v=8"></script>
 </body></html>

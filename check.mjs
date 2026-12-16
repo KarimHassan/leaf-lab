@@ -4,8 +4,8 @@ import {runInNewContext} from 'node:vm'
 
 const spec = JSON.parse(readFileSync(new URL('./challenge.json', import.meta.url)))
 const script = readFileSync(new URL('./play.js', import.meta.url), 'utf8')
-const rules = script.split('let zh=')[0] + '\n;({base,tags,levels,raceFeedback,relayDefense,isFastest,isStrongest})'
-const {base,tags,levels,raceFeedback,relayDefense,isFastest,isStrongest} = runInNewContext(rules, Object.create(null), {timeout:100})
+const rules = script.split('let zh=')[0] + '\n;({base,tags,levels,raceFeedback,relayDefense,isFastest,isStrongest,readLeg})'
+const {base,tags,levels,raceFeedback,relayDefense,isFastest,isStrongest,readLeg} = runInNewContext(rules, Object.create(null), {timeout:100})
 assert.equal(levels.length, spec.stages.length)
 assert.equal(base.reduce((a,b)=>a+b),spec.total)
 tags.forEach((tag,i)=>assert.equal(base[i], spec.start[tag]))
@@ -167,6 +167,12 @@ for(let d=150;d<=160;d++){
   for(let a=1;a<1000-d;a++){
     combinations++
     const stats=[a,d,1000-d-a]
+    for(const attack of [true,false]){
+      const prior=readLeg('#from='+stats.join('-'),d,attack)
+      const wanted=attack?isFastest(stats):isStrongest(stats)
+      assert.equal(Boolean(prior),wanted)
+      if(wanted)assert.deepEqual([...prior],stats)
+    }
     if(isFastest(stats))answers.push(stats)
     if(isStrongest(stats))highAttack.push(stats)
     for(const zh of [false,true]){
@@ -180,6 +186,11 @@ for(let d=150;d<=160;d++){
   assert.deepEqual(highAttack,[[a,d,1000-d-a]])
 }
 for(const invalid of [null,'','149','161','156.5','154asd','0156','0x9c'])assert.equal(relayDefense(invalid),null)
+for(const hash of ['','#from=428-155-417abc','#from=428-155-0417','#from=428-155-417&extra=foo','#from=428-155-416']){
+  assert.equal(readLeg(hash,155,true),null)
+}
+assert.equal(readLeg('#from=428-155-417',154,true),null)
+assert.equal(readLeg('#from=428-155-417',155,false),null)
 assert.equal(spec.relay.play,spec.play+'?relay=155')
 console.log('Relay',combinations,'splits for 11 defense values')
 

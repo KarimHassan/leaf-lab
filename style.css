@@ -88,3 +88,13 @@ footer{flex-direction:column;align-items:flex-start;margin:17px 2px;font-size:12
 #swap button{font-size:14px;min-height:40px}
 #switch{background:#ffdbad}
 #switch:hover{background:#ffca85}
+
+#baton{background:#e6edff;border:2px solid var(--ink);padding:12px 15px;border-radius:12px;margin:12px 0 16px}
+#batonGrid{display:grid;grid-template-columns:minmax(62px,1.6fr) repeat(3,1fr);text-align:right;gap:4px;margin:6px 0 9px;font-variant-numeric:tabular-nums}
+#batonGrid span:nth-child(4n+1){text-align:left}
+#batonGrid span{font-size:13px;color:#364e6d}
+#batonGrid b{font-size:16px}
+#batonNote{font:14px/1.35 Han,system-ui,sans-serif}
+#shareBoth,#quote{grid-column:1/-1;text-align:center}
+#shareBoth{background:var(--mint)}
+#quote{line-height:1.35}

@@ -34,9 +34,18 @@ function isFastest([a,d,s]){
 function isStrongest([a,d,s]){
   return a+s+d===1000 && a-s>=39 && a-s<=40
 }
+// A handoff carries only the other seat's optimal split. Never infer who played it.
+function readLeg(hash,defense,wantsAttack){
+  const parts=/^#from=([1-9][0-9]{2})-([1-9][0-9]{2})-([1-9][0-9]{2})$/.exec(hash)
+  if(!parts)return null
+  const stats=parts.slice(1).map(Number)
+  if(stats[1]!==defense || !(wantsAttack?isFastest:isStrongest)(stats))return null
+  return stats
+}
 let zh=(new URLSearchParams(location.search).get('lang') || navigator.language).startsWith('zh'), level=0, lock=-1, points=[...base], done=false, hint=false
 const relay=relayDefense(new URLSearchParams(location.search).get('relay'))
 const attackGoal=relay!==null && new URLSearchParams(location.search).get('goal')==='attack'
+const prior=readLeg(location.hash,relay,attackGoal)
 let firstAttack=null
 if(relay){
   base[1]=relay
@@ -66,6 +75,27 @@ function select(i){
     $('split').value=base[moving()[0]]
   }
   draw()
+}
+function renderPair(){
+  if(!prior)return
+  $('baton').hidden=false
+  $('batonTitle').textContent=done?t('Both goals solved','两套配点已完成'):t('Your turn · 2 of 2','你来试试 · 2 / 2')
+  $('legA').textContent=attackGoal?t('Speed','速度'):t('Attack','攻击')
+  $('legB').textContent=attackGoal?t('Attack','攻击'):t('Speed','速度')
+  const cells=$('batonGrid').querySelectorAll('b')
+  for(let i=0;i<3;i++){
+    cells[i].textContent=prior[i]
+    cells[3+i].textContent=done?points[i]:'?'
+  }
+  const delta=Math.abs(prior[0]-points[0])
+  $('batonNote').textContent=done?
+    t('Move '+delta+' points between ATK and SPD to switch builds.','攻击和速度之间移动 '+delta+' 点，防御不变。'):
+    t('First split from the link. Keep DEF and solve the other goal.','第一套为上次配点。防御不变，来试另一套。')
+  $('shareBoth').hidden=!done
+  $('shareBoth').textContent=t('Copy both builds','复制两套配点')
+  $('quote').hidden=!done
+  $('quote').href='offer.html?lang='+t('en','zh')
+  $('quote').textContent=t('Check 1 Standard card · BNB costs','查看单张卡的 BNB 费用')
 }
 function draw(){
   document.documentElement.lang=t('en','zh-CN')
@@ -143,7 +173,8 @@ function draw(){
     $('action').textContent=done?t('Try again','再来一次'):cleared()?t('Finish  ★','完成挑战  ★'):
       attackGoal?t('Aim for max attack','攻击越高越好'):t('Aim for max speed','速度越高越好')
     $('swap').hidden=!done
-    $('score').textContent=t('Same card. Switch goals with a friend.','同一张卡，换个玩法。')
+    renderPair()
+    $('score').textContent=prior?t('Send the results back or swap seats.','给玩家看两套配点，或再玩一次。'):t('Same card. Switch goals with a friend.','同一张卡，换个玩法。')
     $('switch').textContent=attackGoal?t('Try speed','挑战速度'):t('Try attack','挑战攻击')
     $('shareSeat').textContent=attackGoal?t('Copy speed challenge','复制速度挑战'):t('Copy attack challenge','复制攻击挑战')
     $('pass').hidden=!done
@@ -171,10 +202,18 @@ $('action').onclick=()=>{
   $('stats').firstChild.focus({preventScroll:true})
 }
 function seatLink(){
-  return 'https://celery-web.github.io/leaf-lab/?relay='+relay+'&goal='+(attackGoal?'speed':'attack')+'&lang='+t('en','zh')
+  return 'https://celery-web.github.io/leaf-lab/?relay='+relay+'&goal='+(attackGoal?'speed':'attack')+'&lang='+t('en','zh')+'#from='+points.join('-')
 }
 $('switch').onclick=()=>{if(relay && done)location.assign(seatLink())}
 function challengeText(swap=false){
+  if(swap==='both' && prior && done){
+    const [fast,hard]=attackGoal?[prior,points]:[points,prior]
+    return t('Celery Leaf Lab · ATK / DEF / SPD\nFastest ','Celery · 攻击 / 防御 / 速度\n速度最高 ')+fast.join(' / ')+
+      t('\nStrongest ','\n攻击最高 ')+hard.join(' / ')+
+      t('\nKeep defense fixed. Can you explain why the two attack scores differ? Free practice, no wallet or prizes.',
+        '\n防御不变，两套配点的攻击为什么有差别？免费练习，无需钱包，无奖励。')+
+      '\nhttps://celery-web.github.io/leaf-lab/?relay='+relay+'&lang='+t('en','zh')
+  }
   if(relay){
     if(swap){
       const score=attackGoal?'ATK '+points[0]:'SPD '+points[2]
@@ -212,6 +251,7 @@ async function copyChallenge(swap){
   }
 }
 $('shareSeat').onclick=()=>copyChallenge(true)
+$('shareBoth').onclick=()=>copyChallenge('both')
 $('copy').onclick=()=>copyChallenge(false)
 if(relay){
   for(let d=150;d<=160;d++){
