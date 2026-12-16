@@ -56,6 +56,8 @@ p{margin:6px 0;font:15px/1.45 Garden,system-ui,sans-serif}
 #lookahead summary{color:var(--yellow);width:fit-content;margin:auto;padding:6px 12px;border:1px dashed;border-radius:9px}
 #lookahead summary:focus-visible{outline:3px solid #fa6cb8;outline-offset:3px}
 #lookahead p{margin:8px auto 0;line-height:1.45}
+#spoiler{margin:10px auto 0}
+#spoiler summary{color:inherit;font-size:.9em}
 #comparison{border:2px solid var(--ink);border-radius:10px;background:#edfacf;margin:12px 0;padding:10px}
 #difference{margin:4px 0 10px;font-size:14px}
 #routes>div{display:grid;grid-template-columns:3em repeat(14,minmax(0,1fr));align-items:center;gap:2px;margin:3px 0;font-size:clamp(12px,2.5vw,16px)}

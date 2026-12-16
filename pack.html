@@ -11,7 +11,7 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="Agent guide">
 <link rel="alternate" type="application/json" href="pack.json" title="Pack rules for agents">
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="pack.css?v=9">
+<link rel="stylesheet" href="pack.css?v=10">
 <link rel="stylesheet" href="embedded.css">
 <script src="embedded.js" defer></script>
 <meta property="og:title" content="Open three. Keep one. Celery Leaf Lab">
@@ -30,8 +30,12 @@
 <div id="hand" role="group" aria-labelledby="title"></div>
 <p id="tip" role="status"></p>
 <details id="lookahead" hidden>
+<summary id="nudge"></summary>
+<p id="softClue"></p>
+<details id="spoiler">
 <summary id="peek"></summary>
 <p id="clue"></p>
+</details>
 </details>
 <div class="actions"><button id="open" disabled>Open practice pack</button><button id="duel" type="button" aria-expanded="false" aria-controls="match" hidden>Race your AI</button><button id="share" hidden></button></div>
 <section id="match" aria-labelledby="duel" hidden>
@@ -83,7 +87,7 @@
 <details><summary id="odds"></summary><p id="math"></p><p id="method"></p></details>
 <footer><a href="graft.html" target="_blank" rel="noopener noreferrer">Root + Core ↗</a><a href="pack.json">Agent JSON</a><a id="agent" target="_blank" rel="noopener noreferrer" href="https://app.celery.trade/agents/#prompt">Agent guide ↗</a><a lang="zh-CN" hreflang="zh-CN" href="zh/">中文集卡挑战</a></footer>
 </main>
-<script type="module" src="pack-page.mjs?v=13"></script>
+<script type="module" src="pack-page.mjs?v=14"></script>
 <script type="module" src="bronze-tool.mjs?v=2"></script>
 </body>
 </html>

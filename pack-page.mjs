@@ -285,9 +285,13 @@ function render(){
     t(' added to your set!','已加入图鉴！','を図鑑に追加！')))
   const hint=$('lookahead')
   hint.hidden=!racing||round!==2||picked!==-1
-  if(hint.hidden)hint.open=false
-  else{
-    text('peek',t('Hint · Peek at pack 7','提示 · 偷看第 7 包','ヒント · 7パック目をのぞく'))
+  if(hint.hidden){
+    hint.open=false
+    $('spoiler').open=false
+  }else{
+    text('nudge',t('Get a hint','看提示','手がかり'))
+    text('softClue',t('You’ll see Bronze Core only once.','青铜核心只有一张。','ブロンズのコアは一度だけ。'))
+    text('peek',t('Reveal pack 7','查看第 7 包','7パック目を見る'))
     text('clue',t('Pack 7 has Seed, Root and the only Bronze Core. After that, Root returns in pack 14. Which card would you save now?',
       '第 7 包有种子、根和唯一的青铜核心。错过那次的根，就要等到第 14 包。现在你留哪张？',
       '7パック目は種、根、そして一度しか出ないブロンズのコア。次に根が出るのは14パック目。今どれを取る？'))
