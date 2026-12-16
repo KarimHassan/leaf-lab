@@ -221,3 +221,21 @@ for(const c of replay.cards){
   assert.deepEqual(solutions[0],lock==='SPD'?[206,200,594]:[458,380,334])
 }
 console.log('Both card choices preserve their stats and have a unique best build')
+
+const events=receipts.events
+assert.equal(Object.keys(events).length,14)
+assert.equal(new Set(Object.values(events).map(x=>x.topic0)).size,14)
+for(const [name,event] of Object.entries(events)){
+  assert.ok(['mint','nft','settlementQueue'].includes(event.emitter))
+  assert.ok(['request','settlement'].includes(event.phase))
+  assert.equal(event.signature.split('(')[0],name)
+  assert.match(event.topic0,/^0x[0-9a-f]{64}$/)
+  assert.equal(event.indexed.length+event.data.length,event.signature.split(',').length)
+  if(event.indexed.includes('requestId'))assert.equal(event.indexed[0],'requestId')
+}
+assert.deepEqual(events.Minted.indexed,['requestId','tokenId','buyer'])
+assert.deepEqual(events.MintRequested.indexed,['requestId','buyer','roundId'])
+assert.deepEqual(events.EntropyBlockSelected.data,['blockHash'])
+assert.equal(events.EntropyBlockSelected.emitter,'settlementQueue')
+assert.equal(events.TraitsMinted.emitter,'nft')
+console.log('Receipt fields and contract roles checked for 14 event types')

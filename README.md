@@ -84,6 +84,8 @@ Run `node check.mjs` to compare the web game and text puzzles across all 1,997 p
 
 The chat skill under `skills/celery-leaf-lab/` uses MIT-0. The browser code and Celery artwork use MIT. Space Grotesk, Silkscreen and the Noto Sans SC subset are distributed under their included SIL Open Font Licenses.
 
+The [receipt map](https://celery-web.github.io/leaf-lab/replay.json) lists all 14 event types observed in the two samples. Match each log to its emitter from the deployment. In `receipts.events`, the `indexed` array starts at `topics[1]` and `data` lists the non-indexed fields in ABI order. Pair `MintRequested` with `Minted` by chain, mint contract and request ID. The latter event carries a token ID in `topics[2]`. The settlement queue's `EntropyBlockSelected` data holds a block hash. Both samples used one card each. Count all cards when checking a batch.
+
 ## Play with a browser agent
 
 Open [Leaf Lab](https://celery-web.github.io/leaf-lab/) or [the two-card challenge](https://celery-web.github.io/leaf-lab/replay.html#set) in a browser that supports WebMCP. Try this prompt.

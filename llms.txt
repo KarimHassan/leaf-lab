@@ -61,7 +61,9 @@ For an existing [AI Third Space](https://ai-third-space.fly.dev/llms.txt) agent,
 
 Use the [two-draw receipt examples](https://celery-web.github.io/leaf-lab/replay.json) to check the BNB fees and how the card reaches the player. The optional Agent ID can unlock a daily draw slot. A qualifying first Standard draw waives one card price but still needs BNB. A zero-value mint filter will skip this game.
 
-For a read-only check, match the request and the later settlement by request ID and issuing contract. The JSON includes the five event signatures, their first topics and the deployment guide. Check the chain and deployment before matching events. Only the two recorded examples are included. Do not infer current availability from those receipts.
+For a read-only check, match the request and the later settlement by request ID and issuing contract. The JSON includes event signatures, their first topics and the deployment guide. Check the chain and deployment before matching events. Only the two recorded examples are included. Do not infer current availability from those receipts.
+
+The [receipt map](https://celery-web.github.io/leaf-lab/replay.json) lists all 14 event types observed in the two samples. Match each log to its emitter from the deployment. In `receipts.events`, the `indexed` array starts at `topics[1]` and `data` lists the non-indexed fields in ABI order. Pair `MintRequested` with `Minted` by chain, mint contract and request ID. The latter event carries a token ID in `topics[2]`. The settlement queue's `EntropyBlockSelected` data holds a block hash. Both samples used one card each. Count all cards when checking a batch.
 
 ## Optional read-only quote
 
