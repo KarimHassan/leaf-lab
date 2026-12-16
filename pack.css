@@ -52,6 +52,10 @@ p{margin:6px 0;font:15px/1.45 Garden,system-ui,sans-serif}
 #paid-note{margin:0;font-size:13px;color:#405942}
 #rival{display:inline-block;background:var(--lime);color:var(--ink);font-size:14px;padding:4px 12px;border-radius:6px;margin:9px auto 0}
 #rival[hidden]{display:none}
+#lookahead{padding:0;margin:-4px auto 12px;max-width:48ch}
+#lookahead summary{color:var(--yellow);width:fit-content;margin:auto;padding:6px 12px;border:1px dashed;border-radius:9px}
+#lookahead summary:focus-visible{outline:3px solid #fa6cb8;outline-offset:3px}
+#lookahead p{margin:8px auto 0;line-height:1.45}
 #comparison{border:2px solid var(--ink);border-radius:10px;background:#edfacf;margin:12px 0;padding:10px}
 #difference{margin:4px 0 10px;font-size:14px}
 #routes>div{display:grid;grid-template-columns:3em repeat(14,minmax(0,1fr));align-items:center;gap:2px;margin:3px 0;font-size:clamp(12px,2.5vw,16px)}

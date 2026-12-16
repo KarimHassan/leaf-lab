@@ -5,6 +5,14 @@ import {picture} from './pack-art.mjs'
 import {qualities,positions,weights,card,decode,deal,album,add,race,raceScore,sharedRace,compareRace} from './pack.mjs'
 const read=file=>readFileSync(new URL(file,import.meta.url),'utf8')
 const spec=JSON.parse(read('pack.json'))
+test('pack two preview matches the fixed Bronze deck',()=>{
+  const hands=race.map(code=>decode(code).filter(c=>c.quality===0).map(c=>positions[c.position]))
+  const packsWith=name=>hands.flatMap((cards,i)=>cards.includes(name)?[i+1]:[])
+  assert.deepEqual(hands[1],['Bloom','Seed','Root'])
+  assert.deepEqual(hands[6],['Seed','Root','Core'])
+  assert.deepEqual(packsWith('Core'),[7])
+  assert.deepEqual(packsWith('Root'),[2,7,14])
+})
 test('all 800 codes have exact weights at each position',()=>{
   assert.deepEqual([spec.qualities,spec.positions,spec.percent],[qualities,positions,weights])
   const counts=qualities.map(()=>positions.map(()=>0))

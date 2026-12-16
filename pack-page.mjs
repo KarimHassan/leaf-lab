@@ -283,6 +283,15 @@ function render(){
     picked<0?t('Tap the card you want to keep.','点一张你想留下的卡。','残したいカードを選ぼう。'):
     name(cards[picked])+(duplicate?t(' is a duplicate. Try another pack.','已收集过，再开一包吧。','は入手済み。次のパックへ！'):
     t(' added to your set!','已加入图鉴！','を図鑑に追加！')))
+  const hint=$('lookahead')
+  hint.hidden=!racing||round!==2||picked!==-1
+  if(hint.hidden)hint.open=false
+  else{
+    text('peek',t('Hint · Peek at pack 7','提示 · 偷看第 7 包','ヒント · 7パック目をのぞく'))
+    text('clue',t('Pack 7 has Seed, Root and the only Bronze Core. After that, Root returns in pack 14. Which card would you save now?',
+      '第 7 包有种子、根和唯一的青铜核心。错过那次的根，就要等到第 14 包。现在你留哪张？',
+      '7パック目は種、根、そして一度しか出ないブロンズのコア。次に根が出るのは14パック目。今どれを取る？'))
+  }
   if(racing&&picked!==-1){
     const n=raceScore(moves).filled
     text('tip',done()?(n===8?t('All eight!','集齐了！','全8種コンプリート！'):t('Finished with '+n+' of 8. Try again?', '本局集齐 '+n+' / 8，再试一次？','結果は'+n+'/8。もう一度挑戦する？')):
