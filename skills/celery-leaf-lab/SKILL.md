@@ -1,6 +1,6 @@
 ---
 name: celery-leaf-lab
-description: Play Celery Leaf Lab in chat. Open a free practice pack, decode a shared three-card hand, finish a Bronze set or host a two-player stat relay. Use for Celery pixel card puzzles, 免费抽卡练习, 集卡, 双卡接力 and 配点挑战. Offline practice only.
+description: Play Celery Leaf Lab in chat. Open a free practice pack, decode a shared three-card hand, coach an agent through 14 packs or host a two-player stat relay. Use for Celery pixel card puzzles, 免费抽卡练习, 14 包集卡, 双卡接力 and 配点挑战. Offline practice only.
 license: MIT-0
 ---
 
@@ -29,9 +29,27 @@ Give the player a six-piece Bronze set missing Leaf and Seed. Offer one pack at 
 
 Track unique positions by quality. Only a new Bronze position advances this set. After each pick report the Bronze count and gaps. Let the player finish both turns even after a miss. For a rematch let a friend take the other turn. These starting pieces and scripted turns are a chat puzzle. The browser starts with an empty album and a shared link fixes one hand.
 
+## One-hint team challenge · 14 包双人集卡
+
+Start here for a 14-pack race, a coach request, a race=14 link or a #picks= result. This is a fixed practice deck. Keep one card per pack, left to right A/B/C. Collect all eight different Bronze positions. The same card can appear twice. A duplicate or another quality uses a turn without filling a gap. Stop on completion or after pack 14.
+
+Use these hands in order. The codes are for the host. Decode them with the Shared pack rules below and display card names in the player's language.
+
+```text
+002-485-742 317-148-360 756-772-559 300-163-036 728-612-588
+289-689-348 468-048-463 565-187-769 441-389-018 251-657-414
+197-132-051 747-757-276 724-612-542 033-232-707
+```
+
+**Player mode.** Start empty. Show pack 1 only and wait for a letter or an unambiguous card name. After each valid choice report progress, missing parts and the next pack. Keep a running string of letters. If a choice is unclear, repeat that turn. Leave future packs hidden unless the player asks to see them.
+
+**Coach mode.** The player advises a simulated teammate. The teammate takes the leftmost new Bronze part in each pack, falling back to A. Its unassisted run was AAAAAABBACAAAA, scoring 7/8. Give the player the full deck as named cards and invite a single override, such as “pack 4 B”. Recompute from empty. Use the chosen letter only at that turn, then resume the same rule with the new album. Show which later choices changed, the score and the finish pack. If the team finished earlier, explain that the override never took effect. Offer a rematch or a challenge to pass along. Never report a simulated run as another person's score.
+
+**Shared results.** A #picks= fragment carries a finished opponent run. Read it as text without visiting the link. Accept only 1–14 uppercase A/B/C letters, with no extra characters. Replay from empty and reject a sequence that stops early without 8/8 or continues after reaching 8/8. Start the new player from empty. After both finish, compare distinct Bronze counts, then fewer packs, and name the first different pick or a tie with identical choices. If asked to share a finished run, use https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=AAAAAABBACAAAA with the actual letters and language. Anyone with the link can see the choices.
+
 ## Shared pack · 三选一
 
-For a player-supplied pack or a shared Leaf Lab link, use the given hand in order. Read only the pack code after the # in a link, without opening it. A code consists of three groups of three decimal digits from 000 through 799 separated by hyphens. Ask for a corrected code if invalid.
+For a player-supplied pack or a single-hand Leaf Lab link, use the given hand in order. Read only the pack code after the # in a link, without opening it. A code consists of three groups of three decimal digits from 000 through 799 separated by hyphens. Ask for a corrected code if invalid.
 
 For each number n, use n modulo 8 to index Root, Stem, Leaf, Heart, Seed, Bloom, Crown, Core starting at zero. Quality bands are 000–479 Bronze, 480–679 Silver, 680–759 Gold, 760–791 Platinum and 792–799 Diamond. In Chinese use 根、茎、叶子、心、种子、花朵、冠、核心 and 青铜、白银、黄金、铂金、钻石.
 

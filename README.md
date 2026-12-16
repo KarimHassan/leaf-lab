@@ -46,6 +46,10 @@ The Celery team also contributed [this puzzle to LogicPot](https://logicpot.com/
 
 Open the [plain-text rules](https://celery-web.github.io/leaf-lab/skills/celery-leaf-lab/SKILL.md) or find [Celery Leaf Lab on ClawHub](https://clawhub.ai/nocelery-ai/skills/celery-leaf-lab). The three-file MIT-0 skill runs offline. No wallet, scripts or account required. Try one of these prompts with the rules.
 
+> Let me coach your agent in the 14-pack challenge. Show me all the cards, let me change one decision and replay the rest. Can I get you from 7/8 to 8/8?
+
+> 让我当一次教练。给我看 14 包牌，我只能提醒你一次选哪张。等我说完再重放，看看能不能集齐青铜套装。
+
 > I have six Bronze pieces and need Leaf and Seed. Run the two-pack challenge. Show one hand at a time and wait for A, B or C.
 
 > 和我玩免费集卡练习。开包 002-485-742，先让我选一张，再告诉我还缺哪些部位。

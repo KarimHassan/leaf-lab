@@ -296,3 +296,36 @@ for (const [i,key] of ['A','B'].entries()) {
   assert.equal(Number(total)-card[task.lock]-Number(goal),i===0?334:206)
 }
 console.log('Chat card goals checked against both settlement records and the browser challenges')
+
+// Keep chat and browser play on the same deck, including the single-hint replay.
+import {race, decode, raceScore, sharedRace, compareRace} from './pack.mjs'
+const coach = chat.split('## One-hint team challenge')[1].split('## Shared pack')[0]
+const chatDeck = coach.match(/\d{3}-\d{3}-\d{3}/g)
+assert.deepEqual(chatDeck, race)
+function coachRun(turn, hint) {
+  const bronze = new Set()
+  let moves = ''
+  for (const code of chatDeck) {
+    const cards = decode(code)
+    const first = cards.findIndex(c => c.quality === 0 && !bronze.has(c.position))
+    const index = moves.length + 1 === turn ? 'ABC'.indexOf(hint) : Math.max(first, 0)
+    const picked = cards[index]
+    moves += 'ABC'[index]
+    if (picked.quality === 0) bronze.add(picked.position)
+    if (bronze.size === 8) break
+  }
+  assert.deepEqual(raceScore(moves), {filled: bronze.size, done: true})
+  return moves
+}
+const baseline = coachRun()
+assert.equal(baseline, 'AAAAAABBACAAAA')
+assert(coach.includes(baseline))
+assert.deepEqual(sharedRace('#picks=' + baseline), {picks: baseline, filled: 7})
+const early = coachRun(2, 'C')
+const late = coachRun(7, 'C')
+assert.equal(early, 'ACAAAACBBC')
+assert.equal(late, 'AAAAAACBACAAAB')
+assert.deepEqual(compareRace(early, baseline), {first: 2, lead: 1})
+assert.deepEqual(compareRace(late, baseline), {first: 7, lead: 1})
+assert.equal(sharedRace('#picks=' + early + 'A'), null)
+console.log('Chat and browser agree on the 14-pack deck and both one-hint wins')
