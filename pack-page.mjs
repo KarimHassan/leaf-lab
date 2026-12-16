@@ -238,6 +238,13 @@ $('ask-copy').onclick=async()=>{
     text('ask-status',t('Copy the selected question.','请手动复制选中的提问。'))
   }
 }
+// Picking and advancing move focus to the next action. A held Enter
+// must not activate that new button until the player presses again.
+$('desk').addEventListener('keydown', event=>{
+  if(event.repeat && event.key==='Enter' && event.target.matches('#open, #hand button')){
+    event.preventDefault()
+  }
+})
 $('open').onclick=()=>{
   if(round&&picked===-1)return
   if(racing){
