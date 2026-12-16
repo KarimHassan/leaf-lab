@@ -141,7 +141,12 @@ function render(){
   $('check').href='offer.html?lang='+language
   text('game',t('View Standard offer ↗','查看 Standard 首抽条件 ↗'))
   showQuestion()
-  text('cases',t('Two actual draws','两笔实抽案例'))
+  text('paid-title',t('Two first draws · actual costs','两笔首抽实付'))
+  text('cases',t('Receipts ↗','查看两笔费用 ↗'))
+  text('bloom',t('Silver Bloom','白银花朵'))
+  text('leaf',t('Bronze Leaf','青铜叶子'))
+  text('paid-note',t('Both paid only Keeper and gas. Your fees may vary.',
+    '两笔都免了卡价，实付为 Keeper 和 Gas。费用会变。'))
   $('cases').href='replay.html?lang='+language+'#fees'
   $('brand').href='./?lang='+language
   text('agent',t('Agent guide ↗','Agent 指南 ↗'))

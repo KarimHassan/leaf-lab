@@ -105,6 +105,21 @@ test('the fee shortcut preserves the shared hand and review links open separatel
   }
 })
 
+test('first draw examples match both receipts, open separately and keep the current hand',()=>{
+  const html=read('pack.html')
+  const replay=JSON.parse(read('replay.json'))
+  assert.equal(replay.cardPriceBNB,'0')
+  const list=html.match(/<section id="paid"[\s\S]*?<\/section>/)[0]
+  const rows=[...list.matchAll(/<dt><img src="([^"]+)"[^>]*><span[^>]*>([^<]+)<\/span><\/dt><dd>([\d.]+) BNB<\/dd>/g)]
+  assert.equal(rows.length,2)
+  const units=amount=>BigInt(amount.replace(/^0\./,'').padEnd(18,'0'))
+  for(const [i,{quality,position,image,gas,totalCostBNB}] of replay.cards.entries()){
+    assert.deepEqual(rows[i].slice(1),[image,quality+' '+position,totalCostBNB])
+    assert.equal(units(totalCostBNB),units(gas)+units(replay.keeperPrepaymentBNB))
+  }
+  assert.match(list,/<a id="cases" target="_blank" rel="noopener noreferrer" href="replay.html#fees">/)
+})
+
 test('a shared result is a complete legal run and never a supplied score',()=>{
   const hash='#picks=ACAAAACBBC'
   assert.deepEqual(sharedRace(hash),{picks:'ACAAAACBBC',filled:8})
