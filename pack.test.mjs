@@ -105,6 +105,18 @@ test('the fee shortcut preserves the shared hand and review links open separatel
   }
 })
 
+test('players can start with an example before sharing a public address',()=>{
+  const offer=read('offer.html')
+  const panel=offer.match(/<details id="personal">([\s\S]*?)<\/details>/)
+  assert(panel)
+  assert.match(panel[1],/<input id="account"[^>]*aria-describedby="privacy"/)
+  assert(panel[1].includes('id="check"'))
+  assert.match(offer.slice(0,panel.index),/<button[^>]+id="example" aria-describedby="without"/)
+  for(const page of ['pack.html','offer.html']){
+    assert.match(read(page),/<p id="watch">[^<]*Watch an address[^<]*RPC/)
+    assert.match(read(page),/<a [^>]*aria-describedby="[^"]*watch[^"]*"[^>]*href="https:\/\/app\.celery\.trade\/draw#lifetime-reward"/)
+  }
+})
 test('first draw examples match both receipts, open separately and keep the current hand',()=>{
   const html=read('pack.html')
   const replay=JSON.parse(read('replay.json'))

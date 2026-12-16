@@ -10,12 +10,15 @@ function render(){
   show('lang',t('中文','English'))
   show('title',t('Is your card price waived?','这张卡能免卡价吗？'))
   show('intro',t('Compare one card with a pair. Eligible addresses can waive the first Standard card price once using a draw slot or extra credit. The second card costs extra. Keeper prepayment and network gas still cost BNB.','比一比一次抽 1 张和 2 张。符合条件的地址首次可免一张 Standard 卡价，消耗一次抽卡机会或额外额度。第二张要付卡价。Keeper 预付和网络 Gas 仍需 BNB。'))
-  show('practice',t('Open a free practice pack · no wallet','免费开练习包 · 无需钱包'))
+  show('without',t('Try a public example without entering an address. Your own eligibility may differ.','看公开示例不用填地址。示例无法判断你的首抽资格。'))
+  show('practice',t('Play a free pack','免费练习'))
+  show('personalTitle',t('Check a public address instead','用公开地址查个人报价'))
+  show('watch',t('On Celery, choose “Watch an address” for a read-only quote on one Standard card. The site remembers the public address and queries its RPC provider.','在官网选「Watch an address」可只读查看 1 张 Standard 的报价。官网会在浏览器中记住公开地址，并用它向 RPC 服务查询。'))
   $('practice').href='pack.html?lang='+t('en','zh')
   show('label',t('Public BSC address','BSC 公开地址'))
   show('privacy',t('Only enter a public address. Never enter keys or recovery words. Checking an address sends it to bsc-dataseed.bnbchain.org. This page does not store it. No wallet connection or signature.','仅填公开地址。切勿输入私钥或助记词。点击查地址会把它发给 bsc-dataseed.bnbchain.org，页面不保存。无需连接钱包或签名。'))
   show('check',t('Check address','查地址'))
-  show('example',t('Use an example','看示例报价'))
+  show('example',t('See example costs','看示例费用'))
   show('live',t('Open Standard offer ↗','查看正式抽卡条件 ↗'))
   show('play',t('Play 3 free puzzles','免费练习三关'))
   show('choose',t('Pick a card for your set','练习配卡'))
@@ -116,7 +119,10 @@ async function lookup(example){
   if(busy)return
   clear()
   const input=$('account').value.trim()
-  if(example)$('account').value=''
+  if(example){
+    $('account').value=''
+    $('personal').open=false
+  }
   if(!example && !input){status='address';render();return}
   busy=true
   status='reading'

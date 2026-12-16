@@ -167,7 +167,10 @@ function render(){
       '本編では1回につきランダムに1枚が出ます。条件を満たすアドレスは初回のStandardカード1枚分が無料。抽選枠またはクレジットを1回分使い、Keeperへの前払いとネットワークのガス代にはBNBが必要です。受付後の返金はできません。'))
   $('fees').hidden=!racing&&picked===-1
   text('fees',t('First draw costs · BNB ↓','正式首抽费用 · BNB ↓','本編の初回費用を見る ↓'))
-  text('check',t('Check the cost','先看费用','費用を確認（英語）'))
+  text('check',t('Example costs ↗','看示例费用 ↗','費用例（英語）↗'))
+  text('watch',t('For your quote, keep the quantity at 1 and choose “Watch an address” on Celery. The site remembers your public address and sends it to its RPC provider. Example costs need no address.',
+    '看示例无需地址。查个人报价时，官网数量保留 1，点「Watch an address」。官网会在浏览器记住公开地址，并用它向 RPC 服务查询。',
+    '費用例はアドレス不要です。自分の見積もりは公式サイトで数量を1のまま「Watch an address」から確認できます。公開アドレスはブラウザに保存され、RPCサービスに送信されます。'))
   $('check').href='offer.html?lang='+linkedLocale
   text('game',t('View Standard offer ↗','查看 Standard 首抽条件 ↗','初回の条件を見る ↗'))
   showQuestion()

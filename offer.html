@@ -46,11 +46,14 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 #ask summary{font-weight:700;cursor:pointer}
 #question{font:15px/1.45 system-ui,sans-serif;border:1px solid #9db59c;border-radius:8px;background:#fff;color:var(--ink);padding:10px;width:100%;resize:vertical}
 #copied{font-size:14px}
-#practice{display:inline-block;text-decoration:none;font-size:15px;line-height:1.4}
+#without{clear:both;font-size:14px;color:#365245}
+#personal{margin:12px 0}
+#personal summary{cursor:pointer;font-weight:700;padding:5px 0;text-decoration:underline;text-underline-offset:4px}
+#watch{font-size:14px}
 #limits{margin:13px 0;padding:10px;border-radius:10px;background:#edf3e6}
 #limits summary{cursor:pointer;font-weight:700}#capNote{font-size:14px;margin-bottom:0}
 </style>
-<script type="module" src="offer-page.mjs?v=8"></script>
+<script type="module" src="offer-page.mjs?v=9"></script>
 </head>
 <body>
 <main>
@@ -60,12 +63,16 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 <small>BNB CHAIN / STANDARD × 1 · × 2</small>
 <h1 id="title">Is your card price waived?</h1>
 <p id="intro">Compare one card with a pair. Eligible addresses can waive the first Standard card price once using a draw slot or extra credit. The second card costs extra. Keeper prepayment and network gas still cost BNB.</p>
-<a class="cta" id="practice" href="pack.html">Open a free practice pack · no wallet</a>
+<p id="without">Try a public example without entering an address. Your own eligibility may differ.</p>
+<div class="links"><button class="cta" id="example" aria-describedby="without" disabled>See example costs</button><a id="practice" href="pack.html">Play a free pack</a></div>
 <noscript><p>Enable JavaScript for this optional read-only check. The agent guide below works without it.</p></noscript>
+<details id="personal">
+<summary id="personalTitle">Check a public address instead</summary>
 <label for="account" id="label">Public BSC address</label>
 <input id="account" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="0x…" aria-describedby="privacy">
 <p id="privacy">Only enter a public address. Never enter keys or recovery words. Checking an address sends it to bsc-dataseed.bnbchain.org. This page does not store it. No wallet connection or signature.</p>
-<div class="links"><button class="cta" id="check" disabled>Check address</button><button id="example" disabled>Use an example</button></div>
+<button class="cta" id="check" disabled>Check address</button>
+</details>
 <div role="status" aria-live="polite">
 <p id="state"></p>
 <div id="result" hidden>
@@ -98,7 +105,8 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 </details>
 </article>
 <p id="warn">Always check the live quote and wallet preview. Draws are random. Settlement can fail. Accepted draws cannot be cancelled or refunded.</p>
-<nav class="links"><a id="live" class="cta" href="https://app.celery.trade/draw#lifetime-reward">Open Standard offer ↗</a><a id="play" href="./">Play 3 free puzzles</a></nav>
+<p id="watch">On Celery, choose “Watch an address” for a read-only quote on one Standard card. The site remembers the public address and queries its RPC provider.</p>
+<nav class="links"><a id="live" aria-describedby="watch warn" class="cta" href="https://app.celery.trade/draw#lifetime-reward">Open Standard offer ↗</a><a id="play" href="./">Play 3 free puzzles</a></nav>
 <footer><a id="choose" href="replay.html#set">Pick a card for your set</a><a id="prior" href="replay.html#fees">Two real examples</a><a id="guide" href="https://app.celery.trade/agents/">Agent guide ↗</a><a href="https://github.com/celery-web/leaf-lab/blob/main/offer.mjs">Source ↗</a><a lang="zh-CN" hreflang="zh-CN" href="zh/">中文集卡挑战</a></footer>
 </main>
 </body>
