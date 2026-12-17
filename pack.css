@@ -24,7 +24,7 @@ p{margin:6px 0;font:15px/1.45 Garden,system-ui,sans-serif}
 .piece.back img{padding:11%;background:#244c39}
 .back:first-child{transform:rotate(-5deg)}.back:last-child{transform:rotate(5deg)}
 .picked{outline:4px solid var(--lime);outline-offset:2px;transform:translateY(-5px)}.muted{opacity:.66}
-#desk .actions{justify-content:center;color:var(--ink)}#open,#game{background:var(--lime)}#open{font-size:18px;padding-inline:25px;box-shadow:0 3px #0e261e}
+#desk .actions{justify-content:center;color:var(--ink)}#open,#quote{background:var(--lime)}#open{font-size:18px;padding-inline:25px;box-shadow:0 3px #0e261e}
 #tip{margin:10px 0 14px;color:#effbc4;font-weight:600}#note{font-size:14px}#manual{width:100%;margin-top:14px}
 #book{padding:18px clamp(10px,3vw,30px) 14px}#count{margin-left:auto}select{padding:4px 10px}
 #slots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin-top:12px}
@@ -85,3 +85,6 @@ html:lang(ja) #paid dl{grid-template-columns:minmax(0,1fr) auto}
 #ai-status:empty{display:none}
 #ai-code[aria-invalid=true]{border-color:#a33924}
 @media(max-width:530px){#desk .actions button:not(#open){font-size:14px;padding:9px 11px}}
+#last-slot{background:#eef6dc;border:1px solid #a5ba81;border-radius:10px;margin:10px 0;padding:10px 12px;font-size:14px}
+#last-slot p{margin:8px 0}
+#last-calc,#game{display:inline-block;text-underline-offset:3px;padding-block:5px;font-size:14px}

@@ -104,7 +104,7 @@ test('the fee shortcut preserves the shared hand and review links open separatel
   assert.match(page,/<aside id="live-offer" aria-labelledby="live" tabindex="-1">/)
   for(const html of [page,read('zh/index.html')]){
     const links=html.match(/<a [^>]*href="(?:https:\/\/app\.celery\.trade\/(?:draw|agents)|(?:\.\.\/)?offer\.html)[^>]*>/g)
-    const expected = html === page ? 3 : 4
+    const expected = 4
     assert.equal(links.length,expected)
     assert.equal(new Set(links.map(link=>link.match(/href="([^"]+)"/)[1])).size,expected)
     assert(links.some(link=>link.includes('href="'+spec.liveGame.offer+'"')))
@@ -182,4 +182,20 @@ test('ten-pack partners can split three times including the same Seed in two col
     assert.equal(choices.filter(t=>t.splits.length===3).length,4)
   }
   assert.deepEqual(compareRace('ACBCBACBBC','ACAAAACBBC'),{first:3,splits:[3,4,5],lead:0})
+})
+
+test('the last slot uses the one-card example and links to the read-only tools',()=>{
+  const {readOnlyQuote,oddsCalculator,quoteSteps}=spec.liveGame
+  assert.equal(readOnlyQuote,'https://app.celery.trade/draw')
+  assert.equal(oddsCalculator,'https://app.celery.trade/guides/draw-odds')
+  const html=read('pack.html')
+  for(const [id,url] of [['quote',readOnlyQuote],['last-calc',oddsCalculator]]){
+    const anchor=html.match(new RegExp('<a id="'+id+'"[^>]+>'))[0]
+    assert.ok(anchor.includes('href="'+url+'"'))
+    assert.match(anchor,/target="_blank" rel="noopener noreferrer"/)
+  }
+  assert.match(html,/<details id="last-slot" hidden>/)
+  assert.deepEqual(quoteSteps,['Check my quote','Watch an address'])
+  for(const step of quoteSteps)assert.ok(html.includes('“'+step+'”'))
+  assert.deepEqual(weights.map(w=>w/positions.length),[7.5,3.125,1.25,0.5,0.125])
 })

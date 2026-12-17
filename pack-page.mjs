@@ -172,6 +172,20 @@ function drawSet(){
     slot.append(p(i))
     return slot
   }))
+  const last=$('last-slot')
+  last.hidden=n!==7
+  if(last.hidden) last.open=false
+  else {
+    const target=name({quality:grade,position:slots.indexOf(false)})
+    const weight=weights[grade]
+    const odds=weight/positions.length+'%'
+    text('last-label',t('What are the odds of a '+target+'?',target+'的概率是多少？',target+'が出る確率は？'))
+    text('last-model',t(
+      'One random card using the sample Standard weights gives '+weight+'% ÷ 8 = '+odds+' for this exact card. The 14-pack race uses a fixed deck. Practice cards stay here.',
+      '按示例 Standard 权重，随机抽一张，得到这个部位和品质的概率为 '+weight+'% ÷ 8 = '+odds+'。14 包挑战的牌序固定。练习卡不会带入正式游戏。',
+      'Standard の例で1枚をランダムに引くと、このカードの確率は '+weight+'% ÷ 8 = '+odds+'。14パックの順番は固定です。練習カードは本編に移せません。'))
+    text('last-calc',t('Try '+weight+'% and 1 card in the calculator ↗','去官网试算 '+weight+'% 和 1 张 ↗','計算機で '+weight+'% と1枚を試す ↗'))
+  }
   if(racing){
     const gaps=slots.flatMap((filled,i)=>filled?[]:[p(i)])
     text('progress',fastest()?t('Fastest finish! Invite a partner to match your 10 packs.','最快纪录！邀请搭档也用 10 包集齐。','最速クリア！友達も10パックで揃えられる？'):
@@ -226,9 +240,10 @@ function render(){
   $('fees').hidden=!racing&&picked===-1
   text('fees',t('First draw costs · BNB ↓','正式首抽费用 · BNB ↓','本編の初回費用を見る ↓'))
   text('check',t('Example costs ↗','看示例费用 ↗','費用例（英語）↗'))
-  text('watch',t('For your quote, keep the quantity at 1 and choose “Watch an address” on Celery. The site remembers your public address and sends it to its RPC provider. Example costs need no address.',
-    '看示例无需地址。查个人报价时，官网数量保留 1，点「Watch an address」。官网会在浏览器记住公开地址，并用它向 RPC 服务查询。',
-    '費用例はアドレス不要です。自分の見積もりは公式サイトで数量を1のまま「Watch an address」から確認できます。公開アドレスはブラウザに保存され、RPCサービスに送信されます。'))
+  text('quote',t('Check my quote ↗','只读查首抽费用 ↗','初回の見積もりを見る ↗'))
+  text('watch',t('Keep 1 Standard, choose “Check my quote” then “Watch an address”. The site remembers your public address and sends it to its RPC provider. Example costs need no address.',
+    '看示例无需地址。查个人报价时，保留 1 张 Standard，依次点「Check my quote」和「Watch an address」。官网会在浏览器记住公开地址，并用它向 RPC 服务查询。',
+    '費用例はアドレス不要です。自分の見積もりは公式サイトでStandard 1枚のまま「Check my quote」→「Watch an address」から確認できます。公開アドレスはブラウザに保存され、RPCサービスに送信されます。'))
   $('check').href='offer.html?lang='+linkedLocale
   text('game',t('View Standard offer ↗','查看 Standard 首抽条件 ↗','初回の条件を見る ↗'))
   showQuestion()

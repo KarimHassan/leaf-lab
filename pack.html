@@ -11,7 +11,7 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="Agent guide">
 <link rel="alternate" type="application/json" href="pack.json" title="Pack rules for agents">
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="pack.css?v=10">
+<link rel="stylesheet" href="pack.css?v=11">
 <link rel="stylesheet" href="embedded.css">
 <script src="embedded.js" defer></script>
 <meta property="og:title" content="Open three. Keep one. Celery Leaf Lab">
@@ -55,6 +55,11 @@
 <div class="line"><label id="album" for="grade">Your set</label> <select id="grade"></select><span id="count">0 / 8</span></div>
 <div id="slots"></div>
 <p id="progress"></p>
+<details id="last-slot" hidden>
+<summary id="last-label"></summary>
+<p id="last-model"></p>
+<a id="last-calc" href="https://app.celery.trade/guides/draw-odds" target="_blank" rel="noopener noreferrer">Try the odds calculator ↗</a>
+</details>
 <p id="moves" hidden></p>
 <div id="comparison" hidden>
 <b id="finish"></b>
@@ -76,8 +81,9 @@
 </dl>
 <p id="paid-note">Both paid only Keeper and gas. Your fees may vary.</p>
 </section>
-<div class="actions"><a id="check" target="_blank" rel="noopener noreferrer" href="offer.html">Example costs ↗</a><a id="game" aria-describedby="cost watch" target="_blank" rel="noopener noreferrer" href="https://app.celery.trade/draw#lifetime-reward">View Standard offer ↗</a></div>
-<p id="watch">For a read-only quote on the game site, choose “Watch an address”. The site remembers your public address and sends it to its RPC provider. You can also check example costs here without an address.</p>
+<div class="actions"><a id="quote" aria-describedby="cost watch" target="_blank" rel="noopener noreferrer" href="https://app.celery.trade/draw">Check my quote ↗</a><a id="check" target="_blank" rel="noopener noreferrer" href="offer.html">Example costs ↗</a></div>
+<p id="watch">Keep 1 Standard, choose “Check my quote” then “Watch an address”. The site saves your public address in your browser and sends it to its RPC provider. Examples need no address.</p>
+<a id="game" aria-describedby="cost watch" target="_blank" rel="noopener noreferrer" href="https://app.celery.trade/draw#lifetime-reward">View Standard offer ↗</a>
 <div id="ask" hidden>
 <label id="ask-title" for="ask-text"></label>
 <textarea id="ask-text" rows="4" readonly></textarea>
@@ -87,7 +93,7 @@
 <details><summary id="odds"></summary><p id="math"></p><p id="method"></p></details>
 <footer><a href="graft.html" target="_blank" rel="noopener noreferrer">Root + Core ↗</a><a href="pack.json">Agent JSON</a><a id="agent" target="_blank" rel="noopener noreferrer" href="https://app.celery.trade/agents/#prompt">Agent guide ↗</a><a lang="zh-CN" hreflang="zh-CN" href="zh/">中文集卡挑战</a></footer>
 </main>
-<script type="module" src="pack-page.mjs?v=14"></script>
+<script type="module" src="pack-page.mjs?v=15"></script>
 <script type="module" src="bronze-tool.mjs?v=2"></script>
 </body>
 </html>
