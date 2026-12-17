@@ -24,5 +24,13 @@ export function compare(override){
   const base=run()
   const turn=Number(override.slice(0,-1))
   const later=[...changed.picks].findIndex((pick,i)=>i>=turn&&pick!==base.picks[i])
-  return {...changed,turn,firstChange:later<0?null:later+1}
+  // Compare the two Bronze pickups by their actual order, including the bot's picks.
+  const pickups=[]
+  for(const [index,pick] of [...changed.picks].entries()){
+    const card=hands[index][letters.indexOf(pick)]
+    if(card.quality===0 && [0,7].includes(card.position) && !pickups.some(p=>p.position===card.position)){
+      pickups.push({pack:index+1,position:card.position,pick})
+    }
+  }
+  return {...changed,turn,firstChange:later<0?null:later+1,pickups}
 }

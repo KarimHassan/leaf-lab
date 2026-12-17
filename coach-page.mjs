@@ -1,4 +1,4 @@
-import {compare, hands, run} from './coach.mjs'
+import {compare, hands, run} from './coach.mjs?v=2'
 import {positions, qualities} from './pack.mjs?v=4'
 import {picture} from './pack-art.mjs'
 
@@ -72,6 +72,10 @@ function show(){
     })
     const what=r.firstChange?t('Bot switches · ','机器人改选 · ')+pack(r.firstChange):t('No later change','后面选法不变')
     d.append(code,create('p',what))
+    if(r.finish)for(const card of r.pickups){
+      const who=card.pack===r.turn?t('You','你'):t('Bot','机器人')
+      d.append(create('p',who+' · '+card.pack+card.pick+' → '+part(card.position)))
+    }
     if(!r.finish)d.append(create('p',t('Missing · ','还缺 · ')+r.missing.map(part).join(' · ')))
     return d
   })

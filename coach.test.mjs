@@ -25,3 +25,10 @@ test('all 42 calls start fresh and force one pick on the requested turn',()=>{
 test('an instruction must be one legal choice',()=>{
   for(const x of ['2C7C',' 2C','-1B','01A','15A','0A','2D',2,{},false,'2C\n'])assert.throws(()=>run(x))
 })
+
+test('the two winning runs take Core together but pick Root at opposite ends',()=>{
+  const core={pack:7,position:7,pick:'C'}
+  assert.deepEqual(compare('2C').pickups,[{pack:2,position:0,pick:'C'},core])
+  assert.deepEqual(compare('7C').pickups,[core,{pack:14,position:0,pick:'B'}])
+  assert.deepEqual(compare('7B').pickups,[{pack:7,position:0,pick:'B'}])
+})
