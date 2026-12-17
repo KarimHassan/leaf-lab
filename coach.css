@@ -1,0 +1,39 @@
+@font-face{font-family:Coach;src:url(coach-cn.ttf);font-display:swap;font-weight:100 900}
+:lang(zh-CN) body,:lang(zh-CN) body *{font-family:Space,Coach,system-ui,sans-serif}
+#goal{margin:3px auto 12px;max-width:47ch;text-wrap:balance}
+#bar{display:flex;align-items:center;justify-content:center;gap:16px;margin:10px auto 12px}
+#bar button{font-size:25px;padding:0 12px;line-height:38px;background:#205743;color:var(--bg);border:1px solid #649e81}
+#pack{font:inherit;background:#164637;color:var(--lime);border:1px solid #649e81;border-radius:7px;padding:7px}
+#hand{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:432px;margin:0 auto}
+#hand button{border:2px solid var(--tone);padding:5px 0;background:var(--paper);border-radius:13px;box-shadow:0 4px #021c12;display:grid;justify-items:center;gap:3px}
+#hand img{width:100%;max-width:92px;transform:none;border:none;background:transparent}
+#hand button:hover,#hand button:focus-visible{outline:3px solid var(--lime);outline-offset:1px}
+#hand small{font-size:.83em}
+#auto{font-size:15px;color:var(--lime);margin:13px 0 0}
+#rule{font-size:14px;color:#d9ebd9;margin:6px auto 0;text-wrap:balance;max-width:50ch}
+#results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:11px 0 14px}
+#results div{border:2px dashed #b7c4aa;border-radius:12px;padding:12px;min-width:0}
+#results div.tried{border:2px solid #c5d2b8;background:#f2f5e3}
+#results div.done{background:#deff98;border-color:#6d9538}
+#results b{display:block;font-size:20px}
+#results p{font-size:14px;margin:5px 0}
+code{letter-spacing:.05em;font-size:15px;overflow-wrap:anywhere}
+#results mark{background:#10382b;color:white;padding:1px}
+#results em{color:#823400;text-decoration:underline}
+button:disabled{opacity:.5;cursor:default}
+#preview{margin-top:11px}
+@media(max-width:470px){
+ #board,section,aside{padding:13px}
+ #goal,#cost,#rule{font-size:14px}
+ #hand{gap:7px}
+ #hand button{font-size:14px}
+ #hand img{max-width:69px}
+ #results{gap:6px}
+ #results div{padding:8px}
+ #results b,h2{font-size:17px}
+ #results p{font-size:13px}
+ code{letter-spacing:0;font-size:12px}
+ .actions{gap:6px;font-size:14px}
+ .actions>*{padding:9px 7px}
+}
+@media(max-width:350px){code{font-size:11px}#results div{padding:5px}}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Celery Leaf Lab · Coach the card bot</title>
+<meta name="description" content="Can one different pick save a 7/8 Bronze album? Test two runs from scratch and spot the four-pack gap. Free card puzzle for people and agents.">
+<link rel="icon" href="leaf.svg">
+<link rel="stylesheet" href="graft.css">
+<link rel="stylesheet" href="coach.css">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Agent guide">
+</head>
+<body>
+<main>
+<header><a class="logo" href="./">celery<span>.</span></a><b id="mode">FREE PRACTICE</b><a id="lang" href="?lang=zh">中文</a></header>
+<article>
+<div id="board">
+<div class="kicker" id="tag">7 / 8 · MISSING CORE</div>
+<h1 id="title">Save the bot’s album</h1>
+<p id="goal">Change one pick. Can you find two ways to finish, four packs apart? Each run starts with an empty album.</p>
+<div id="bar"><button id="prev" aria-label="Previous pack">‹</button><label><span id="packLabel">Pack</span> <select id="pack"></select></label><button id="next" aria-label="Next pack">›</button></div>
+<div id="hand"></div>
+<p id="auto"></p>
+<p id="rule">The bot takes the first new Bronze part from the left. If none helps, it takes A. Pick one card for it, then it plays on.</p>
+</div>
+<section>
+<h2 id="status" role="status">Choose your first card</h2>
+<div id="results"></div>
+<div class="actions"><button id="clear" disabled>Reset</button><a id="replay" href="pack.html?race=14">Play all 14 packs</a></div>
+</section>
+</article>
+<aside>
+<h2 id="live">One real draw, one random card</h2>
+<p id="cost">Practice stays here. In Celery on BNB Chain, you can grow a favorite or fuse eight different parts of one quality. Eligible wallets get the first Standard card price waived once. A slot or credit, Keeper prepayment and gas in BNB still apply. Accepted draws are nonrefundable.</p>
+<div class="actions"><a href="https://app.celery.trade/draw#lifetime-reward" id="offer" aria-describedby="cost preview">Preview 1 Standard card ↗</a><a href="replay.html#fees" id="cases">Two real draws</a></div>
+<p class="note" id="preview">Choose “Review 1 Standard card” to see the Keeper estimate without an address. Check your own eligibility separately.</p>
+</aside>
+<footer><a id="deck" href="pack.json">Spoiler · All 14 packs (JSON)</a><a id="guide" href="https://app.celery.trade/agents/">Agent guide ↗</a></footer>
+<noscript>Practice with the full deck in pack.json. The bot follows the same rule after each pick.</noscript>
+</main>
+<script type="module" src="coach-page.mjs"></script>
+</body>
+</html>
