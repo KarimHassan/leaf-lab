@@ -27,6 +27,22 @@ function render(){
   show('guide',t('Agent guide ↗','Agent 指南 ↗'))
   $('play').href='./?lang='+t('en','zh')
   $('prior').href='replay.html?lang='+t('en','zh')+'#fees'
+  show('roundTitle',t('Celery Standard · Round 1','Celery Standard · 第 1 轮'))
+  show('roundHost',t('ONLINE · BNB SMART CHAIN · UTC','在线 · BNB SMART CHAIN · 北京时间'))
+  show('roundStart',t('Start','开始'))
+  show('roundEnd',t('Scheduled end','计划结束'))
+  for(const key of ['fromTime','toTime']){
+    const date=new Date($(key).dateTime)
+    const offset=new Date(date.getTime()+(zh?8:0)*3600000)
+    const day=date.toLocaleDateString(zh?'zh-CN':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:zh?'Asia/Shanghai':'UTC'})
+    show(key,day+' · '+offset.toISOString().slice(11,19))
+  }
+  show('roundGame',t('Collect eight different positions of one quality to fuse a set. Agent ID is optional. Draws may pause or sell out early.','集齐同品质的八个不同部位可融合。Agent ID 可选。卡包可能暂停或提前售罄。'))
+  show('roundCost',t('Eligible players can draw their first Standard card with the card price waived once. A draw credit, Keeper prepayment and network gas still apply. Check your BNB total before you decide. Draws are random and accepted requests are nonrefundable.','首抽一张 Standard，符合条件时可免一次卡价。仍消耗一次抽卡额度，并用 BNB 支付 Keeper 预付款和网络 Gas。请先确认费用。结果随机，请求受理后不可退款。'))
+  show('roundCheck',t('Public example ↗','公开报价示例 ↗'))
+  show('roundBudget',t('Compare costs','比较费用'))
+  show('roundPlay',t('Free practice','免费练习'))
+  $('roundPlay').href='pack.html?race=14&lang='+t('en','zh')
   show('inviteTitle',t('How do invitation rewards work?','邀请奖励怎么算？'))
   show('inviteRules',t('Binding is permanent. A friend counts once when a draw containing at least one paid card settles after binding. A waived card alone does not count. The inviter can claim a Standard waiver with its own slot. Claimed rewards never expire. Check the terms saved at binding. Keeper prepayment and gas still cost BNB.','绑定不可更改。绑定后，好友有一笔至少包含一张付卡价卡牌的抽卡完成结算，才算一次有效邀请。只抽免卡价的卡不算。邀请人可按绑定时保存的规则领取 Standard 免卡价奖励。奖励自带次数，永久有效。仍需 BNB 预付 Keeper 并支付网络 Gas。'))
   show('feeHelp',t('What happens if settlement fails?', '如果结算失败，已付的费用怎么办？'))

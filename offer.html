@@ -55,6 +55,14 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 #feeOutcomes p+p{margin-top:6px}
 #limits{margin:13px 0;padding:10px;border-radius:10px;background:#edf3e6}
 #limits summary{cursor:pointer;font-weight:700}#capNote{font-size:14px;margin-bottom:0}
+#round-1{display:block;box-shadow:none;border:1px solid #93a68b;border-radius:12px;margin:16px 0;padding:13px;scroll-margin-top:14px}
+#round-1 h2{margin:0 0 5px}
+#round-1 p{font-size:14px}
+#round-1 time{white-space:nowrap}
+#round-1 .dates{margin:10px 0;padding:6px 10px;background:#edf3e6;border-radius:8px}
+#round-1 .dates div{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:14px;padding:5px 0}
+#round-1 dt{font-weight:700}
+#round-1 .links{font-size:14px}
 #budget{margin-top:15px;padding:13px;background:#f4f8e8;border:1.5px solid #829774;border-radius:12px;scroll-margin-top:12px}
 #budget summary{cursor:pointer;font-weight:700;font-size:17px}
 #budget [hidden]{display:none}
@@ -85,8 +93,9 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 #budgetDelta[data-stop]{color:#782e18;background:#ffe3cd}
 #budgetDelta:empty{display:none}
 @font-face{font-family:OfferHan;src:url(budget-cn.ttf?v=2);font-weight:100 900;font-display:swap;unicode-range:U+4E0E,U+4E58,U+4ED6,U+4F20,U+4F4E,U+505C,U+5176,U+5199,U+51C6,U+521A,U+529F,U+5343,U+5355,U+53F7,U+5426,U+5907,U+6263,U+6388,U+670D,U+6743,U+6B62,U+6B64,U+6CA1,U+6E05,U+7A7A,U+7EA6,U+7EDF,U+8D1F,U+8D85,U+91CF,U+9650,U+9664,U+9694}
+@font-face{font-family:OfferHan;src:url(round-cn.ttf);font-weight:100 900;font-display:swap;unicode-range:U+5212,U+675F,U+7EBF,U+7F44}
 </style>
-<script type="module" src="offer-page.mjs?v=11"></script>
+<script type="module" src="offer-page.mjs?v=12"></script>
 <script type="module" src="budget-page.mjs?v=2"></script>
 </head>
 <body>
@@ -161,6 +170,17 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 <small id="stamp"></small>
 </div>
 </div>
+<section id="round-1" aria-labelledby="roundTitle">
+<h2 id="roundTitle">Celery Standard · Round 1</h2>
+<small id="roundHost">ONLINE · BNB SMART CHAIN · UTC</small>
+<dl class="dates">
+<div><dt id="roundStart">Start</dt><dd><time id="fromTime" datetime="2026-12-15T09:44:06Z">15 Dec 2026 · 09:44:06</time></dd></div>
+<div><dt id="roundEnd">Scheduled end</dt><dd><time id="toTime" datetime="2027-12-15T09:44:06Z">15 Dec 2027 · 09:44:06</time></dd></div>
+</dl>
+<p id="roundGame">Collect eight different positions of one quality to fuse a set. Agent ID is optional. Draws may pause or sell out early.</p>
+<p id="roundCost">Eligible players can draw their first Standard card with the card price waived once. A draw credit, Keeper prepayment and network gas still apply. Check your BNB total before you decide. Draws are random and accepted requests are nonrefundable.</p>
+<div class="links"><a id="roundCheck" href="https://app.celery.trade/api/v1/draw-quote" target="_blank" rel="noopener noreferrer">Public example ↗</a><a id="roundBudget" href="#budget">Compare costs</a><a id="roundPlay" href="pack.html?lang=en&amp;race=14">Free practice</a></div>
+</section>
 <details id="invites"><summary id="inviteTitle">How do invitation rewards work?</summary>
 <p id="inviteRules">An invitation reward includes a Standard card-price waiver and a draw slot. Keeper prepayment and network gas still cost BNB.</p></details>
 <details id="ask" hidden>

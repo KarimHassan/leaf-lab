@@ -93,3 +93,13 @@ test('the read-only quote shows request and settlement outcomes beside the amoun
   assert.match(js,/回滚.*Gas.*Keeper/)
   assert.match(js,/已付费用不退.*重试.*无需再付费.*不保证/)
 })
+
+test('Standard schedule matches finalized round 1 at BSC block 139864210',()=>{
+  const html=readFileSync(new URL('offer.html',import.meta.url),'utf8')
+  const details=html.match(/<section id="round-1"[\s\S]*?<\/section>/)[0]
+  const times=[...details.matchAll(/<time .*?datetime="([^"]+)"/g)].map(m=>Date.parse(m[1])/1000)
+  assert.deepEqual(times,[1797327846,1828863846])
+  for(const phrase of ['Keeper prepayment','nonrefundable','early','Agent ID is optional','network gas','credit','/api/v1/draw-quote']){
+    assert.ok(details.includes(phrase))
+  }
+})
