@@ -1,4 +1,4 @@
 interface:
   display_name: "Celery Leaf Lab"
-  short_description: "Free pixel card game in chat · 免费抽卡练习，集齐八张像素卡"
+  short_description: "Free pixel card game in chat · 免费抽卡、双目标配点、八张集卡"
   default_prompt: "Use $celery-leaf-lab to start a two-pack challenge in chat and wait for my first pick."

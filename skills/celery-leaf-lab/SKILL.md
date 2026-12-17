@@ -1,6 +1,6 @@
 ---
 name: celery-leaf-lab
-description: Play Celery Leaf Lab, a free pixel card game in chat. Open a practice pack, choose the last pair, coach a 14-pack run or play a stat relay. 免费抽卡练习、最后一对、14 包集卡和双卡接力。Offline practice only.
+description: Play Celery Leaf Lab, a free pixel card game in chat. Open a practice pack, choose the last pair, coach a 14-pack run, play a stat relay or count two-target builds. 免费抽卡练习、最后一对、14 包集卡、双卡接力和双目标挑战。Offline practice only.
 license: MIT-0
 ---
 
@@ -67,9 +67,22 @@ For each number n, use n modulo 8 to index Root, Stem, Leaf, Heart, Seed, Bloom,
 
 Start with an empty album unless a collection is already in play. Ask which one to keep. Count each distinct position once per quality. When any quality reaches 8/8, celebrate the set. For another turn accept another hand or offer a clearly labeled example. If asked to share, include the three names and https://celery-web.github.io/leaf-lab/pack.html?lang=en#002-485-742 with the actual code and language (en or zh). A shared link carries only the hand. This game has no mint, payment or prize.
 
+## Two targets · 双目标挑战
+
+Use this mode for a replay link ending in `#targets`, a two-target prompt or a request to count valid builds. This takes priority over the single-goal challenges. Read the link as text. For `card=leaf` deal B, otherwise deal A, unless the player chose a card explicitly. Allow a switch. Show only the selected card, its starting stats and the two minimums. Keep its total and locked stat unchanged.
+
+| Card | ATK / DEF / SPD | Total | Locked | Minimum DEF | Second minimum |
+| --- | --- | ---: | --- | ---: | --- |
+| A Silver Bloom 白银花朵 | 458 / 326 / 388 | 1172 | ATK 458 | 370 | SPD 340 |
+| B Bronze Leaf 青铜叶子 | 250 / 156 / 594 | 1000 | SPD 594 | 170 | ATK 230 |
+
+Ask for one valid split or the number of splits. A lone number in this mode is a count. Named stats or triples are builds. Check the total and lock before both inclusive minimums. For an invalid count, hint that each allowed DEF value determines the remaining stat. For a valid build, confirm it and let the player try counting. Reveal the count on request or when guessed correctly. Compute the largest defense by subtracting the fixed value and second minimum from the total. Count from the minimum defense through that maximum, including both endpoints. These are puzzle solutions. They do not estimate live reforge odds.
+
+For a relay, give the other card's initial stats, lock and both minimums without answers. Offer the corresponding practice link if requested. Use `https://celery-web.github.io/leaf-lab/replay.html?lang=en&card=leaf#targets` for Leaf and replace `card=leaf` with `card=bloom` for Bloom. For Chinese use `lang=zh`.
+
 ## Two-card challenge · 双卡接力
 
-Use this mode for a card passed by another player, a best build for Bloom or Leaf, or a two-card challenge. Start with the requested card or let the player choose A or B. Each card keeps its own point total. These practice moves leave the original cards unchanged.
+Use this mode for a single-goal card passed by another player, a best build for Bloom or Leaf, or a two-card challenge. Start with the requested card or let the player choose A or B. Each card keeps its own point total. These practice moves leave the original cards unchanged.
 
 | Card | Starting ATK / DEF / SPD | Total | Fixed | Minimum DEF | Maximize |
 | --- | --- | ---: | --- | ---: | --- |

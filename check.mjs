@@ -334,6 +334,23 @@ for (const [i,key] of ['A','B'].entries()) {
   assert.equal(objective,task.maximize)
   assert(chat.includes(task.play))
   assert.equal(Number(total)-card[task.lock]-Number(goal),i===0?334:206)
+  const second=chat.split('\n').find(line=>line.startsWith('| '+key+' '+card.quality+' '))
+  const [,,base,sum,fixed,minDEF,other]=second.split('|').map(v=>v.trim())
+  const target=replay.twoTargets[key]
+  assert.equal(base,start)
+  assert.equal(sum,total)
+  assert.equal(fixed,target.lock+' '+card[target.lock])
+  const [field,floor]=other.split(' ')
+  assert.equal(field,i===0?'SPD':'ATK')
+  assert.equal(Number(floor),target['min'+field])
+  assert.equal(Number(minDEF),target.minDEF)
+  const acceptable=[]
+  for(let d=1;d<Number(sum)-card[target.lock];d++){
+    const remaining=Number(sum)-card[target.lock]-d
+    if(d>=Number(minDEF)&&remaining>=Number(floor))acceptable.push(d)
+  }
+  const {low,high}=limits(card,target)
+  assert.deepEqual(acceptable,Array.from({length:high-low+1},(_,index)=>index+low))
 }
 console.log('Chat card goals checked against both settlement records and the browser challenges')
 
