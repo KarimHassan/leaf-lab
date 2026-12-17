@@ -52,6 +52,7 @@
     "rules": "Separate on-chain game. Each draw assigns a random card. Eligible addresses may waive the Standard card price once. A slot or credit is used. Keeper prepayment and gas require BNB. Accepted requests are nonrefundable. Practice sets do not transfer."
   },
   "bronzeChallenge": {
+    "onePackAtATime": "https://celery-web.github.io/leaf-lab/deal/1.json",
     "browserTool": "celery_bronze_challenge",
     "playerInvite": "On completion WebMCP returns a short, optional invitation with the score, next challenge and replay link. Let the player decide whether to share it.",
     "challenge": "https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=AAAAAABBACAAAA",

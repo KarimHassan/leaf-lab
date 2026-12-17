@@ -16,11 +16,13 @@ The first pack gives you a Bronze Leaf, a Silver Bloom and a Gold Crown. Which o
 
 **[Race your AI](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en).** Finish a run, open **Race your AI** and copy the 14 hands into a chat. The AI sees the full deck. Paste its letters back to compare scores and see where your picks split. The page calculates the result locally. No login, wallet or tools required.
 
-**Play with an agent.** Paste this into chat to get a teammate without installing anything.
+**Deal one pack at a time in chat.** Each [JSON hand](https://celery-web.github.io/leaf-lab/deal/1.json) contains just three cards. An agent with web access can host without a wallet, browser UI or code execution. The cards are public, so blind play relies on both players agreeing to wait.
 
-> Play the 14-pack Bronze challenge with me. Use the bronzeChallenge.packs in https://celery-web.github.io/leaf-lab/pack.json to deal the cards. Show one hand at a time. Wait for my A, B or C, then track my unique Bronze pieces. Give a hint only if I ask. Stop at 8/8 or after pack 14. Compare my picks with AAAAAABBACAAAA and tell me where we first differed. Keep it in chat.
+> Deal me a free Celery game in chat. Start at https://celery-web.github.io/leaf-lab/deal/1.json and show only the current A/B/C choices. Wait for my pick before reading nextAfterPick. Track letters and distinct Bronze parts. At pack 7, open the optional hint only if I ask. Stop at 8/8 or after pack 14 and give me my letters and score. No wallet or prizes.
 
-> 和我玩 14 包青铜集卡。读取 https://celery-web.github.io/leaf-lab/pack.json 里的 bronzeChallenge.packs。每次只展示一包，等我选 A、B 或 C，再记录不重复的青铜部位。我问了才提示。集齐 8 个部位或开完 14 包就结束，和 AAAAAABBACAAAA 对比第一次选得不同的地方。全程只在聊天里玩。
+> 陪我玩一局免费的 Celery 集卡。从 https://celery-web.github.io/leaf-lab/deal/1.json 开始，只显示当前三张卡的中文名。等我选 A、B 或 C，再读 nextAfterPick。记录选牌字母和不重复的青铜部位。第七包等我主动要提示才查看。集齐八个部位或开完十四包，告诉我成绩和字母串。无需钱包，无奖励。
+
+For a solver that wants all 14 hands upfront, [pack.json](https://celery-web.github.io/leaf-lab/pack.json) contains the full deck. Compare runs made with the same information.
 
 Finish a run in the browser and choose **Share my run**. Your friend can play the same hands and see your first different pick. The letters in the link record every choice.
 

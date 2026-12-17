@@ -1,0 +1,26 @@
+{
+  "game": "Celery Leaf Lab",
+  "pack": 8,
+  "total": 14,
+  "cards": [
+    {
+      "pick": "A",
+      "en": "Silver Bloom",
+      "zh": "白银花朵",
+      "bronze": null
+    },
+    {
+      "pick": "B",
+      "en": "Bronze Heart",
+      "zh": "青铜心",
+      "bronze": "Heart"
+    },
+    {
+      "pick": "C",
+      "en": "Platinum Stem",
+      "zh": "铂金茎",
+      "bronze": null
+    }
+  ],
+  "nextAfterPick": "https://celery-web.github.io/leaf-lab/deal/9.json"
+}

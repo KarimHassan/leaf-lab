@@ -1,0 +1,26 @@
+{
+  "game": "Celery Leaf Lab",
+  "pack": 3,
+  "total": 14,
+  "cards": [
+    {
+      "pick": "A",
+      "en": "Gold Seed",
+      "zh": "黄金种子",
+      "bronze": null
+    },
+    {
+      "pick": "B",
+      "en": "Platinum Seed",
+      "zh": "铂金种子",
+      "bronze": null
+    },
+    {
+      "pick": "C",
+      "en": "Silver Core",
+      "zh": "白银核心",
+      "bronze": null
+    }
+  ],
+  "nextAfterPick": "https://celery-web.github.io/leaf-lab/deal/4.json"
+}

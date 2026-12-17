@@ -1,0 +1,48 @@
+{
+  "game": "Celery Leaf Lab",
+  "pack": 1,
+  "total": 14,
+  "rules": "Free practice. No wallet, rewards or sign-in. Keep one card per pack. Add only new Bronze positions. Show the three cards and wait for a choice before opening the next pack. Stop at 8/8 or after pack 14. Record your letters in chat.",
+  "rulesZh": "免费练习，无需登录或钱包，无奖励。每包留一张，只有新青铜部位加分。展示三张卡，等玩家选择后再读下一包。集齐八个部位或开完第十四包就结束。字母记录留在聊天里。",
+  "goal": [
+    "Root",
+    "Stem",
+    "Leaf",
+    "Heart",
+    "Seed",
+    "Bloom",
+    "Crown",
+    "Core"
+  ],
+  "goalZh": [
+    "根",
+    "茎",
+    "叶子",
+    "心",
+    "种子",
+    "花朵",
+    "冠",
+    "核心"
+  ],
+  "cards": [
+    {
+      "pick": "A",
+      "en": "Bronze Leaf",
+      "zh": "青铜叶子",
+      "bronze": "Leaf"
+    },
+    {
+      "pick": "B",
+      "en": "Silver Bloom",
+      "zh": "白银花朵",
+      "bronze": null
+    },
+    {
+      "pick": "C",
+      "en": "Gold Crown",
+      "zh": "黄金冠",
+      "bronze": null
+    }
+  ],
+  "nextAfterPick": "https://celery-web.github.io/leaf-lab/deal/2.json"
+}

@@ -1,0 +1,32 @@
+{
+  "game": "Celery Leaf Lab",
+  "pack": 14,
+  "total": 14,
+  "cards": [
+    {
+      "pick": "A",
+      "en": "Bronze Stem",
+      "zh": "青铜茎",
+      "bronze": "Stem"
+    },
+    {
+      "pick": "B",
+      "en": "Bronze Root",
+      "zh": "青铜根",
+      "bronze": "Root"
+    },
+    {
+      "pick": "C",
+      "en": "Gold Heart",
+      "zh": "黄金心",
+      "bronze": null
+    }
+  ],
+  "nextAfterPick": null,
+  "finish": {
+    "score": "Count unique Bronze positions. For a tie, fewer packs wins.",
+    "compare": "https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks={letters}",
+    "costExampleOnRequest": "https://app.celery.trade/api/v1/draw-quote",
+    "scope": "Separate on-chain game. Random, nonrefundable once accepted. Eligible wallets may waive the price of their first single Standard card once. Uses a slot or credit. Keeper prepayment and network gas cost BNB. The public example cannot determine personal eligibility."
+  }
+}
