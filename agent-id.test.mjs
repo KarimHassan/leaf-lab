@@ -58,3 +58,15 @@ test('a reverted request and a failed settlement have different fee outcomes',()
   assert.match(markup,/玩家无需再次付费/)
   assert.ok(read('offer.html').includes('agent-id.html?lang=en#settlement'))
 })
+
+test('a player can read a sample before the wallet-specific offer or preparation guide',()=>{
+  const {readOnlyGuide,guide,offer} = celery
+  assert.equal(readOnlyGuide,'https://app.celery.trade/guides/ai-agent')
+  const firstLinks = markup.match(/<div class="links"><a id="try"[\s\S]*?<\/div>/)[0]
+  assert.ok(firstLinks.includes('href="'+readOnlyGuide+'"'))
+  assert.ok(firstLinks.includes('免地址看报价示例'))
+  for (const url of [guide,offer]) {
+    assert.ok(markup.indexOf(readOnlyGuide)<markup.indexOf(url))
+  }
+  for (const file of ['README.md','llms.txt']) assert.ok(read(file).includes(readOnlyGuide))
+})

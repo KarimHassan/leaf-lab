@@ -28,6 +28,8 @@ On the [pack page](https://celery-web.github.io/leaf-lab/pack.html?race=14), bro
 
 ## Binance Agentic Wallet games on BNB Chain
 
+[Ask an agent to read a sample quote](https://app.celery.trade/guides/ai-agent) · No wallet, account or address needed. The example cannot establish personal eligibility. Check the card price, Keeper prepayment and separate network gas before deciding whether to play.
+
 [Compare Celery, Polypline and MoonDelve](https://celery-web.github.io/leaf-lab/agent-id.html) · [中文看首抽、铸造和游玩费用](https://celery-web.github.io/leaf-lab/agent-id.html?lang=zh) · [Read-only JSON](https://celery-web.github.io/leaf-lab/agent-id.json)
 
 Filter by Agent ID requirements or a gas-only first mint. Celery’s live draw requires a settlement prepayment and gas even when a card price is waived. Try the free practice pack without a wallet. The comparison is published by Celery and dated December 17, 2026. Confirm current terms with each project.

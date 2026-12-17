@@ -26,6 +26,7 @@
         "attachedBNB": "0.0001422",
         "returnedBNB": "0.0000948"
       },
+      "readOnlyGuide": "https://app.celery.trade/guides/ai-agent",
       "exampleQuote": "https://app.celery.trade/api/v1/draw-quote",
       "guide": "https://app.celery.trade/agents/#prompt",
       "card": "https://app.celery.trade/item/2",
