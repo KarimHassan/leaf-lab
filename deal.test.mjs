@@ -31,6 +31,23 @@ test('one public hand per GET, in the same order as the browser', () => {
   assert.match(read('./deal/hint.txt'), /Core.*Root.*14/)
 })
 
+test('blind play is offered before links that disclose the entire deck', () => {
+  for (const file of ['pack.html','fourth.html']) {
+    const page = read(file)
+    assert.match(page, /<a [^>]*href="deal\/1.json">First pack.*?<a [^>]*href="pack.json">Spoiler/)
+    for (const link of page.matchAll(/<(?:a|link) [^>]*href="pack.json"[^>]*>[^<]*/g)) {
+      assert.match(link[0], /Spoiler/)
+    }
+  }
+  for (const file of ['README.md','llms.txt']) {
+    const guide = read(file)
+    assert.match(guide, /Blind play[\s\S]*deal\/1.json[\s\S]*Open-deck play/)
+    for (const link of guide.matchAll(/\[([^\]]*)\]\([^)]*\/pack.json\)/g)) {
+      assert.match(link[1], /Spoiler/)
+    }
+  }
+})
+
 test('agent runs stop on the same pack and score as the browser',()=>{
   for (const picks of ['ACAAAACBBC','ABABAACBBCBAAB','AAAAAABBACAAAA','AAAAAACBACAAAB']) {
     const held = new Set()

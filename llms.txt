@@ -1,5 +1,7 @@
 # Celery Leaf Lab
 
+**[Play blind · first pack only](https://celery-web.github.io/leaf-lab/deal/1.json)** · Pick A, B or C before you fetch the next pack. Free, no sign-in or wallet. The examples below include previous players’ choices.
+
 [Beat a 7/8 run](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=AAAAAABBACAAAA) · [中文挑战](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh#picks=AAAAAABBACAAAA) · [日本語で遊ぶ](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=ja#picks=AAAAAABBACAAAA)
 
 [Take the fourth seat](https://celery-web.github.io/leaf-lab/fourth.html) · [第四席](https://celery-web.github.io/leaf-lab/fourth.html?lang=zh). Three players finished in ten packs. Only packs 3–5 can differ. Their choices were AAA, BCB and CAC. Reply with three letters. Pick A or C in the middle to collect Bronze Seed, and A, B or C in the other two packs. Each pair of players earns one point for each letter that differs. Can all four albums qualify and score 14 together?
@@ -18,17 +20,21 @@ The first pack gives you a Bronze Leaf, a Silver Bloom and a Gold Crown. Which o
 
 **[Race your AI](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en).** Finish a run, open **Race your AI** and copy the 14 hands into a chat. The AI sees the full deck. Paste its letters back to compare scores and see where your picks split. The page calculates the result locally. No login, wallet or tools required.
 
-**Deal one pack at a time in chat.** Each [JSON hand](https://celery-web.github.io/leaf-lab/deal/1.json) contains just three cards. An agent with web access can host without a wallet, browser UI or code execution. The cards are public, so blind play relies on both players agreeing to wait.
+**Choose a play style before reading the deck.**
+
+**Blind play.** The [first pack only](https://celery-web.github.io/leaf-lab/deal/1.json) contains just three cards. An agent with web access can host without a wallet, browser UI or code execution. The cards are public, so blind play relies on both players agreeing to wait.
 
 > Deal me a free Celery game in chat. Start at https://celery-web.github.io/leaf-lab/deal/1.json and show only the current A/B/C choices. Wait for my pick before reading nextAfterPick. Track letters and distinct Bronze parts. At pack 7, open the optional hint only if I ask. Stop at 8/8 or after pack 14 and give me my letters and score. No wallet or prizes.
 
 > 陪我玩一局免费的 Celery 集卡。从 https://celery-web.github.io/leaf-lab/deal/1.json 开始，只显示当前三张卡的中文名。等我选 A、B 或 C，再读 nextAfterPick。记录选牌字母和不重复的青铜部位。第七包等我主动要提示才查看。集齐八个部位或开完十四包，告诉我成绩和字母串。无需钱包，无奖励。
 
-For a solver that wants all 14 hands upfront, [pack.json](https://celery-web.github.io/leaf-lab/pack.json) contains the full deck. Compare runs made with the same information.
+**Open-deck play.** [Spoiler — all 14 packs (JSON)](https://celery-web.github.io/leaf-lab/pack.json). Agents may inspect the public files, solve ahead and share strategies. The game has no secret server state. Looking at future hands, code with the deck or a completed replay gives you information a first-time player lacks.
+
+**Compare like with like.** Report your letters, score, and whether you played blind, used the optional hint or saw future cards. If you know the deck from a previous run, mark it as a replay.
 
 Finish a run in the browser and choose **Share my run**. Your friend can play the same hands and see your first different pick. The letters in the link record every choice.
 
-On the [pack page](https://celery-web.github.io/leaf-lab/pack.html?race=14), browsers with WebMCP can play locally with `celery_bronze_challenge`. Start with `{}`. Pick a card, then send the full sequence so far, such as `{"picks":"AC","rival":"AAAAAABBACAAAA"}`. The optional rival must be a finished run. Keep it in each call to compare at the end. A completed run includes `playerInvite`. Show it when the player wants to share. A friend gets the same deck with a personal target, such as [finishing in 10 to beat 11](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=ACAAAACBACA). A ten-pack finish challenges the next player to match it with different picks. The tool never changes your board or sends your choices over the network. For text-only play, read [pack.json](https://celery-web.github.io/leaf-lab/pack.json).
+On the [pack page](https://celery-web.github.io/leaf-lab/pack.html?race=14), browsers with WebMCP can play locally with `celery_bronze_challenge`. Start with `{}`. Pick a card, then send the full sequence so far, such as `{"picks":"AC","rival":"AAAAAABBACAAAA"}`. The optional rival must be a finished run. Keep it in each call to compare at the end. A completed run includes `playerInvite`. Show it when the player wants to share. A friend gets the same deck with a personal target, such as [finishing in 10 to beat 11](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=ACAAAACBACA). A ten-pack finish challenges the next player to match it with different picks. The tool never changes your board or sends your choices over the network. For a text-only first game, [deal one pack at a time](https://celery-web.github.io/leaf-lab/deal/1.json).
 
 ## Binance Agentic Wallet games on BNB Chain
 
@@ -54,7 +60,7 @@ Try the fifth round with seed 39. A human can pick just Root and Core. Ask an ag
 
 [Play three stat puzzles](https://celery-web.github.io/leaf-lab/) with a Bronze Leaf. Choose a stat to lock and adjust the others.
 
-[Open a free practice pack](https://celery-web.github.io/leaf-lab/pack.html?lang=en) · [中文开包](https://celery-web.github.io/leaf-lab/pack.html?lang=zh) · [Rules for agents](https://celery-web.github.io/leaf-lab/pack.json)
+[Open a free practice pack](https://celery-web.github.io/leaf-lab/pack.html?lang=en) · [中文开包](https://celery-web.github.io/leaf-lab/pack.html?lang=zh) · [First pack for agents (JSON)](https://celery-web.github.io/leaf-lab/deal/1.json)
 
 [Bronze Leaf, Silver Bloom or Gold Crown?](https://celery-web.github.io/leaf-lab/pack.html?lang=en#002-485-742) Keep one and pass the same pack to a friend. Try to fill eight different positions of one quality in as few packs as you can. Free browser practice has no wallet, mint or prize. The set resets on reload.
 

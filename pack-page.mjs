@@ -205,6 +205,8 @@ function render(){
   const linkedLocale=locale==='ja'?'en':locale
   document.documentElement.lang=t('en','zh-CN','ja')
   document.title=t('Celery · Pick one of three pixel cards','Celery · 三选一像素卡包','Celery · 3枚から1枚を選ぼう')
+  text('firstPack',t('First pack (JSON)','只看第一包 (JSON)','最初のパックだけ (JSON)'))
+  text('fullDeck',t('Spoiler · All 14 packs (JSON)','剧透 · 全部 14 包 (JSON)','ネタバレ · 全14パック (JSON)'))
   text('mode',t('FREE PRACTICE','免费练习','無料練習'))
   $('language').value=locale
   $('language').setAttribute('aria-label',t('Language','语言','言語'))

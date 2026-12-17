@@ -11,6 +11,7 @@ if(zh){
   document.documentElement.lang='zh-CN'
   document.title='Celery Leaf Lab · 第四席'
   const labels={
+    firstPack:'只看第一包 (JSON)',fullDeck:'剧透 · 全部 14 包 (JSON)',
     mode:'免费练习',lang:'EN',tag:'三次选牌 · 四人一队',title:'第四席',
     goal:'三位玩家都在 10 包里集齐了。你只差一颗青铜种子。每行选一张，和他们一起过关。',
     heading:'四人能拿到 14 分吗？',rule:'四人都集齐才计分。每两人比较一次，每有一包选了不同的字母就加 1 分。只有第 3、4、5 包可以改。',
