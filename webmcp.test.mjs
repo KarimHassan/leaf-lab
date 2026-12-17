@@ -80,15 +80,17 @@ test('public sample keeps reserve and fees separate and rejects inconsistent val
   assert.throws(() => quoteSummary(short))
 })
 
-test('four read-only tools work without wallet, network or UI state', async () => {
+test('five read-only tools work without wallet, network or UI state', async () => {
   const tools = new Map()
   await registerPuzzleTools(undefined)
   await registerPuzzleTools({registerTool(t) {tools.set(t.name,t)}}, data, () => quoteSummary(example()))
-  assert.equal(tools.size,4)
+  assert.equal(tools.size,5)
   for (const tool of tools.values()) {
     assert.equal(tool.annotations.readOnlyHint, true)
     assert.equal(tool.annotations.consequentialHint, false)
-    const result = await tool.execute({})
+    const result = await tool.execute(tool.name==='celery_check_request_budget'
+      ? {valueBNB:'0.0001422',gasLimit:'658669',priceGwei:'0.05',budgetBNB:'0.0001'}
+      : {})
     assert.equal(result.isError,undefined)
     assert.ok(JSON.parse(result.content[0].text))
   }
@@ -233,4 +235,29 @@ test('failed or suspect reads do not return amounts to an agent', async t => {
   assert.equal(result.isError,true)
   assert.match(result.content[0].text,/Retry later/)
   assert.doesNotMatch(result.content[0].text,/\d|ignored/)
+})
+
+test('browser budget tool rejects incomplete previews and never makes a request', async()=>{
+  const tools=new Map()
+  const fail=()=>{throw new Error('Network access')}
+  await registerPuzzleTools({registerTool(t){tools.set(t.name,t)}},fail,fail)
+  const tool=tools.get('celery_check_request_budget')
+  const sample={valueBNB:'0.0001422',gasLimit:'658669',priceGwei:'0.05',budgetBNB:'0.0001'}
+  assert.deepEqual(tool.inputSchema.required,Object.keys(sample))
+  for(const invalid of [{},{...sample,priceGwei:0.05},{...sample,budgetBNB:''},{...sample,unexpected:'1'}]){
+    assert.equal((await tool.execute(invalid)).isError,true)
+  }
+  const compare=async limit=>JSON.parse((await tool.execute({...sample,budgetBNB:limit})).content[0].text)
+  const actual=await compare(sample.budgetBNB)
+  assert.equal(actual.maxRequestBNB,'0.00017513345')
+  assert.equal(actual.differenceBNB,'0.00007513345')
+  assert.equal(actual.withinBudget,false)
+  assert.equal(actual.authorization,false)
+  assert.equal((await compare('0')).withinBudget,false)
+  assert.equal((await compare('0.000175133449999999')).withinBudget,false)
+  assert.equal((await compare('0.000175133450000001')).differenceBNB,'0.000000000000000001')
+  const exact=await compare(actual.maxRequestBNB)
+  assert.equal(exact.withinBudget,true)
+  assert.equal(exact.differenceBNB,'0')
+  assert.equal(exact.authorization,false)
 })

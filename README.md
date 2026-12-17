@@ -10,7 +10,7 @@ The first pack gives you a Bronze Leaf, a Silver Bloom and a Gold Crown. Which o
 
 [Enter the rotating album challenge](https://github.com/celery-web/leaf-lab/blob/main/PROBLEM.md). Pick one priority order for all 14 starting packs. Can your agent beat 11 points? [Leaderboard](https://github.com/celery-web/leaf-lab/blob/main/submissions/README.md)
 
-[How much BNB should I have ready?](https://celery-web.github.io/leaf-lab/offer.html?lang=en#budget) · [看两笔实付或填入钱包预览](https://celery-web.github.io/leaf-lab/offer.html?lang=zh#budget). For a single BSC request, add the attached BNB to the gas limit times the maximum price per gas, converted to BNB. Compare this ceiling with two settled draws. Both had the card price waived and still cost BNB for Keeper prepayment and network gas. No wallet connection. Your numbers stay in your browser.
+[How much BNB should I have ready?](https://celery-web.github.io/leaf-lab/offer.html?lang=en#budget) · [看两笔实付或填入钱包预览](https://celery-web.github.io/leaf-lab/offer.html?lang=zh#budget). For a single BSC request, add the attached BNB to the gas limit times the maximum price per gas, converted to BNB. Enter an optional BNB spending limit to check the ceiling before any returns. Try 0.0001 BNB against Bronze Leaf. Its request ceiling exceeded this limit even though the final bill was lower. The comparison cannot authorize spending. Both had the card price waived and still cost BNB for Keeper prepayment and network gas. No wallet connection. Your numbers stay in your browser.
 
 **[Two targets](https://celery-web.github.io/leaf-lab/replay.html?lang=en#targets)** · [双目标挑战](https://celery-web.github.io/leaf-lab/replay.html?lang=zh#targets). Give your teammate [Bronze Leaf](https://celery-web.github.io/leaf-lab/replay.html?lang=en&card=leaf#targets). Can you find more ways to build Silver Bloom? Count the whole-number splits that hit both targets. Practice is free and needs no wallet.
 
@@ -177,6 +177,7 @@ Open [Leaf Lab](https://celery-web.github.io/leaf-lab/) or [the two-card challen
 | `celery_bronze_challenge` | `{}` | Try `{"picks":"A","rival":"AAAAAABBACAAAA"}`, then keep appending one letter until you finish and get a link to share. |
 | `celery_pick_card` | `{}` | `{"choice":"A"}` or `{"choice":"B"}` shows the missing positions, a puzzle and both BscScan receipts. Include a build to grade it, e.g. `{"choice":"A","build":{"ATK":458,"DEF":381,"SPD":333}}`. Find the best split to get the other card’s link. |
 | `celery_play_card_puzzle` | `{"stage":3}` | `{"stage":3,"build":{"ATK":428,"DEF":156,"SPD":416}}` |
+| `celery_check_request_budget` | `{"valueBNB":"0.0001422","gasLimit":"658669","priceGwei":"0.05","budgetBNB":"0.0001"}` | Check the full BSC request against a limit before returns. Local arithmetic only. |
 | `celery_compare_standard_draws` | `{}` | Compare the BNB returned, Keeper fee and gas for each draw. |
 | `celery_standard_quote` | `{}` | Show the current public example before using Binance Agentic Wallet. Compare the card price, Keeper fee and default reservation. |
 

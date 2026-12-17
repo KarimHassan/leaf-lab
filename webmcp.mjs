@@ -1,4 +1,4 @@
-import {settledBudget} from './request-cost.mjs'
+import {settledBudget,checkBudget} from './request-cost.mjs?v=2'
 import {inspect,oneCardFunds} from './offer.mjs?v=6'
 
 const publicAPI = 'https://app.celery.trade/api/v1/draw-quote'
@@ -208,9 +208,20 @@ function summary(source, block, timestamp, cardBNB, keeperBNB, totalBeforeGasBNB
 
 export async function registerPuzzleTools(context, load = readRules, quote = publicQuote) {
   if (typeof context?.registerTool !== 'function') return
+  const budgetFields = {
+    valueBNB: {type:'string', description:'Full transaction value from the preview in BNB, including the Keeper reserve.'},
+    gasLimit: {type:'string', description:'Gas limit from the same preview, whole units.'},
+    priceGwei: {type:'string', description:'Maximum fee per gas or legacy gas price, in Gwei.'},
+    budgetBNB: {type:'string', description:'Owner’s spending limit for this request, in BNB. Zero is allowed.'}
+  }
   const tools = [
     ['celery_standard_quote', 'Get a public price example for one Celery Standard card. On a service timeout or gateway outage, read the synthetic example from the BNB Chain public node. Compare the quoted cost, default reservation and unused BNB at current prices before using Binance Agentic Wallet. Read-only, no wallet connection, personal quote or transaction.',
-      object({}), null, quote],
+      object({}), null, () => quote()],
+    ['celery_check_request_budget', 'Compare a single BSC preview with a spending limit before returns. Supply decimal strings. Local arithmetic only. Does not grant approval or access a wallet.',
+      object(budgetFields,Object.keys(budgetFields)), null, input => {
+        if(Object.keys(input).some(k=>!Object.hasOwn(budgetFields,k)))throw new Error('Unexpected field')
+        return checkBudget(input)
+      }],
     ['celery_play_card_puzzle', 'Play a free Celery Leaf Lab stat puzzle. Choose stage 1, 2 or 3, or set relayDefense and goal to maximize attack or speed. Supply a build to check it without changing the board.',
       object({stage: {type: 'integer', enum: [1, 2, 3]},
         relayDefense: {type:'integer', minimum:150, maximum:160},
@@ -228,7 +239,7 @@ export async function registerPuzzleTools(context, load = readRules, quote = pub
       name, ...properties, annotations, naturalLanguageProperties: properties,
       async execute(input = {}) {
         try {
-          const result = file ? run(await load(file), input) : await run()
+          const result = file ? run(await load(file), input) : await run(input)
           return {content: [{type: 'text', text: JSON.stringify(result)}]}
         } catch (error) {
           return {isError: true, content: [{type: 'text', text: error.message}]}

@@ -1,4 +1,4 @@
-import {budget,settledBudget} from './request-cost.mjs'
+import {budget,settledBudget,checkBudget} from './request-cost.mjs?v=2'
 const $=id=>document.getElementById(id)
 const fields=['valueBNB','gasLimit','capGwei'].map($)
 const t=(en,zh)=>document.documentElement.lang==='zh-CN'?zh:en
@@ -30,6 +30,8 @@ function render(){
   label('limitTag','Gas limit','Gas 上限')
   label('priceTag','Max fee per gas · Gwei','Gas 单价上限 · Gwei')
   label('budgetNote','Use gas price for a legacy request. Value includes the card and Keeper reserve. Separate transactions and wallet service fees are excluded.','传统交易填写 Gas Price。附带金额已含卡价和 Keeper 预留。其他交易及钱包服务费另计。')
+  label('budgetTag','My spending limit · BNB (optional)','我的预算上限 · BNB（可选）')
+  label('budgetHint','Compare before any returns. This checks one request and grants no spending permission.','按退回前的请求上限比较。仅计算这一笔，不授权任何支出。')
   label('manualCost','My preview','填钱包预览')
   $('manualCost').setAttribute('aria-pressed',String(manual))
   $('resetBudget').hidden=!manual
@@ -48,6 +50,9 @@ function render(){
   $('proofCost').removeAttribute('href')
   $('budgetResults').hidden=true
   $('requestCap').textContent=''
+  const delta=$('budgetDelta')
+  delta.textContent=''
+  delta.removeAttribute('data-stop')
   $('mathCost').textContent=''
   costs([])
   $('budgetState').textContent=''
@@ -60,6 +65,21 @@ function render(){
   $('budgetResults').hidden=false
   label('maxTag',selected?'REQUEST CEILING · EXAMPLE ONLY':'REQUEST CEILING · YOUR INPUTS',selected?'示例 · 请求上限':'按输入计算 · 请求上限')
   $('requestCap').textContent=estimate.maxRequestBNB+' BNB'
+  const cap=$('budgetBNB').value.trim()
+  if(cap){
+    try{
+      const [valueBNB,gasLimit,priceGwei]=values
+      const {withinBudget,differenceBNB}=checkBudget({valueBNB,gasLimit,priceGwei,budgetBNB:cap})
+      const amount=differenceBNB+' BNB'
+      delta.toggleAttribute('data-stop',!withinBudget)
+      delta.textContent=!withinBudget?t('Over your limit by '+amount+'. Stop here.','超出预算 '+amount+'，请停止。')
+        :differenceBNB==='0'?t('Exactly at your limit. No margin.','刚好达到预算上限，没有余量。')
+        :t('Below your limit by '+amount+'.','低于预算上限 '+amount+'。')
+    }catch{
+      delta.toggleAttribute('data-stop',true)
+      label('budgetDelta','Enter a BNB limit of zero or more with up to 18 decimal places.','请输入非负的 BNB 预算，最多 18 位小数。')
+    }
+  }
   const rows=[[t('Maximum network fee','网络费上限'),estimate.maxNetworkGasBNB]]
   if(selected){
     const {card,r}=selected
@@ -85,13 +105,18 @@ function jump(){
   }
 }
 window.addEventListener('hashchange',jump)
-window.addEventListener('pagehide',()=>fill(null))
+function clearBudget(){
+  $('budgetBNB').value=''
+  fill(null)
+}
+window.addEventListener('pagehide',clearBudget)
+$('budgetBNB').addEventListener('input',render)
 for(const x of fields)x.addEventListener('input',render)
 $('manualCost').onclick=()=>{
   if(!manual)fill(null)
   fields[0].focus()
 }
-$('resetBudget').onclick=()=>{fill(null);fields[0].focus()}
+$('resetBudget').onclick=()=>{clearBudget();fields[0].focus()}
 $('bloomCost').onclick=()=>fill(examples[0])
 $('leafCost').onclick=()=>fill(examples[1])
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})

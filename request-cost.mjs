@@ -20,6 +20,17 @@ export function budget(valueBNB,gasLimit,priceGwei) {
   return {maxNetworkGasBNB:units(limit*price),maxRequestBNB:units(value+limit*price)}
 }
 
+// Compare the full request ceiling, before any returned BNB or unused gas.
+// Only accept exact decimal strings. A zero budget is a valid hard stop.
+export function checkBudget({valueBNB,gasLimit,priceGwei,budgetBNB}) {
+  const cost=budget(valueBNB,gasLimit,priceGwei)
+  const cap=decimal(budgetBNB,18)
+  const delta=cap-decimal(cost.maxRequestBNB,18)
+  return {...cost, budgetBNB:units(cap), withinBudget:delta>=0n,
+    differenceBNB:units(delta<0n?-delta:delta), authorization:false,
+    note:'One BSC request only. Separate fees and calls are excluded. Verify a fresh preview and obtain owner approval before any spending.'}
+}
+
 export function settledBudget(card,tx) {
   if(!tx||String(card.id)!==tx.tokenId)throw new Error('receipt')
   const limit=positive(tx.gasLimit), cap=positive(tx.maxFeePerGasWei)
