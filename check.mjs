@@ -265,6 +265,18 @@ for(const [i,key] of ['A','B'].entries()){
   }
   assert.equal(n,i===0?5:7)
 }
+const revealSource=page.match(/function duelResult[\s\S]*?\n}/)[0]
+for(const order of [[0,1],[1,0]]){
+  const revealed=new Set()
+  const results=runInNewContext(revealSource+'\n;duelResult',{revealed,records:replay.cards,limits,targets:targetRules},{timeout:100})
+  assert.deepEqual([...results()],[null,null])
+  revealed.add(order[0])
+  assert.equal(results()[order[1]],null)
+  revealed.add(order[1])
+  assert.deepEqual(JSON.parse(JSON.stringify(results())),[
+    {low:370,high:374,count:5},{low:170,high:176,count:7}
+  ])
+}
 console.log('Two-target puzzle checked for all whole-number splits')
 const events=receipts.events
 assert.equal(Object.keys(events).length,14)

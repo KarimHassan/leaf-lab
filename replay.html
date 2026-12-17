@@ -70,6 +70,19 @@ details p{margin:10px 0 0;font-size:15px}
 #build #pass{margin-top:6px;background:var(--mint);padding:9px 12px;min-height:44px}
 #passText{width:100%;padding:8px;font:14px/1.45 Han,system-ui}
 #passStatus{display:block;font-size:14px}
+#otherCard[hidden],#seeLive[hidden]{display:none}
+@font-face{font-family:ReplayHan;src:url(replay-cn.ttf);font-weight:100 900;font-display:swap}
+:lang(zh-CN) body,:lang(zh-CN) body *{font-family:Space,ReplayHan,system-ui,sans-serif}
+#seeLive:not([hidden]){display:inline-flex;align-items:center}
+#duel{margin:8px 0}
+#duel[hidden]{display:none}
+#duelRows{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#duelRows div{padding:7px 9px;border:1px solid var(--ink);border-radius:10px;background:var(--milk);font-size:14px}
+#duelRows b{display:block;font-size:16px;line-height:1.5}
+#duelRows .winner{background:var(--mint);box-shadow:2px 2px var(--ink)}
+#duel p{font-size:14px;line-height:1.4}
+#otherCard,#seeLive{margin-top:6px;padding:9px 12px;min-height:44px;background:var(--ink);color:var(--milk)}
+#nextStep{scroll-margin-top:12px}
 #ticket{border-top:1px dashed #8d9a86;margin-top:10px;padding-top:10px;font-size:14px}
 #ticket dl{margin:6px 0;display:grid;grid-template-columns:auto auto;gap:4px 6px;align-items:center}
 #ticket dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
@@ -79,7 +92,6 @@ details p{margin:10px 0 0;font-size:15px}
 #ticket a:first-of-type{background:var(--mint)}
 #ticket #scope{font-size:13px;color:#365245}
 @media(max-width:500px){#spots{grid-template-columns:repeat(4,1fr)}}
-@font-face{font-family:Han;src:url(budget-cn.ttf);font-weight:100 900;font-display:swap;unicode-range:U+4E0E,U+9650}
 </style>
 <main>
 <header><strong>celery<span>.</span></strong><button id="lang">中文</button></header>
@@ -114,7 +126,14 @@ details p{margin:10px 0 0;font-size:15px}
 </div>
 <p id="score" role="status"></p>
 <button id="count" hidden></button>
-<p id="countResult" hidden></p>
+<div id="duel" hidden>
+<div role="status">
+<div id="duelRows"></div>
+<p id="countResult"></p>
+</div>
+<button id="otherCard" hidden></button>
+<a id="seeLive" href="#nextStep" hidden></a>
+</div>
 <button id="pass" hidden></button>
 <span id="passStatus" role="status"></span>
 <textarea id="passText" hidden readonly rows="5" aria-labelledby="pass"></textarea>
@@ -170,9 +189,49 @@ let doubleGoal=location.hash==='#targets'
 const draft=records.map(card=>card.DEF)
 const targetDraft=records.map(card=>card.DEF)
 byId('two-goals').onclick=()=>{doubleGoal=!doubleGoal;drawBuild()}
+const revealed=new Set()
 byId('count').onclick=()=>{
-  byId('count').hidden=true
-  byId('countResult').hidden=false
+  revealed.add(choice)
+  drawBuild()
+  byId(revealed.size===2?'seeLive':'otherCard').focus({preventScroll:true})
+}
+byId('otherCard').onclick=()=>{
+  choice=1-choice
+  setPuzzle(true)
+  byId('defense').focus({preventScroll:true})
+  byId('targets').scrollIntoView()
+}
+function duelResult(){
+  return records.map((card,i)=>{
+    if(!revealed.has(i))return null
+    const {low,high}=limits(card,i?targets.B:targets.A)
+    return {low,high,count:high-low+1}
+  })
+}
+function drawDuel(){
+  const results=duelResult()
+  const both=results.every(Boolean)
+  const names=titles()
+  const [a,b]=results
+  const winner=both?(a.count>b.count?0:b.count>a.count?1:null):null
+  byId('duelRows').replaceChildren(...results.map((r,i)=>{
+    const tile=document.createElement('div')
+    tile.textContent=names[i]
+    const total=document.createElement('b')
+    total.textContent=r?r.count+t(' splits',' 种分法'):'?'
+    tile.append(total)
+    if(r)tile.append('DEF '+r.low+'–'+r.high)
+    if(i===winner)tile.className='winner'
+    return tile
+  }))
+  byId('duel').hidden=false
+  byId('otherCard').hidden=both||!revealed.has(choice)
+  byId('seeLive').hidden=!both
+  byId('otherCard').textContent=t('Try ','试试')+names[a?1:0]+' →'
+  byId('seeLive').textContent=t('Check live draw costs ↓','查看正式抽卡费用 ↓')
+  byId('countResult').textContent=!both?t('Which card has more ways to hit both targets?','哪张卡有更多分法？'):
+    winner===null?t('Tie!','两张卡分法相同。'):
+    names[winner]+t(' has '+Math.abs(a.count-b.count)+' more ways to meet both targets.','多 '+Math.abs(a.count-b.count)+' 种分法。')
 }
 function passText(index){
   const next=1-index,card=records[next]
@@ -221,7 +280,7 @@ function drawBuild(){
   byId('minus').disabled=d===1
   byId('plus').disabled=d===pool-1
   byId('count').hidden=true
-  byId('countResult').hidden=true
+  byId('duel').hidden=true
   byId('pass').hidden=doubleGoal||d!==goal
   byId('pass').textContent=t('Copy '+titles()[1-choice]+' for a friend or agent','复制'+titles()[1-choice]+'挑战给另一位玩家或 Agent')
   const both=draft.every((n,i)=>n===practiceBuild(records[i],n).goal)
@@ -234,12 +293,11 @@ function drawBuild(){
     byId('score').textContent=d<low?t('Add '+(low-d)+' to DEF.','防御还差 '+(low-d)+' 点。'):
       d>high?t('Move '+(d-high)+' from DEF to '+remaining+'.','把防御的 '+(d-high)+' 点移给 '+remaining+'。'):
       t('Both targets met!','两个目标都达到了！')
-    byId('count').hidden=d<low||d>high
-    byId('pass').hidden=byId('count').hidden
+    const valid=d>=low&&d<=high
+    byId('count').hidden=!valid||revealed.has(choice)
+    byId('pass').hidden=!valid
     byId('count').textContent=t('Reveal the count','查看分法总数')
-    byId('countResult').textContent=t(
-      'DEF can be '+low+' through '+high+'. That gives '+(high-low+1)+' splits. Try the other card.',
-      '防御从 '+low+' 到 '+high+' 都行，共 '+(high-low+1)+' 种分法。再试试另一张卡。')
+    if(revealed.size)drawDuel()
     return
   }
   byId('score').textContent=d<goal?t('Raise defense by '+(goal-d)+'.','防御还差 '+(goal-d)+' 点。'):
