@@ -3,4 +3,7 @@ dialog.practice-link::backdrop{background:#102d23aa}
 dialog.practice-link label{display:block;color:inherit}
 dialog.practice-link textarea{display:block;box-sizing:border-box;width:100%;margin:12px 0;padding:10px;resize:none;border-radius:8px;border:1px solid #17352a;background:#f1f1df;color:inherit;font:14px/1.35 monospace;overflow-wrap:anywhere}
 dialog.practice-link p{color:inherit;margin:10px 0;text-align:left}
+dialog.practice-link strong{font-size:18px}
+dialog.practice-link details{font-size:14px;margin:8px 0}
+dialog.practice-link summary{cursor:pointer;padding:5px 0;text-decoration:underline}
 dialog.practice-link button{display:block;width:100%;padding:9px 12px;border:2px solid #17352a;border-radius:9px;background:#cdf668;color:inherit;font:inherit;cursor:pointer}

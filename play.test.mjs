@@ -147,6 +147,37 @@ try {
     box.querySelector('button').click()
     return !box.open
   })()`),true)
+  // Isolate GameHavn's sandbox. The website button leads specifically to the
+  // lifetime offer, so the guide and other links must keep the plain fallback.
+  assert.equal(await run(`(async()=>{
+    const frame=document.createElement('iframe')
+    frame.sandbox='allow-scripts allow-same-origin'
+    const loaded=new Promise(resolve=>{frame.onload=resolve})
+    frame.srcdoc='<a id="dest" target="_blank">Offer</a>'
+    document.body.append(frame)
+    await loaded
+    const doc=frame.contentDocument
+    const script=doc.createElement('script')
+    script.textContent=${JSON.stringify(embedded.replace(/const parentOrigin = .*/, "const parentOrigin = 'https://gamehavn.com'"))}
+    doc.body.append(script)
+    const link=doc.getElementById('dest')
+    for(const lang of ['en','zh-CN','ja']) {
+      doc.documentElement.lang=lang
+      link.href='https://app.celery.trade/draw#lifetime-reward'
+      link.click()
+      const popup=doc.querySelector('dialog[open]')
+      const details=popup.querySelector('details')
+      if(!popup.innerText.includes('View website') || !popup.innerText.includes('BNB') || details.open) return false
+      details.querySelector('summary').click()
+      if(!details.open || details.querySelector('textarea').value!==link.href) return false
+      popup.querySelector('button').click()
+      if (popup.open) return false
+    }
+    link.href='https://app.celery.trade/agents/'
+    link.click()
+    const popup=doc.querySelector('dialog[open]')
+    return !popup.querySelector('details') && popup.querySelector('textarea').value===link.href
+  })()`), true)
   assert.deepEqual(external,[])
   console.log('Bilingual warnings, lock changes, point limits, progression, relay and layouts passed.')
 } finally {
