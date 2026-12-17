@@ -15,10 +15,11 @@
 <meta property="og:description" content="Check Agent ID eligibility and the next fee. Practice with a pixel card, no wallet needed.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="agent-id.css?v=3">
+<link rel="stylesheet" href="agent-id.css?v=4">
 <link rel="stylesheet" href="embedded.css">
 <script defer src="embedded.js"></script>
-<script defer src="agent-id.js?v=3"></script>
+<script defer src="nohumans/engine.js"></script>
+<script defer src="agent-id.js?v=4"></script>
 </head>
 <body>
 <main>
@@ -37,10 +38,26 @@
 <li><b>#5</b><a href="https://playagentcards.com/about">Agent Cards</a><a href="https://x.com/AgentCardsHQ">@AgentCardsHQ</a></li>
 </ul>
 <p class="note" data-zh="币安钱包公布了项目名称。Celery 团队于 12 月 17 日另行核对网站和账号。使用前请自行复核域名、资格和费用。">Binance Wallet published the names. The Celery team matched these sites and profiles separately on December 17. Check each domain, eligibility and fees before use.</p>
-<div class="invitation">
-<b data-zh="另玩一局 · Celery 团队的独立练习">A separate puzzle from the Celery team</b>
-<p data-zh="Celery 未获奖。想试试我们的卡牌？只换两张，保住 2326 速度，把 995 分变成满分。免费练习无需钱包，不发奖励。">Celery did not win an award. Try our cards for free. Swap two, keep at least 2,326 speed and turn 995 into 1,000. No wallet or rewards.</p>
-<div class="links"><a class="primary" href="nohumans/celery-leaf-lab.html#seed=1876009502&amp;draft=AAAABBAB" data-zh="接手 995 分残局">Take the 995 hand</a><a id="fees" href="#celery" data-zh="查看正式首抽的 BNB 费用">Check the live draw’s BNB costs</a></div>
+<div class="invitation" id="duo">
+<b data-zh="独立练习 · Celery 换两张">Celery · A separate two-card puzzle</b>
+<p data-zh="Celery 未获奖。这里的练习免费，无需钱包，没有奖励。选一张加攻击，再选一张补速度。两个人玩可以各选一张。">Celery did not win an award. This free puzzle needs no wallet and gives no prizes. Pick one attacker and one speed boost. With a friend, take a row each.</p>
+<div id="hand" hidden>
+<div class="duo-bar"><strong data-zh="目标 3500 攻击 · 速度至少 2326">Goal 3,500 ATK · 2,326+ SPD</strong><button id="reset" type="button" data-zh="重选">Reset</button></div>
+<div id="pick-attack" class="pick" role="group" aria-labelledby="attack-label"><span id="attack-label" data-zh="1  加攻击">1  Add attack</span></div>
+<div id="pick-speed" class="pick" role="group" aria-labelledby="speed-label"><span id="speed-label" data-zh="2  补速度">2  Add speed</span></div>
+<div role="status" aria-atomic="true" class="outcome"><strong id="numbers"></strong><span id="feedback"></span></div>
+<div id="won" hidden>
+<p data-zh="满分！想把这局留给朋友？复制题目链接，对方会从 995 分开始。">Perfect! Copy the puzzle link to let a friend start at 995.</p>
+<button id="copy-puzzle" type="button" data-zh="复制题目链接">Copy puzzle link</button>
+<span id="copied" role="status"></span>
+<input type="text" id="pass" readonly hidden aria-label="Puzzle URL">
+</div>
+</div>
+<div class="links">
+<a id="fees" class="primary" href="#celery" data-zh="查看正式首抽费用">See live draw costs</a>
+<a id="full-game" href="nohumans/celery-leaf-lab.html#seed=1876009502&amp;draft=AAAABBAB" data-zh="玩完整五轮">Play all five rounds</a>
+</div>
+<p class="note" data-zh="练习卡不转入正式版。符合条件的首张 Standard 免卡价，仍需一次额度或机会，Keeper 预付和网络 Gas 需 BNB。随机抽卡，受理后不退款。">Practice cards stay here. An eligible first Standard card has its price waived. You still use a slot or credit and pay BNB for Keeper prepayment and gas. Live draws are random and nonrefundable once accepted.</p>
 </div>
 </details>
 <nav id="filters" aria-label="Choose an entry condition" hidden>

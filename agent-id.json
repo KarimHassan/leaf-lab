@@ -112,5 +112,51 @@
         "checkedVia": "https://playagentcards.com/hackathon"
       }
     ]
+  },
+  "practiceHand": {
+    "url": "https://celery-web.github.io/leaf-lab/agent-id.html#duo",
+    "walletRequired": false,
+    "prize": false,
+    "startAttack": 3483,
+    "startSpeed": 2413,
+    "goalAttack": 3500,
+    "minSpeed": 2326,
+    "rule": "Pick one part from each group. Add the two changes to the starting values. Entries are [attack change, speed change].",
+    "attack": {
+      "Leaf": [
+        211,
+        -139
+      ],
+      "Heart": [
+        234,
+        -238
+      ],
+      "Seed": [
+        165,
+        -140
+      ],
+      "Crown": [
+        150,
+        -207
+      ]
+    },
+    "speed": {
+      "Root": [
+        -272,
+        137
+      ],
+      "Stem": [
+        -273,
+        64
+      ],
+      "Bloom": [
+        -217,
+        186
+      ],
+      "Core": [
+        -183,
+        37
+      ]
+    }
   }
 }

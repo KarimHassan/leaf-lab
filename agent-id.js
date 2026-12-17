@@ -23,6 +23,8 @@ function render() {
   const lang = zh ? 'zh' : 'en'
   byId('try').href = 'pack.html?race=14&lang=' + lang
   byId('askfees').href = 'offer.html?lang=' + lang + '#ask'
+  byId('pass').value = 'https://celery-web.github.io/leaf-lab/agent-id.html?lang=' + lang + '#duo'
+  paintHand()
   byId('proof').href = 'offer.html?lang=' + lang + '#budget'
 }
 
@@ -41,9 +43,9 @@ byId('lang').addEventListener('click', () => {
   update()
 })
 function followSection() {
-  if (location.hash === '#links') {
+  if (location.hash === '#links' || location.hash === '#duo') {
     byId('links').open = true
-    byId('links').scrollIntoView()
+    byId(location.hash.slice(1)).scrollIntoView()
     return
   }
   if (!['#settlement', '#celery'].includes(location.hash)) return
@@ -54,6 +56,70 @@ function followSection() {
   const target = byId(location.hash.slice(1))
   if (target === byId('settlement')) target.open = true
   target.scrollIntoView()
+}
+const board = typeof deal === 'function' ? deal(1876009502, 1) : null
+const picks = new Set()
+const startCode = 'AAAABBAB'
+const parts = ['根', '茎', '叶', '心', '种子', '花', '冠', '核心']
+function paintHand() {
+  if (!board) return
+  byId('pass').hidden = true
+  byId('copied').textContent = ''
+  const current = [...startCode]
+  byId('hand').hidden = false
+  for (const [index, pair] of board.sets.Bronze.entries()) {
+    const start = startCode[index] === 'A' ? 0 : 1
+    const attack = pair[1-start][0] - pair[start][0]
+    const speed = pair[1-start][2] - pair[start][2]
+    const group = byId(attack > 0 ? 'pick-attack' : 'pick-speed')
+    let button = byId('row-' + index)
+    if (!button) {
+      button = document.createElement('button')
+      button.type = 'button'
+      button.id = 'row-' + index
+      button.append(document.createElement('b'), document.createElement('span'), document.createElement('span'))
+      group.append(button)
+      button.onclick = () => {
+        const selected = picks.has(index)
+        for (const other of group.querySelectorAll('button')) picks.delete(Number(other.id.slice(4)))
+        if (!selected) picks.add(index)
+        paintHand()
+      }
+    }
+    if (picks.has(index)) current[index] = letters[1-start]
+    button.setAttribute('aria-pressed', String(picks.has(index)))
+    const signed = value => (value > 0 ? '+' : '') + value
+    button.children[0].textContent = zh ? parts[index] : names[index]
+    button.children[1].textContent = signed(attack) + (zh ? ' 攻击' : ' ATK')
+    button.children[2].textContent = signed(speed) + (zh ? ' 速度' : ' SPD')
+  }
+  const result = assess(board, 'Bronze', current.join(''))
+  const [a, , speed] = result.totals
+  const win = picks.size === 2 && result.points === 1000
+  const label = (cn,en) => zh ? cn : en
+  byId('numbers').textContent = a + label(' 攻击', ' ATK') + ' · ' + speed + label(' 速度', ' SPD')
+  byId('feedback').textContent = win ? label('满分 1000 / 1000', 'Perfect · 1,000 / 1,000')
+    : picks.size === 0 ? label('起始 995 分。选两张冲满分！','Start at 995. Choose two to reach 1,000!')
+    : speed < board.minSpd ? label('速度还差 ', 'Need more speed · +') + (board.minSpd-speed)
+    : label('攻击还差 ', 'Need more attack · +') + (board.par-a)
+  byId('won').hidden = !win
+  byId('hand').classList.toggle('perfect', win)
+}
+byId('copy-puzzle').onclick = async () => {
+  const link = byId('pass')
+  try {
+    await navigator.clipboard.writeText(link.value)
+    byId('copied').textContent = zh ? '已复制' : 'Copied'
+  } catch {
+    link.hidden = false
+    link.style.width = '100%'
+    link.select()
+    byId('copied').textContent = zh ? '请手动复制' : 'Copy manually'
+  }
+}
+byId('reset').onclick = () => {
+  picks.clear()
+  paintHand()
 }
 render()
 addEventListener('hashchange', followSection)

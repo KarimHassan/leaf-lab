@@ -86,3 +86,26 @@ test('game links stay separate from the cost comparison and the Celery invitatio
   assert.match(section,/seed=1876009502&amp;draft=AAAABBAB/)
   for(const file of ['README.md','llms.txt'])assert.ok(read(file).includes(directory.url))
 })
+
+test('the two picks in chat match all 16 playable hands in the guest game',async()=>{
+  const {runInNewContext} = await import('node:vm')
+  const {deal,assess,names}=runInNewContext(read('nohumans/engine.js')+';({deal,assess,names})')
+  const hand=sheet.practiceHand
+  const board=deal(1876009502,1)
+  const draft='AAAABBAB'
+  const wins=[]
+  assert.equal(hand.minSpeed,board.minSpd)
+  assert.equal(hand.goalAttack,board.par)
+  assert.equal(Object.keys(hand.attack).length*Object.keys(hand.speed).length,16)
+  for(const [a,[x,y]] of Object.entries(hand.attack)){
+    for(const [b,[u,v]] of Object.entries(hand.speed)){
+      const code=[...draft].map((c,i)=>[a,b].includes(names[i])?(c==='A'?'B':'A'):c).join('')
+      const got=assess(board,'Bronze',code)
+      assert.equal(got.totals[0],hand.startAttack+x+u)
+      assert.equal(got.totals[2],hand.startSpeed+y+v)
+      if(got.points===1000)wins.push([a,b])
+    }
+  }
+  assert.deepEqual(wins,[['Heart','Bloom']])
+  for(const file of ['README.md','llms.txt'])assert.ok(read(file).includes(hand.url))
+})
