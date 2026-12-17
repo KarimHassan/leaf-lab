@@ -367,6 +367,48 @@
       "queue": "EntropyBlockSelected belongs to settlementQueue. Its data contains a blockHash. Use the mint events to link a request to its cards.",
       "cost": "For these two requests, attached BNB minus returned BNB covers the Keeper. Add request gas once to get the total spent. Both card prices were zero. Exclude the later settlement transaction gas.",
       "try": "https://celery-web.github.io/leaf-lab/replay.html?lang=en#set"
+    },
+    "randomness": {
+      "play": "https://celery-web.github.io/leaf-lab/replay.html#randomness",
+      "scope": "These two one-card requests used round 1, version 1, rules version 1 and pack tier 0. A fee quote does not determine a card.",
+      "limit": "The Keeper can wait before triggering selection. Block producers can influence inclusion. The recorded hash fixes the seed for retries under these rules. A matching replay cannot rule out timing bias.",
+      "selection": "Read EntropyRequested and EntropyBlockSelected for the request ID. Match the selected hash to the BSC header. In both examples it is the block before settlement. The first eligible block can differ from the selected block.",
+      "seed": "Compute uint256(keccak256(abi.encode(uint256(56), randomProxy, mintConsumer, uint256(requestId), uint64(selectedBlock), bytes32(selectedHash)))). Replace a zero seed with 1. Compare with seedOf(requestId).",
+      "roll": "Hash ABI-encoded uint256 values [seed, requestId, 0, domain, 0] with Keccak-256. For domain 1 take modulo 10000 and use cumulative quality weights. For domain 2 take modulo 8 for the position. The item index is 0 for each single draw.",
+      "qualityWeights": [
+        6000,
+        2500,
+        1000,
+        400,
+        100
+      ],
+      "positionOrder": [
+        "Root",
+        "Stem",
+        "Leaf",
+        "Heart",
+        "Seed",
+        "Bloom",
+        "Crown",
+        "Core"
+      ],
+      "crosscheck": "Check active implementations at the request and settlement blocks. Compare the accepted terms and requestRulesVersion, then call generatePackAt with the recorded inputs. Compare every trait with getToken at settlement. Require Completed and Minted for that ID.",
+      "samples": [
+        {
+          "requestId": "1",
+          "earliestBlock": 139467679,
+          "selectedBlock": 139467689,
+          "qualityRoll": 7452,
+          "positionIndex": 5
+        },
+        {
+          "requestId": "2",
+          "earliestBlock": 139469393,
+          "selectedBlock": 139469406,
+          "qualityRoll": 3484,
+          "positionIndex": 2
+        }
+      ]
     }
   }
 }

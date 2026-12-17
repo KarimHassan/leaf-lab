@@ -402,3 +402,22 @@ assert.deepEqual(compareRace(early, baseline), {first: 2, splits: [2,7,9], lead:
 assert.deepEqual(compareRace(late, baseline), {first: 7, splits: [7,14], lead: 1})
 assert.equal(sharedRace('#picks=' + early + 'A'), null)
 console.log('Chat and browser agree on the 14-pack deck and both one-hint wins')
+
+const evidence = receipts.randomness
+assert.deepEqual(JSON.parse(page.match(/^const drawEvidence=(.*)$/m)[1]), evidence.samples)
+assert.equal(evidence.samples.length, replay.cards.length)
+assert.equal(evidence.qualityWeights.reduce((sum, w)=>sum+w,0), 10000)
+for (const [index, sample] of evidence.samples.entries()) {
+  const card = replay.cards[index]
+  assert.equal(sample.requestId, receipts.samples[index].requestId)
+  assert.equal(sample.earliestBlock, Number(card.requestBlock)+1)
+  assert(sample.selectedBlock>=sample.earliestBlock)
+  assert.equal(sample.selectedBlock+1, Number(card.settlementBlock))
+  assert(sample.qualityRoll>=0 && sample.qualityRoll<10000)
+  let upper=0
+  const band=evidence.qualityWeights.findIndex(w=>(upper+=w)>sample.qualityRoll)
+  assert.equal(['Bronze','Silver','Gold','Platinum','Diamond'][band],card.quality)
+  assert.equal(evidence.positionOrder[sample.positionIndex],card.position)
+}
+assert.match(evidence.limit, /cannot rule out timing bias/)
+console.log('Both recorded block selections and card outcomes match the replay data')

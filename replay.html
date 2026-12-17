@@ -44,6 +44,13 @@ nav{display:flex;gap:8px;flex-wrap:wrap}nav a:first-child{background:var(--mint)
 details{margin:8px 0 14px;padding:12px;background:var(--milk);border:2px solid;border-radius:12px}
 summary{cursor:pointer;line-height:1.45}
 details p{margin:10px 0 0;font-size:15px}
+#randomness{scroll-margin-top:12px}
+#evidence{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));margin-top:12px}
+#evidence section{padding:12px;background:#e4edfd;border-radius:10px}
+#evidence section+section{background:#ffdab2}
+#evidence p{font-variant-numeric:tabular-nums;margin:5px 0}
+#evidence a,#randomMore{font-size:14px;display:inline-block;margin:6px 6px 0 0}
+#randomLimit{border-left:4px solid #8b571e;padding-left:10px;margin:14px 0 8px}
 #costs b{display:block}
 #prompt{width:100%;padding:10px;font:14px/1.5 Han,system-ui;color:var(--ink);border:1px solid var(--ink);border-radius:8px;background:white;resize:vertical}
 #copyPrompt{margin-top:8px;background:var(--mint)}
@@ -71,7 +78,7 @@ details p{margin:10px 0 0;font-size:15px}
 #passText{width:100%;padding:8px;font:14px/1.45 Han,system-ui}
 #passStatus{display:block;font-size:14px}
 #otherCard[hidden],#seeLive[hidden]{display:none}
-@font-face{font-family:ReplayHan;src:url(replay-cn.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:ReplayHan;src:url(replay-cn.ttf?v=2);font-weight:100 900;font-display:swap}
 :lang(zh-CN) body,:lang(zh-CN) body *{font-family:Space,ReplayHan,system-ui,sans-serif}
 #seeLive:not([hidden]){display:inline-flex;align-items:center}
 #duel{margin:8px 0}
@@ -157,6 +164,13 @@ details p{margin:10px 0 0;font-size:15px}
 <p id="explain">Use this prompt to compare a public quote with the two cards. No wallet or installation needed.</p>
 <textarea id="prompt" rows="6" readonly aria-labelledby="askAgent">Read https://celery-web.github.io/leaf-lab/replay.json and https://app.celery.trade/api/v1/draw-quote. Compare the two settled draws with the current example. Keep this read-only.</textarea>
 <button id="copyPrompt" hidden></button> <span id="copied" role="status"></span>
+</details>
+<details id="randomness">
+<summary id="randomAsk"></summary>
+<p id="randomHow"></p>
+<div id="evidence"></div>
+<p id="randomLimit"></p>
+<a id="randomMore" href="replay.json"></a>
 </details>
 <details id="fees"><summary id="ask"></summary><p id="answer"></p></details>
 <div id="costs"></div>
@@ -397,7 +411,45 @@ function setPuzzle(active){
     t('Bronze Leaf fits! One more to go. Find a Bronze Bloom.','青铜叶子补上一位！还差最后一张青铜花朵。')
 }
 for(const [i,id] of ['a','b'].entries())byId(id).onclick=()=>{choice=i;setPuzzle(true)}
+const drawEvidence=[{"requestId":"1","earliestBlock":139467679,"selectedBlock":139467689,"qualityRoll":7452,"positionIndex":5},{"requestId":"2","earliestBlock":139469393,"selectedBlock":139469406,"qualityRoll":3484,"positionIndex":2}]
+function renderEvidence(){
+  byId('randomAsk').textContent=t('Can the Keeper influence which card I get?','Keeper 能影响我抽到哪张卡吗？')
+  byId('randomHow').textContent=t(
+    'Yes, through timing. A quote estimates costs. When the Keeper triggers the first eligible selection, the contract uses the hash of the preceding block. The selected block can be later than the first eligible one.',
+    '可以，触发时机会影响结果。报价只估算费用。Keeper 首次触发有效选取时，合约使用前一个区块的哈希。实际选中的区块可能晚于最早可用的区块。')
+  byId('evidence').replaceChildren(...drawEvidence.map((sample,i)=>{
+    const card=records[i]
+    const panel=document.createElement('section')
+    const title=document.createElement('b')
+    title.textContent='#'+card.id+' · '+titles()[i]
+    panel.append(title)
+    for(const [label,value] of [
+      [t('First eligible block','最早可用区块'),sample.earliestBlock],
+      [t('Selected block','实际选中区块'),sample.selectedBlock],
+      [t('Roll (0–9999)','品质 (0–9999)'),sample.qualityRoll],
+      [t('Position index','部位编号'),sample.positionIndex]
+    ]){
+      const row=document.createElement('p')
+      row.textContent=label+' · '+value
+      panel.append(row)
+    }
+    for(const [label,url] of [[t('Block','区块'),'block/'+sample.selectedBlock],[t('Settlement','结算'),'tx/'+card.settlement]]){
+      const link=document.createElement('a')
+      link.textContent=label+' ↗'
+      link.href='https://bscscan.com/'+url
+      link.target='_blank'
+      link.rel='noopener noreferrer'
+      panel.append(link)
+    }
+    return panel
+  }))
+  byId('randomLimit').textContent=t(
+    'Both cards match the recorded hashes and rules. A retry uses the same recorded hash. The Keeper can wait before selection, and block producers can influence inclusion. A matching replay cannot rule out timing bias.',
+    '两张卡都能用已记录的哈希和规则复算出来。重试沿用已记录的哈希。Keeper 可以推迟首次选取，出块方也能影响交易何时被打包。复算一致仍无法排除时机偏差。')
+  byId('randomMore').textContent=t('See the steps in JSON ↗','查看 JSON 复算步骤 ↗')
+}
 function render(){
+  renderEvidence()
   byId('askAgent').textContent=t('Check the numbers with an AI agent','用 Agent 查看首抽费用')
   byId('explain').textContent=t('Copy this prompt to compare the two draws with a public quote. The example cannot confirm your eligibility.','复制给 Agent，对比两张卡的真实费用和示例报价。示例不能确认个人资格。')
   byId('copyPrompt').hidden=false
@@ -458,6 +510,7 @@ if(location.hash==='#bloom')choice=0
 if(location.hash==='#leaf')choice=1
 if(location.hash==='#set'||choice!==null)for(const btn of buttons)btn.setAttribute('aria-pressed','true')
 if(location.hash==='#agent')byId('agent').open=true
+if(location.hash==='#randomness')byId('randomness').open=true
 if(location.hash==='#fees')byId('fees').open=true
 render()
 if(location.hash==='#set')requestAnimationFrame(()=>byId('deck').scrollIntoView())
