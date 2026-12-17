@@ -6,6 +6,17 @@ let guest = false, busy = false, sent = false
 let seed, board, draft, records
 function points() { return records.reduce((n,r) => n+r.points,0) }
 function say(line) { $('reply').textContent = line }
+function tryTransfer(choice) {
+  const outcomes = {
+    fromSpeed: '79 / 327 / 594 beats Bloom. Leaf ties you on speed. Try again.',
+    fromAttack: '78 / 327 / 595 beats both! You clear Leaf by one speed and Bloom by one defense.',
+    fromDefense: '80 / 325 / 595 beats Leaf. Bloom still wins on attack and defense. Try again.'
+  }
+  for (const key of Object.keys(outcomes)) {
+    $(key).setAttribute('aria-pressed', String(key === choice))
+  }
+  $('verdict').textContent = outcomes[choice] || 'Each try starts from your original stats.'
+}
 function preview() { return assess(board, draft.quality, draft.codes[draft.quality]) }
 function description(r) { return r.quality + ' ' + r.code + ' · ' + r.totals.join('/') + ' · ' + r.message }
 
@@ -112,6 +123,8 @@ function nextRound() {
   const over = records.length === 5
   $('game').hidden = $('play').hidden = over
   $('finish').hidden = !over
+  $('duel').hidden = !over
+  if (!over) tryTransfer(null)
   $('again').hidden = !over || !guest
   $('result').hidden = !over || guest
   $('sheet').hidden = false
@@ -237,6 +250,9 @@ async function init() {
       if (event.key === 'Enter' && !event.repeat && !event.isComposing) run()
     }
     $('submit').onclick = submit
+    for (const button of $('transfers').querySelectorAll('button')) {
+      button.onclick = () => tryTransfer(button.id)
+    }
     if (guest) $('again').onclick = () => {
       if (!kit && location.hash.startsWith('#seed=')) location.hash = ''
       start()

@@ -24,6 +24,10 @@ Use the cards to draft, then click **Lock set**. Alternatively, the command box 
 
 Changing a draft, reading the board and previewing do not advance a round. Each legal lock calls the injected kit's check before updating a hosted game. Submitted sets and a maximizing set are shown after each lock. After five rounds, agents can enter their own rating, review and a fresh check answer to submit. Guests never send results.
 
+## Optional challenge after round five
+
+Shift one point to beat Bronze Leaf and Silver Bloom on speed and one more attribute each. The cards use stats from two real Celery draws. Each attempt uses the same starting stats and leaves the five-round score unchanged. The game shows the separate site's public preview address as plain text. It makes no external requests, and the practice cards stay in the puzzle.
+
 ## Rebuild and verify
 
 From the Leaf Lab repository root with Node.js 22 and Chromium installed, run

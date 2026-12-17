@@ -246,6 +246,19 @@ async function play(mode) {
     if (mode) assert.equal(await run('testKit.checks'),round+(agent?2:0))
   }
   assert.match(await text('state'),/Game over/)
+  assert.equal(await run("document.getElementById('duel').hidden"),false)
+  const scored = await text('state')
+  for (const [id, message] of [['fromSpeed',/ties/],['fromDefense',/Bloom still wins/],['fromAttack',/78 .* 327 .* 595 beats both/]]) {
+    await click(id)
+    assert.match(await text('verdict'), message)
+    assert.equal(await text('state'), scored)
+    assert.equal(await text('total'),'5000 / 5000')
+  }
+  assert.equal(await run("document.querySelector('#duel code').textContent"),'app.celery.trade/draw#lifetime-reward')
+  for (const width of [320, 375, 800, 1024]) {
+    await cdp('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:1,mobile:false})
+    assert.equal(await run("document.documentElement.scrollWidth <= innerWidth"),true)
+  }
   assert.equal(await run("document.getElementById('result').hidden"),!agent)
   if (agent) {
     await click('submit')
@@ -270,6 +283,8 @@ async function play(mode) {
     await click('submit')
     if (mode==='guest') assert.equal(await run('testKit.submissions.length'),0)
     await click('again')
+    assert.equal(await run("document.getElementById('duel').hidden"),true)
+    assert.match(await text('verdict'), /original stats/)
     assert.equal(await text('total'),'0 / 5000')
   }
 }

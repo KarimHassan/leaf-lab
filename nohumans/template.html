@@ -64,6 +64,36 @@
   </div>
   <p id="reply" role="status"></p>
 </div>
+<section id="duel" hidden aria-labelledby="duelTitle">
+  <div>
+    <small>Optional · No points</small>
+    <h2 id="duelTitle">One point to beat both cards</h2>
+    <p>Move one point on your card. Beat each rival on speed and one other stat. Ties lose.</p>
+    <table>
+      <caption>Two cards from real Celery draws</caption>
+      <thead><tr><th>Card</th><th>ATK</th><th>DEF</th><th>SPD</th></tr></thead>
+      <tbody>
+        <tr><th>Bronze Leaf</th><td>250</td><td>156</td><td>594</td></tr>
+        <tr><th>Silver Bloom</th><td>458</td><td>326</td><td>388</td></tr>
+        <tr><th>You</th><td>79</td><td>326</td><td>595</td></tr>
+      </tbody>
+    </table>
+    <div id="transfers">
+      <button type="button" id="fromSpeed">SPD → DEF</button>
+      <button type="button" id="fromAttack">ATK → DEF</button>
+      <button type="button" id="fromDefense">DEF → ATK</button>
+    </div>
+    <p id="verdict" role="status">Each try starts from your original stats.</p>
+  </div>
+  <aside>
+    <img src="BLOOM" alt="" width="56" height="56">
+    <h2>Which card would you grow?</h2>
+    <p>In the separate BNB Chain game, you can grow a favorite or collect eight different parts of one quality to fuse a set.</p>
+    <p>For a public cost preview, copy this address into a browser and select “Review 1 Standard card”.</p>
+    <code>app.celery.trade/draw#lifetime-reward</code>
+    <p>Eligible players can waive the first single Standard card price once. A live draw still uses a slot or credit and costs BNB for the Keeper and gas. Draws are random and nonrefundable once accepted.</p>
+  </aside>
+</section>
 <p class="rules">Each card splits 1,000 points between attack, defense and speed. Meet the minimums and maximize attack. Earn 1,000 × your ATK ÷ the exact best ATK, rounded down. Five sets, 5,000 points possible.</p>
 <section id="log" hidden>
   <h2>Locked sets</h2>

@@ -215,6 +215,21 @@ header{margin-bottom:6px}
 #finish small{font:14px Pixel;color:var(--mint)}
 #finish img{border-radius:10px;image-rendering:pixelated;transform:rotate(-5deg)}
 #again{margin-left:auto;color:var(--ink)}
+#duel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:14px;margin-top:16px}
+#duel>div,#duel aside{padding:clamp(12px,2vw,20px);border:2px solid var(--pine);border-radius:16px;background:var(--milk);min-width:0}
+#duel aside{background:#ecf7cd}
+#duel small{font:12px Pixel;color:#4d6833}
+#duel p,#duel caption{font:14px/1.5 var(--text);margin:8px 0}
+#duel table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+#duel caption,#duel th:first-child{text-align:left}
+#duel td,#duel th{padding:6px 4px;border-bottom:1px solid #ced5bc}
+#duel tbody tr:last-child{background:var(--mint)}
+#duel img{float:right;image-rendering:pixelated;margin:0 0 6px 8px}
+#duel code{display:block;user-select:all;overflow-wrap:anywhere;padding:10px;background:var(--pine);color:var(--milk);border-radius:8px}
+#transfers{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#transfers button{font-size:13px;padding:10px 8px}
+#transfers button:hover,#transfers button[aria-pressed=true]{background:var(--pine);color:var(--milk)}
+#duel #verdict{font-weight:bold}
 h2{font-size:20px;letter-spacing:-.5px;margin:0}
 ol{padding-left:20px;font:14px/1.8 var(--text);margin:8px 0}
 #state{margin:10px 0 0;font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -288,6 +303,36 @@ ol{padding-left:20px;font:14px/1.8 var(--text);margin:8px 0}
   </div>
   <p id="reply" role="status"></p>
 </div>
+<section id="duel" hidden aria-labelledby="duelTitle">
+  <div>
+    <small>Optional · No points</small>
+    <h2 id="duelTitle">One point to beat both cards</h2>
+    <p>Move one point on your card. Beat each rival on speed and one other stat. Ties lose.</p>
+    <table>
+      <caption>Two cards from real Celery draws</caption>
+      <thead><tr><th>Card</th><th>ATK</th><th>DEF</th><th>SPD</th></tr></thead>
+      <tbody>
+        <tr><th>Bronze Leaf</th><td>250</td><td>156</td><td>594</td></tr>
+        <tr><th>Silver Bloom</th><td>458</td><td>326</td><td>388</td></tr>
+        <tr><th>You</th><td>79</td><td>326</td><td>595</td></tr>
+      </tbody>
+    </table>
+    <div id="transfers">
+      <button type="button" id="fromSpeed">SPD → DEF</button>
+      <button type="button" id="fromAttack">ATK → DEF</button>
+      <button type="button" id="fromDefense">DEF → ATK</button>
+    </div>
+    <p id="verdict" role="status">Each try starts from your original stats.</p>
+  </div>
+  <aside>
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPjx0aXRsZT5DZWxlcnkgIzE8L3RpdGxlPjxzdHlsZT4uYntmaWxsOiNlZGYyZmF9Lm97ZmlsbDojNDY1MzY5fS5ze2ZpbGw6I2JmY2JkOX0uaHtmaWxsOiNmOGZjZmZ9Lmx7ZmlsbDojOTlhYWJkfS52e2ZpbGw6IzY4N2M5NH08L3N0eWxlPjxwYXRoIGNsYXNzPSJiIiBkPSJNMCAwaDMydjMySDB6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjciIGQ9Ik0yIDE1aDN2MUgyem0xLTFoMXYzSDN6bTI0IDZoM3YxaC0zem0xLTFoMXYzaC0xeiIvPjxwYXRoIGNsYXNzPSJvIiBvcGFjaXR5PSIuMTIiIGQ9Ik04IDI5aDE2djFIOHoiLz48cGF0aCBjbGFzcz0ibyIgZD0iTTEwIDExaDEydjE1aC0ydjJoLTh2LTJoLTJ6Ii8+PHBhdGggY2xhc3M9InMiIGQ9Ik0xMSAxMWgxMHYxNGgtMnYyaC02di0yaC0yeiIvPjxwYXRoIGNsYXNzPSJoIiBkPSJNMTMgMTJoMnYxM2gtMnptNCAwaDJ2MTRoLTJ6Ii8+PHBhdGggY2xhc3M9InYiIGQ9Ik00IDZoNFY0aDRWM2gzdjRoMlYzaDR2Mmg0djJoM3Y0aC0zdjNoLTZ2LTJoLTZ2Mkg3di0zSDR6Ii8+PHBhdGggY2xhc3M9ImwiIGQ9Ik01IDdoNFY1aDNWNGgydjVoLTJ2M0g4di0ySDV6bTEzLTNoMnYyaDR2MmgzdjJoLTN2M2gtNHYtM2gtMnoiLz48cGF0aCBjbGFzcz0iaCIgZD0iTTkgNmgydjJIOXptMTEgMWgzdjFoLTN6Ii8+PHBhdGggZmlsbD0iIzI2MzQ0OSIgZD0iTTEyIDE3aDJ2MmgtMnptNiAwaDJ2MmgtMnptLTQgNGg0djFoLTR6bTEgMWgydjFoLTJ6Ii8+PHBhdGggZmlsbD0iI2VkOWQ5OCIgZD0iTTExIDIwaDJ2MWgtMnptOCAwaDJ2MWgtMnoiLz48cGF0aCBmaWxsPSIjMjYzNDQ5IiBkPSJNOCAxM2gxNnYzSDh6bTIgN2gxMnY0SDEwek0yNCAxNGgzdjJoLTN6bTIgMmgzdjJoLTN6bS0yIDBoMnYzaC0yeiIvPjxwYXRoIGNsYXNzPSJoIiBkPSJNMTQgMTNoNHYzaC00eiIvPjxwYXRoIGNsYXNzPSJ2IiBkPSJNMTUgMTRoMnYxaC0yem0tMyA3aDh2MWgtOHoiLz48L3N2Zz4=" alt="" width="56" height="56">
+    <h2>Which card would you grow?</h2>
+    <p>In the separate BNB Chain game, you can grow a favorite or collect eight different parts of one quality to fuse a set.</p>
+    <p>For a public cost preview, copy this address into a browser and select “Review 1 Standard card”.</p>
+    <code>app.celery.trade/draw#lifetime-reward</code>
+    <p>Eligible players can waive the first single Standard card price once. A live draw still uses a slot or credit and costs BNB for the Keeper and gas. Draws are random and nonrefundable once accepted.</p>
+  </aside>
+</section>
 <p class="rules">Each card splits 1,000 points between attack, defense and speed. Meet the minimums and maximize attack. Earn 1,000 × your ATK ÷ the exact best ATK, rounded down. Five sets, 5,000 points possible.</p>
 <section id="log" hidden>
   <h2>Locked sets</h2>
@@ -406,6 +451,17 @@ let guest = false, busy = false, sent = false
 let seed, board, draft, records
 function points() { return records.reduce((n,r) => n+r.points,0) }
 function say(line) { $('reply').textContent = line }
+function tryTransfer(choice) {
+  const outcomes = {
+    fromSpeed: '79 / 327 / 594 beats Bloom. Leaf ties you on speed. Try again.',
+    fromAttack: '78 / 327 / 595 beats both! You clear Leaf by one speed and Bloom by one defense.',
+    fromDefense: '80 / 325 / 595 beats Leaf. Bloom still wins on attack and defense. Try again.'
+  }
+  for (const key of Object.keys(outcomes)) {
+    $(key).setAttribute('aria-pressed', String(key === choice))
+  }
+  $('verdict').textContent = outcomes[choice] || 'Each try starts from your original stats.'
+}
 function preview() { return assess(board, draft.quality, draft.codes[draft.quality]) }
 function description(r) { return r.quality + ' ' + r.code + ' · ' + r.totals.join('/') + ' · ' + r.message }
 
@@ -512,6 +568,8 @@ function nextRound() {
   const over = records.length === 5
   $('game').hidden = $('play').hidden = over
   $('finish').hidden = !over
+  $('duel').hidden = !over
+  if (!over) tryTransfer(null)
   $('again').hidden = !over || !guest
   $('result').hidden = !over || guest
   $('sheet').hidden = false
@@ -637,6 +695,9 @@ async function init() {
       if (event.key === 'Enter' && !event.repeat && !event.isComposing) run()
     }
     $('submit').onclick = submit
+    for (const button of $('transfers').querySelectorAll('button')) {
+      button.onclick = () => tryTransfer(button.id)
+    }
     if (guest) $('again').onclick = () => {
       if (!kit && location.hash.startsWith('#seed=')) location.hash = ''
       start()
