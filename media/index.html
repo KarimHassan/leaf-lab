@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Celery · Media kit and playable demo</title>
-<meta name="description" content="Try a free eight-part card puzzle, replay two BNB Chain draws, and download the Celery logo, two cards and 60-second walkthrough.">
+<meta name="description" content="Try a free eight-part card puzzle, replay two BNB Chain draws, and download the Celery logo, two cards, screenshots and a 60-second walkthrough.">
 <link rel="canonical" href="https://celery-web.github.io/leaf-lab/media/">
 <link rel="icon" href="celery.png">
 <meta property="og:image" content="https://celery-web.github.io/leaf-lab/media/celery.png">
@@ -35,6 +35,10 @@ p{margin:16px 0 20px;max-width:66ch}
 .btn:hover{background:#defb98;color:#183c2c}
 .live{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .live p{margin-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;margin:16px 0}
+.shots a{display:grid;gap:8px;align-content:start}
+.shots img{display:block;box-sizing:border-box;width:100%;height:auto;border:1px solid #94ae88;image-rendering:auto}
+.shots a:hover img{border-color:currentColor}
 footer{padding:20px 0 32px;border-top:1px solid #9ab498}
 @media(max-width:780px){
 .hero,.live{grid-template-columns:1fr}.deck{max-width:370px;margin:12px auto 4px}
@@ -69,8 +73,17 @@ footer{padding:20px 0 32px;border-top:1px solid #9ab498}
 </section>
 <section id="kit">
 <small>Media kit</small><h2>Show how a draw works</h2>
-<p>The kit includes the 512 × 512 logo, both card illustrations as SVGs, a 60-second walkthrough and English subtitles. The two cards above came from real draws. Results and timing vary.</p>
-<nav aria-label="Downloads"><a class="btn" href="celery-media.zip" download>Download ZIP · 588 KB</a><a href="celery.png" download="celery.png">Logo PNG</a><a href="https://app.celery.trade/media/celery/">Watch the video</a><a href="../replay.html?lang=en#randomness">Replay both draws</a></nav>
+<p>The ZIP includes three screenshots, a 512 × 512 logo, both cards as SVGs and a 60-second walkthrough with English subtitles. The two cards above came from real draws. Results and timing vary.</p>
+<nav aria-label="Downloads"><a class="btn" href="celery-media.zip" download>Download ZIP · 0.95 MB</a><a href="celery.png" download="celery.png">Logo PNG</a><a href="https://app.celery.trade/media/celery/">Watch the video</a><a href="../replay.html?lang=en#randomness">Replay both draws</a></nav>
+</section>
+<section id="screenshots" aria-labelledby="screens-title">
+<small>Live game · 17 Dec 2026</small><h2 id="screens-title">Game screenshots</h2>
+<p>Open a full-size PNG below. These screenshots show the game before connecting a wallet. Prices and fees change with the network.</p>
+<div class="shots">
+<a href="home.png"><img src="home.png" width="1440" height="900" loading="lazy" alt="Celery home page with a Bronze card and links to draw and trade">Explore Celery</a>
+<a href="draw.png"><img src="draw.png" width="1440" height="900" loading="lazy" alt="Standard, Advanced and Premium tiers with Standard card odds">Compare draw tiers</a>
+<a href="fusion.png"><img src="fusion.png" width="1440" height="1000" loading="lazy" alt="Eight card positions around the fusion board, from Root to Core">Build a set</a>
+</div>
 </section>
 </main>
 <footer><a href="https://app.celery.trade/">Live game</a><a href="../pack.html?lang=zh&amp;race=14">Play in Chinese</a><a href="../pack.html?lang=ja&amp;race=14">Play in Japanese</a></footer>

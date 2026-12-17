@@ -424,7 +424,7 @@ console.log('Both recorded block selections and card outcomes match the replay d
 
 const media=readFileSync(new URL('./media/index.html',import.meta.url),'utf8')
 assert(media.includes('rel="canonical" href="https://celery-web.github.io/leaf-lab/media/"'))
-for (const file of ['celery.png','celery-media.zip','../leaf.svg','../bloom.svg','../deal/1.json']) {
+for (const file of ['celery.png','celery-media.zip','home.png','draw.png','fusion.png','../leaf.svg','../bloom.svg','../deal/1.json']) {
   assert(media.includes('href="'+file+'"'))
   assert(readFileSync(new URL('./media/'+file,import.meta.url)).length)
 }
