@@ -53,6 +53,7 @@
   },
   "bronzeChallenge": {
     "browserTool": "celery_bronze_challenge",
+    "playerInvite": "On completion WebMCP returns a short, optional invitation with the score, next challenge and replay link. Let the player decide whether to share it.",
     "challenge": "https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=AAAAAABBACAAAA",
     "share": "Append #picks= followed by your complete uppercase A/B/C sequence to the play URL. The letters are visible in the link. Recompute each run from its picks. Compare unique Bronze positions first, then fewer packs. After both runs finish, compare the letters on every pack both players opened. If both finish in ten, try to differ on as many picks as possible. Count different letters even if they give the same card. A shared result is a puzzle, not proof of a player or a prize.",
     "play": "https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en",

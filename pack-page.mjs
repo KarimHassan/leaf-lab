@@ -1,3 +1,4 @@
+import {invite} from './race-invite.mjs'
 import {qualities,positions,weights,decode,deal,add,album,race,raceScore,sharedRace,compareRace} from './pack.mjs?v=4'
 import {challenge,opponent} from './race-chat.mjs'
 import {picture} from './pack-art.mjs'
@@ -20,9 +21,7 @@ let moves=''
 const done=()=>racing&&raceScore(moves).done
 // In this deck, packs 3 and 5 contain no Bronze. Ten is the fastest finish.
 const fastest=()=>done()&&moves.length===10
-const matchTen=()=>t('Can you finish in 10 packs with different picks?',
-  '同样用 10 包集齐，你能有几次选得不同？','違う選び方で同じ10パックで揃えられる？')
-const raceURL=()=> 'https://celery-web.github.io/leaf-lab/pack.html?lang='+locale+'&race=14'+(done()?'#picks='+moves:'')
+const raceURL=()=> 'https://celery-web.github.io/leaf-lab/pack.html?race=14&lang='+locale
 let rival=racing?sharedRace(location.hash):null
 
 function matchLabels(){
@@ -86,8 +85,9 @@ function compare(){
   $('comparison').hidden=true
   if(!rival)return
   const target=rival.filled+'/8'
-  text('rival',!done()&&rival.picks.length===10?matchTen():t('Rival · '+target+' in '+rival.picks.length+' packs','对方 · '+rival.picks.length+' 包集齐 '+target,
-      '相手の記録に挑戦 · '+rival.picks.length+'パックで'+target))
+  const score=t('Rival · '+target+' in '+rival.picks.length+' packs','对方 · '+rival.picks.length+' 包 '+target,
+    '相手の記録 · '+rival.picks.length+'パックで'+target)
+  text('rival',done()?score:score+' · '+invite(rival.picks,locale).target)
   if(!done())return
   const {first,lead,splits}=compareRace(moves,rival.picks)
   $('comparison').hidden=false
@@ -395,14 +395,10 @@ $('share').onclick=async()=>{
     cards.map(name).join(' / ')+t('. ','。','。')+chosen+t('You need eight different positions of one quality. Which one would you keep and why?','目标是集齐同品质的八个部位。你留哪张？为什么？',
       '同じレア度の8種を集めます。どれを選ぶ？理由も聞かせて。')+'\n'+handURL()
   if(racing){
-    const result=done()?t('I got '+raceScore(moves).filled+'/8 in '+round+' packs. ','我用了 '+round+' 包，集齐 '+raceScore(moves).filled+'/8。',
-      round+'パックで'+raceScore(moves).filled+'/8でした。'):''
-    prompt=t('Celery Leaf Lab · Free practice. No wallet or prizes. ','Celery Leaf Lab 免费练习，无需钱包，没有奖励。',
-      'Celery Leaf Lab の無料練習。ウォレット不要、賞品なし。')+
-      result+(fastest()?matchTen():t('Can you collect all eight Bronze positions within 14 packs? We get the same hands.','同样的牌序，你能在 14 包内集齐青铜的八个部位吗？',
-      '14パックでブロンズ全8種を集められる？同じカードで勝負しよう。'))+'\n'+raceURL()+
-      (done()?t('\nCompare picks at the end. Agent rules · ','\n打完再对比选卡。Agent 规则 · ',
-      '\n最後に選んだカードを比べよう。AI向けルール（英語） · ')+'https://celery-web.github.io/leaf-lab/pack.json':'')
+    prompt=done()?invite(moves,locale).text:t(
+      'Celery Leaf Lab · Can you collect eight Bronze pieces in 14 packs? Free practice. No wallet or prizes.',
+      'Celery Leaf Lab · 你能在 14 包内集齐青铜的八个部位吗？免费练习，无需钱包，没有奖励。',
+      'Celery Leaf Lab · 14パックでブロンズ全8種を集められる？無料練習。ウォレット不要、賞品なし。')+'\n'+raceURL()
   }
   try{
     await navigator.clipboard.writeText(prompt)

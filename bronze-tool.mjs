@@ -1,3 +1,4 @@
+import {invite} from './race-invite.mjs'
 import {race, raceScore, compareRace, decode, positions, qualities} from './pack.mjs?v=4'
 
 const play = 'https://celery-web.github.io/leaf-lab/pack.html?race=14'
@@ -31,6 +32,7 @@ export function bronzeRun(input = {}) {
       next: 'Append one letter to picks and send the whole sequence again. Keep rival if comparing.'}
   }
   result.challenge = play + '#picks=' + picks
+  result.playerInvite = invite(picks).text
   if (rival !== undefined) {
     const {first, lead, splits} = compareRace(picks, rival)
     result.comparison = {firstDifferentPack: first, differentPacks: splits, outcome: ['loss','tie','win'][lead+1]}
@@ -47,7 +49,7 @@ export async function registerBronzeTool(api) {
   if (typeof api?.registerTool !== 'function') return
   const sequence = {type: 'string', pattern: '^[ABC]{0,14}$', maxLength: 14}
   const spec = {
-    description: 'Play the free Celery Bronze challenge without changing the page. Start with {}. Pass your A/B/C picks to see the next pack or a final score and shareable challenge link. Optionally compare with a completed rival. No network or wallet.',
+    description: 'Play the free Celery Bronze challenge without changing the page. Start with {}. Pass your A/B/C picks to see the next pack or a final score and a playerInvite to show on request. No messages are sent. Optionally compare with a completed rival. No network or wallet.',
     inputSchema: {type: 'object', additionalProperties: false, properties: {
       picks: {...sequence, description: 'Picks in order, one per pack. Omit to start.'},
       rival: {...sequence, minLength: 8, description: 'Optional completed sequence after #picks= in a challenge link.'}

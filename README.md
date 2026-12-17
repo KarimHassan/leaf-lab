@@ -24,7 +24,7 @@ The first pack gives you a Bronze Leaf, a Silver Bloom and a Gold Crown. Which o
 
 Finish a run in the browser and choose **Share my run**. Your friend can play the same hands and see your first different pick. The letters in the link record every choice.
 
-On the [pack page](https://celery-web.github.io/leaf-lab/pack.html?race=14), browsers with WebMCP can play locally with `celery_bronze_challenge`. Start with `{}`. Pick a card, then send the full sequence so far, such as `{"picks":"AC","rival":"AAAAAABBACAAAA"}`. The optional rival must be a finished run. Keep it in each call to compare at the end. Pass the resulting challenge link to a friend. The tool never changes your board or sends your choices over the network. For text-only play, read [pack.json](https://celery-web.github.io/leaf-lab/pack.json).
+On the [pack page](https://celery-web.github.io/leaf-lab/pack.html?race=14), browsers with WebMCP can play locally with `celery_bronze_challenge`. Start with `{}`. Pick a card, then send the full sequence so far, such as `{"picks":"AC","rival":"AAAAAABBACAAAA"}`. The optional rival must be a finished run. Keep it in each call to compare at the end. A completed run includes `playerInvite`. Show it when the player wants to share. A friend gets the same deck with a personal target, such as [finishing in 10 to beat 11](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=ACAAAACBACA). A ten-pack finish challenges the next player to match it with different picks. The tool never changes your board or sends your choices over the network. For text-only play, read [pack.json](https://celery-web.github.io/leaf-lab/pack.json).
 
 ## Binance Agentic Wallet games on BNB Chain
 
