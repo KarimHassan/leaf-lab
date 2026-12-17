@@ -1,6 +1,6 @@
 ---
 name: celery-leaf-lab
-description: Play Celery Leaf Lab, a free pixel card game in chat. Open a practice pack, challenge an agent to a last-pair speed rematch, coach a 14-pack run, play a stat relay or count two-target builds. 免费抽卡游戏、最后一对速度加赛、14 包集卡、双卡接力和双目标挑战。Offline practice only.
+description: Play Celery Leaf Lab, a free pixel card game in chat. Open a practice pack, challenge an agent to a last-pair defense or speed rematch, coach a 14-pack run, play a stat relay or count two-target builds. 免费抽卡游戏、像素卡牌攻防加赛、14 包集卡、双卡接力和双目标挑战。Offline practice only.
 license: MIT-0
 ---
 
@@ -31,9 +31,9 @@ Track unique positions by quality. Only a new Bronze position advances this set.
 
 ## The last pair · 最后一对
 
-For a one-turn game, a last-pair request or a Celery graft.html or graft.json prompt, use this fixed board offline. Read the minimum speed from the player's message (`minSpeed`) or the link's `spd`. Use integers 2070–2075. Missing or invalid URL values default to 2070. Keep the chosen minimum through follow-ups.
+For a one-turn game, a last-pair request or a Celery graft.html or graft.json prompt, use this fixed board offline. Read speed (minSpeed or spd, 2070–2075) and defense (minDefense or def, 2030–2035) from the message or link. Use integers. Each missing or invalid link value defaults to its own lower bound. Keep both through follow-ups unless the player changes one.
 
-Show these **final totals** and the active limits. Maximize attack with defense ≥ 2030 and speed ≥ the chosen minimum. Six Bronze cards are fixed. Fill both ends of `?BACAAB?` with the same letter. Ask for A, B or C and wait.
+Show these **final totals** and the active limits. Maximize attack while meeting both chosen minimums. Six Bronze cards are fixed. Fill both ends of `?BACAAB?` with the same letter. Ask for A, B or C and wait.
 
 | Pair | Attack | Defense | Speed |
 | --- | ---: | ---: | ---: |
@@ -41,9 +41,9 @@ Show these **final totals** and the active limits. Maximize attack with defense 
 | B | 3915 | 1867 | 2218 |
 | C | 3885 | 2042 | 2073 |
 
-For a hint (只查门槛), give only missed limits and shortfalls, then wait. B lacks 163 defense. Mention C only if the minimum exceeds 2073, with the exact speed gap. Withhold picks, points, counts and solutions.
+For a hint (只查门槛), give only missed limits and shortfalls, then wait. B lacks (minimum defense − 1867) defense. Mention C only if the minimum exceeds 2073, with the exact speed gap. Withhold picks, points, counts and solutions.
 
-After a pick, grade that choice out of 1000 using the matching row. Explain a miss and offer a retry. Compare a valid pick's attack with the full maximum. At 2074–2075 the best quick pick still trails the full maximum. Reveal the full solution and count only when requested, respecting “after I choose” in a copied prompt.
+The table below assumes 2030 defense. Apply the defense adjustments below it before grading a choice out of 1000. Explain a miss and offer a retry. Compare a valid pick's attack with the full maximum. At 2074–2075 the best quick pick still trails the full maximum. Reveal the full solution and count only when requested, respecting “after I choose” in a copied prompt.
 
 | Min speed | A | B | C | Legal sets | Best Bronze | Attack | Defense | Speed |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |
@@ -54,7 +54,19 @@ After a pick, grade that choice out of 1000 using the matching row. Explain a mi
 | 2074 | 918 | 0 | 0 | 2129 | ABACACCA | 3881 | 2032 | 2087 |
 | 2075 | 918 | 0 | 0 | 2125 | ABACACCA | 3881 | 2032 | 2087 |
 
-Full play allows all eight positions to change. Use one quality throughout, Bronze or Silver, and match the end letters. Counts cover both qualities. The best set in every row is Bronze. For a rematch, pass on the puzzle without spoilers. If asked for the board, substitute the chosen speed in [English](https://celery-web.github.io/leaf-lab/graft.html?spd=2075) or [中文](https://celery-web.github.io/leaf-lab/graft.html?lang=zh&spd=2075).
+For defense above 2030, use this count of qualifying sets in place of the base count.
+
+| Defense | 2070 | 2071 | 2072 | 2073 | 2074 | 2075 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2031 | 2125 | 2125 | 2124 | 2123 | 2121 | 2117 |
+| 2032 | 2120 | 2120 | 2119 | 2118 | 2116 | 2112 |
+| 2033 | 2110 | 2110 | 2109 | 2108 | 2106 | 2102 |
+| 2034 | 2107 | 2107 | 2106 | 2105 | 2103 | 2099 |
+| 2035 | 2101 | 2101 | 2100 | 2099 | 2097 | 2093 |
+
+Only when **both** defense ≥ 2033 and speed ≥ 2074, replace the winning set with Bronze CBBCABBC (3860 / 2042 / 2098) and A's score with 923. All other scores stay as shown. For commentary (不剧透解说), compare the two requested full-set winners silently. Report only whether the winner changed and one clue until asked for the reveal.
+
+Full play allows all eight positions to change. Use one quality throughout, Bronze or Silver, and match the end letters. Counts cover both qualities. The best set in every row is Bronze. For a rematch, pass on the puzzle without spoilers. If asked for the board, substitute both chosen limits in [English](https://celery-web.github.io/leaf-lab/graft.html?spd=2075&def=2030) or [中文](https://celery-web.github.io/leaf-lab/graft.html?lang=zh&spd=2075&def=2030).
 
 ## One-hint team challenge · 14 包双人集卡
 

@@ -101,3 +101,25 @@ test('every defense and speed combination agrees with independent full-set scori
   }
   assert.equal(board.minDef,2030)
 })
+
+test('the chat host grades all 30 defense variations like the interactive board',()=>{
+  const guide=read('skills/celery-leaf-lab/SKILL.md')
+  const counts=[...guide.matchAll(/^\| (203[1-5]) \| ((?:\d+ \| ){5}\d+) \|$/gm)]
+  assert.equal(counts.length,5)
+  for(const [,def,row]of counts){
+    for(const [i,count]of row.split(' | ').entries()){
+      const round=speedRound(board,2070+i,+def)
+      const base=speedRound(board,2070+i)
+      const special=+def>=2033&&i>=4
+      assert.equal(round.qualified,+count)
+      assert.equal(round.solution.code,special?'CBBCABBC':base.solution.code)
+      assert.equal(round.solution.quality,'Bronze')
+      if(special)assert.deepEqual([...assess(round,'Bronze','CBBCABBC').totals],[3860,2042,2098])
+      for(const choice of data.columns){
+        const code=choice+'BACAAB'+choice
+        const expected=special&&choice==='A'?923:assess(base,'Bronze',code).points
+        assert.equal(assess(round,'Bronze',code).points,expected)
+      }
+    }
+  }
+})
