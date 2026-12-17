@@ -59,6 +59,7 @@ details p{margin:10px 0 0;font-size:15px}
 #set #verdict{font-weight:600;color:#19563e;margin-top:8px}
 #build{margin:10px 0;padding:12px;border-radius:10px;background:#e4edfd}
 #build[data-position="Leaf"]{background:#ffdfbb}
+#build #targets{padding:8px 12px;min-height:44px;margin-bottom:8px}
 #build label{font-size:16px;line-height:1.45;display:block}
 #build output{display:block;margin-top:6px;font:16px/1.5 Space,Han,system-ui}
 #build input{width:100%;margin:6px 0;accent-color:#19563e;height:25px}
@@ -101,6 +102,7 @@ details p{margin:10px 0 0;font-size:15px}
 <div class="pair"><button id="a" aria-pressed="false"></button><button id="b" aria-pressed="false"></button></div>
 <p id="verdict" role="status"></p>
 <div id="build" hidden>
+<button id="targets" aria-pressed="false"></button>
 <label id="buildGoal" for="defense"></label>
 <output id="points" for="defense"></output>
 <div id="tune">
@@ -109,6 +111,8 @@ details p{margin:10px 0 0;font-size:15px}
 <button id="plus" aria-controls="defense">+1</button>
 </div>
 <p id="score" role="status"></p>
+<button id="count" hidden></button>
+<p id="countResult" hidden></p>
 <button id="pass" hidden></button>
 <span id="passStatus" role="status"></span>
 <textarea id="passText" hidden readonly rows="5" aria-labelledby="pass"></textarea>
@@ -153,7 +157,20 @@ function practiceBuild(card,defense){
   const goal=speedLock?200:380
   return {goal,pool,attack:speedLock?pool-defense:card.ATK,speed:speedLock?card.SPD:pool-defense}
 }
+const targets={"A":{"lock":"ATK","minDEF":370,"minSPD":340},"B":{"lock":"SPD","minDEF":170,"minATK":230}}
+function limits(card,rule){
+  const {pool}=practiceBuild(card,card.DEF)
+  const floor=rule.minATK??rule.minSPD
+  return {low:rule.minDEF,high:pool-floor,floor}
+}
+let doubleGoal=location.hash==='#targets'
 const draft=records.map(card=>card.DEF)
+const targetDraft=records.map(card=>card.DEF)
+byId('targets').onclick=()=>{doubleGoal=!doubleGoal;drawBuild()}
+byId('count').onclick=()=>{
+  byId('count').hidden=true
+  byId('countResult').hidden=false
+}
 function passText(index){
   const next=1-index,card=records[next]
   const {goal}=practiceBuild(card,card.DEF)
@@ -173,7 +190,10 @@ function drawBuild(){
   panel.hidden=!card
   if(!card)return
   panel.dataset.position=card.position
-  const d=draft[choice]
+  const toggle=byId('targets')
+  toggle.textContent=t('Two targets','双目标挑战')
+  toggle.setAttribute('aria-pressed',String(doubleGoal))
+  const d=(doubleGoal?targetDraft:draft)[choice]
   const {goal,pool,attack,speed}=practiceBuild(card,d)
   const locked=card.SPD>card.ATK?'SPD':'ATK'
   const remaining=locked==='SPD'?'ATK':'SPD'
@@ -189,10 +209,27 @@ function drawBuild(){
   byId('plus').setAttribute('aria-label',t('Increase defense by one','防御加一点'))
   byId('minus').disabled=d===1
   byId('plus').disabled=d===pool-1
-  byId('pass').hidden=d!==goal
+  byId('count').hidden=true
+  byId('countResult').hidden=true
+  byId('pass').hidden=doubleGoal||d!==goal
   byId('pass').textContent=t('Copy '+titles()[1-choice]+' for a friend or agent','复制'+titles()[1-choice]+'挑战给另一位玩家或 Agent')
   const both=draft.every((n,i)=>n===practiceBuild(records[i],n).goal)
   byId('points').textContent='ATK '+attack+'  /  DEF '+d+'  /  SPD '+speed
+  if(doubleGoal){
+    const {low,high,floor}=limits(card,choice?targets.B:targets.A)
+    byId('buildGoal').textContent=t(
+      'Keep '+stat+'. Aim for DEF ≥ '+low+' and '+remaining+' ≥ '+floor+'. How many splits work?',
+      '保持 '+stat+'，防御至少 '+low+'，'+remaining+' 至少 '+floor+'。有几种分法？')
+    byId('score').textContent=d<low?t('Add '+(low-d)+' to DEF.','防御还差 '+(low-d)+' 点。'):
+      d>high?t('Move '+(d-high)+' from DEF to '+remaining+'.','把防御的 '+(d-high)+' 点移给 '+remaining+'。'):
+      t('Both targets met!','两个目标都达到了！')
+    byId('count').hidden=d<low||d>high
+    byId('count').textContent=t('Reveal the count','查看分法总数')
+    byId('countResult').textContent=t(
+      'DEF can be '+low+' through '+high+'. That gives '+(high-low+1)+' splits. Try the other card.',
+      '防御从 '+low+' 到 '+high+' 都行，共 '+(high-low+1)+' 种分法。再试试另一张卡。')
+    return
+  }
   byId('score').textContent=d<goal?t('Raise defense by '+(goal-d)+'.','防御还差 '+(goal-d)+' 点。'):
     both?t('Both builds solved!','两张卡都完成了！'):
     d===goal?t('Perfect! Try the other card.','达标！再试另一张卡。'):
@@ -200,7 +237,8 @@ function drawBuild(){
 }
 byId('defense').oninput=e=>{
   if(choice===null)return
-  draft[choice]=e.target.valueAsNumber
+  const values=doubleGoal?targetDraft:draft
+  values[choice]=e.target.valueAsNumber
   drawBuild()
 }
 for(const [id,step] of [['minus',-1],['plus',1]]){
@@ -343,7 +381,7 @@ byId('copyPrompt').onclick=async()=>{
     byId('copied').textContent=t('Copy the selected text','请手动复制')
   }
 }
-if(location.hash==='#bloom')choice=0
+if(doubleGoal||location.hash==='#bloom')choice=0
 if(location.hash==='#leaf')choice=1
 if(location.hash==='#set'||choice!==null)for(const btn of buttons)btn.setAttribute('aria-pressed','true')
 if(location.hash==='#agent')byId('agent').open=true

@@ -247,6 +247,25 @@ for(const c of replay.cards){
 }
 console.log('Both card choices preserve their stats and have a unique best build')
 
+const limitsSource=page.match(/function limits[\s\S]*?\n}/)[0]
+const limits=runInNewContext(limitsSource+'\n;limits',{practiceBuild},{timeout:100})
+const targetRules=JSON.parse(page.match(/^const targets=(.*)$/m)[1])
+assert.equal(replay.twoTargets.play,'https://celery-web.github.io/leaf-lab/replay.html#targets')
+for(const [i,key] of ['A','B'].entries()){
+  assert.deepEqual(targetRules[key],replay.twoTargets[key])
+  const card=replay.cards[i]
+  const {low,high}=limits(card,targetRules[key])
+  const {pool}=practiceBuild(card,card.DEF)
+  let n=0
+  for(let d=1;d<pool;d++){
+    const {attack,speed}=practiceBuild(card,d)
+    const fits=i===0 ? attack===458&&d>=370&&speed>=340 : speed===594&&d>=170&&attack>=230
+    assert.equal(d>=low&&d<=high,fits)
+    if(fits)n++
+  }
+  assert.equal(n,i===0?5:7)
+}
+console.log('Two-target puzzle checked for all whole-number splits')
 const events=receipts.events
 assert.equal(Object.keys(events).length,14)
 assert.equal(new Set(Object.values(events).map(x=>x.topic0)).size,14)

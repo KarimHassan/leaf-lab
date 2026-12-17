@@ -22,6 +22,20 @@
       "play": "https://celery-web.github.io/leaf-lab/replay.html#leaf"
     }
   },
+  "twoTargets": {
+    "play": "https://celery-web.github.io/leaf-lab/replay.html#targets",
+    "rules": "Free puzzle. Keep the locked stat fixed. How many positive whole-number splits of the remaining points meet both minimums? This does not predict reforge odds.",
+    "A": {
+      "lock": "ATK",
+      "minDEF": 370,
+      "minSPD": 340
+    },
+    "B": {
+      "lock": "SPD",
+      "minDEF": 170,
+      "minATK": 230
+    }
+  },
   "setChallenge": {
     "play": "https://celery-web.github.io/leaf-lab/replay.html#set",
     "mode": "Free practice with six imaginary Bronze cards. No claims or rewards.",
