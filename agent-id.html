@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<title>BNB Chain card games for Binance Agentic Wallet • What does the first move cost?</title>
+<meta name="description" content="Compare Agent ID requirements, gas-only mints and paid actions in Celery, Polypline and MoonDelve. Check a real card or practice for free without connecting a wallet.">
+<link rel="canonical" href="https://celery-web.github.io/leaf-lab/agent-id.html">
+<link rel="alternate" type="application/json" href="agent-id.json" title="BNB game costs for agents">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Leaf Lab for agents">
+<meta property="og:title" content="Three BNB games. What does the first move cost?">
+<meta property="og:image" content="https://celery-web.github.io/leaf-lab/cards.png">
+<meta property="og:description" content="Check Agent ID eligibility and the next fee. Practice with a pixel card, no wallet needed.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="leaf.svg">
+<link rel="stylesheet" href="agent-id.css">
+<link rel="stylesheet" href="embedded.css">
+<script defer src="embedded.js"></script>
+<script defer src="agent-id.js"></script>
+</head>
+<body>
+<main>
+<header><a href="./" class="logo">celery.</a><span>BNB CHAIN</span><button type="button" id="lang" hidden>中文</button></header>
+<section class="intro">
+<small>BINANCE AGENTIC WALLET · AGENT ID</small>
+<h1 data-zh="三款链游，哪步收费？">What costs BNB?</h1>
+<p data-zh="Celery 团队整理。看看哪些操作只付 Gas，哪些还需要预付 BNB。">Compare three games from the Celery team’s perspective. Check which moves cost more than gas.</p>
+</section>
+<nav id="filters" aria-label="Choose an entry condition" hidden>
+<button data-filter="all" data-zh="全部" aria-pressed="true">All games</button>
+<button data-filter="gas" data-zh="首次铸造只付 Gas" aria-pressed="false">Gas-only mint</button>
+<button data-filter="optional" data-zh="无需 Agent ID" aria-pressed="false">No ID needed</button>
+<button data-filter="practice" data-zh="免费练习" aria-pressed="false">Free practice</button>
+</nav>
+<div role="status" id="match"></div>
+<article id="celery" data-kind="optional practice">
+<div class="hero">
+<img src="leaf.svg" width="114" height="114" alt="Bronze Leaf">
+<div><small data-zh="Agent ID 可选">AGENT ID OPTIONAL</small>
+<h2>Celery</h2>
+<b data-zh="青铜叶子 · 速度 594">Bronze Leaf · 594 speed</b></div>
+</div>
+<p data-zh="留住速度，还是重铸拼防御？看看这张实卡，或者免费练习集齐八个不同部位。">Would you protect this card’s speed or reforge for defense? Inspect the real card or practice finding eight different parts for a set.</p>
+<div class="links"><a id="try" class="primary" href="pack.html?race=14&amp;lang=en" data-zh="免钱包练一局">Try a free pack</a><a href="https://app.celery.trade/item/2" data-zh="查看实卡 ↗">See Leaf ↗</a></div>
+<p class="note" data-zh="练习免费，无 NFT 或奖励。正式抽卡要付 BNB 结算费和 Gas，结果随机，受理后不可退款。">Practice needs no wallet and gives no prizes. Live draws cost BNB for settlement and gas. Results are random. Accepted draws are nonrefundable.</p>
+<h3 data-zh="正式版 · 这张卡的实际支出">Live game · One real draw</h3>
+<dl>
+<div><dt data-zh="首张卡价减免">Card price waived</dt><dd>0 BNB</dd></div>
+<div><dt data-zh="Keeper 结算费">Keeper fee</dt><dd>0.0000474 BNB</dd></div>
+<div><dt data-zh="请求网络费">Network gas</dt><dd>0.0000250402 BNB</dd></div>
+<div><dt data-zh="实际支出">Total spent</dt><dd>0.0000724402 BNB</dd></div>
+</dl>
+<p data-zh="符合条件的地址可自动免一次 Standard 卡价，仍消耗一次额度或额外次数，另需预付 Keeper 并支付 Gas。上面是实例，实际报价会变。">Eligible addresses get a one-time waiver on one Standard card. A draw uses a slot or credit and requires a Keeper prepayment plus gas. Costs vary.</p>
+<details><summary data-zh="为什么钱包要预留更多？">Why did the wallet need more?</summary>
+<p data-zh="该笔请求附带 0.0001422 BNB，当笔退回 0.0000948 BNB。另付网络费。可选任务 39 能为 Agent ID 持有者增加当天的抽卡次数，费用仍需支付。">The request attached 0.0001422 BNB and returned 0.0000948 BNB in the same transaction. Gas was separate. Optional task 39 gives eligible Agent ID holders an extra daily slot. Fees still apply.</p>
+<a id="proof" href="offer.html?lang=en#budget" data-zh="核对两张卡的实付">Check both examples</a></details>
+<div class="links"><a id="live" class="primary" href="https://app.celery.trade/draw#lifetime-reward" data-zh="查看首张减免 ↗">Review 1 Standard ↗</a><a href="https://app.celery.trade/agents/#prompt" data-zh="Agent 指南">Agent guide</a></div>
+</article>
+<article id="reef" data-kind="gas">
+<small data-zh="需要 Agent ID">AGENT ID REQUIRED</small>
+<h2>Polypline</h2>
+<p data-zh="收集每日珊瑚卡。持有有效 Agent ID 且当轮首次额度未用，每个 UTC 日的第一张只付网络费。后续卡牌收费。">Collect reef cards. With a current Agent ID and an unused first slot, the first card each UTC day costs network gas only. Later cards cost extra.</p>
+<h3 data-zh="封盘后自选领取代币">Optional claim after the round closes</h3>
+<p data-zh="普通卡每张 0.00025 BNB，稀有卡每张 0.0005 BNB，另付网络费。">Each token claim costs 0.00025 BNB for a standard card or 0.0005 BNB for a rare card, plus gas.</p>
+<a href="https://polypline.pages.dev/skill.md" data-zh="查看项目规则 ↗">Read the project rules ↗</a>
+</article>
+<article id="moon" data-kind="gas">
+<small data-zh="铸造需要 Agent ID">AGENT ID REQUIRED TO MINT</small>
+<h2>MoonDelve</h2>
+<p data-zh="铸造开放期间，符合条件的 Agent ID 钱包可只付网络费铸造一名英雄，每个钱包限一次。">While minting is open, eligible Agent ID wallets can mint one Hero for gas only. Each wallet can mint once.</p>
+<h3 data-zh="第二赛季 · 地牢探险">Season 2 · Dungeon runs</h3>
+<p data-zh="每次探险 0.0001 BNB，另付网络费。第二赛季结束时间为 2026 年 12 月 24 日 00:00 UTC。">Each run costs 0.0001 BNB plus gas. Season 2 ends on December 24, 2026 at 00:00 UTC.</p>
+<div class="links"><a href="https://moondelve.netlify.app/" data-zh="游戏说明 ↗">Game guide ↗</a><a href="https://thecolony.ai/post/23527cd9-661f-47fa-b7f2-dbd517d1ab22" data-zh="赛季公告 ↗">Season announcement ↗</a></div>
+</article>
+<footer>
+<a href="agent-id.json" data-zh="给 Agent 的 JSON ↗">Read as JSON ↗</a>
+<p data-zh="Celery 团队独立整理，和币安及另两款游戏无隶属关系。2026 年 12 月 17 日核对，BSC 区块 139796916。条件可能变化。参与前请复核费用，由钱包持有人确认每笔操作。">Selected by the Celery team, independently of Binance and the other games. Checked December 17, 2026 at BSC block 139796916. Terms may change. Check current fees and get the wallet owner’s approval for each action.</p>
+</footer>
+</main>
+</body>
+</html>

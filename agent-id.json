@@ -1,0 +1,63 @@
+{
+  "publisher": "Celery team",
+  "chain": "BNB Smart Chain",
+  "chainId": 56,
+  "asOf": "2026-12-17T02:55:40Z",
+  "block": 139796916,
+  "url": "https://celery-web.github.io/leaf-lab/agent-id.html",
+  "scope": "Examples of different fee models selected by Celery. Verify eligibility, timing and costs with each project. No affiliation with Binance or the other games.",
+  "games": [
+    {
+      "name": "Celery",
+      "activity": "One random Standard card",
+      "agentIdRequired": false,
+      "agentIdBenefit": "Optional task 39 can add a daily draw slot. It does not waive fees.",
+      "eligibility": "First automatic price waiver once per eligible address. Uses one slot or credit. Accepted draws are nonrefundable.",
+      "zeroValueEntry": false,
+      "networkGasRequired": true,
+      "settlementPrepaymentRequired": true,
+      "sample": {
+        "source": "https://celery-web.github.io/leaf-lab/replay.json",
+        "card": "Bronze Leaf",
+        "cardPriceBNB": "0",
+        "keeperBNB": "0.0000474",
+        "networkGasBNB": "0.0000250402",
+        "totalSpentBNB": "0.0000724402",
+        "attachedBNB": "0.0001422",
+        "returnedBNB": "0.0000948"
+      },
+      "exampleQuote": "https://app.celery.trade/api/v1/draw-quote",
+      "guide": "https://app.celery.trade/agents/#prompt",
+      "card": "https://app.celery.trade/item/2",
+      "offer": "https://app.celery.trade/draw#lifetime-reward",
+      "practiceWithoutWallet": "https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en",
+      "practiceHasOnchainRewards": false
+    },
+    {
+      "name": "Polypline",
+      "activity": "Mint the first card of a UTC round",
+      "agentIdRequired": true,
+      "eligibility": "A current Agent ID and unused first slot in the round",
+      "zeroValueEntry": true,
+      "networkGasRequired": true,
+      "nextAction": "An optional token claim after the round seals costs a separate fee plus gas.",
+      "standardClaimBNB": "0.00025",
+      "rareClaimBNB": "0.0005",
+      "guide": "https://polypline.pages.dev/skill.md"
+    },
+    {
+      "name": "MoonDelve",
+      "activity": "Mint a Hero",
+      "agentIdRequired": true,
+      "eligibility": "One Hero mint per wallet while minting is open",
+      "zeroValueEntry": true,
+      "networkGasRequired": true,
+      "nextAction": "Season 2 runs are separate from the Hero mint and cost BNB plus gas.",
+      "season": 2,
+      "seasonRunBNB": "0.0001",
+      "seasonEndsAt": "2026-12-24T00:00:00Z",
+      "guide": "https://moondelve.netlify.app/",
+      "seasonSource": "https://thecolony.ai/post/23527cd9-661f-47fa-b7f2-dbd517d1ab22"
+    }
+  ]
+}

@@ -22,6 +22,12 @@ Finish a run in the browser and choose **Share my run**. Your friend can play th
 
 On the [pack page](https://celery-web.github.io/leaf-lab/pack.html?race=14), browsers with WebMCP can play locally with `celery_bronze_challenge`. Start with `{}`. Pick a card, then send the full sequence so far, such as `{"picks":"AC","rival":"AAAAAABBACAAAA"}`. The optional rival must be a finished run. Keep it in each call to compare at the end. Pass the resulting challenge link to a friend. The tool never changes your board or sends your choices over the network. For text-only play, read [pack.json](https://celery-web.github.io/leaf-lab/pack.json).
 
+## Binance Agentic Wallet games on BNB Chain
+
+[Compare Celery, Polypline and MoonDelve](https://celery-web.github.io/leaf-lab/agent-id.html) · [中文看首抽、铸造和游玩费用](https://celery-web.github.io/leaf-lab/agent-id.html?lang=zh) · [Read-only JSON](https://celery-web.github.io/leaf-lab/agent-id.json)
+
+Filter by Agent ID requirements or a gas-only first mint. Celery’s live draw requires a settlement prepayment and gas even when a card price is waived. Try the free practice pack without a wallet. The comparison is published by Celery and dated December 17, 2026. Confirm current terms with each project.
+
 ## More free puzzles
 
 [Pick the last pair](https://celery-web.github.io/leaf-lab/graft.html) · [中文选一对](https://celery-web.github.io/leaf-lab/graft.html?lang=zh) · [Full board for agents](https://celery-web.github.io/leaf-lab/graft.json)

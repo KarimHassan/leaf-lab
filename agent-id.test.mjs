@@ -1,0 +1,44 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+const read = name => readFileSync(new URL(name,import.meta.url),'utf8')
+const sheet = JSON.parse(read('agent-id.json'))
+const markup = read('agent-id.html')
+const [celery,reef,moon] = sheet.games
+test('the listed sample reconciles with both the payment and the settlement snapshot',()=>{
+  const card = JSON.parse(read('replay.json')).cards.find(c=>c.id===2)
+  const ex = celery.sample
+  const units = x => BigInt(x.replace(/^0\./,'').padEnd(18,'0'))
+  assert.equal(ex.totalSpentBNB,card.totalCostBNB)
+  assert.equal(ex.networkGasBNB,card.gas)
+  assert.equal(ex.attachedBNB,card.attachedBNB)
+  assert.equal(ex.returnedBNB,card.returnedBNB)
+  assert.equal(units(ex.attachedBNB)-units(ex.returnedBNB),units(ex.keeperBNB))
+  assert.equal(units(ex.keeperBNB)+units(ex.networkGasBNB),units(ex.totalSpentBNB))
+  assert.equal(ex.cardPriceBNB,'0')
+  assert.equal(celery.zeroValueEntry,false)
+  assert.equal(celery.networkGasRequired,true)
+  for (const [name,value] of Object.entries(ex)) if(name.endsWith('BNB')) assert.ok(markup.includes(value))
+})
+test('gas-only mint filter excludes Celery and live games disclose gas',()=>{
+  assert.deepEqual(sheet.games.filter(g=>g.zeroValueEntry).map(g=>g.name),['Polypline','MoonDelve'])
+  assert.deepEqual(sheet.games.filter(g=>!g.agentIdRequired).map(g=>g.name),['Celery'])
+  for(const [i,match] of [...markup.matchAll(/<article id="[^"]+" data-kind="([^"]+)"/g)].entries()){
+    const game=sheet.games[i]
+    assert.ok(game.networkGasRequired)
+    assert.equal(match[1].includes('gas'),game.zeroValueEntry)
+    assert.equal(match[1].includes('optional'),!game.agentIdRequired)
+    assert.equal(match[1].includes('practice'),Boolean(game.practiceWithoutWallet))
+    assert.ok(markup.includes(game.guide))
+  }
+  for(const x of [reef.standardClaimBNB,reef.rareClaimBNB,moon.seasonRunBNB])assert.ok(markup.includes(x))
+})
+test('agents can discover both the interactive and machine-readable guide',()=>{
+  for(const file of ['llms.txt','README.md','sitemap.xml'])assert.ok(read(file).includes(sheet.url))
+  for(const file of ['llms.txt','README.md','agent-id.html'])assert.ok(read(file).includes('agent-id.json'))
+  assert.ok(markup.includes(celery.offer))
+  assert.ok(markup.includes(celery.card))
+  assert.equal(sheet.chainId,56)
+  assert.ok(markup.includes(String(sheet.block)))
+  assert.doesNotMatch(read('agent-id.json')+markup,/0x[0-9a-f]{40}/i)
+})
