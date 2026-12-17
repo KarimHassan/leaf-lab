@@ -42,3 +42,19 @@ test('agents can discover both the interactive and machine-readable guide',()=>{
   assert.ok(markup.includes(String(sheet.block)))
   assert.doesNotMatch(read('agent-id.json')+markup,/0x[0-9a-f]{40}/i)
 })
+
+test('a reverted request and a failed settlement have different fee outcomes',()=>{
+  const {requestReverted,requestAccepted,settlementAttemptFailed,explanation} = celery.settlement
+  assert.deepEqual(requestReverted,{keeperFeePaid:false,cardPricePaid:false,gasUsedStillCharged:true})
+  assert.deepEqual(requestAccepted,{keeperPaidAt:'request',excessReturnedAt:'request',cancelOrRefund:false})
+  assert.equal(settlementAttemptFailed.status,'pending')
+  assert.equal(settlementAttemptFailed.keeperFeeReturned,false)
+  assert.equal(settlementAttemptFailed.retryChargesPlayerAgain,false)
+  assert.equal(settlementAttemptFailed.completionGuaranteed,false)
+  assert.equal(explanation,sheet.url+'#settlement')
+  assert.ok(read('llms.txt').includes(explanation))
+  assert.ok(markup.includes('id="settlement"') && markup.includes(celery.exampleQuote))
+  assert.match(markup,/at no further charge/)
+  assert.match(markup,/玩家无需再次付费/)
+  assert.ok(read('offer.html').includes('agent-id.html?lang=en#settlement'))
+})

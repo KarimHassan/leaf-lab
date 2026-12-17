@@ -16,6 +16,7 @@ for (const zh of [false,true]) {
       assert.ok(!text.includes(example.buyer) && !text.includes('do not share'))
       assert.match(text,zh?/不要连接钱包.*签名或发起交易/:/Never ask.*sign or send transactions/)
       assert.ok(text.includes('https://app.celery.trade/api/v1/draw-quote')===!quote)
+      assert.match(text,zh?/回滚.*结算失败.*Keeper 重试.*资料不足/:/request revert.*failed settlement.*Keeper retry.*flag that/)
       if(quote)for(const value of ['#123','0.0000474','0.0001422'])assert.ok(text.includes(value))
       assert.equal(text.includes('0.00123'),Boolean(quote?.twoCardBatch))
       assert.equal(/eligibility is unknown|不能确认我的资格|无法确认我的资格/.test(text),!quote||quote.example)

@@ -26,6 +26,8 @@ On the [pack page](https://celery-web.github.io/leaf-lab/pack.html?race=14), bro
 
 [Compare Celery, Polypline and MoonDelve](https://celery-web.github.io/leaf-lab/agent-id.html) · [中文看首抽、铸造和游玩费用](https://celery-web.github.io/leaf-lab/agent-id.html?lang=zh) · [Read-only JSON](https://celery-web.github.io/leaf-lab/agent-id.json)
 
+[What if settlement fails?](https://celery-web.github.io/leaf-lab/agent-id.html#settlement) · [结算失败怎么处理](https://celery-web.github.io/leaf-lab/agent-id.html?lang=zh#settlement). For Celery, an on-chain request revert costs gas used. An accepted request immediately pays the Keeper and returns the excess. A later failed settlement attempt leaves the request pending with no fee refund. The Keeper can retry without charging the player again. Completion is not guaranteed. Check the original request before considering any new draw. The public quote cannot confirm Keeper health.
+
 Filter by Agent ID requirements or a gas-only first mint. Celery’s live draw requires a settlement prepayment and gas even when a card price is waived. Try the free practice pack without a wallet. The comparison is published by Celery and dated December 17, 2026. Confirm current terms with each project.
 
 ## More free puzzles

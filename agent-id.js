@@ -22,6 +22,7 @@ function render() {
     : zh ? '符合条件的游戏 · ' + count : count + (count === 1 ? ' game' : ' games')
   const lang = zh ? 'zh' : 'en'
   byId('try').href = 'pack.html?race=14&lang=' + lang
+  byId('askfees').href = 'offer.html?lang=' + lang + '#ask'
   byId('proof').href = 'offer.html?lang=' + lang + '#budget'
 }
 
@@ -39,5 +40,16 @@ byId('lang').addEventListener('click', () => {
   zh = !zh
   update()
 })
+function openSettlement() {
+  if (location.hash !== '#settlement') return
+  if (filter === 'gas') {
+    filter = 'all'
+    update()
+  }
+  byId('settlement').open = true
+  byId('settlement').scrollIntoView()
+}
 render()
+addEventListener('hashchange', openSettlement)
 byId('lang').hidden = byId('filters').hidden = false
+openSettlement()

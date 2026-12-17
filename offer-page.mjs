@@ -1,4 +1,4 @@
-import {offerQuestion} from './offer-question.mjs?v=3'
+import {offerQuestion} from './offer-question.mjs?v=4'
 import {inspect} from './offer.mjs?v=6'
 const $=id=>document.getElementById(id)
 let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
@@ -29,6 +29,8 @@ function render(){
   $('prior').href='replay.html?lang='+t('en','zh')+'#fees'
   show('inviteTitle',t('How do invitation rewards work?','邀请奖励怎么算？'))
   show('inviteRules',t('Binding is permanent. A friend counts once when a draw containing at least one paid card settles after binding. A waived card alone does not count. The inviter can claim a Standard waiver with its own slot. Claimed rewards never expire. Check the terms saved at binding. Keeper prepayment and gas still cost BNB.','绑定不可更改。绑定后，好友有一笔至少包含一张付卡价卡牌的抽卡完成结算，才算一次有效邀请。只抽免卡价的卡不算。邀请人可按绑定时保存的规则领取 Standard 免卡价奖励。奖励自带次数，永久有效。仍需 BNB 预付 Keeper 并支付网络 Gas。'))
+  show('feeHelp',t('What happens if settlement fails?', '如果结算失败，已付的费用怎么办？'))
+  $('feeHelp').href='agent-id.html?lang='+t('en','zh')+'#settlement'
   show('warn',t('Always check the live quote and wallet preview. Draws are random. Settlement can fail. Accepted draws cannot be cancelled or refunded.','请再次核对正式报价与钱包预览。抽卡随机，结算可能失败，受理后不可取消或退款。'))
   const messages={
     reading:t('Checking a finalized BSC block…','正在核对已确认的 BSC 区块…'),

@@ -15,10 +15,10 @@
 <meta property="og:description" content="Check Agent ID eligibility and the next fee. Practice with a pixel card, no wallet needed.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="agent-id.css">
+<link rel="stylesheet" href="agent-id.css?v=2">
 <link rel="stylesheet" href="embedded.css">
 <script defer src="embedded.js"></script>
-<script defer src="agent-id.js"></script>
+<script defer src="agent-id.js?v=2"></script>
 </head>
 <body>
 <main>
@@ -56,6 +56,13 @@
 <details><summary data-zh="为什么钱包要预留更多？">Why did the wallet need more?</summary>
 <p data-zh="该笔请求附带 0.0001422 BNB，当笔退回 0.0000948 BNB。另付网络费。可选任务 39 能为 Agent ID 持有者增加当天的抽卡次数，费用仍需支付。">The request attached 0.0001422 BNB and returned 0.0000948 BNB in the same transaction. Gas was separate. Optional task 39 gives eligible Agent ID holders an extra daily slot. Fees still apply.</p>
 <a id="proof" href="offer.html?lang=en#budget" data-zh="核对两张卡的实付">Check both examples</a></details>
+<details id="settlement">
+<summary data-zh="如果结算失败，预付款会退吗？">If settlement fails, do I get the Keeper fee back?</summary>
+<p data-zh="请求上链后回滚，卡价和结算费都不会扣，已消耗的网络 Gas 仍要付。">If the request reverts on-chain, you pay for the gas used. The card price and Keeper fee both roll back.</p>
+<p data-zh="请求成功时合约立即支付 Keeper 费用，剩余预留款在同一笔交易退回。这张青铜叶子预留了 0.0001422 BNB，支付 0.0000474 BNB，退回 0.0000948 BNB。另付网络费。">Once accepted, the request pays the Keeper fee immediately and returns the excess in the same transaction. For this Leaf, 0.0001422 BNB covered the 0.0000474 BNB fee and 0.0000948 BNB came back. Network gas was separate.</p>
+<p data-zh="后续结算失败，原请求保留，已付费用不退。Keeper 可以重试，玩家无需再次付费。结算没有保证，请查原请求状态，重新抽卡会另行收费。">If settlement fails later, the fee stays paid. The Keeper can retry the pending draw at no further charge to you. Completion is not guaranteed. Check the existing request. Drawing again starts a separate paid request.</p>
+<div class="links"><a id="askfees" href="offer.html?lang=en#ask" data-zh="复制只读问题给 Agent">Ask your agent to check</a><a href="https://app.celery.trade/api/v1/draw-quote" data-zh="公开报价示例 ↗">Example quote ↗</a></div>
+</details>
 <div class="links"><a id="live" class="primary" href="https://app.celery.trade/draw#lifetime-reward" data-zh="查看首张减免 ↗">Review 1 Standard ↗</a><a href="https://app.celery.trade/agents/#prompt" data-zh="Agent 指南">Agent guide</a></div>
 </article>
 <article id="reef" data-kind="gas">
