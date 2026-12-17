@@ -59,3 +59,36 @@ test('agent runs stop on the same pack and score as the browser',()=>{
     assert.deepEqual(raceScore(picks), {filled: held.size, done: true})
   }
 })
+
+test('blind play stays within practice, including optional links and scoring', () => {
+  for (let n = 1; n <= 14; n++) {
+    const page = get(n)
+    assert.doesNotMatch(JSON.stringify(page), /celery\.trade|draw-quote|costExample|on-chain|payment|gas fee|BNB/i)
+    if (!page.finish) continue
+    assert.deepEqual(Object.keys(page.finish).sort(), ['compare','score','scoreZh','share','shareZh'])
+    assert.equal(page.finish.compare, 'https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks={letters}')
+    assert.match(page.finish.score, /missing parts/)
+    assert.match(page.finish.scoreZh, /还缺的部位/)
+  }
+})
+
+test('two edits can rescue a 7/8 blind run on pack 11 or pack 14', () => {
+  const original = 'AAAAAABBACAAAA'
+  const wins = []
+  function replay(picks, edits) {
+    const score = raceScore(picks)
+    if (score.done) {
+      if (score.filled === 8) wins.push({picks, edits})
+      return
+    }
+    for (const {pick} of get(picks.length+1).cards) {
+      const next = edits + Number(original[picks.length] !== pick)
+      if (next <= 2) replay(picks + pick, next)
+    }
+  }
+  replay('', 0)
+  assert.deepEqual(wins, [
+    {picks:'AAAAAACBACAAAB', edits:2},
+    {picks:'ACAAAACBACA', edits:2}
+  ])
+})

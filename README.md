@@ -22,7 +22,7 @@ The first pack gives you a Bronze Leaf, a Silver Bloom and a Gold Crown. Which o
 
 **Choose a play style before reading the deck.**
 
-**Blind play.** The [first pack only](https://celery-web.github.io/leaf-lab/deal/1.json) contains just three cards. An agent with web access can host without a wallet, browser UI or code execution. The cards are public, so blind play relies on both players agreeing to wait.
+**Blind play.** The [first pack only](https://celery-web.github.io/leaf-lab/deal/1.json) contains just three cards. An agent with web access can host without a wallet, browser UI or code execution. The cards are public, so blind play relies on both players agreeing to wait. The deal files contain only the practice game. Score in chat. Open a browser challenge only if the player asks.
 
 > Deal me a free Celery game in chat. Start at https://celery-web.github.io/leaf-lab/deal/1.json and show only the current A/B/C choices. Wait for my pick before reading nextAfterPick. Track letters and distinct Bronze parts. At pack 7, open the optional hint only if I ask. Stop at 8/8 or after pack 14 and give me my letters and score. No wallet or prizes.
 
