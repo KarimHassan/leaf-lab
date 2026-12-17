@@ -59,7 +59,8 @@ details p{margin:10px 0 0;font-size:15px}
 #set #verdict{font-weight:600;color:#19563e;margin-top:8px}
 #build{margin:10px 0;padding:12px;border-radius:10px;background:#e4edfd}
 #build[data-position="Leaf"]{background:#ffdfbb}
-#build #targets{padding:8px 12px;min-height:44px;margin-bottom:8px}
+#targets{scroll-margin-top:12px}
+#build #two-goals{padding:8px 12px;min-height:44px;margin-bottom:8px}
 #build label{font-size:16px;line-height:1.45;display:block}
 #build output{display:block;margin-top:6px;font:16px/1.5 Space,Han,system-ui}
 #build input{width:100%;margin:6px 0;accent-color:#19563e;height:25px}
@@ -99,10 +100,10 @@ details p{margin:10px 0 0;font-size:15px}
 <b id="challenge"></b>
 <p id="rule"></p>
 <div id="spots"></div>
-<div class="pair"><button id="a" aria-pressed="false"></button><button id="b" aria-pressed="false"></button></div>
+<div class="pair" id="targets"><button id="a" aria-pressed="false"></button><button id="b" aria-pressed="false"></button></div>
 <p id="verdict" role="status"></p>
 <div id="build" hidden>
-<button id="targets" aria-pressed="false"></button>
+<button id="two-goals" aria-pressed="false"></button>
 <label id="buildGoal" for="defense"></label>
 <output id="points" for="defense"></output>
 <div id="tune">
@@ -166,7 +167,7 @@ function limits(card,rule){
 let doubleGoal=location.hash==='#targets'
 const draft=records.map(card=>card.DEF)
 const targetDraft=records.map(card=>card.DEF)
-byId('targets').onclick=()=>{doubleGoal=!doubleGoal;drawBuild()}
+byId('two-goals').onclick=()=>{doubleGoal=!doubleGoal;drawBuild()}
 byId('count').onclick=()=>{
   byId('count').hidden=true
   byId('countResult').hidden=false
@@ -176,7 +177,15 @@ function passText(index){
   const {goal}=practiceBuild(card,card.DEF)
   const [fixed,free]=card.SPD>card.ATK?['SPD','ATK']:['ATK','SPD']
   const stats='ATK '+card.ATK+' / DEF '+card.DEF+' / SPD '+card.SPD
-  const link='https://celery-web.github.io/leaf-lab/replay.html?lang='+t('en','zh')+(next?'#leaf':'#bloom')
+  const url='https://celery-web.github.io/leaf-lab/replay.html?lang='+t('en','zh')
+  if(doubleGoal){
+    const {low,floor}=limits(card,next?targets.B:targets.A)
+    return t(
+      'Try '+titles()[next]+' in Celery Leaf Lab. Start at '+stats+'. Lock '+fixed+' and keep the total unchanged. How many whole-number splits give DEF ≥ '+low+' and '+free+' ≥ '+floor+'? Free practice, no wallet.',
+      '来玩 Celery 双目标挑战。你拿'+titles()[next]+'，起始属性 '+stats+'。保持 '+fixed+' 和总点数不变，防御至少 '+low+'，'+free+' 至少 '+floor+'。用整数分配有几种解？免费练习，无需钱包。'
+    )+'\n'+url+'&card='+(next?'leaf':'bloom')+'#targets'
+  }
+  const link=url+(next?'#leaf':'#bloom')
   return t(
     'Celery Leaf Lab · I solved '+titles()[index]+'. Your turn! '+titles()[next]+' starts at '+stats+'. Keep '+fixed+' fixed. Move whole points from '+free+' to DEF until DEF is at least '+goal+'. What is the highest '+free+' you can keep? Reply with all three stats or try it free. No wallet needed.',
     'Celery Leaf Lab · 我完成了'+titles()[index]+'，换你试试'+titles()[next]+'！起始属性 '+stats+'。保持 '+fixed+'，把 '+free+' 的点数分给防御，让防御至少达到 '+goal+'。'+free+' 最高能保留多少？回复三项属性或免费练习，无需钱包。'
@@ -190,7 +199,7 @@ function drawBuild(){
   panel.hidden=!card
   if(!card)return
   panel.dataset.position=card.position
-  const toggle=byId('targets')
+  const toggle=byId('two-goals')
   toggle.textContent=t('Two targets','双目标挑战')
   toggle.setAttribute('aria-pressed',String(doubleGoal))
   const d=(doubleGoal?targetDraft:draft)[choice]
@@ -224,6 +233,7 @@ function drawBuild(){
       d>high?t('Move '+(d-high)+' from DEF to '+remaining+'.','把防御的 '+(d-high)+' 点移给 '+remaining+'。'):
       t('Both targets met!','两个目标都达到了！')
     byId('count').hidden=d<low||d>high
+    byId('pass').hidden=byId('count').hidden
     byId('count').textContent=t('Reveal the count','查看分法总数')
     byId('countResult').textContent=t(
       'DEF can be '+low+' through '+high+'. That gives '+(high-low+1)+' splits. Try the other card.',
@@ -381,14 +391,15 @@ byId('copyPrompt').onclick=async()=>{
     byId('copied').textContent=t('Copy the selected text','请手动复制')
   }
 }
-if(doubleGoal||location.hash==='#bloom')choice=0
+if(doubleGoal)choice=new URLSearchParams(location.search).get('card')==='leaf'?1:0
+if(location.hash==='#bloom')choice=0
 if(location.hash==='#leaf')choice=1
 if(location.hash==='#set'||choice!==null)for(const btn of buttons)btn.setAttribute('aria-pressed','true')
 if(location.hash==='#agent')byId('agent').open=true
 if(location.hash==='#fees')byId('fees').open=true
 render()
 if(location.hash==='#set')requestAnimationFrame(()=>byId('deck').scrollIntoView())
-if(choice!==null)requestAnimationFrame(()=>byId('set').scrollIntoView())
+if(choice!==null)requestAnimationFrame(()=>byId(doubleGoal?'targets':'set').scrollIntoView())
 </script>
 <script type="module" src="webmcp.mjs?v=8"></script>
 <script type="module" src="bronze-tool.mjs?v=1"></script>

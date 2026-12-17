@@ -289,10 +289,20 @@ const handoff=page.match(/function passText\(index\)[\s\S]*?\n}/)[0]
 for (const lang of ['zh','en']) {
   const t=(en,zh)=>lang==='zh'?zh:en
   const titles=()=>[t('Silver Bloom','白银花朵'), t('Bronze Leaf','青铜叶子')]
-  const share=runInNewContext(handoff+'\n;passText',{records:replay.cards,practiceBuild,t,titles},{timeout:100})
+  const context={records:replay.cards,practiceBuild,t,titles,limits,targets:targetRules}
+  const share=runInNewContext(handoff+'\n;passText',{...context,doubleGoal:false},{timeout:100})
+  const challenge=runInNewContext(handoff+'\n;passText',{...context,doubleGoal:true},{timeout:100})
   for(const current of [0,1]){
     const other=replay.cards[1-current]
     const {goal}=practiceBuild(other,other.DEF)
+    const msg=challenge(current)
+    const rule=current===0?targetRules.B:targetRules.A
+    assert(msg.includes(titles()[1-current]))
+    assert(msg.includes(String(rule.minDEF))&&msg.includes(String(rule.minATK??rule.minSPD)))
+    assert.deepEqual(msg.match(/https:\/\/\S+/g),[
+      'https://celery-web.github.io/leaf-lab/replay.html?lang='+lang+'&card='+other.position.toLowerCase()+'#targets'
+    ])
+    assert(!/0x|0\.000/.test(msg))
     const text=share(current)
     assert(text.includes(titles()[1-current]))
     assert(text.includes('ATK '+other.ATK+' / DEF '+other.DEF+' / SPD '+other.SPD))
@@ -303,6 +313,7 @@ for (const lang of ['zh','en']) {
     assert(page.includes("location.hash==='#"+other.position.toLowerCase()+"')choice="+(1-current)))
   }
 }
+assert(page.includes('<div class="pair" id="targets"><button id="a"'))
 assert(page.includes('aria-describedby="bottom"'))
 assert(page.indexOf('<aside id="nextStep"')<page.indexOf('<nav>'))
 console.log('Both puzzle handoffs and links checked in English and Chinese')
