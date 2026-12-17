@@ -247,7 +247,14 @@ function render(){
     '看示例无需地址。查个人报价时，保留 1 张 Standard，依次点「Check my quote」和「Watch an address」。官网会在浏览器记住公开地址，并用它向 RPC 服务查询。',
     '費用例はアドレス不要です。自分の見積もりは公式サイトでStandard 1枚のまま「Check my quote」→「Watch an address」から確認できます。公開アドレスはブラウザに保存され、RPCサービスに送信されます。'))
   $('check').href='offer.html?lang='+linkedLocale
-  text('game',t('View Standard offer ↗','查看 Standard 首抽条件 ↗','初回の条件を見る ↗'))
+  text('game',t('Preview without an address ↗','无需地址，先看费用 ↗','アドレスなしで費用を見る ↗'))
+  text('preview-tip',t('Tap “Review 1 Standard card” to see the Keeper fee. Gas is extra. Your eligibility is checked separately.',
+    '点「Review 1 Standard card」看 Keeper 费用。Gas 另计。是否免卡价需要单独查询。',
+    '「Review 1 Standard card」でKeeperの費用を確認。ガス代は別です。カード代の免除条件は別途ご確認ください。'))
+  text('guild-link',t('Check your draw on Guild ↗','在 Guild 查看首抽任务 ↗','Guildで初回の結果を確認 ↗'))
+  text('guild-note',t('Already have a settled draw? Use the same wallet for 100 Celery XP. Practice and pending draws do not count. Community points have no cash value.',
+    '正式抽卡已结算？用同一钱包领取 100 Celery XP。练习和未结算的抽卡不计入。社区积分无现金价值。',
+    '本編でカードが確定したら、同じウォレットで100 Celery XPを受け取れます。練習や処理中の抽選は対象外です。ポイントに金銭的価値はありません。'))
   showQuestion()
   text('paid-title',t('Two first draws · actual costs','两笔首抽实付','初回の実費例'))
   text('cases',t('Receipts ↗','查看两笔费用 ↗','取引記録（英語）↗'))

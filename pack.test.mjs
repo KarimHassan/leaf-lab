@@ -199,3 +199,22 @@ test('the last slot uses the one-card example and links to the read-only tools',
   for(const step of quoteSteps)assert.ok(html.includes('“'+step+'”'))
   assert.deepEqual(weights.map(w=>w/positions.length),[7.5,3.125,1.25,0.5,0.125])
 })
+
+test('preview comes before wallet-specific checks and Guild uses the settled draw quest',()=>{
+  const html=read('pack.html')
+  const {guildQuest}=JSON.parse(read('agent-id.json')).games.find(game=>game.name==='Celery')
+  const {liveGame}=spec
+  const preview=html.match(/<a id="game"[^>]+>/)[0]
+  assert.ok(html.indexOf(preview)<html.indexOf('<a id="quote"'))
+  assert.ok(preview.includes('href="'+liveGame.offer+'"'))
+  for(const s of [liveGame.previewWithoutAddress,html,read('pack-page.mjs')])assert.ok(s.includes('Review 1 Standard card'))
+  assert.equal(liveGame.guildQuest,guildQuest.url)
+  const link=html.match(/<a id="guild-link"[^>]+>/)[0]
+  assert.ok(link.includes('href="'+guildQuest.url+'"'))
+  assert.match(link,/target="_blank" rel="noopener noreferrer"/)
+  for(const s of [liveGame.guildCondition,html]) {
+    assert.ok(s.includes(guildQuest.communityPoints+' '+guildQuest.pointsName))
+    assert.match(s,/Practice and pending draws do not/)
+    assert.ok(s.includes('no cash value'))
+  }
+})

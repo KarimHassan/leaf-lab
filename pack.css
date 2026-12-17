@@ -24,7 +24,7 @@ p{margin:6px 0;font:15px/1.45 Garden,system-ui,sans-serif}
 .piece.back img{padding:11%;background:#244c39}
 .back:first-child{transform:rotate(-5deg)}.back:last-child{transform:rotate(5deg)}
 .picked{outline:4px solid var(--lime);outline-offset:2px;transform:translateY(-5px)}.muted{opacity:.66}
-#desk .actions{justify-content:center;color:var(--ink)}#open,#quote{background:var(--lime)}#open{font-size:18px;padding-inline:25px;box-shadow:0 3px #0e261e}
+#desk .actions{justify-content:center;color:var(--ink)}#open,#game{background:var(--lime)}#open{font-size:18px;padding-inline:25px;box-shadow:0 3px #0e261e}
 #tip{margin:10px 0 14px;color:#effbc4;font-weight:600}#note{font-size:14px}#manual{width:100%;margin-top:14px}
 #book{padding:18px clamp(10px,3vw,30px) 14px}#count{margin-left:auto}select{padding:4px 10px}
 #slots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin-top:12px}
@@ -87,5 +87,10 @@ html:lang(ja) #paid dl{grid-template-columns:minmax(0,1fr) auto}
 @media(max-width:530px){#desk .actions button:not(#open){font-size:14px;padding:9px 11px}}
 #last-slot{background:#eef6dc;border:1px solid #a5ba81;border-radius:10px;margin:10px 0;padding:10px 12px;font-size:14px}
 #last-slot p{margin:8px 0}
-#last-calc,#game{display:inline-block;text-underline-offset:3px;padding-block:5px;font-size:14px}
+#last-calc{display:inline-block;text-underline-offset:3px;padding-block:5px;font-size:14px}
 @font-face{font-family:Garden;src:url(labels-cn.ttf);font-weight:100 900;font-display:swap;unicode-range:U+5267,U+900F,U+5168,U+90E8,U+53EA,U+770B,U+7B2C,U+4E00,U+5305}
+#guild{border-top:1px solid #8ca182;margin-top:14px;padding-top:12px}
+#guild-link{text-underline-offset:3px}
+#preview-tip,#guild-note,#watch{margin:6px 0 0;font-size:14px;color:#405942}
+@font-face{font-family:Garden;src:url(guild-cn.ttf);font-display:swap;font-weight:100 900;unicode-range:U+300C,U+300D,U+4EFB,U+4F4F,U+4F55,U+4F9D,U+4FDD,U+503C,U+5269,U+529F,U+52A1,U+5355,U+539F,U+5404,U+5411,U+5426,U+5904,U+5B83,U+5B98,U+5BB6,U+5F85,U+6263,U+6599,U+65E5,U+670D,U+672A,U+6EDA,U+73B0,U+793E,U+79EF,U+7EED,U+8A9E,U+8BB0,U+8BC1,U+8DB3}
+@font-face{font-family:SproutJP;src:url(guild-ja.ttf);font-display:swap;font-weight:100 900;unicode-range:U+300C,U+300D,U+3054,U+30B5,U+30BF,U+30D3,U+30DD,U+4FA1,U+4FDD,U+5024,U+51E6,U+5B58,U+5BFE,U+8C61,U+9014,U+92AD}
