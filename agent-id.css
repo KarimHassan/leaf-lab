@@ -1,5 +1,5 @@
 @font-face{font-family:Space;src:url(space-grotesk-bold.ttf);font-display:swap}
-@font-face{font-family:Han;src:url(agent-id-cn.ttf?v=3);font-display:swap}
+@font-face{font-family:Han;src:url(agent-id-cn.ttf?v=4);font-display:swap}
 *{box-sizing:border-box}
 :root{--ink:#16392e;--lime:#cbf877;--milk:#fffef7}
 body{margin:0;background:radial-gradient(#d6dfc5 1px,transparent 1px) 0 0/16px 16px,#f1f3e4;color:var(--ink);font:16px/1.52 system-ui,Han,sans-serif}
@@ -47,7 +47,7 @@ summary{font-weight:700;cursor:pointer}
 #settlement{padding:12px;background:#eef6df;border-radius:12px;scroll-margin:12px}
 #settlement p{max-width:70ch}
 #settlement .links{row-gap:8px}
-html:lang(zh) .links a,html:lang(zh) details a,html:lang(zh) footer a{font-family:Han,system-ui,sans-serif}
+html:lang(zh) :is(.links a,details a,footer a,#guild,.note,dt){font-family:Han,system-ui,sans-serif}
 footer{padding:8px 4px}
 @media(max-width:640px){
   main{grid-template-columns:minmax(0,1fr);gap:14px;width:calc(100% - 30px)}
@@ -83,3 +83,8 @@ footer{padding:8px 4px}
   .duo-bar{font-size:13px}
 }
 @media(max-width:365px){.pick{grid-template-columns:1fr 1fr}}
+#quest{margin:16px 0;padding:14px;border-radius:10px;background:#eef6df;scroll-margin-top:16px}
+#quest h3{margin-top:0}
+#quest .links{margin-bottom:16px}
+#quest .note{margin-bottom:0}
+#guild{display:inline-block;font-weight:700}

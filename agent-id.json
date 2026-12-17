@@ -31,6 +31,20 @@
       "guide": "https://app.celery.trade/agents/#prompt",
       "card": "https://app.celery.trade/item/2",
       "offer": "https://app.celery.trade/draw#lifetime-reward",
+      "guildQuest": {
+        "url": "https://guild.xyz/celery/quests/828b67b2-4bc0-47ac-9d48-529c88a0048d",
+        "explainer": "https://celery-web.github.io/leaf-lab/agent-id.html#quest",
+        "publishedAt": "2026-12-17T13:30:42Z",
+        "platform": "Guild",
+        "condition": "At least one settled Celery draw on BNB Smart Chain with the same wallet. Eligible existing players can check without repeating a draw.",
+        "pendingQualifies": false,
+        "practiceQualifies": false,
+        "communityPoints": 100,
+        "pointsName": "Celery XP",
+        "cashValue": false,
+        "airdrop": false,
+        "newDraw": "Check eligibility before deciding. Even with one Standard card price waived, a slot or credit, Keeper prepayment and BNB gas are required. Accepted draws are final."
+      },
       "practiceWithoutWallet": "https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en",
       "practiceHasOnchainRewards": false,
       "settlement": {

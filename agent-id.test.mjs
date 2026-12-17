@@ -62,7 +62,7 @@ test('a reverted request and a failed settlement have different fee outcomes',()
 test('a player can read a sample before the wallet-specific offer or preparation guide',()=>{
   const {readOnlyGuide,guide,offer} = celery
   assert.equal(readOnlyGuide,'https://app.celery.trade/guides/ai-agent')
-  const firstLinks = markup.match(/<div class="links"><a id="try"[\s\S]*?<\/div>/)[0]
+  const firstLinks = markup.match(/<div class="links"><a id="read-quote"[\s\S]*?<\/div>/)[0]
   assert.ok(firstLinks.includes('href="'+readOnlyGuide+'"'))
   assert.ok(firstLinks.includes('免地址看报价示例'))
   for (const url of [guide,offer]) {
@@ -108,4 +108,22 @@ test('the two picks in chat match all 16 playable hands in the guest game',async
   }
   assert.deepEqual(wins,[['Heart','Bloom']])
   for(const file of ['README.md','llms.txt'])assert.ok(read(file).includes(hand.url))
+})
+
+test('the first draw quest identifies the game cost, completion and separate community points',()=>{
+  const quest=celery.guildQuest
+  const section=markup.split('<section id="quest">')[1].split('</section>')[0]
+  assert.equal(quest.explainer,sheet.url+'#quest')
+  assert.equal(new URL(quest.url).origin,'https://guild.xyz')
+  assert.match(new URL(quest.url).pathname,/^\/celery\/quests\/[a-f0-9-]{36}$/)
+  assert.equal(quest.communityPoints,100)
+  for(const k of ['cashValue','airdrop','pendingQualifies','practiceQualifies'])assert.equal(quest[k],false)
+  for(const value of [quest.url, celery.offer, celery.readOnlyGuide, '100 Celery XP','No repeat draw','不用再抽','无现金价值','Keeper','gas','不退款'])assert.ok(section.includes(value),value)
+  assert.ok(section.indexOf('Keeper')<section.indexOf(celery.offer))
+  assert.ok(section.indexOf(celery.offer)<section.indexOf(quest.url))
+  for(const f of ['README.md','llms.txt']){
+    assert.ok(read(f).includes(quest.url))
+    assert.ok(read(f).includes(quest.explainer))
+  }
+  assert.ok(!markup.split('<details id="links">')[1].split('</details>')[0].includes(quest.url))
 })

@@ -29,6 +29,7 @@ function render() {
 }
 
 function update() {
+  url.hash = location.hash
   render()
   url.search = new URLSearchParams({lang: zh ? 'zh' : 'en', filter}).toString()
   if (url.protocol === 'https:' || url.protocol === 'http:') history.replaceState(null, '', url)
@@ -48,7 +49,7 @@ function followSection() {
     byId(location.hash.slice(1)).scrollIntoView()
     return
   }
-  if (!['#settlement', '#celery'].includes(location.hash)) return
+  if (!['#settlement', '#celery', '#quest'].includes(location.hash)) return
   if (filter === 'gas') {
     filter = 'all'
     update()
