@@ -100,6 +100,16 @@ function exercise() {
       check(warning.hidden && slider.disabled,'warning removed after advancing')
     }
     check(byId('controls').hidden, 'finished all three stages')
+    const offer=byId('next'), preview=byId('packs')
+    check(offer.nextElementSibling===byId('action'), 'fee preview precedes replay')
+    check(preview.href==='https://app.celery.trade/draw#lifetime-reward', 'production offer')
+    check(preview.getAttribute('aria-describedby')==='cost' && /Keeper/.test(byId('cost').innerText) &&
+      /BNB/.test(byId('cost').innerText) && /nonrefundable|不可退款/.test(byId('cost').innerText), 'fees visible')
+    check(document.querySelectorAll('#next').length===1 && offer.scrollWidth<=offer.clientWidth+1,'one offer fits')
+    byId('lang').click()
+    check(document.querySelectorAll('#next').length===1 && /wallet|钱包/.test(preview.innerText),'language switch keeps preview')
+    byId('action').click()
+    check(offer.previousElementSibling.matches('main > section') && !offer.classList.contains('after-play'), 'reset restores original placement')
   }
 }
 

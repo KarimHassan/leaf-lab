@@ -56,6 +56,13 @@ h1{font-size:clamp(26px,4vw,38px);line-height:1.05;margin:15px 0 7px;letter-spac
 #split{width:100%;accent-color:#204f39;height:26px;margin:3px 0 8px}
 #action{background:var(--mint);width:100%;padding:11px;box-shadow:0 4px var(--ink);border-color:var(--ink);font-size:18px}
 #action:hover{background:#dbff90}
+#next.after-play{display:block;margin:0 0 10px;background:#f3f8e8;border-color:#bed3a0;padding:10px 12px}
+#next.after-play #packs{margin:8px 0 0;background:var(--mint);box-shadow:0 2px var(--ink);font-size:16px}
+#next.after-play #packs:hover{background:#dcff8d}
+#next.after-play + #action{background:var(--milk);box-shadow:none;font-size:15px}
+#next.after-play + #action:hover{background:#ecffbf}
+.work:has(#next.after-play) #advice{min-height:0;margin:8px 0}
+.work:has(#next.after-play) #goal{min-height:0}
 footer{margin:23px 4px;color:#33493e;font-size:13px}
 footer p{margin:4px 0 0;max-width:655px;font-family:Han,system-ui;line-height:1.42}
 footer a{white-space:nowrap;font-size:14px}

@@ -133,9 +133,21 @@ function draw(){
   })
   const [a,b]=moving()
   $('controls').hidden=done
+  const results=done && relay===null
+  const offer=$('next')
+  if(results!==offer.classList.contains('after-play')){
+    offer.classList.toggle('after-play',results)
+    if(results)$('action').before(offer)
+    else document.querySelector('main > section').after(offer)
+  }
   $('offerTitle').textContent=t('Your first Standard draw on BNB Chain', 'BNB Chain 正式游戏 · 首次 Standard 抽卡')
   $('packs').textContent=t('Check Lifetime offer ↗','查看首抽条件 ↗')
   $('cost').textContent=t('Eligible addresses get one card price waived. A draw uses a slot or extra credit. Keeper prepayment and gas cost BNB. Check your quote first. Accepted draws are random and nonrefundable.', '符合条件的地址首次免一张卡价。消耗一次机会或额外额度，Keeper 预付和网络 Gas 仍需 BNB。请先核对个人报价。抽卡随机，受理后不可退款。')
+  if(results){
+    $('offerTitle').textContent=t('Your first Standard card on BNB Chain','BNB Chain 首张 Standard 卡')
+    $('cost').textContent=t('Eligible first draws waive one card price. You still need a slot or credit and BNB for Keeper and gas. Draws are random and nonrefundable.','符合条件的首抽免一张卡价。仍消耗额度，需用 BNB 预付 Keeper 和支付 Gas。抽卡随机，受理后不可退款。')
+    $('packs').textContent=t('Preview fees without a wallet ↗','免钱包查看首抽费用 ↗')
+  }
   $('split').disabled=done || lock<0
   $('caption').textContent=lock<0?t('Pick a stat above to unlock the slider.','选好属性后就能移动滑块。'):
     tags[a]+' + '+tags[b]+' = '+budget()+t(' points',' 点')
@@ -145,7 +157,7 @@ function draw(){
     '两项都至少留 1 点，'+tags[a]+' 最多 '+$('split').max+' 点。')
   if(lock>=0)$('split').setAttribute('aria-valuetext',tags[a]+' '+points[a]+', '+tags[b]+' '+points[b])
   else $('split').removeAttribute('aria-valuetext')
-  $('advice').textContent=done?t('You can replay for free or check the live game below.','再来一次免费练习，或者查看正式游戏。'):
+  $('advice').textContent=done?t('Practice complete. Your build stays here.','练习结束。配点仅限本局。'):
     lock<0?t('Lock one stat. Then slide to split the remaining points.','锁定一项属性，再拖动滑块分配剩余点数。'):
     level===2 && lock===1?raceFeedback(points,zh):
     cleared()?t('Perfect fit! Your build meets every target.','达标啦！这套配点满足了所有条件。'):
