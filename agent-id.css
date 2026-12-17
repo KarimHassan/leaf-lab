@@ -1,5 +1,5 @@
 @font-face{font-family:Space;src:url(space-grotesk-bold.ttf);font-display:swap}
-@font-face{font-family:Han;src:url(agent-id-cn.ttf?v=2);font-display:swap}
+@font-face{font-family:Han;src:url(agent-id-cn.ttf?v=3);font-display:swap}
 *{box-sizing:border-box}
 :root{--ink:#16392e;--lime:#cbf877;--milk:#fffef7}
 body{margin:0;background:radial-gradient(#d6dfc5 1px,transparent 1px) 0 0/16px 16px,#f1f3e4;color:var(--ink);font:16px/1.52 system-ui,Han,sans-serif}
@@ -35,6 +35,14 @@ dl div{justify-content:space-between;gap:5px;padding:5px 0;flex-wrap:wrap}
 dd{margin:0;font:700 14px/1.45 monospace}
 dl div:last-child{font-weight:750;border-top:1px dashed;padding-top:8px}
 details{margin-bottom:16px}
+#links{grid-column:1/-1;background:var(--milk);border:2px solid;border-radius:14px;padding:14px 18px;margin:0;scroll-margin:8px}
+#links summary{font-size:16px}
+#links ul{list-style:none;margin:6px 0;padding:0}
+#links li{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:6px;padding:11px 0;border-bottom:1px dashed #a6b79d}
+#links li b{font-family:monospace}
+#links li a:last-child{color:#23604a}
+#links .invitation{background:#eef6df;border-radius:10px;padding:14px}
+@media(max-width:410px){#links{padding:12px}#links li{grid-template-columns:26px 1fr}#links li a:last-child{grid-column:2}}
 summary{font-weight:700;cursor:pointer}
 #settlement{padding:12px;background:#eef6df;border-radius:12px;scroll-margin:12px}
 #settlement p{max-width:70ch}

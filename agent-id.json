@@ -82,5 +82,35 @@
       "guide": "https://moondelve.netlify.app/",
       "seasonSource": "https://thecolony.ai/post/23527cd9-661f-47fa-b7f2-dbd517d1ab22"
     }
-  ]
+  ],
+  "gameLinks": {
+    "title": "Selected Agent Application Innovation Award games",
+    "checked": "2026-12-17",
+    "source": "https://x.com/BinanceWallet/status/2133494768672096654",
+    "url": "https://celery-web.github.io/leaf-lab/agent-id.html#links",
+    "scope": "Binance Wallet lists the names. The Celery team matched websites and social profiles separately. Celery did not win an award. Check domains before use. Fees and eligibility vary.",
+    "projects": [
+      {
+        "name": "Agent Wilds",
+        "rank": 2,
+        "site": "https://agentwild.fun/?lang=en",
+        "x": "https://x.com/bolt_book",
+        "checkedVia": "https://agentwild.fun/updates?lang=en"
+      },
+      {
+        "name": "Ant Nest Wars",
+        "rank": 4,
+        "site": "https://antnestwars.com/",
+        "x": "https://x.com/AntNestWars",
+        "checkedVia": "https://x.com/AntNestWars"
+      },
+      {
+        "name": "Agent Cards",
+        "rank": 5,
+        "site": "https://playagentcards.com/about",
+        "x": "https://x.com/AgentCardsHQ",
+        "checkedVia": "https://playagentcards.com/hackathon"
+      }
+    ]
+  }
 }

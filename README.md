@@ -40,6 +40,8 @@ On the [pack page](https://celery-web.github.io/leaf-lab/pack.html?race=14), bro
 
 [Ask an agent to read a sample quote](https://app.celery.trade/guides/ai-agent) · No wallet, account or address needed. The example cannot establish personal eligibility. Check the card price, Keeper prepayment and separate network gas before deciding whether to play.
 
+[Game sites and X accounts for Agent Wilds, Ant Nest Wars and Agent Cards](https://celery-web.github.io/leaf-lab/agent-id.html#links) · [中文入口](https://celery-web.github.io/leaf-lab/agent-id.html?lang=zh#links). The Celery team independently matched three entries from [Binance Wallet’s announcement](https://x.com/BinanceWallet/status/2133494768672096654). See `gameLinks.projects` in [agent-id.json](https://celery-web.github.io/leaf-lab/agent-id.json). Celery’s own practice game is separate.
+
 [Compare Celery, Polypline and MoonDelve](https://celery-web.github.io/leaf-lab/agent-id.html) · [中文看首抽、铸造和游玩费用](https://celery-web.github.io/leaf-lab/agent-id.html?lang=zh) · [Read-only JSON](https://celery-web.github.io/leaf-lab/agent-id.json)
 
 Filter by Agent ID requirements or a gas-only first mint. Celery’s live draw requires a settlement prepayment and gas even when a card price is waived. Try the free practice pack without a wallet. The comparison is published by Celery and dated December 17, 2026. Confirm current terms with each project.

@@ -70,3 +70,19 @@ test('a player can read a sample before the wallet-specific offer or preparation
   }
   for (const file of ['README.md','llms.txt']) assert.ok(read(file).includes(readOnlyGuide))
 })
+
+test('game links stay separate from the cost comparison and the Celery invitation',()=>{
+  const directory=sheet.gameLinks
+  const section=markup.split('<details id="links">')[1].split('</details>')[0]
+  assert.equal(directory.url,sheet.url+'#links')
+  assert.ok(section.includes(directory.source))
+  assert.deepEqual(directory.projects.map(p=>[p.name,p.rank]),[['Agent Wilds',2],['Ant Nest Wars',4],['Agent Cards',5]])
+  for(const {site,x,name} of directory.projects){
+    assert.ok(section.includes('href="'+site+'">'+name+'</a>'))
+    assert.ok(section.includes('href="'+x+'">@'+new URL(x).pathname.slice(1)+'</a>'))
+  }
+  assert.match(section,/Celery 未获奖/)
+  assert.match(section,/Celery did not win an award/)
+  assert.match(section,/seed=1876009502&amp;draft=AAAABBAB/)
+  for(const file of ['README.md','llms.txt'])assert.ok(read(file).includes(directory.url))
+})

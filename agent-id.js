@@ -40,16 +40,22 @@ byId('lang').addEventListener('click', () => {
   zh = !zh
   update()
 })
-function openSettlement() {
-  if (location.hash !== '#settlement') return
+function followSection() {
+  if (location.hash === '#links') {
+    byId('links').open = true
+    byId('links').scrollIntoView()
+    return
+  }
+  if (!['#settlement', '#celery'].includes(location.hash)) return
   if (filter === 'gas') {
     filter = 'all'
     update()
   }
-  byId('settlement').open = true
-  byId('settlement').scrollIntoView()
+  const target = byId(location.hash.slice(1))
+  if (target === byId('settlement')) target.open = true
+  target.scrollIntoView()
 }
 render()
-addEventListener('hashchange', openSettlement)
+addEventListener('hashchange', followSection)
 byId('lang').hidden = byId('filters').hidden = false
-openSettlement()
+followSection()

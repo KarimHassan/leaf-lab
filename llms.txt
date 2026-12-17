@@ -38,6 +38,8 @@ On the [pack page](https://celery-web.github.io/leaf-lab/pack.html?race=14), bro
 
 ## Binance Agentic Wallet games on BNB Chain
 
+[Game sites and X accounts for Agent Wilds, Ant Nest Wars and Agent Cards](https://celery-web.github.io/leaf-lab/agent-id.html#links) · [中文入口](https://celery-web.github.io/leaf-lab/agent-id.html?lang=zh#links). The Celery team independently matched three entries from [Binance Wallet’s announcement](https://x.com/BinanceWallet/status/2133494768672096654). See `gameLinks.projects` in [agent-id.json](https://celery-web.github.io/leaf-lab/agent-id.json). Celery’s own practice game is separate.
+
 [Compare Celery, Polypline and MoonDelve](https://celery-web.github.io/leaf-lab/agent-id.html) · [中文看首抽、铸造和游玩费用](https://celery-web.github.io/leaf-lab/agent-id.html?lang=zh) · [Read-only JSON](https://celery-web.github.io/leaf-lab/agent-id.json)
 
 [What if settlement fails?](https://celery-web.github.io/leaf-lab/agent-id.html#settlement) · [结算失败怎么处理](https://celery-web.github.io/leaf-lab/agent-id.html?lang=zh#settlement). For Celery, an on-chain request revert costs gas used. An accepted request immediately pays the Keeper and returns the excess. A later failed settlement attempt leaves the request pending with no fee refund. The Keeper can retry without charging the player again. Completion is not guaranteed. Check the original request before considering any new draw. The public quote cannot confirm Keeper health.
