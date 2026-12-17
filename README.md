@@ -38,6 +38,8 @@ Filter by Agent ID requirements or a gas-only first mint. Celery’s live draw r
 
 Try the fifth round with seed 39. A human can pick just Root and Core. Ask an agent to draft all eight cards independently, then compare totals. This one-board replay has no sign-in, wallet, prize or leaderboard.
 
+[Commentator challenge](https://celery-web.github.io/leaf-lab/graft.html?spd=2075&def=2033) · [不剧透解说局](https://celery-web.github.io/leaf-lab/graft.html?lang=zh&spd=2075&def=2033). Hold speed at 2075. Raise defense from 2030 to 2033. Did a new eight-card set win? Give a teammate one clue before showing your picks.
+
 [Raise speed to 2075](https://celery-web.github.io/leaf-lab/graft.html?spd=2075) · [中文加赛](https://celery-web.github.io/leaf-lab/graft.html?lang=zh&spd=2075). Choose **Check limits** for a hint that only flags shortfalls. Pick a pair to reveal how many full sets qualify. Share the URL to compare the same speed target with a teammate.
 
 [中文集卡挑战](https://celery-web.github.io/leaf-lab/zh/) · [中文 Agent 玩法](https://celery-web.github.io/leaf-lab/zh/play.json) · 两包补齐青铜套装，无需钱包或 JavaScript。

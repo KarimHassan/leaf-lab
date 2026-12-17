@@ -76,3 +76,28 @@ test('offline chat offers the same three final totals and scores as the browser'
     assert.deepEqual(totals.map(Number),[...assess(round,'Bronze',code).totals])
   }
 })
+
+test('every defense and speed combination agrees with independent full-set scoring',()=>{
+  const sets=[]
+  for(const quality of Object.keys(data.sets)){
+    for(let n=0;n<3**7;n++){
+      const hand=[...n.toString(3).padStart(7,'0')].map(x=>data.columns[x]).join('')
+      sets.push(assess(board,quality,hand+hand[0]))
+    }
+  }
+  for(let def=2030;def<=2035;def++)for(let speed=2070;speed<=2075;speed++){
+    const round=speedRound(board,speed,def)
+    const valid=sets.filter(({totals:[,d,s]})=>d>=def && s>=speed)
+    assert.equal(round.minDef,def)
+    assert.equal(round.minSpd,speed)
+    assert.equal(round.qualified,valid.length)
+    assert.equal(round.par,Math.max(...valid.map(x=>x.totals[0])))
+    assert.equal(assess(round,round.solution.quality,round.solution.code).points,1000)
+  }
+  for(const bad of [NaN,0,2029,2033.5,2036]){
+    const round=speedRound(board,2075,bad)
+    assert.equal(round.minDef,2030)
+    assert.equal(round.minSpd,2075)
+  }
+  assert.equal(board.minDef,2030)
+})

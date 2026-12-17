@@ -1,16 +1,17 @@
 import {picture} from './pack-art.mjs'
-import {speedRound} from './graft-speed.mjs'
+import {speedRound} from './graft-speed.mjs?v=2'
 
 const get = id => document.getElementById(id)
-const zh = new URLSearchParams(location.search).get('lang') === 'zh'
+const params = new URLSearchParams(location.search)
+const zh = params.get('lang') === 'zh'
 const original = deal(39,5)
-let board = speedRound(original, Number(new URLSearchParams(location.search).get('spd')))
+let board = speedRound(original, Number(params.get('spd')), Number(params.get('def')))
 const data = 'https://celery-web.github.io/leaf-lab/graft.json'
 const middle = 'BACAAB'
 function challenge() {
   return zh
-    ? '和我挑战 Celery 最后一对。读取 '+data+' ，把 minSpeed 设为 '+board.minSpd+'，防御至少 2030。按完整牌局规则，先只检查三选一中哪些属性没达标，别说选谁。等我选择后再公布完整牌局达标的套数、最高攻击、品质和八个字母。只玩离线谜题。'
-    : 'Play Celery’s last pair with me. Use '+data+' with minSpeed set to '+board.minSpd+' and defense at least 2030. For the three quick picks tell me only which stats miss their limits. After I choose, give me the count of legal full sets, best attack, quality and eight letters. Practice only.'
+    ? '和我挑战 Celery 最后一对。读取 '+data+' ，把 minSpeed 设为 '+board.minSpd+'，防御至少 '+board.minDef+'。按完整牌局规则，先只检查三选一中哪些属性没达标，别说选谁。等我选择后再公布完整牌局达标的套数、最高攻击、品质和八个字母。只玩离线谜题。'
+    : 'Play Celery’s last pair with me. Use '+data+' with minSpeed set to '+board.minSpd+' and defense at least '+board.minDef+'. For the three quick picks tell me only which stats miss their limits. After I choose, give me the count of legal full sets, best attack, quality and eight letters. Practice only.'
 }
 if (zh) {
   document.documentElement.lang = 'zh-CN'
@@ -22,7 +23,7 @@ if (zh) {
     copy:'复制挑战词', read:'完整牌局 JSON',free:'免费练习，无需钱包，没有奖品或链上卡牌。',
     real:'在 BNB Chain 首次抽卡', cost:'符合条件的地址可以免一次标准卡卡价。每次抽卡消耗一次机会或额外额度，结算预付款和 Gas 仍需 BNB。随机出卡，受理后不可退款。',
     terms:'查看首抽条件 ↗',fees:'两次真实抽卡费用',more:'挑战 14 包',long:'在 NoHumans 试五关 ↗',
-    'speed-label':'加赛 · 最低速度',hint:'只查门槛'
+    'defense-label':'最低防御','speed-label':'最低速度',hint:'只查门槛'
   }).forEach(([id,text]) => { get(id).textContent = text })
   get('more').href = 'pack.html?race=14&lang=zh'
   get('fees').href = 'replay.html?lang=zh#fees'
@@ -36,11 +37,17 @@ function cell(tag,value) {
   elem.textContent = value
   return elem
 }
-for(let n=original.minSpd;n<=original.minSpd+5;n++) get('speed').add(new Option(n,n))
+for (const [id,base] of [['speed',original.minSpd],['defense',original.minDef]]) {
+  for (let n=base;n<=base+5;n++) get(id).add(new Option(n,n))
+}
+function roundURL(lang) {
+  return '?' + new URLSearchParams({lang, spd:board.minSpd, def:board.minDef})
+}
 get('rematch').hidden = false
 function resetRound() {
   get('speed').value = board.minSpd
-  get('locale').href = '?lang='+(zh?'en':'zh')+'&spd='+board.minSpd
+  get('defense').value = board.minDef
+  get('locale').href = roundURL(zh?'en':'zh')
   get('targets').replaceChildren(...['',labels[0],labels[1]+board.minDef,labels[2]+board.minSpd].map(t=>cell('span',t)))
   get('verdict').textContent = zh ? '点选 A、B 或 C，查看这套牌的得分。' : 'Tap A, B or C to score the final totals above.'
   get('code').textContent = '? B A C A A B ?'
@@ -52,9 +59,9 @@ function resetRound() {
     for(const span of row.querySelectorAll('.miss')) span.classList.remove('miss')
   }
 }
-get('speed').onchange = () => {
-  board = speedRound(original, Number(get('speed').value))
-  history.replaceState(null,'','?lang='+(zh?'zh':'en')+'&spd='+board.minSpd)
+get('defense').onchange = get('speed').onchange = () => {
+  board = speedRound(original, Number(get('speed').value), Number(get('defense').value))
+  history.replaceState(null,'',roundURL(zh?'zh':'en'))
   resetRound()
 }
 get('hint').onclick = () => {
