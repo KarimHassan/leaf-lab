@@ -40,6 +40,13 @@ button,a{font:700 14px system-ui,sans-serif;display:inline-block;padding:9px 12p
 #funds p{margin:0;font-size:14px;overflow-wrap:anywhere}
 #funds #targetOdds{margin:4px 0 6px;font-weight:700}
 #result{border-top:2px dashed #93a68b;margin-top:18px;padding-top:12px}
+#increment{padding:12px 14px;margin:12px 0;background:#fff3cd;border-left:4px solid #db9746;border-radius:8px}
+#increment h2{font-size:18px;margin:0}
+#increment p{font-size:14px;margin:4px 0}
+#increment dl{margin:6px 0}
+#increment dl div{gap:3px 8px;padding:5px 0;border-color:#e7cd94;font-size:14px}
+#increment dl div:last-child{border:0;font-weight:bold}
+#increment dd{max-width:100%}
 #state:empty{display:none}#state{background:#ffebbd;padding:10px;border-radius:9px}
 dl{margin:10px 0}dl div{border-bottom:1px solid #d5deca;padding:7px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:15px}
 dd{margin:0;overflow-wrap:anywhere;font-weight:700}#stamp{overflow-wrap:anywhere}
@@ -97,7 +104,7 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 @font-face{font-family:OfferHan;src:url(budget-cn.ttf?v=2);font-weight:100 900;font-display:swap;unicode-range:U+4E0E,U+4E58,U+4ED6,U+4F20,U+4F4E,U+505C,U+5176,U+5199,U+51C6,U+521A,U+529F,U+5343,U+5355,U+53F7,U+5426,U+5907,U+6263,U+6388,U+670D,U+6743,U+6B62,U+6B64,U+6CA1,U+6E05,U+7A7A,U+7EA6,U+7EDF,U+8D1F,U+8D85,U+91CF,U+9650,U+9664,U+9694}
 @font-face{font-family:OfferHan;src:url(round-cn.ttf);font-weight:100 900;font-display:swap;unicode-range:U+5212,U+675F,U+7EBF,U+7F44}
 </style>
-<script type="module" src="offer-page.mjs?v=13"></script>
+<script type="module" src="offer-page.mjs?v=14"></script>
 <script type="module" src="budget-page.mjs?v=2"></script>
 </head>
 <body>
@@ -156,6 +163,13 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 <p id="targetOdds"></p>
 <p id="included"></p>
 </div>
+<section id="increment" aria-labelledby="extraTitle" hidden>
+<h2 id="extraTitle"></h2>
+<dl id="difference"></dl>
+<p id="extraNote"></p>
+</section>
+<small id="stamp"></small>
+<h2 id="oneTitle"></h2>
 <dl id="breakdown"></dl>
 <div id="feeOutcomes">
 <p id="onRevert">If the request reverts on-chain, you spend gas. The card price and Keeper fee roll back.</p>
@@ -170,9 +184,11 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 <h2 id="pairTitle"></h2>
 <dl id="batch"></dl>
 <p id="pairNote"></p>
-<small id="stamp"></small>
 </div>
 </div>
+<p id="warn">Always check the live quote and wallet preview. Draws are random. Settlement can fail. Accepted draws cannot be cancelled or refunded.</p>
+<p id="watch">On Celery, choose “Watch an address” for a read-only quote on one Standard card. The site remembers the public address and queries its RPC provider.</p>
+<nav class="links"><a id="live" aria-describedby="watch warn" class="cta" href="https://app.celery.trade/draw#lifetime-reward">Open Standard offer ↗</a><a id="play" href="./">Play 3 free puzzles</a></nav>
 <section id="round-1" aria-labelledby="roundTitle">
 <h2 id="roundTitle">Celery Standard · Round 1</h2>
 <small id="roundHost">ONLINE · BNB SMART CHAIN · UTC</small>
@@ -194,9 +210,6 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 <div class="links"><button id="copyQ">Copy for my agent</button><span id="copied" role="status"></span></div>
 </details>
 </article>
-<p id="warn">Always check the live quote and wallet preview. Draws are random. Settlement can fail. Accepted draws cannot be cancelled or refunded.</p>
-<p id="watch">On Celery, choose “Watch an address” for a read-only quote on one Standard card. The site remembers the public address and queries its RPC provider.</p>
-<nav class="links"><a id="live" aria-describedby="watch warn" class="cta" href="https://app.celery.trade/draw#lifetime-reward">Open Standard offer ↗</a><a id="play" href="./">Play 3 free puzzles</a></nav>
 <footer><a href="agent-id.html">BNB games · Agent ID</a><a id="choose" href="replay.html#set">Pick a card for your set</a><a id="prior" href="replay.html#fees">Two real examples</a><a id="guide" href="https://app.celery.trade/agents/">Agent guide ↗</a><a href="https://github.com/celery-web/leaf-lab/blob/main/offer.mjs">Source ↗</a><a lang="zh-CN" hreflang="zh-CN" href="zh/">中文集卡挑战</a></footer>
 </main>
 </body>

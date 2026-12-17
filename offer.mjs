@@ -49,6 +49,7 @@ export function comparePair(first,two,keeper,pairKeeper){
   return {
     quantity:2,extraCredits:Number(credits),cardBNB:units(card),keeperBNB:units(pairKeeper),
     subtotalBNB:units(card+pairKeeper),
+    additionalCardBNB:units(card-first[3]),additionalKeeperBNB:units(pairKeeper-keeper),
     additionalBNBBeforeGas:units(card+pairKeeper-first[3]-keeper),
     networkGasBNB:null
   }

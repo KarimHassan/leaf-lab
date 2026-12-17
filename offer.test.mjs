@@ -69,12 +69,19 @@ test('one waiver, one two-card batch and two different prepaid fees',()=>{
   const batch=(a,b)=>comparePair(a,b,47400000000000n,70800000000000n)
   assert.deepEqual(batch(one,pair),{
     quantity:2,extraCredits:0,cardBNB:'0.000689423082491495',keeperBNB:'0.0000708',
+    additionalCardBNB:'0.000689423082491495',additionalKeeperBNB:'0.0000234',
     subtotalBNB:'0.000760223082491495',additionalBNBBeforeGas:'0.000712823082491495',networkGasBNB:null
   })
   const paid=one.with(2,1n).with(3,150000000000000n).with(9,1n)
   const paidPair=batch(paid,pair.with(9,2n))
   assert.equal(paidPair.additionalBNBBeforeGas,'0.000562823082491495')
   assert.equal(paidPair.extraCredits,2)
+  assert.equal(paidPair.additionalCardBNB,'0.000539423082491495')
+  assert.equal(paidPair.additionalKeeperBNB,'0.0000234')
+  const flat=comparePair(paid,pair.with(9,1n).with(3,paid[3]+1n),5n,5n)
+  assert.equal(flat.additionalKeeperBNB,'0')
+  assert.equal(flat.additionalCardBNB,'0.000000000000000001')
+  assert.equal(flat.additionalBNBBeforeGas,flat.additionalCardBNB)
   for(const col of [0,7,8]) assert.throws(()=>batch(one,pair.with(col,5n)))
   assert.throws(()=>batch(one,pair.with(9,2n)))
   assert.throws(()=>batch(one,pair.with(3,0n)))

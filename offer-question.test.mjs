@@ -18,6 +18,7 @@ for (const zh of [false,true]) {
       assert.ok(text.includes('https://app.celery.trade/api/v1/draw-quote')===!quote)
       assert.match(text,zh?/回滚.*结算失败.*Keeper 重试.*资料不足/:/request revert.*failed settlement.*Keeper retry.*flag that/)
       if(quote)for(const value of ['#123','0.0000474','0.0001422'])assert.ok(text.includes(value))
+      assert.equal(/extra Keeper fee.*separate draw|多付多少卡价、Keeper.*分两次抽/.test(text),Boolean(quote?.twoCardBatch))
       assert.equal(text.includes('0.00123'),Boolean(quote?.twoCardBatch))
       assert.equal(/eligibility is unknown|不能确认我的资格|无法确认我的资格/.test(text),!quote||quote.example)
     }

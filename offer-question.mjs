@@ -28,8 +28,8 @@ export function offerQuestion(zh, q) {
   )
   const both = q.twoCardBatch
   const two = both ? t(
-    '2 cards · price '+both.cardBNB+' BNB, Keeper '+both.keeperBNB+' BNB. How much more would the pair cost before gas?',
-    '2 张 · 卡价 '+both.cardBNB+' BNB，Keeper 预付 '+both.keeperBNB+' BNB。不含 Gas 比抽一张多多少？'
+    '2 cards · price '+both.cardBNB+' BNB, Keeper '+both.keeperBNB+' BNB. For one request at this block, show the extra card price, extra Keeper fee and total difference before gas. A separate draw needs a new quote.',
+    '2 张 · 卡价 '+both.cardBNB+' BNB，Keeper 预付 '+both.keeperBNB+' BNB。请用同一区块的报价，算一次抽两张比一张多付多少卡价、Keeper 和不含 Gas 的总额。分两次抽需要重新查价。'
   ) : ''
   return [label+' · #'+q.block, guard, context, one, two, terms, explain].filter(Boolean).join('\n')
 }

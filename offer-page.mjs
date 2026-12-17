@@ -1,5 +1,5 @@
-import {offerQuestion} from './offer-question.mjs?v=4'
-import {inspect} from './offer.mjs?v=7'
+import {offerQuestion} from './offer-question.mjs?v=5'
+import {inspect} from './offer.mjs?v=8'
 const $=id=>document.getElementById(id)
 let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
 let result=null,busy=false,status=''
@@ -100,6 +100,7 @@ function render(){
     }
     return row
   }))
+  show('oneTitle',t('1 card · cost breakdown','抽 1 张的费用'))
   table('breakdown',rows)
   show('onRevert', t('If the request reverts on-chain, you spend gas. The card price and Keeper fee roll back.',
     '请求上链后回滚，只付已消耗的网络 Gas，卡价和 Keeper 费用都不会扣。'))
@@ -117,6 +118,15 @@ function render(){
   show('capNote',t('Players claimed '+count(holderClaimsToday)+' holder rewards today. The daily cap applies only to task 40. Eligible addresses can still get their one-time automatic waiver when those claims run out. A slot or credit is required. Keeper and gas cost BNB.',
     '今天已领取 '+count(holderClaimsToday)+' 份持币奖励。每日名额只限制任务 40。即使名额用完，符合条件的地址仍可享一次首抽免卡价，消耗一次抽卡机会或额外额度。Keeper 和 Gas 仍需 BNB。'))
   const pair=q.twoCardBatch
+  $('increment').hidden=!pair
+  show('extraTitle',t('Add a second card to this draw','同一次抽卡多选一张'))
+  table('difference',pair?[
+    [t('Extra card price','多付卡价'),'+'+pair.additionalCardBNB+' BNB'],
+    [t('Extra Keeper fee','多付 Keeper 费用'),'+'+pair.additionalKeeperBNB+' BNB'],
+    [t('Total increase before gas','合计多付（不含 Gas）'),'+'+pair.additionalBNBBeforeGas+' BNB']
+  ]:[])
+  show('extraNote',t('One request for 2 cards versus 1 at the same block. A separate draw needs a fresh quote.',
+    '按同一区块比较一次抽 2 张和 1 张的报价。分两次抽需要重新查价。'))
   show('pairTitle',t('2 cards in one request','一次抽 2 张'))
   table('batch',pair?[
     [t('Card prices combined','两张卡价合计'),pair.cardBNB+' BNB'],
