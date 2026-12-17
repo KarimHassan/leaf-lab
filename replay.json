@@ -112,6 +112,14 @@
     "agentIdRequired": false,
     "requiresBNB": true,
     "zeroValueMint": false,
+    "readOnly": {
+      "example": "https://app.celery.trade/api/v1/draw-quote",
+      "round": "getRound(uint32)",
+      "card": "quoteMint(address,uint32,uint32)",
+      "keeper": "quoteSettlementFee(bytes4,uint32,uint256)",
+      "note": "The sample uses a reference address. Neither eligibility nor settlement service availability is guaranteed. Request gas is extra."
+    },
+    "requestMethodInReceipts": "requestMint(uint32,uint32,uint64,uint32,uint256,uint256,uint256)",
     "settlement": "separate transaction",
     "eligibleOffer": "Once per eligible address, one first Standard card price is waived using one slot or extra credit. Keeper prepayment and network gas require BNB.",
     "check": "Use the official guide and a fresh quote before deciding whether to draw. A sample quote cannot determine personal eligibility."

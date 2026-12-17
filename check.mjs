@@ -55,7 +55,7 @@ for(const doc of [spec,replay])assert.equal(doc.liveGame.offer,offer)
 for(const file of ['index.html','replay.html','agent-id.html','gacha.html','offer.html','graft.html']){
   const markup=readFileSync(new URL('./'+file,import.meta.url),'utf8')
   const links=[...markup.matchAll(/href="(https:\/\/app\.celery\.trade\/draw[^"]*)"/g)]
-  assert.equal(links.length,file==='gacha.html'?2:1)
+  assert.equal(links.length,['gacha.html','offer.html'].includes(file)?2:1)
   for(const [,href] of links)assert.equal(href,offer)
 }
 
@@ -134,6 +134,10 @@ assert(page.includes(replay.liveGame.quoteExample) && page.includes('id="copyPro
 
 const {discovery,receipts}=replay
 assert.equal(discovery.zeroValueMint,false)
+assert.equal(discovery.readOnly.example,replay.liveGame.quoteExample)
+assert.equal(discovery.readOnly.card,'quoteMint(address,uint32,uint32)')
+assert.equal(discovery.readOnly.keeper,'quoteSettlementFee(bytes4,uint32,uint256)')
+assert.equal(discovery.requestMethodInReceipts,'requestMint(uint32,uint32,uint64,uint32,uint256,uint256,uint256)')
 assert.equal(discovery.agentIdRequired,false)
 assert.equal(discovery.requiresBNB,true)
 assert.equal(receipts.samples.length,replay.cards.length)

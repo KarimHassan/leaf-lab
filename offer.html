@@ -92,7 +92,16 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 #budgetResults{margin:10px 0 0;padding:12px;background:var(--milk);border:2px solid;border-radius:10px}
 #requestCap{display:block;font:700 21px/1.3 Space,system-ui;overflow-wrap:anywhere}
 #bill div{font-size:14px}
-#bill div:last-child:not(:only-child){background:#e5f8ba;font-weight:bold;padding:7px 4px}
+#settledCard{padding:12px;margin-top:10px;border-radius:12px;background:#e5f8ba;border:2px solid var(--ink)}
+#settledCard b{display:block;font-size:clamp(17px,4.7vw,23px);overflow-wrap:anywhere}
+#settledCard strong{display:block;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#settledCard p{font-size:14px;margin:5px 0}
+#settledCard #sampleCap{font-family:system-ui,sans-serif!important;letter-spacing:normal;word-spacing:1px}
+#settledCard details{padding:7px 0;border:0;border-top:1px solid #74974d;border-radius:0;background:transparent;margin-top:9px}
+#settledCard summary{font-size:15px}
+#settledCard a{margin:4px 0}
+#settledCard #costPlay{background:var(--ink);color:var(--milk)}
+#budgetResults:has(#limitHeading[hidden]):has(#budgetDelta:empty){display:none}
 #budgetState{color:#903b21}
 #budgetState:empty{display:none}
 #budgetLabel{display:block;font-size:14px;font-weight:700;margin:10px 0 0}
@@ -105,7 +114,7 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 @font-face{font-family:OfferHan;src:url(round-cn.ttf);font-weight:100 900;font-display:swap;unicode-range:U+5212,U+675F,U+7EBF,U+7F44}
 </style>
 <script type="module" src="offer-page.mjs?v=14"></script>
-<script type="module" src="budget-page.mjs?v=2"></script>
+<script type="module" src="budget-page.mjs?v=3"></script>
 </head>
 <body>
 <main>
@@ -128,6 +137,20 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 <button id="resetBudget" type="button" hidden></button>
 </div>
 <p id="receiptError" hidden></p>
+<section id="settledCard" hidden>
+<div aria-live="polite">
+<small id="actualTag"></small><b id="actualBNB"></b>
+<p id="actualParts"></p>
+<small id="capTag"></small><strong id="sampleCap"></strong>
+</div>
+<details id="receiptDetails">
+<summary id="costToggle"></summary>
+<dl id="bill"></dl><p id="mathCost"></p>
+<a id="proofCost" target="_blank" rel="noopener noreferrer" hidden></a>
+</details>
+<p id="costRules"></p>
+<a id="costPlay" href="https://app.celery.trade/draw#lifetime-reward"></a>
+</section>
 <div id="values">
 <label><span id="valueTag"></span><input id="valueBNB" type="text" inputmode="decimal" autocomplete="off" maxlength="36" spellcheck="false"></label>
 <label><span id="limitTag"></span><input id="gasLimit" type="text" inputmode="numeric" autocomplete="off" maxlength="20" spellcheck="false"></label>
@@ -139,10 +162,8 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 <div aria-live="polite">
 <p id="budgetState"></p>
 <div id="budgetResults" hidden>
-<small id="maxTag"></small><b id="requestCap"></b>
+<div id="limitHeading"><small id="maxTag"></small><b id="requestCap"></b><p id="manualMath"></p></div>
 <p id="budgetDelta"></p>
-<dl id="bill"></dl><p id="mathCost"></p>
-<a id="proofCost" target="_blank" rel="noopener noreferrer" hidden></a>
 </div>
 </div>
 </details>

@@ -1,4 +1,4 @@
-import {budget,settledBudget,checkBudget} from './request-cost.mjs?v=2'
+import {budget,settledBudget,checkBudget} from './request-cost.mjs?v=3'
 const $=id=>document.getElementById(id)
 const fields=['valueBNB','gasLimit','capGwei'].map($)
 const t=(en,zh)=>document.documentElement.lang==='zh-CN'?zh:en
@@ -15,10 +15,10 @@ function fill(item){
   render()
 }
 function costs(items){
-  $('bill').replaceChildren(...items.map(([name,amount])=>{
+  $('bill').replaceChildren(...items.map(([name,amount,unit='BNB'])=>{
     const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd')
     dt.textContent=name
-    dd.textContent=amount+' BNB'
+    dd.textContent=amount+' '+unit
     row.append(dt,dd)
     return row
   }))
@@ -46,6 +46,12 @@ function render(){
     $(id).setAttribute('aria-pressed',String(!!selected&&selected===examples[i]))
   }
   const values=fields.map(el=>el.value.trim())
+  $('settledCard').hidden=true
+  if(!selected)$('receiptDetails').open=false
+  $('values').hidden=!!selected
+  $('budgetNote').hidden=!!selected
+  $('limitHeading').hidden=!!selected
+  $('manualMath').textContent=''
   $('proofCost').hidden=!selected
   $('proofCost').removeAttribute('href')
   $('budgetResults').hidden=true
@@ -80,10 +86,25 @@ function render(){
       label('budgetDelta','Enter a BNB limit of zero or more with up to 18 decimal places.','请输入非负的 BNB 预算，最多 18 位小数。')
     }
   }
-  const rows=[[t('Maximum network fee','网络费上限'),estimate.maxNetworkGasBNB]]
+  const rows=[]
   if(selected){
     const {card,r}=selected
-    rows.push([t('BNB returned by contract','合约退回'),card.returnedBNB],
+    $('settledCard').hidden=false
+    const name=card.position==='Bloom'?$('bloomLabel').textContent:$('leafLabel').textContent
+    $('actualTag').textContent=name+t(' · ACTUAL COST',' · 实际总支出')
+    $('actualBNB').textContent=card.totalCostBNB+' BNB'
+    $('actualParts').textContent=t('Card 0','卡价 0')+' + Keeper '+selected.keeper+' + Gas '+card.gas
+    label('capTag','REQUEST CEILING · EXAMPLE','示例 · 请求上限')
+    $('sampleCap').textContent=estimate.maxRequestBNB+' BNB'
+    label('costToggle','Where did the BNB go?','查看费用明细')
+    label('costRules','Eligible players pay no card price on their first single Standard draw. You still need a slot or credit and BNB for Keeper and gas. Draws are random and nonrefundable.',
+      '符合条件的首抽免一张 Standard 卡价，仍消耗额度，需用 BNB 预付 Keeper 并支付 Gas。抽卡随机，受理后不可退款。')
+    label('costPlay','Preview one Standard card ↗','查看一张 Standard 报价 ↗')
+    rows.push([t('BNB sent','交易附带金额'),card.attachedBNB],
+      [t('Gas limit','Gas 上限'),r.gasLimit,'gas'],
+      [t('Max fee per gas','Gas 单价上限'),r.maxFeePerGasGwei,'Gwei'],
+      [t('Maximum network fee','网络费上限'),estimate.maxNetworkGasBNB],
+      [t('BNB returned by contract','合约退回'),card.returnedBNB],
       [t('Gas budget never charged','未扣除的 Gas 预算'),r.unusedGasBudgetBNB],
       [t('Keeper prepayment','Keeper 预付'),selected.keeper],
       [t('Actual network fee','实际网络费'),card.gas],
@@ -92,8 +113,8 @@ function render(){
     label('mathCost','This card price was waived. The draw used '+r.gasUsed+' gas at '+r.effectiveGasPriceGwei+' Gwei. The total includes the Keeper prepayment and actual network fee. Future costs can differ.',
       '此卡已免卡价。实际用了 '+r.gasUsed+' Gas，单价 '+r.effectiveGasPriceGwei+' Gwei。实付含 Keeper 预付和实际网络费。每笔费用可能不同。')
   }else{
-    label('mathCost','Value plus gas limit × price cap. This calculation checks neither eligibility nor execution. Check a fresh wallet preview before deciding.',
-      '附带金额加上 Gas 上限乘以单价上限。这里只计算费用，无法确认资格或交易能否成功。请核对钱包最新预览。')
+    label('manualMath','Maximum network fee '+estimate.maxNetworkGasBNB+' BNB. Value plus gas limit × price cap. This checks neither eligibility nor execution. Recheck the wallet preview.',
+      '网络费上限 '+estimate.maxNetworkGasBNB+' BNB。附带金额加上 Gas 上限乘以单价上限。这里只计算费用，无法确认资格或交易能否成功。请核对钱包最新预览。')
   }
   costs(rows)
 }
@@ -127,11 +148,12 @@ async function load(){
     const resp=await fetch('./replay.json',{cache:'no-cache',credentials:'omit',mode:'same-origin',redirect:'error'})
     if(!resp.ok)throw new Error()
     const data=await resp.json()
+    if(data.cardPriceBNB!=='0')throw new Error('expected waived examples')
     examples=['Bloom','Leaf'].map(pos=>{
       const card=data.cards.find(c=>c.position===pos)
       if(!/^0x[a-f0-9]{64}$/.test(card.request))throw new Error()
       const tx=data.receipts.samples.find(row=>row.tokenId===String(card.id))
-      return {card,keeper:data.keeperPrepaymentBNB,r:settledBudget(card,tx)}
+      return {card,keeper:data.keeperPrepaymentBNB,r:settledBudget(card,tx,data.keeperPrepaymentBNB)}
     })
     state='ready'
     if(!manual)return fill(examples[1])

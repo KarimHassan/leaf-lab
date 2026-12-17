@@ -16,6 +16,10 @@ test('match request caps and actual fees by token ID, independently of input ord
   assert.equal(b.totalCostBNB,'0.0000724402')
   assert.equal(b.maxFeePerGasGwei,'0.05')
 })
+test('waived examples match the retained Keeper amount',()=>{
+  assert.equal(settledBudget(card,tx,data.keeperPrepaymentBNB).maxRequestBNB,'0.00017851585')
+  assert.throws(()=>settledBudget(card,tx,'0.0001422'),/keeper/)
+})
 test('exact decimals and a lower actual price',()=>{
   assert.deepEqual(budget('0.000000000000000001','21000','0.000000001'),{
     maxNetworkGasBNB:'0.000000000000021',maxRequestBNB:'0.000000000000021001'})

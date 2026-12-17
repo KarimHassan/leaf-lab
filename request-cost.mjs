@@ -31,11 +31,12 @@ export function checkBudget({valueBNB,gasLimit,priceGwei,budgetBNB}) {
     note:'One BSC request only. Separate fees and calls are excluded. Verify a fresh preview and obtain owner approval before any spending.'}
 }
 
-export function settledBudget(card,tx) {
+export function settledBudget(card,tx,waivedCardKeeperBNB) {
   if(!tx||String(card.id)!==tx.tokenId)throw new Error('receipt')
   const limit=positive(tx.gasLimit), cap=positive(tx.maxFeePerGasWei)
   const used=positive(tx.gasUsed), paid=positive(tx.effectiveGasPriceWei)
   const value=decimal(card.attachedBNB,18), back=decimal(card.returnedBNB,18)
+  if(waivedCardKeeperBNB!==undefined && value-back!==decimal(waivedCardKeeperBNB,18))throw new Error('inconsistent keeper')
   if(used>limit||paid>cap||back>value||decimal(card.gas,18)!==used*paid||
       decimal(card.totalCostBNB,18)!==value-back+used*paid)throw new Error('inconsistent receipt')
   const priceGwei=units(cap,9)
