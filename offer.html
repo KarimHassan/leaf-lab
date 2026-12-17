@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://celery-pub.github.io https://bsc-dataseed.bnbchain.org; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://celery-pub.github.io https://bsc-dataseed.bnbchain.org; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Check your Celery Standard card price · BNB Chain</title>
 <meta name="description" content="Compare one Standard card with a two-card batch at the same BNB Chain block. Check card prices and Keeper fees without a wallet connection or signature.">
 <meta property="og:title" content="Is your Celery Standard card price waived?">
@@ -52,8 +52,33 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 #watch{font-size:14px}
 #limits{margin:13px 0;padding:10px;border-radius:10px;background:#edf3e6}
 #limits summary{cursor:pointer;font-weight:700}#capNote{font-size:14px;margin-bottom:0}
+#budget{margin-top:15px;padding:13px;background:#f4f8e8;border:1.5px solid #829774;border-radius:12px;scroll-margin-top:12px}
+#budget summary{cursor:pointer;font-weight:700;font-size:17px}
+#budget [hidden]{display:none}
+#budget .links{gap:6px}
+#budget button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:7px;font-size:13px}
+#budget .links{align-items:stretch}
+#budget button img{display:inline-block;flex-shrink:0}
+#values{align-items:end}
+@media(max-width:435px){#budget .links button:not(#resetBudget){flex:1 1 auto}#budget #manualCost{flex-basis:100%}}
+#budget button[aria-pressed=true]{background:var(--mint)}
+#budget img{float:none;width:21px;height:21px;margin:0 5px 0 0;border:0;vertical-align:middle}
+#values{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#values label{min-width:0;font-size:14px;margin:7px 0 0}
+#values label:first-child{grid-column:1/-1}
+#values input{margin-top:4px;width:100%;font-size:16px}
+#values input:read-only{color:#284132;background:#eff3e8;cursor:default}
+#budgetNote,#mathCost{font-size:13px}
+#budgetResults{margin:10px 0 0;padding:12px;background:var(--milk);border:2px solid;border-radius:10px}
+#requestCap{display:block;font:700 21px/1.3 Space,system-ui;overflow-wrap:anywhere}
+#bill div{font-size:14px}
+#bill div:last-child:not(:only-child){background:#e5f8ba;font-weight:bold;padding:7px 4px}
+#budgetState{color:#903b21}
+#budgetState:empty{display:none}
+@font-face{font-family:OfferHan;src:url(budget-cn.ttf);font-weight:100 900;font-display:swap;unicode-range:U+4E0E,U+4E58,U+4ED6,U+4F20,U+5176,U+5199,U+51C6,U+529F,U+5343,U+5355,U+53F7,U+5426,U+5907,U+6263,U+670D,U+6B64,U+6E05,U+7A7A,U+7EA6,U+7EDF,U+9650,U+9664,U+9694}
 </style>
 <script type="module" src="offer-page.mjs?v=9"></script>
+<script type="module" src="budget-page.mjs"></script>
 </head>
 <body>
 <main>
@@ -66,6 +91,31 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 <p id="without">Try a public example without entering an address. Your own eligibility may differ.</p>
 <div class="links"><button class="cta" id="example" aria-describedby="without" disabled>See example costs</button><a id="practice" href="pack.html">Play a free pack</a></div>
 <noscript><p>Enable JavaScript for this optional read-only check. The agent guide below works without it.</p></noscript>
+<details id="budget">
+<summary id="budgetTitle">How much BNB should I have ready?</summary>
+<p id="budgetIntro"></p>
+<div class="links">
+<button id="bloomCost" type="button" disabled><img src="bloom.svg" alt=""><span id="bloomLabel"></span></button>
+<button id="leafCost" type="button" disabled><img src="leaf.svg" alt=""><span id="leafLabel"></span></button>
+<button id="manualCost" type="button"></button>
+<button id="resetBudget" type="button" hidden></button>
+</div>
+<p id="receiptError" hidden></p>
+<div id="values">
+<label><span id="valueTag"></span><input id="valueBNB" type="text" inputmode="decimal" autocomplete="off" maxlength="36" spellcheck="false"></label>
+<label><span id="limitTag"></span><input id="gasLimit" type="text" inputmode="numeric" autocomplete="off" maxlength="20" spellcheck="false"></label>
+<label><span id="priceTag"></span><input id="capGwei" type="text" inputmode="decimal" autocomplete="off" maxlength="36" spellcheck="false"></label>
+</div>
+<p id="budgetNote"></p>
+<div aria-live="polite">
+<p id="budgetState"></p>
+<div id="budgetResults" hidden>
+<small id="maxTag"></small><b id="requestCap"></b>
+<dl id="bill"></dl><p id="mathCost"></p>
+<a id="proofCost" target="_blank" rel="noopener noreferrer" hidden></a>
+</div>
+</div>
+</details>
 <details id="personal">
 <summary id="personalTitle">Check a public address instead</summary>
 <label for="account" id="label">Public BSC address</label>

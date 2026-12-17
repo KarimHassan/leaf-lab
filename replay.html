@@ -79,6 +79,7 @@ details p{margin:10px 0 0;font-size:15px}
 #ticket a:first-of-type{background:var(--mint)}
 #ticket #scope{font-size:13px;color:#365245}
 @media(max-width:500px){#spots{grid-template-columns:repeat(4,1fr)}}
+@font-face{font-family:Han;src:url(budget-cn.ttf);font-weight:100 900;font-display:swap;unicode-range:U+4E0E,U+9650}
 </style>
 <main>
 <header><strong>celery<span>.</span></strong><button id="lang">中文</button></header>
@@ -140,6 +141,7 @@ details p{margin:10px 0 0;font-size:15px}
 </details>
 <details id="fees"><summary id="ask"></summary><p id="answer"></p></details>
 <div id="costs"></div>
+<a id="budgetLink" href="offer.html#budget">Compare request limits and actual costs</a>
 <footer>Celery · BNB Chain · Standard <a href="replay.json">Agent JSON ↗</a></footer>
 </main>
 <script>
@@ -352,6 +354,8 @@ function render(){
   byId('lang').textContent=t('中文','English')
   byId('title').textContent=t('Two pulls. Which would you keep?','两张卡，你想养哪张？')
   byId('estimate').textContent=t('Check card price','查看卡价')
+  byId('budgetLink').href='offer.html?lang='+t('en','zh')+'#budget'
+  byId('budgetLink').textContent=t('Compare request limits and actual costs','对比请求上限与实付')
   byId('estimate').href='offer.html?lang='+t('en','zh')
   byId('info').textContent=t('Flip two real Standard draws from BNB Chain. This free replay shows the cards at settlement. No wallet, payments or new cards.','点开两张真实的 Standard 抽卡结果，查看结算时的属性。免费回放，无需钱包或付款，不发新卡。')
   let count=0
@@ -401,6 +405,6 @@ render()
 if(location.hash==='#set')requestAnimationFrame(()=>byId('deck').scrollIntoView())
 if(choice!==null)requestAnimationFrame(()=>byId(doubleGoal?'targets':'set').scrollIntoView())
 </script>
-<script type="module" src="webmcp.mjs?v=8"></script>
+<script type="module" src="webmcp.mjs?v=9"></script>
 <script type="module" src="bronze-tool.mjs?v=1"></script>
 </html>

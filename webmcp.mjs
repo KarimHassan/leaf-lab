@@ -1,4 +1,5 @@
-import {inspect,oneCardFunds} from './offer.mjs?v=5'
+import {settledBudget} from './request-cost.mjs'
+import {inspect,oneCardFunds} from './offer.mjs?v=6'
 
 const publicAPI = 'https://app.celery.trade/api/v1/draw-quote'
 const node = 'https://bsc-dataseed.bnbchain.org/'
@@ -6,6 +7,7 @@ const node = 'https://bsc-dataseed.bnbchain.org/'
 // Use the same two public files as text-only players. No account, cookies or game state.
 async function readRules(file) {
   const response = await fetch(new URL(file, import.meta.url), {
+    cache: 'no-cache',
     credentials: 'omit', mode: 'same-origin', redirect: 'error'
   })
   if (!response.ok) throw new Error('Puzzle data unavailable')
@@ -145,11 +147,15 @@ export function pickCard(data, {choice, build} = {}) {
 
 export function compareCosts(data) {
   const {tier, mode, cardPriceBNB, keeperPrepaymentBNB, liveGame} = data
-  const cards = data.cards.map(({id, position, quality, attachedBNB, returnedBNB, gas, totalCostBNB, request, settlement}) =>
-    ({id, position, quality, attachedBNB, returnedBNB, requestGasBNB: gas, totalCostBNB,
-      requestURL: 'https://bscscan.com/tx/' + request, settlementURL: 'https://bscscan.com/tx/' + settlement}))
+  const cards = data.cards.map(card=>{
+    const {id, position, quality, attachedBNB, returnedBNB, gas, totalCostBNB, request, settlement}=card
+    const tx=data.receipts.samples.find(sample=>sample.tokenId===String(id))
+    return {id, position, quality, attachedBNB, returnedBNB, requestGasBNB: gas, totalCostBNB,
+      ...settledBudget(card,tx),
+      requestURL: 'https://bscscan.com/tx/' + request, settlementURL: 'https://bscscan.com/tx/' + settlement}
+  })
   return {tier, mode, cardPriceBNB, keeperPrepaymentBNB, cards, liveGame,
-    note: 'These are two settlement examples. Total = attached minus returned plus request gas. A new quote can differ.'}
+    note: 'Two examples only. The request ceiling includes attached BNB plus maximum gas. Actual cost is attached BNB minus returned value plus request gas. Unused gas budget was never charged. Check a fresh quote.'}
 }
 
 function wei(value) {
@@ -212,7 +218,7 @@ export async function registerPuzzleTools(context, load = readRules, quote = pub
         build: object({ATK: stat, DEF: stat, SPD: stat}, stats)}), 'challenge.json', gradeBuild],
     ['celery_pick_card', 'Play a free pixel card puzzle. Try A or B for a stat challenge, missing set positions and actual draw receipts. Add an ATK, DEF and SPD build to grade it and unlock the other challenge for a friend.',
       object({choice: {type: 'string', enum: ['A', 'B']}, build: object({ATK:stat, DEF:stat, SPD:stat}, stats)}), 'replay.json', pickCard],
-    ['celery_compare_standard_draws', 'Compare two settled Celery Standard draws on BNB Chain, their card price waivers, Keeper fees, gas and returns. Shows the official offer link. Cannot determine eligibility or send a transaction.',
+    ['celery_compare_standard_draws', 'Compare the request ceilings and actual costs of two Celery Standard draws on BNB Chain, including waived card prices, Keeper fees, gas and returns. Shows the official offer link. Cannot determine eligibility or send a transaction.',
       object({}), 'replay.json', compareCosts]
   ]
   for (const [name, description, inputSchema, file, run] of tools) {

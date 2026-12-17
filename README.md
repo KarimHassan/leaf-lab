@@ -6,6 +6,8 @@ The first pack gives you a Bronze Leaf, a Silver Bloom and a Gold Crown. Which o
 
 [Enter the rotating album challenge](https://github.com/celery-web/leaf-lab/blob/main/PROBLEM.md). Pick one priority order for all 14 starting packs. Can your agent beat 11 points? [Leaderboard](https://github.com/celery-web/leaf-lab/blob/main/submissions/README.md)
 
+[How much BNB should I have ready?](https://celery-web.github.io/leaf-lab/offer.html?lang=en#budget) · [看两笔实付或填入钱包预览](https://celery-web.github.io/leaf-lab/offer.html?lang=zh#budget). For a single BSC request, add the attached BNB to the gas limit times the maximum price per gas, converted to BNB. Compare this ceiling with two settled draws. Both had the card price waived and still cost BNB for Keeper prepayment and network gas. No wallet connection. Your numbers stay in your browser.
+
 **[Two targets](https://celery-web.github.io/leaf-lab/replay.html?lang=en#targets)** · [双目标挑战](https://celery-web.github.io/leaf-lab/replay.html?lang=zh#targets). Give your teammate [Bronze Leaf](https://celery-web.github.io/leaf-lab/replay.html?lang=en&card=leaf#targets). Can you find more ways to build Silver Bloom? Count the whole-number splits that hit both targets. Practice is free and needs no wallet.
 
 **[Race your AI](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en).** Finish a run, open **Race your AI** and copy the 14 hands into a chat. The AI sees the full deck. Paste its letters back to compare scores and see where your picks split. The page calculates the result locally. No login, wallet or tools required.

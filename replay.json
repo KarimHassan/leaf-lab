@@ -327,11 +327,14 @@
         "phase": "settlement"
       }
     },
+    "budget": "Use the request transaction gas limit and maxFeePerGasWei for the maximum network fee. Add the attached value once. Actual request cost uses gasUsed and effectiveGasPriceWei plus the attached amount less the returned value. These two examples include no other transactions or wallet charges.",
     "samples": [
       {
         "requestId": "1",
         "tokenId": "1",
         "roundId": "1",
+        "gasLimit": "726317",
+        "maxFeePerGasWei": "50000000",
         "gasUsed": "557704",
         "effectiveGasPriceWei": "50000000"
       },
@@ -339,6 +342,8 @@
         "requestId": "2",
         "tokenId": "2",
         "roundId": "1",
+        "gasLimit": "658669",
+        "maxFeePerGasWei": "50000000",
         "gasUsed": "500804",
         "effectiveGasPriceWei": "50000000"
       }
