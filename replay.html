@@ -96,7 +96,7 @@ details p{margin:10px 0 0;font-size:15px}
 #ticket dt{font:14px Han,system-ui}
 #ticket dt:nth-of-type(2),#ticket dd:nth-of-type(2){font-weight:700;color:#19563e;padding-bottom:5px;border-bottom:1px solid #8d9a86}
 #ticket a{display:inline-block;font-size:14px;padding:5px 8px;margin:3px 4px 0 0}
-#ticket a:first-of-type{background:var(--mint)}
+#ticket #checkOffer{background:var(--mint)}
 #ticket #scope{font-size:13px;color:#365245}
 @media(max-width:500px){#spots{grid-template-columns:repeat(4,1fr)}}
 </style>
@@ -150,7 +150,10 @@ details p{margin:10px 0 0;font-size:15px}
 <dl id="lines" aria-labelledby="ticketTitle"></dl>
 <p id="scope"></p>
 <a id="checkOffer" href="offer.html"></a>
+<div id="snapshot"></div>
 <a id="proof" target="_blank" rel="noopener noreferrer"></a>
+<a id="settled" target="_blank" rel="noopener noreferrer"></a>
+<a id="reads" href="replay.json">Agent JSON</a>
 </div>
 </div>
 <aside id="nextStep" aria-labelledby="realDraw">
@@ -381,7 +384,14 @@ function showReceipt(card){
     '请求附带 '+card.attachedBNB+' BNB，当笔退回 '+card.returnedBNB+' BNB。你的卡价和费用可能不同。')
   byId('checkOffer').textContent=t('Check a new quote','查看当前报价')
   byId('checkOffer').href='offer.html?lang='+t('en','zh')
-  byId('proof').textContent=t('View request ↗','查看请求 ↗')
+  const before=Number(card.requestBlock)-1
+  byId('snapshot').textContent=t(
+    'BSC block '+before+' · quoteMint for one Standard card returned a zero card price. Completed draws went from 0 to 1 by settlement.',
+    'BSC 区块 '+before+' · quoteMint 查询单张 Standard 卡价为 0，结算后已完成抽卡数从 0 变为 1。')
+  byId('proof').textContent=t('Request ','请求 ')+card.requestBlock+' ↗'
+  byId('settled').textContent=t('Settlement ','结算 ')+card.settlementBlock+' ↗'
+  byId('settled').href='https://bscscan.com/tx/'+card.settlement
+  byId('reads').textContent=t('Recheck on BSC · JSON','链上复核 · JSON')
   byId('proof').href='https://bscscan.com/tx/'+card.request
 }
 function setPuzzle(active){
@@ -507,7 +517,8 @@ byId('copyPrompt').onclick=async()=>{
     byId('copied').textContent=t('Copy the selected text','请手动复制')
   }
 }
-if(doubleGoal)choice=new URLSearchParams(location.search).get('card')==='leaf'?1:0
+const receiptMode=location.hash==='#ticket'
+if(doubleGoal||receiptMode)choice=new URLSearchParams(location.search).get('card')==='leaf'?1:0
 if(location.hash==='#bloom')choice=0
 if(location.hash==='#leaf')choice=1
 if(location.hash==='#set'||choice!==null)for(const btn of buttons)btn.setAttribute('aria-pressed','true')
@@ -516,7 +527,7 @@ if(location.hash==='#randomness')byId('randomness').open=true
 if(location.hash==='#fees')byId('fees').open=true
 render()
 if(location.hash==='#set')requestAnimationFrame(()=>byId('deck').scrollIntoView())
-if(choice!==null)requestAnimationFrame(()=>byId(doubleGoal?'targets':'set').scrollIntoView())
+if(choice!==null)requestAnimationFrame(()=>byId(receiptMode?'ticket':doubleGoal?'targets':'set').scrollIntoView())
 </script>
 <script type="module" src="webmcp.mjs?v=10"></script>
 <script type="module" src="bronze-tool.mjs?v=3"></script>

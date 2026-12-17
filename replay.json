@@ -409,6 +409,30 @@
           "positionIndex": 2
         }
       ]
+    },
+    "archiveReads": {
+      "scope": "BSC mainnet at the named blocks. Use a read-only archive node. No wallet required. Each quote is specific to its original buyer and block.",
+      "method": "For each card, read both successful receipts and the request transaction. Check the destination against the mint proxy in the matching deployment and obtain the buyer from the transaction sender. At the block before the request call quoteMint(buyer,1,1) and completedDraws(buyer) on that proxy. Compare bnbFee in wei and the completed count. Read completedDraws again at settlement. The quoted card price excludes Keeper prepayment and gas.",
+      "samples": [
+        {
+          "tokenId": "1",
+          "beforeBlock": "139467677",
+          "bnbFeeWei": "0",
+          "completedBefore": "0",
+          "settlementBlock": "139467690",
+          "completedAfter": "1",
+          "report": "https://celery-web.github.io/leaf-lab/replay.html?card=bloom#ticket"
+        },
+        {
+          "tokenId": "2",
+          "beforeBlock": "139469391",
+          "bnbFeeWei": "0",
+          "completedBefore": "0",
+          "settlementBlock": "139469407",
+          "completedAfter": "1",
+          "report": "https://celery-web.github.io/leaf-lab/replay.html?card=leaf#ticket"
+        }
+      ]
     }
   }
 }

@@ -141,6 +141,16 @@ assert.equal(discovery.requestMethodInReceipts,'requestMint(uint32,uint32,uint64
 assert.equal(discovery.agentIdRequired,false)
 assert.equal(discovery.requiresBNB,true)
 assert.equal(receipts.samples.length,replay.cards.length)
+assert.equal(receipts.archiveReads.samples.length,replay.cards.length)
+for(const [i,read] of receipts.archiveReads.samples.entries()){
+  const card=replay.cards[i]
+  assert.equal(read.tokenId,String(card.id))
+  assert.equal(BigInt(read.beforeBlock)+1n,BigInt(card.requestBlock))
+  assert.equal(read.settlementBlock,card.settlementBlock)
+  assert.equal(BigInt(read.bnbFeeWei),wei(replay.cardPriceBNB))
+  assert.deepEqual([read.completedBefore,read.completedAfter],['0','1'])
+  assert.equal(read.report,'https://celery-web.github.io/leaf-lab/replay.html?card='+card.position.toLowerCase()+'#ticket')
+}
 assert.equal(new Set(receipts.samples.map(c=>c.tokenId)).size,receipts.samples.length)
 for(const tx of receipts.samples) {
   assert.match(tx.requestId,/^[1-9][0-9]*$/)
