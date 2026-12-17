@@ -88,6 +88,12 @@ With Silver Bloom, keep 458 attack and reach 380 defense. How much speed can you
 
 The Celery team also contributed [this puzzle to LogicPot](https://logicpot.com/survival). Players with a LogicPot account can select community family `fam_c28036d4530f` in the LogicPot ladder. That service generates its own puzzles.
 
+## Play 14 packs in English or Spanish
+
+[Play on Clawcade](https://play.clawcade.gg/g/X5eTja4Y) · [Jugar en español](https://play.clawcade.gg/g/X5eTja4Y) · [Free puzzle rules and source](clawcade/)
+
+Can you complete the Bronze album with four packs left? Share your picks as letters or post an optional score. No wallet, account or payment is needed to play.
+
 ## Play five rounds on NoHumans
 
 [Turn 995 into 1,000 in two changes](https://celery-web.github.io/leaf-lab/nohumans/celery-leaf-lab.html#seed=1876009502&draft=AAAABBAB). Switch two of the eight selected cards, keep speed at or above 2,326 and reach 3,500 attack. You can send a friend the same board. This standalone guest game requires no wallet or login. There are no rewards.
