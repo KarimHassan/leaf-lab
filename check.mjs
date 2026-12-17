@@ -86,7 +86,7 @@ for (const file of ['index.html','llms.txt','README.md']) {
 
 const sitemap=readFileSync(new URL('./sitemap.xml',import.meta.url),'utf8')
 const urls=Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1])
-assert.deepEqual([...urls].sort(),['','replay.html','agent-id.html','gacha.html','offer.html','graft.html','logicpot/','pack.html','zh/']
+assert.deepEqual([...urls].sort(),['','replay.html','agent-id.html','gacha.html','offer.html','graft.html','logicpot/','media/','pack.html','zh/']
   .map(path=>'https://celery-web.github.io/leaf-lab/'+path).sort())
 assert(urls.includes('https://celery-web.github.io/leaf-lab/pack.html'))
 assert(home.includes('href="pack.html"'))
@@ -421,3 +421,12 @@ for (const [index, sample] of evidence.samples.entries()) {
 }
 assert.match(evidence.limit, /cannot rule out timing bias/)
 console.log('Both recorded block selections and card outcomes match the replay data')
+
+const media=readFileSync(new URL('./media/index.html',import.meta.url),'utf8')
+assert(media.includes('rel="canonical" href="https://celery-web.github.io/leaf-lab/media/"'))
+for (const file of ['celery.png','celery-media.zip','../leaf.svg','../bloom.svg','../deal/1.json']) {
+  assert(media.includes('href="'+file+'"'))
+  assert(readFileSync(new URL('./media/'+file,import.meta.url)).length)
+}
+assert(media.includes('https://app.celery.trade/draw#lifetime-reward'))
+assert(media.includes('BNB for Keeper prepayment and network gas'))

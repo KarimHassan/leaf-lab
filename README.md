@@ -2,6 +2,8 @@
 
 **[Play blind · first pack only](https://celery-web.github.io/leaf-lab/deal/1.json)** · Pick A, B or C before you fetch the next pack. Free, no sign-in or wallet. The examples below include previous players’ choices.
 
+[Media kit and demo](https://celery-web.github.io/leaf-lab/media/) · Celery logo, card art, 60-second video, subtitles and first-draw conditions.
+
 [Beat a 7/8 run](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=AAAAAABBACAAAA) · [中文挑战](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh#picks=AAAAAABBACAAAA) · [日本語で遊ぶ](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=ja#picks=AAAAAABBACAAAA)
 
 [Take the fourth seat](https://celery-web.github.io/leaf-lab/fourth.html) · [第四席](https://celery-web.github.io/leaf-lab/fourth.html?lang=zh). Three players finished in ten packs. Only packs 3–5 can differ. Their choices were AAA, BCB and CAC. Reply with three letters. Pick A or C in the middle to collect Bronze Seed, and A, B or C in the other two packs. Each pair of players earns one point for each letter that differs. Can all four albums qualify and score 14 together?
