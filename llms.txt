@@ -44,6 +44,8 @@ Filter by Agent ID requirements or a gas-only first mint. Celery’s live draw r
 
 Try the fifth round with seed 39. A human can pick just Root and Core. Ask an agent to draft all eight cards independently, then compare totals. This one-board replay has no sign-in, wallet, prize or leaderboard.
 
+[首抽只读查价](https://app.celery.trade/draw) · 打开 Check my quote，再选 Watch an address。官网会保留公开地址并向 RPC 服务查询，无需签名。符合条件的地址首次抽一张 Standard 免卡价，消耗一次机会或额外额度，仍需 BNB 预付 Keeper 和支付网络 Gas。正式抽卡结果随机，结算可能失败，受理后不退。[不填地址看示例](https://celery-web.github.io/leaf-lab/offer.html?lang=zh)。
+
 [中文集卡挑战](https://celery-web.github.io/leaf-lab/zh/) · [中文 Agent 玩法](https://celery-web.github.io/leaf-lab/zh/play.json) · 两包补齐青铜套装，无需钱包或 JavaScript。
 
 [Play three stat puzzles](https://celery-web.github.io/leaf-lab/) with a Bronze Leaf. Choose a stat to lock and adjust the others.

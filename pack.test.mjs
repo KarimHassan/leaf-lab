@@ -104,7 +104,9 @@ test('the fee shortcut preserves the shared hand and review links open separatel
   assert.match(page,/<aside id="live-offer" aria-labelledby="live" tabindex="-1">/)
   for(const html of [page,read('zh/index.html')]){
     const links=html.match(/<a [^>]*href="(?:https:\/\/app\.celery\.trade\/(?:draw|agents)|(?:\.\.\/)?offer\.html)[^>]*>/g)
-    assert.equal(links.length,3)
+    const expected = html === page ? 3 : 4
+    assert.equal(links.length,expected)
+    assert.equal(new Set(links.map(link=>link.match(/href="([^"]+)"/)[1])).size,expected)
     assert(links.some(link=>link.includes('href="'+spec.liveGame.offer+'"')))
     for(const link of links){
       assert.match(link,/target="_blank"/)

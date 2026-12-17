@@ -42,3 +42,18 @@ test('Chinese choices and artwork match all six codes and exactly one winning pa
   assert.deepEqual(wins,['BB'])
   assert.ok(page.includes('答案是 '+wins[0]))
 })
+
+test('the Chinese quote path starts at the introduction and keeps address-free options',()=>{
+  const {readOnlyQuote,offer,publicExample}=spec.live
+  assert.equal(readOnlyQuote.url,'https://app.celery.trade/draw')
+  assert.equal(offer,readOnlyQuote.url+'#lifetime-reward')
+  const box=page.split('<section class="quote"')[1].split('</section>')[0]
+  const steps=[...box.matchAll(/<b lang="en">([^<]+)<\/b>/g)].map(x=>x[1])
+  assert.deepEqual(steps,readOnlyQuote.steps)
+  assert.deepEqual(steps,['Check my quote','Watch an address'])
+  assert.ok(box.includes('href="'+readOnlyQuote.url+'" aria-describedby="privacy"'))
+  assert.ok(box.includes('id="privacy"') && box.includes('RPC'))
+  assert.ok(box.includes('href="../offer.html?lang=zh"'))
+  assert.ok(page.includes('href="'+publicExample+'"'))
+  assert.doesNotMatch(box,/<form|<input|0x[0-9a-f]{40}/i)
+})

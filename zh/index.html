@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://celery-web.github.io/leaf-lab/zh/">
 <link rel="alternate" type="application/json" href="play.json" title="中文 Agent 玩法">
 <link rel="icon" href="../leaf.svg">
-<link rel="stylesheet" href="play.css?v=2">
+<link rel="stylesheet" href="play.css?v=3">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:url" content="https://celery-web.github.io/leaf-lab/zh/">
 <meta property="og:title" content="Celery · 只差两张，你会怎么选？">
@@ -48,8 +48,13 @@
 <h2>在 BNB Chain 抽你的第一张卡</h2>
 <p>Celery 是一款像素卡牌链游。正式抽卡的结果随机，不能三选一。卡牌可以升级、交易，也可以集齐同品质八个不同部位后融合。</p>
 <p><strong>符合条件的地址首次抽 Standard 可免一张卡价。</strong>需消耗一次抽卡机会或额外额度，仍需用 BNB 预付 Keeper 费用并支付网络 Gas。结算可能失败，受理后不可取消或退款。</p>
-<div class="actions"><a class="primary" href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer">查看首抽条件 ↗</a><a href="../offer.html?lang=zh" target="_blank" rel="noopener noreferrer">先看费用示例</a></div>
-<details><summary>在 GameHavn 查看官网</summary><p>点 View website，或使用以下网址。</p><blockquote>https://app.celery.trade/draw#lifetime-reward</blockquote></details>
+<section class="quote" aria-labelledby="quote-title">
+<h3 id="quote-title">我的首抽要付多少 BNB？</h3>
+<p>打开官网，点 <b lang="en">Check my quote</b>，再选 <b lang="en">Watch an address</b>，用公开地址只读查价。保留 1 张 Standard，核对减免和预付费用，另算 Gas。</p>
+<p id="privacy">查价无需连接钱包或签名。官网会在浏览器保存地址，向 RPC 服务查询。只想先看看？费用示例无需填写地址。</p>
+<div class="actions"><a class="primary" href="https://app.celery.trade/draw" aria-describedby="privacy" target="_blank" rel="noopener noreferrer">去官网查价 ↗</a><a href="../offer.html?lang=zh" target="_blank" rel="noopener noreferrer">看费用示例</a></div>
+</section>
+<details><summary>从 GameHavn 打开首抽条件</summary><p>点 View website 或<a href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer">查看首抽条件 ↗</a>，再依次选 Review 1 Standard card、Check by address 和 Watch an address。</p><blockquote>https://app.celery.trade/draw#lifetime-reward</blockquote></details>
 <h3>让 Agent 帮你算一笔</h3>
 <p>可以使用 Binance Agentic Wallet。Agent ID 为可选项，完成任务 39 可以增加一次当日抽卡机会。只想了解费用，可以把下面这段话发给你的 Agent。</p>
 <blockquote>只读查询 Celery 的 <a href="https://app.celery.trade/api/v1/draw-quote">https://app.celery.trade/api/v1/draw-quote</a>。请用中文给出区块号，解释一张 Standard 的卡价、Keeper 预付、默认预留和另付的 Gas。示例地址不能证明我的资格。查不到就说明原因。不要索取地址、连接钱包、签名或交易。</blockquote>
