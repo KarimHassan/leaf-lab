@@ -11,6 +11,43 @@
       "name": "Celery",
       "activity": "One random Standard card",
       "agentIdRequired": false,
+      "dailyTask": {
+        "taskId": 39,
+        "explainer": "https://celery-web.github.io/leaf-lab/agent-id.html#task39",
+        "block": 139921948,
+        "observedAt": "2026-12-17T18:33:49Z",
+        "dailyResetUTC": "00:00",
+        "startingOrdinarySlots": 3,
+        "startingExtraSlots": 3,
+        "assumptions": "No draws or other task claims today. Reset and new claims are subject to live settings.",
+        "examples": [
+          {
+            "idHeld": false,
+            "eligible": false,
+            "claimed": false,
+            "slots": 6,
+            "source": "read"
+          },
+          {
+            "idHeld": true,
+            "eligible": true,
+            "claimed": false,
+            "slots": 6,
+            "source": "read"
+          },
+          {
+            "idHeld": true,
+            "eligible": false,
+            "claimed": true,
+            "slots": 7,
+            "source": "rule projection"
+          }
+        ],
+        "additionalPaidSlots": 1,
+        "claimRequiresGas": true,
+        "waivesFees": false,
+        "affectsLifetimeOffer": false
+      },
       "agentIdBenefit": "Optional task 39 can add a daily draw slot. It does not waive fees.",
       "eligibility": "First automatic price waiver once per eligible address. Uses one slot or credit. Accepted draws are nonrefundable.",
       "zeroValueEntry": false,

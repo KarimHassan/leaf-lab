@@ -15,11 +15,11 @@
 <meta property="og:description" content="Check Agent ID eligibility and the next fee. Practice with a pixel card, no wallet needed.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="agent-id.css?v=5">
+<link rel="stylesheet" href="agent-id.css?v=6">
 <link rel="stylesheet" href="embedded.css">
 <script defer src="embedded.js"></script>
 <script defer src="nohumans/engine.js"></script>
-<script defer src="agent-id.js?v=5"></script>
+<script defer src="agent-id.js?v=6"></script>
 </head>
 <body>
 <main>
@@ -75,9 +75,24 @@
 <b data-zh="青铜叶子 · 速度 594">Bronze Leaf · 594 speed</b></div>
 </div>
 <section id="quest">
-<h3 data-zh="第一张，想抽到哪个部位？">Which part do you want to draw first?</h3>
-<p data-zh="符合条件的地址首次抽 Standard 可免一张卡价。消耗一次额度，仍需 BNB 预付 Keeper 和支付 Gas。随机抽卡，受理后不退款。">Eligible for your first Standard draw? One card price is waived. You use a slot and still need BNB for the Keeper prepayment and gas. Cards are random. Accepted draws are final.</p>
-<div class="links"><a id="read-quote" href="https://app.celery.trade/guides/ai-agent" data-zh="免地址看报价示例 ↗">Sample quote ↗</a><a id="live" class="primary" href="https://app.celery.trade/draw#lifetime-reward" data-zh="查看我的首抽报价 ↗">Check my draw price ↗</a></div>
+<div id="task39">
+<small data-zh="CELERY · 每日任务 39">CELERY · DAILY TASK 39</small>
+<h3 id="slotTitle" data-zh="有 Agent ID，今天能多抽几次？">How many extra draws does Agent ID unlock?</h3>
+<p data-zh="切换示例，看看当天额度怎么变。无需钱包，不会领取任务。">Switch examples to see the daily limit change. No wallet or claim needed here.</p>
+<div id="slotControls" role="group" aria-labelledby="slotTitle" hidden>
+<button type="button" data-example="none" aria-pressed="true" data-zh="无 ID">No ID</button>
+<button type="button" data-example="held" aria-pressed="false" data-zh="有 ID，未领">ID held</button>
+<button type="button" data-example="claimed" aria-pressed="false" data-zh="已领任务 39">Task 39 claimed</button>
+</div>
+<div id="slotResult" role="status" aria-atomic="true">
+<strong id="slotCount">6</strong>
+<div id="slotBar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i>+</i></div>
+<span id="slotReason">6 daily slots. An eligible Agent ID holder can claim task 39 for one more paid slot.</span>
+</div>
+<p class="note" data-zh="BSC 区块 139921948 · 基础额度 3 + 3，示例中未抽卡、未领其他任务。领取需要 Gas，额度每天 00:00 UTC 重置。">BSC block 139921948 · Starting slots 3 + 3. No draws or other claims in this example. Claiming costs gas. Slots reset at 00:00 UTC.</p>
+</div>
+<p data-zh="首张 Standard 卡价减免与 ID 无关。符合条件的地址可免一次卡价，仍消耗额度或抽卡机会，需用 BNB 预付 Keeper 和支付 Gas。随机抽卡，受理后不退款。">The one-time Standard card price waiver is independent of Agent ID. Eligible draws still use a slot or credit and cost BNB for Keeper prepayment and gas. Cards are random. Accepted draws are final.</p>
+<div class="links"><a id="read-quote" href="https://app.celery.trade/guides/ai-agent" data-zh="免地址看报价示例 ↗">Sample quote ↗</a><a id="live" class="primary" href="https://app.celery.trade/draw#lifetime-reward" data-zh="查看我的首抽报价 ↗">Check my draw price ↗</a><a href="#duo" data-zh="免费试玩 · 换两张">Play the free two-card puzzle</a></div>
 <p data-zh="已结算过一张？用原钱包到 Guild 核验即可，不用再抽。待结算请求和练习均不计入。">Already completed a draw? Check the same wallet on Guild. No repeat draw needed. Pending requests and practice rounds do not count.</p>
 <a id="guild" href="https://guild.xyz/celery/quests/828b67b2-4bc0-47ac-9d48-529c88a0048d" data-zh="去 Guild 核验 · 100 Celery XP ↗">Guild · 100 Celery XP ↗</a>
 <p class="note" data-zh="社区积分无现金价值，不提供空投。请自行核对网址和钱包请求。">Community points only. No cash value or airdrop. Review the site and any wallet requests yourself.</p>

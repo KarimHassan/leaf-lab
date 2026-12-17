@@ -5,6 +5,25 @@ const labels = [...document.querySelectorAll('[data-zh]')].map(el => [el, el.tex
 const url = new URL(location.href)
 let zh = url.searchParams.get('lang') === 'zh' ||
   (!url.searchParams.has('lang') && navigator.language.startsWith('zh'))
+let example = 'none'
+const options = [...document.querySelectorAll('[data-example]')]
+const explanations = {
+  none: ['No Agent ID required to play. Task 39 is unavailable.', '无需 ID 也能抽卡。当前无法领取任务 39。'],
+  held: ['An eligible ID holder can claim task 39. Holding the ID alone adds no slots.', '持有符合条件的 ID 可以领取任务 39。只持有 ID 不增加额度。'],
+  claimed: ['One extra paid slot today. Claiming task 39 does not waive any fees.', '今天多一次付费抽卡额度。任务 39 不减免任何费用。']
+}
+function showSlots() {
+  const claimed = example === 'claimed'
+  byId('slotCount').textContent = (claimed ? 7 : 6) + (zh ? ' 次' : ' slots')
+  byId('slotReason').textContent = explanations[example][zh ? 1 : 0]
+  byId('slotBar').classList.toggle('earned', claimed)
+  for (const button of options) button.setAttribute('aria-pressed', String(button.dataset.example === example))
+}
+for (const button of options) button.onclick = () => {
+  example = button.dataset.example
+  showSlots()
+}
+byId('slotControls').hidden = false
 let filter = controls.find(btn => btn.dataset.filter === url.searchParams.get('filter'))?.dataset.filter || 'all'
 
 function render() {
@@ -25,6 +44,7 @@ function render() {
   byId('askfees').href = 'offer.html?lang=' + lang + '#ask'
   byId('pass').value = 'https://celery-web.github.io/leaf-lab/agent-id.html?lang=' + lang + '#duo'
   paintHand()
+  showSlots()
   byId('proof').href = 'offer.html?lang=' + lang + '#budget'
 }
 
@@ -49,7 +69,7 @@ function followSection() {
     byId(location.hash.slice(1)).scrollIntoView()
     return
   }
-  if (!['#settlement', '#celery', '#quest'].includes(location.hash)) return
+  if (!['#settlement', '#celery', '#quest', '#task39'].includes(location.hash)) return
   if (filter === 'gas') {
     filter = 'all'
     update()

@@ -1,5 +1,5 @@
 @font-face{font-family:Space;src:url(space-grotesk-bold.ttf);font-display:swap}
-@font-face{font-family:Han;src:url(agent-id-cn.ttf?v=4);font-display:swap}
+@font-face{font-family:Han;src:url(agent-id-cn.ttf?v=5);font-display:swap}
 *{box-sizing:border-box}
 :root{--ink:#16392e;--lime:#cbf877;--milk:#fffef7}
 body{margin:0;background:radial-gradient(#d6dfc5 1px,transparent 1px) 0 0/16px 16px,#f1f3e4;color:var(--ink);font:16px/1.52 system-ui,Han,sans-serif}
@@ -88,3 +88,22 @@ footer{padding:8px 4px}
 #quest .links{margin-bottom:16px}
 #quest .note{margin-bottom:0}
 #guild{display:inline-block;font-weight:700}
+
+#task39{scroll-margin-top:20px;border-bottom:1px dashed #839574;margin-bottom:14px}
+#slotTitle{font-size:clamp(20px,3vw,26px);line-height:1.2;margin:5px 0}
+#slotControls{display:flex;flex-wrap:wrap;gap:6px}
+#slotControls button{padding:10px 12px;flex:1 0 auto}
+#slotResult{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 0;padding:12px;border-radius:10px;background:var(--milk)}
+#slotCount{font:700 22px Space,Han,system-ui,sans-serif}
+#slotBar{display:flex;gap:4px;align-items:center}
+#slotBar i{display:grid;place-items:center;font:700 14px/1 monospace;background:var(--ink);color:var(--ink);border:1.5px solid;width:18px;height:22px;border-radius:3px}
+#slotBar i:nth-child(4){margin-left:5px}
+#slotBar i:last-child{border-style:dashed;background:transparent}
+#slotBar.earned i:last-child{border-style:solid;background:var(--lime);box-shadow:1px 2px var(--ink)}
+#slotReason{width:100%;font-size:15px;min-height:3em}
+#task39 .note{margin:8px 0 12px}
+@media(max-width:480px){
+  #slotControls button{padding:9px 6px;font-size:13px}
+  #slotBar i{width:15px;height:20px}
+  #slotResult{gap:8px}
+}

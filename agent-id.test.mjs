@@ -127,3 +127,33 @@ test('the first draw quest identifies the game cost, completion and separate com
   }
   assert.ok(!markup.split('<details id="links">')[1].split('</details>')[0].includes(quest.url))
 })
+
+test('task 39 models an explicit daily claim separately from the first card waiver',async()=>{
+  const t=celery.dailyTask
+  assert.equal(t.taskId,39)
+  assert.equal(t.dailyResetUTC,'00:00')
+  assert.equal(t.explainer,sheet.url+'#task39')
+  assert.ok(markup.includes('id="task39"') && markup.includes(String(t.block)))
+  assert.ok(t.claimRequiresGas && !t.waivesFees && !t.affectsLifetimeOffer)
+  assert.deepEqual(t.examples.map(e=>[e.idHeld,e.eligible,e.claimed,e.slots,e.source]),[
+    [false,false,false,6,'read'], [true,true,false,6,'read'], [true,false,true,7,'rule projection']
+  ])
+  for (const f of ['llms.txt','README.md']) assert.ok(read(f).includes(t.explainer))
+  const {runInNewContext}=await import('node:vm')
+  const js=read('agent-id.js')
+  const options=[...markup.matchAll(/data-example="(\w+)"/g)].map(([,example])=>({
+    dataset:{example},setAttribute(k,v){this[k]=v}
+  }))
+  assert.deepEqual(options.map(b=>b.dataset.example),['none','held','claimed'])
+  let extra
+  const nodes={slotBar:{classList:{toggle:(k,v)=>{extra=v}}},slotCount:{},slotReason:{},slotControls:{}}
+  const ctx={byId:id=>nodes[id],document:{querySelectorAll:()=>options}}
+  runInNewContext('let zh=false;'+js.slice(js.indexOf('let example ='),js.indexOf('let filter =')),ctx)
+  for (const [i,e] of t.examples.entries()){
+    options[i].onclick()
+    assert.equal(nodes.slotCount.textContent,e.slots+' slots')
+    assert.equal(extra,e.claimed)
+    assert.equal(e.slots,t.startingOrdinarySlots+t.startingExtraSlots+(e.claimed?t.additionalPaidSlots:0))
+    assert.deepEqual(options.filter(x=>x['aria-pressed']==='true'),[options[i]])
+  }
+})
