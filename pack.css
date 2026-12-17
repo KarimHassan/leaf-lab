@@ -88,3 +88,4 @@ html:lang(ja) #paid dl{grid-template-columns:minmax(0,1fr) auto}
 #last-slot{background:#eef6dc;border:1px solid #a5ba81;border-radius:10px;margin:10px 0;padding:10px 12px;font-size:14px}
 #last-slot p{margin:8px 0}
 #last-calc,#game{display:inline-block;text-underline-offset:3px;padding-block:5px;font-size:14px}
+@font-face{font-family:Garden;src:url(labels-cn.ttf);font-weight:100 900;font-display:swap;unicode-range:U+5267,U+900F,U+5168,U+90E8,U+53EA,U+770B,U+7B2C,U+4E00,U+5305}

@@ -1,5 +1,5 @@
 import {offerQuestion} from './offer-question.mjs?v=4'
-import {inspect} from './offer.mjs?v=6'
+import {inspect} from './offer.mjs?v=7'
 const $=id=>document.getElementById(id)
 let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
 let result=null,busy=false,status=''
@@ -82,6 +82,8 @@ function render(){
   show('outcome',t('1 card · ','1 张 · ')+names[q.source])
   show('fundTitle',t('1 CARD · WALLET BALANCE FOR THE DEFAULT REQUEST','抽 1 张 · 默认请求需要的钱包余额'))
   show('upfront',q.defaultReservationBNB+t(' BNB + network gas',' BNB + 网络 Gas'))
+  show('targetOdds',t('Bronze Leaf · '+q.oneBronzePositionPercent+'% chance on one draw',
+    '抽中青铜叶子的概率 · '+q.oneBronzePositionPercent+'%'))
   show('included',t('This amount already includes the card and Keeper. Use your wallet preview for gas.','预留额已包含卡价和 Keeper 预付。网络 Gas 请看钱包预览。'))
   const rows=[
     [t('Card price','卡价'),q.cardBNB+' BNB'],

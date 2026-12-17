@@ -29,3 +29,4 @@
   .actions>*{flex:1;text-align:center}
   #goal,#rule,#cost{font-size:14px}
 }
+@font-face{font-family:Garden;src:url(labels-cn.ttf);font-weight:100 900;font-display:swap;unicode-range:U+5267,U+900F,U+5168,U+90E8,U+53EA,U+770B,U+7B2C,U+4E00,U+5305}

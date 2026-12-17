@@ -53,6 +53,15 @@ export function comparePair(first,two,keeper,pairKeeper){
     networkGasBNB:null
   }
 }
+// getRound returns five quality weights in basis points, followed by the tier.
+// Each quality has eight equally likely positions. Keep fractional bps exact.
+export function oneBronzePositionPercent(round){
+  const weights=round.slice(8,13)
+  check(weights.length===5 && weights.every(w=>typeof w==='bigint' && w>=0n) &&
+    weights.reduce((sum,w)=>sum+w,0n)===10000n && round[13]===0n,'round')
+  return units(weights[0]*125n,5)
+}
+
 export async function inspect(publicAddress=''){
   const buyer=publicAddress.trim() || example
   check(addressPattern.test(buyer) && BigInt(buyer)!==0n,'address')
@@ -123,7 +132,8 @@ export async function inspect(publicAddress=''){
     example:buyer.toLowerCase()===example,chainId,block:Number(BigInt(head.number)),
     at:new Date(Number(ts)*1000).toISOString(),round:1,quantity:1,pack:'Standard',source,
     inviteFreeCredits:invite.toString(),automaticUsed:Boolean(status[5]),extraCredits:Number(credits),gasPriceGwei:units(BigInt(gas),9),
-    cardBNB:units(card),keeperBNB:units(keeper),...oneCardFunds(card,keeper),
+    ...oneCardFunds(card,keeper),oneBronzePositionPercent:oneBronzePositionPercent(r),
+    cardBNB:units(card),keeperBNB:units(keeper),
     limits:limits(r,status),keeperHealth:'unknown',twoCardBatch,
     note:'Network gas is extra. A read cannot guarantee execution or settlement. Recheck the live quote before deciding. Random draws cannot be cancelled or refunded once accepted.'
   }

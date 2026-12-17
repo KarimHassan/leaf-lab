@@ -146,6 +146,8 @@ Select the example or check a public address, then copy the question to your age
 
 Compare the single-card subtotal to `twoCardBatch.subtotalBNB`, which covers two cards requested together at the same finalized block. The second card is priced even if the first is waived. Each subtotal includes its own Keeper prepayment and excludes network gas. A missing batch quote appears as `null`.
 
+The [read-only offer page](https://celery-web.github.io/leaf-lab/offer.html?lang=en) shows the amount to have ready plus separate network gas and the chance of drawing a Bronze Leaf. The Node result includes `oneBronzePositionPercent`, the Standard Bronze weight divided by 10,000 and by eight, expressed as a percentage. It applies to one specific Bronze position on one random draw. The fixed practice deck has its own order.
+
 For the same example in Node 22, review `offer.mjs` here and run the following from the repository directory. No dependencies are needed.
 
 ```sh

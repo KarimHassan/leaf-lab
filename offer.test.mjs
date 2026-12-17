@@ -1,7 +1,19 @@
 import {readFileSync} from 'node:fs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {limits,inspect,kind,units,comparePair,oneCardFunds} from './offer.mjs'
+import {limits,inspect,kind,units,comparePair,oneCardFunds,oneBronzePositionPercent} from './offer.mjs'
+
+test('one specific Bronze position uses the same Standard round as the quote',()=>{
+  const round=[0n,0n,0n,0n,0n,0n,0n,0n,6000n,2500n,1000n,400n,100n,0n]
+  assert.equal(oneBronzePositionPercent(round),'7.5')
+  assert.equal(oneBronzePositionPercent(round.with(8,1n).with(9,8499n)),'0.00125')
+  assert.equal(oneBronzePositionPercent(round.with(8,0n).with(9,8500n)),'0')
+  for(const bad of [round.slice(1),round.with(13,1n),round.with(8,6001n),round.with(8,-1n).with(9,8501n)]) {
+    assert.throws(()=>oneBronzePositionPercent(bad),/round/)
+  }
+  const page=readFileSync(new URL('offer.html',import.meta.url),'utf8')
+  assert.match(page,/id="upfront"[\s\S]+id="targetOdds"[\s\S]+id="breakdown"/)
+})
 
 test('reserved cards and holder claims use separate limits',()=>{
   const round=[0n,0n,1000000n,20n,4n,2n]
