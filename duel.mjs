@@ -14,6 +14,15 @@ export function parseStats(fields) {
 export function readChallenge(hash) {
   return hash.startsWith('#stats=') ? parseStats(hash.slice(7).split('-')) : null
 }
+export function readPair(hash) {
+  return hash.startsWith('#pair=') ? parseStats(hash.slice(6).split('-')) : null
+}
+export function pairScore(stats) {
+  const results = [leaf,bloom].map(rival => compare(stats,rival))
+  const remaining = 1000-results[0].total
+  const wins = results.map(({ahead,delta}) => delta[2]>0 && ahead>=2)
+  return {remaining, wins, cleared:remaining===0 && wins.every(Boolean)}
+}
 export function compare(stats, rival) {
   const delta = stats.map((value,i) => value-rival[i])
   const ahead = delta.filter(d=>d>0).length

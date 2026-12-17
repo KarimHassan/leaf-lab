@@ -28,5 +28,19 @@
   ],
   "goal": "Pick three positive whole numbers adding up to 1000. Beat Bronze Leaf in SPD and at least one more stat. Ties do not win. Reply with only your three numbers. Practice choices cannot predict reforge outcomes.",
   "challenge": "https://celery-web.github.io/leaf-lab/duel.html",
+  "pair": {
+    "play": "https://celery-web.github.io/leaf-lab/duel.html?mode=pair",
+    "goal": "Split 1,000 points into three positive whole numbers and use them against both snapshots. Beat each in speed and at least one other stat. Ties earn nothing. Maximize your remaining attack.",
+    "try": [79, 326, 595],
+    "share": "Append #pair=ATK-DEF-SPD to replay your split. Share only the three practice numbers."
+  },
+  "liveGame": {
+    "preview": "https://app.celery.trade/draw#lifetime-reward",
+    "publicExample": "https://app.celery.trade/api/v1/draw-quote",
+    "costs": "Preview one Standard card without an address. The example does not confirm personal eligibility. Eligible wallets can waive one card price once on a first single Standard draw. It uses a slot or credit. Keeper prepayment and network gas cost BNB. Accepted requests are random and nonrefundable.",
+    "scope": "The practice build has no effect on the random draw. No login, wallet or transaction is needed for practice or the public preview.",
+    "guild": "https://guild.xyz/celery/quests/828b67b2-4bc0-47ac-9d48-529c88a0048d",
+    "quest": "Players with a settled draw can check for 100 Celery Guild XP. Practice does not count. No monetary value, token or airdrop."
+  },
   "share": "Set a new target with #stats=ATK-DEF-SPD after the page URL. The next player has your total budget. Share only public stats."
 }

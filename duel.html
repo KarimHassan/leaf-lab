@@ -47,25 +47,39 @@ aside{background:#e3ecd0}
 aside p,#privacy{font:15px/1.52 system-ui,Han}
 #privacy{margin-bottom:0}
 #warning{color:#91381a}
+.modes{font-size:14px;justify-content:space-between}
+.modes a{padding:7px 0}
+#costs{padding:0;min-height:36px;text-decoration:underline;border:none;background:none;box-shadow:none}
+#table.pair{border-color:#285740;background:linear-gradient(#f9fff2,#fffef6)}
+.pair #face{width:52px;height:52px}
+.board [hidden]{display:none}
+.board b.silver{background:#dae7fa}
+.pair #result.success{border-radius:8px;padding:9px 11px;background:#ddf7bd}
+#guild{display:inline-block;font:14px/1.4 Han,system-ui;margin-top:12px}
+#after:not([hidden]){display:block;margin-bottom:12px;font-size:15px}
 @media(max-width:420px){.board{gap:5px}.row{gap:8px}button,.btn{font-size:14px;padding:8px}small{font-size:12px}#face{width:70px;height:70px}}
 </style>
 <main>
 <header><a href="./">celery.</a><small id="intro">Free practice</small><button id="lang">中文</button></header>
+<nav class="modes"><a id="mode" href="duel.html?mode=pair">Two-card challenge →</a><button id="costs">First draw ↓</button></nav>
 <h1 id="title">Can you beat 594 speed?</h1>
 <p id="challenge">Split 1,000 points. Beat Leaf on speed and either attack or defense. A tie earns nothing.</p>
 <div id="table">
 <div id="opponent">
 <img id="face" src="leaf.svg" width="84" height="84" alt="">
+<img id="flower" src="bloom.svg" width="52" height="52" alt="" hidden>
 <div><h2 id="rival">Bronze Leaf #2</h2><small id="source">Draw snapshot</small></div>
 </div>
 <p id="warning" hidden></p>
 <div class="board">
 <span></span><label for="a">ATK</label><label for="d">DEF</label><label for="s">SPD</label>
 <span id="other">Rival</span><b id="ra">250</b><b id="rd">156</b><b id="rs">594</b>
+<span id="silver" hidden>Bloom</span><b id="ba" class="silver" hidden></b><b id="bd" class="silver" hidden></b><b id="bs" class="silver" hidden></b>
 <span id="you">You</span><input id="a" inputmode="numeric" maxlength="5" value="250" autocomplete="off"><input id="d" inputmode="numeric" maxlength="5" value="156" autocomplete="off"><input id="s" inputmode="numeric" maxlength="5" value="594" autocomplete="off">
 <span id="gap">Gap</span><output id="oa" for="a"></output><output id="od" for="d"></output><output id="os" for="s"></output>
 </div>
 <p id="result" role="status"></p>
+<a hidden id="after" href="https://app.celery.trade/draw#lifetime-reward" aria-describedby="fees">Preview the cost of a real draw ↗</a>
 <div class="row"><button id="sample">Try Silver Bloom</button><button id="reset">Reset</button><button id="share">Share my stats</button></div>
 <input id="url" readonly hidden aria-label="Challenge URL">
 <p id="notice" role="status"></p>
@@ -75,6 +89,7 @@ aside p,#privacy{font:15px/1.52 system-ui,Han}
 <h2 id="live">What will your first card roll?</h2>
 <p id="fees">Eligible first single Standard draws waive the card price once. You need one slot or credit and BNB for Keeper prepayment and gas. Accepted draws are random and nonrefundable.</p>
 <nav><a class="btn" id="preview" href="https://app.celery.trade/draw#lifetime-reward">Preview without an address ↗</a><a id="ladder" href="https://app.celery.trade/ladder-preview">3v3 preview ↗</a></nav>
+<a id="guild" href="https://guild.xyz/celery/quests/828b67b2-4bc0-47ac-9d48-529c88a0048d">Already drawn? Check 100 Guild XP · no cash value ↗</a>
 </aside>
 <nav><a id="again" href="duel.html">Challenge Leaf</a><a id="cards" href="replay.html">Both snapshots</a><a id="agents" href="duel.json">Play in chat · JSON</a></nav>
 <noscript>Open the JSON to play in chat. The practice board needs JavaScript.</noscript>
