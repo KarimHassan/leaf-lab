@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {limits,inspect,kind,units,comparePair,oneCardFunds} from './offer.mjs'
@@ -79,4 +80,16 @@ test('wallet funding includes the quoted cost, excluding separate network gas',(
   })
   assert.throws(()=>oneCardFunds(-1n,1n))
   assert.throws(()=>oneCardFunds(1n,0n))
+})
+
+test('the read-only quote shows request and settlement outcomes beside the amounts',()=>{
+  const html=readFileSync(new URL('offer.html',import.meta.url),'utf8')
+  const js=readFileSync(new URL('offer-page.mjs',import.meta.url),'utf8')
+  assert.match(html,/<dl id="breakdown"><\/dl>\s*<div id="feeOutcomes">/)
+  for(const field of ['onRevert','onPaid']){
+    const english=html.split('<p id="'+field+'">')[1].split('</p>')[0]
+    assert.ok(js.includes("show('"+field+"', t('"+english+"'"))
+  }
+  assert.match(js,/回滚.*Gas.*Keeper/)
+  assert.match(js,/已付费用不退.*重试.*无需再付费.*不保证/)
 })

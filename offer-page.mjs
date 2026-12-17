@@ -83,6 +83,10 @@ function render(){
     return row
   }))
   table('breakdown',rows)
+  show('onRevert', t('If the request reverts on-chain, you spend gas. The card price and Keeper fee roll back.',
+    '请求上链后回滚，只付已消耗的网络 Gas，卡价和 Keeper 费用都不会扣。'))
+  show('onPaid', t('The accepted request pays the Keeper immediately and returns any excess. If settlement fails later, the fee stays paid. The Keeper can retry at no extra charge to you. Completion is not guaranteed.',
+    '请求成功时支付 Keeper 费用并退回剩余预留款。后续结算失败，已付费用不退。Keeper 可重试，玩家无需再付费，但不保证结算成功。'))
   show('balance',q.example?'':t('Claimed invitation rewards available · '+q.inviteFreeCredits,'已领取且可用的邀请奖励 · '+q.inviteFreeCredits))
   $('balance').hidden=q.example
   const {standardCardsLeft,standardSupply,holderClaimsToday,holderDailyLimit,holderClaimsLeft}=q.limits

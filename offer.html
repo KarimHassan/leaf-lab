@@ -21,7 +21,7 @@
 <script src="embedded.js" defer></script>
 <style>
 @font-face{font-family:OfferHan;src:url(funds-cn.ttf);font-weight:100 900;font-display:swap;unicode-range:U+2026,U+4E45,U+5219,U+53CB,U+5C06,U+6539,U+6548,U+6C38,U+7ED1,U+8DF3,U+9080,U+9886}
-@font-face{font-family:OfferHan;src:url(offer-cn.ttf?v=2);font-weight:100 900;font-display:swap}
+@font-face{font-family:OfferHan;src:url(offer-cn.ttf?v=3);font-weight:100 900;font-display:swap}
 @font-face{font-family:OfferHan;src:url(limits-cn.ttf);font-weight:100 900;font-display:swap;unicode-range:U+4EAB,U+4ECA,U+5373,U+5404,U+5929,U+9650}
 html:lang(zh-CN) body,html:lang(zh-CN) body *{font-family:OfferHan,Han,system-ui,sans-serif!important}main .links{max-width:100%;justify-content:flex-start}
 main{max-width:695px}body{font-family:system-ui,sans-serif}header,.cta,h1,h2,dd{font-family:Space,system-ui,sans-serif}
@@ -50,6 +50,9 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 #personal{margin:12px 0}
 #personal summary{cursor:pointer;font-weight:700;padding:5px 0;text-decoration:underline;text-underline-offset:4px}
 #watch{font-size:14px}
+#feeOutcomes{padding:10px 12px;border-left:4px solid #597b2b;background:#f4f8e8;margin:10px 0;font-size:14px;line-height:1.5}
+#feeOutcomes p{margin:0}
+#feeOutcomes p+p{margin-top:6px}
 #limits{margin:13px 0;padding:10px;border-radius:10px;background:#edf3e6}
 #limits summary{cursor:pointer;font-weight:700}#capNote{font-size:14px;margin-bottom:0}
 #budget{margin-top:15px;padding:13px;background:#f4f8e8;border:1.5px solid #829774;border-radius:12px;scroll-margin-top:12px}
@@ -77,7 +80,7 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 #budgetState:empty{display:none}
 @font-face{font-family:OfferHan;src:url(budget-cn.ttf);font-weight:100 900;font-display:swap;unicode-range:U+4E0E,U+4E58,U+4ED6,U+4F20,U+5176,U+5199,U+51C6,U+529F,U+5343,U+5355,U+53F7,U+5426,U+5907,U+6263,U+670D,U+6B64,U+6E05,U+7A7A,U+7EA6,U+7EDF,U+9650,U+9664,U+9694}
 </style>
-<script type="module" src="offer-page.mjs?v=10"></script>
+<script type="module" src="offer-page.mjs?v=11"></script>
 <script type="module" src="budget-page.mjs"></script>
 </head>
 <body>
@@ -133,6 +136,10 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 <p id="included"></p>
 </div>
 <dl id="breakdown"></dl>
+<div id="feeOutcomes">
+<p id="onRevert">If the request reverts on-chain, you spend gas. The card price and Keeper fee roll back.</p>
+<p id="onPaid">The accepted request pays the Keeper immediately and returns any excess. If settlement fails later, the fee stays paid. The Keeper can retry at no extra charge to you. Completion is not guaranteed.</p>
+</div>
 <p id="details"></p>
 <p id="balance" hidden></p>
 <details id="limits">
