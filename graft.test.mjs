@@ -2,11 +2,28 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
+import {speedRound} from './graft-speed.mjs'
 
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8')
 const data = JSON.parse(read('graft.json'))
 const {deal,assess,names} = runInNewContext(read('nohumans/engine.js')+';({deal,assess,names})')
 const board = deal(39,5)
+test('speed rematches count both qualities and rescore the fixed picks',()=>{
+  const counts=[2133,2133,2132,2131,2129,2125]
+  for(const [offset,expected] of counts.entries()){
+    const round = speedRound(board,2070+offset)
+    assert.equal(round.qualified,expected)
+    assert.equal(round.par,offset<4?3885:3881)
+    assert.equal(round.solution.code,offset<4?'CBACAABC':'ABACACCA')
+    assert.equal(assess(round,round.solution.quality,round.solution.code).points,1000)
+    assert.equal(assess(round,'Bronze','CBACAABC').valid,offset<=3)
+    assert.equal(assess(round,'Bronze','ABACAABA').valid,true)
+    assert.equal(assess(round,'Bronze','BBACAABB').valid,false)
+  }
+  for(const invalid of [NaN,0,2073.5,2076])assert.equal(speedRound(board,invalid).minSpd,2070)
+  assert.equal(board.minSpd,2070)
+  assert.equal(board.par,3885)
+})
 test('agent data and practice board have identical options and constraints',()=>{
   assert.deepEqual(JSON.parse(JSON.stringify(board.sets)),data.sets)
   assert.deepEqual([...names],data.order)

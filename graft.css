@@ -33,6 +33,11 @@ button,.actions a{cursor:pointer;touch-action:manipulation;text-decoration:none}
 .option:hover{background:#fae6bc}
 .option[aria-pressed=true],.actions>:first-child{background:var(--lime)}
 #verdict{min-height:2.8em;margin-top:14px;color:var(--lime);display:grid;align-items:center}
+#rematch:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:14px;padding-top:12px;border-top:1px solid #54806d}
+#rematch select,#rematch button{border:1px solid #80aa94;border-radius:9px;padding:7px 10px;font:inherit;min-height:40px;color:var(--bg);background:#164637;cursor:pointer}
+#hint[aria-pressed=true]{background:var(--lime);color:var(--dark)}
+#feedback:not(:empty){margin-top:12px;font-size:15px}
+.option span.miss{color:#973214;text-decoration:underline wavy;text-underline-offset:3px}
 #copied{display:block;margin-top:8px}
 textarea{width:100%;resize:vertical}
 .note{font-size:14px;margin:6px 0 0}

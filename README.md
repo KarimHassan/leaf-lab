@@ -36,6 +36,8 @@ Filter by Agent ID requirements or a gas-only first mint. Celery’s live draw r
 
 Try the fifth round with seed 39. A human can pick just Root and Core. Ask an agent to draft all eight cards independently, then compare totals. This one-board replay has no sign-in, wallet, prize or leaderboard.
 
+[Raise speed to 2075](https://celery-web.github.io/leaf-lab/graft.html?spd=2075) · [中文加赛](https://celery-web.github.io/leaf-lab/graft.html?lang=zh&spd=2075). Choose **Check limits** for a hint that only flags shortfalls. Pick a pair to reveal how many full sets qualify. Share the URL to compare the same speed target with a teammate.
+
 [中文集卡挑战](https://celery-web.github.io/leaf-lab/zh/) · [中文 Agent 玩法](https://celery-web.github.io/leaf-lab/zh/play.json) · 两包补齐青铜套装，无需钱包或 JavaScript。
 
 [Play three stat puzzles](https://celery-web.github.io/leaf-lab/) in English or Chinese. Pick one stat to lock, move the slider and solve three builds around Bronze Leaf #2. Each stage starts from 250 ATK, 156 DEF and 594 SPD.

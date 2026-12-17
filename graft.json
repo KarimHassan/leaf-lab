@@ -27,6 +27,7 @@
   ],
   "minDefense": 2030,
   "minSpeed": 2070,
+  "rematch": "On graft.html, spd=2070 through spd=2075 overrides minSpeed only. The quick pair uses Bronze with BACAAB fixed in the middle. For the full set count, consider both qualities independently and count all legal eight-letter codes, including ties.",
   "sets": {
     "Bronze": [
       [
