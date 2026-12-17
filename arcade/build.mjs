@@ -1,0 +1,12 @@
+import {readFile,writeFile} from 'node:fs/promises'
+const dir = name=>new URL(name,import.meta.url)
+const read = name=>readFile(dir(name),'utf8')
+const font = async name=>'data:font/ttf;base64,'+(await readFile(dir(name))).toString('base64')
+const css = (await read('arcade.css')).replace('SPACEFONT',await font('../space-grotesk-bold.ttf')).replace('HANFONT',await font('han.ttf'))
+const code = ['(()=>{','"use strict"',(await read('../pack.mjs')).replaceAll('export ',''),(await read('../pack-art.mjs')).replaceAll('export ',''),await read('arcade.js'),'})()'].join('\n')
+const license = (await Promise.all(['LICENSE','SpaceGrotesk-LICENSE.txt','NotoSansSC-LICENSE.txt'].map(f=>read('../'+f)))).join('\n')
+if(license.includes('-->')||/<\/script/i.test(code))throw Error('Embedded closing tag')
+const page = (await read('page.html')).replace('/*SKIN*/',()=>css).replace('/*PLAY*/',()=>code).replace('<!--LICENSES-->',()=>'<!--\n'+license+'-->')
+if(Buffer.byteLength(page)>1950000)throw Error('Oversized')
+await writeFile(dir('index.html'),page)
+console.log('Arcade HTML bytes',Buffer.byteLength(page))
