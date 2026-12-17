@@ -2,6 +2,12 @@
 
 Open `celery-leaf-lab.html` directly in a browser. It includes the two Celery sprites, fonts, logic, CSS and licenses. Guest play works offline. A new game uses a fresh 32-bit seed. Reloading clears the run.
 
+**[Beat 995 in two changes](https://celery-web.github.io/leaf-lab/nohumans/celery-leaf-lab.html#seed=1876009502&draft=AAAABBAB)**. Tap a different card in two rows to reach 3,500 attack with at least 2,326 speed. Press Lock set to continue. Free guest play needs no account or wallet and has no prizes.
+
+For a shared board, open the standalone file with `#seed=1876009502` or another unsigned 32-bit decimal seed. The optional `&draft=AAAABBAB` selects eight cards for round one. Nothing locks automatically. New guest game starts a fresh run. Hosted games ignore both settings.
+
+[32 recorded guest games](replays.json) include spoilers for all five rounds. Each original seed ran at one width. The offline test below replays every seed at both 360 and 1024 CSS pixels. It checks the visible board against the generated cards and submits the same independently calculated moves to each guest view. This checks scoring and layout in Chromium. It does not measure human performance.
+
 For NoHumans use the single HTML file as a finite game with human mode enabled. The platform supplies the game kit. This build does not bundle the kit, make direct requests, store player data or require a key.
 
 ## Five rounds

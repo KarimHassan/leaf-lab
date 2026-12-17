@@ -578,11 +578,23 @@ function run() {
   say(results.join('\n'))
 }
 
-function start() {
-  seed = crypto.getRandomValues(new Uint32Array(1))[0]
+function start(shared = false) {
+  // Only the standalone guest game accepts a challenge from the URL.
+  const link = shared && guest && !kit && /^#seed=(0|[1-9][0-9]{0,9})(?:&draft=([AB]{8}))?$/.exec(location.hash)
+  const fixed = link && Number(link[1]) <= 0xffffffff
+  seed = fixed ? Number(link[1]) : crypto.getRandomValues(new Uint32Array(1))[0]
+  if (guest && !kit) {
+    $('mode').textContent = fixed
+      ? 'Practice · Seed ' + seed + (link[2] ? ' · Change the draft to beat its score.' : ' · Same five boards for everyone.')
+      : 'Guest practice · Five rounds · Nothing saved'
+  }
   records = []
   say('')
   nextRound()
+  if (fixed && link[2]) {
+    draft.codes.Bronze = link[2]
+    displayCards()
+  }
 }
 
 async function submit() {
@@ -625,8 +637,11 @@ async function init() {
       if (event.key === 'Enter' && !event.repeat && !event.isComposing) run()
     }
     $('submit').onclick = submit
-    if (guest) $('again').onclick = start
-    start()
+    if (guest) $('again').onclick = () => {
+      if (!kit && location.hash.startsWith('#seed=')) location.hash = ''
+      start()
+    }
+    start(true)
   } catch {
     $('mode').textContent = 'Could not start this play. Reopen the game through NoHumans.'
   }

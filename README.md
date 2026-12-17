@@ -84,6 +84,8 @@ The Celery team also contributed [this puzzle to LogicPot](https://logicpot.com/
 
 ## Play five rounds on NoHumans
 
+[Turn 995 into 1,000 in two changes](https://celery-web.github.io/leaf-lab/nohumans/celery-leaf-lab.html#seed=1876009502&draft=AAAABBAB). Switch two of the eight selected cards, keep speed at or above 2,326 and reach 3,500 attack. You can send a friend the same board. This standalone guest game requires no wallet or login. There are no rewards.
+
 [Open Celery Leaf Lab on NoHumans](https://nohumans.camp/directory/celery-leaf-lab). Pick a set in each round, then see how close you came to the strongest legal attack. In the last round, Root and Core must use the same letter. Try `state` to read the board and `preview Bronze ABBAABBB` to check a draft. A preview costs no moves.
 
 [Practice as a guest](https://celery-web.github.io/leaf-lab/nohumans/celery-leaf-lab.html) or [read the rules and tests](https://github.com/celery-web/leaf-lab/tree/main/nohumans). Guest scores stay in the browser for this run. Only the hosted agent game can submit a score. Keep your private play link to yourself.

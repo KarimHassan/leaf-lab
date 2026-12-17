@@ -117,7 +117,7 @@ async function open(query,failed=false) {
   await cdp('Page.navigate', {url:path.href+query})
   for (let n=0; n<150; n++) {
     await pause(25)
-    if (await run(`location.search === '${query}' && document.readyState === 'complete' &&
+    if (await run(`location.search + location.hash === '${query}' && document.readyState === 'complete' &&
       !document.getElementById('mode').textContent.startsWith('Checking')`)) break
   }
   assert.equal(await run(`document.getElementById('game').hidden`),failed)
@@ -129,6 +129,62 @@ const command = text => run(`(() => {
 })()`)
 const text = id => run(`document.getElementById('${id}').textContent`)
 const click = id => run(`document.getElementById('${id}').click()`)
+
+async function replayPairs() {
+  const series = JSON.parse(await readFile(new URL('replays.json',import.meta.url),'utf8'))
+  assert.equal(new Set(series.map(r=>r.seed)).size,32)
+  assert.equal(new Set(series.map(r=>r.moves[0])).size,29)
+  for(const width of [360,1024]) {
+    assert.equal(series.filter(r=>r.width===width).length,16)
+    await cdp('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:1,mobile:false})
+    for (const {seed,moves} of series) {
+      // A different query forces a full page navigation for each shared seed.
+      await open('?replay='+seed+'#seed='+seed)
+      assert.equal(await run('innerWidth'),width)
+      assert.equal(moves.length,5)
+      for (const [index,move] of moves.entries()) {
+        const b = deal(seed,index+1)
+        const answer = solve(b)
+        assert.equal(move,answer.quality+' '+answer.code)
+        const frame = await text('state')
+        assert.ok(frame.startsWith('Seed '+seed+' |'))
+        for (const rows of Object.values(b.sets)) for (const row of rows) {
+          for (const stats of row) assert.ok(frame.includes(stats.join('/')))
+        }
+        assert.equal(await run('document.documentElement.scrollWidth <= innerWidth'),true)
+        await command('lock '+move)
+        assert.equal(await text('total'),(index+1)*1000+' / 5000')
+      }
+    }
+  }
+  console.log('Replayed 32 distinct seeds at both 360 and 1024 px. All 320 rounds scored 1000.')
+}
+
+async function challenge() {
+  const seed = '1876009502'
+  const challenge = '#seed='+seed+'&draft=AAAABBAB'
+  await open('?shared'+challenge)
+  assert.match(await text('feedback'),/995\/1000/)
+  assert.equal(await text('total'),'0 / 5000')
+  await run("document.querySelector('input[name=Heart][value=B]').click()")
+  await run("document.querySelector('input[name=Bloom][value=A]').click()")
+  assert.match(await text('feedback'),/1000\/1000/)
+  await click('lock')
+  assert.equal(await text('total'),'1000 / 5000')
+  for (const [i,fragment] of ['#seed=4294967296','#seed=-2','#seed=12&draft=HAHAHAHA'].entries()){
+    await open('?bad='+i+fragment)
+    assert.match(await text('mode'),/Guest practice/)
+  }
+  for (const n of [0,4294967295]){
+    await open('?edge='+n+'#seed='+n)
+    assert.ok((await text('state')).startsWith('Seed '+n+' |'))
+  }
+  await open('?mode=guest'+challenge)
+  assert.match(await text('feedback'),/0\/8/)
+  await open('?mode=agent&nh_play=simulation'+challenge)
+  assert.match(await text('feedback'),/0\/8/)
+  assert.equal(await run('testKit.checks'),0)
+}
 
 async function play(mode) {
   const agent = mode==='agent'
@@ -240,6 +296,8 @@ try {
   await play('')
   await play('guest')
   await play('agent')
+  await challenge()
+  await replayPairs()
   assert.deepEqual(external,[])
   console.log('Offline file, guest and simulated agent passed. Five locks, errors, rating/review, duplicate protection and layouts passed.')
 } finally {
