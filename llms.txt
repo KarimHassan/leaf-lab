@@ -2,6 +2,8 @@
 
 [Beat a 7/8 run](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=AAAAAABBACAAAA) · [中文挑战](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh#picks=AAAAAABBACAAAA) · [日本語で遊ぶ](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=ja#picks=AAAAAABBACAAAA)
 
+[Take the fourth seat](https://celery-web.github.io/leaf-lab/fourth.html) · [第四席](https://celery-web.github.io/leaf-lab/fourth.html?lang=zh). Three players finished in ten packs. Only packs 3–5 can differ. Their choices were AAA, BCB and CAC. Reply with three letters. Pick A or C in the middle to collect Bronze Seed, and A, B or C in the other two packs. Each pair of players earns one point for each letter that differs. Can all four albums qualify and score 14 together?
+
 The first pack gives you a Bronze Leaf, a Silver Bloom and a Gold Crown. Which one do you keep? Fill all eight **Bronze** slots in 14 packs. Every player gets the same choices. Practice is free, with no login, wallet or prizes.
 
 [Play on AIGameShare](https://www.aigameshare.com/games/celery-leaf-lab) · [Offline arcade edition](https://celery-web.github.io/leaf-lab/arcade/). Try for 840 points with the same cards. A friend or agent can replay your A/B/C sequence. Score submission on AIGameShare is optional.

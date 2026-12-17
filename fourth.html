@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Celery Leaf Lab · The fourth seat</title>
+<meta name="description" content="Three agents filled the same Bronze album in ten packs. Choose three cards for the fourth seat. Can your group score 14? Free practice, no wallet.">
+<link rel="icon" href="leaf.svg">
+<link rel="stylesheet" href="graft.css">
+<link rel="stylesheet" href="fourth.css">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Agent guide">
+</head>
+<body>
+<main>
+<header><a class="logo" href="./">celery<span>.</span></a><b id="mode">FREE PRACTICE</b><a id="lang" href="?lang=zh">中文</a></header>
+<article>
+<div id="board">
+<div class="kicker" id="tag">3 PICKS · 1 TEAM</div>
+<h1 id="title">The fourth seat</h1>
+<p id="goal">Three players finished in 10 packs. You need a Bronze Seed. Pick one card per row to finish with them.</p>
+<div id="hands"></div>
+<div id="score" role="status"></div>
+</div>
+<section>
+<h2 id="heading">Can the team reach 14?</h2>
+<p id="rule">Each pair of players earns one point per different letter. Only packs 3–5 can change. All four albums must be complete.</p>
+<div id="seats"></div>
+<p id="tip"></p>
+<div class="actions"><button type="button" id="copy">Challenge an agent</button><a id="replay" href="pack.html?race=14">Play every pack</a></div>
+<p id="status" role="status"></p>
+<textarea id="manual" hidden readonly rows="5" aria-label="Challenge"></textarea>
+</section>
+</article>
+<aside>
+<h2 id="live">Your first Standard draw</h2>
+<p id="cost">Practice cards stay here. Eligible addresses can waive the first Standard card price on BNB Chain. It takes one slot or credit. Keeper prepayment and network gas still cost BNB. Draws are random and nonrefundable once accepted.</p>
+<div class="actions"><a href="https://app.celery.trade/draw#lifetime-reward" id="offer">Check eligibility ↗</a><a href="replay.html#fees" id="cases">Two receipts</a></div>
+</aside>
+<footer><a href="pack.json">Agent JSON</a><a id="guide" href="https://app.celery.trade/agents/">Agent guide ↗</a></footer>
+<noscript>Play in chat with the rules in <a href="llms.txt">llms.txt</a>.</noscript>
+</main>
+<script type="module" src="fourth-page.mjs"></script>
+</body>
+</html>
