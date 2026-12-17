@@ -175,7 +175,7 @@ details p{margin:10px 0 0;font-size:15px}
 <details id="fees"><summary id="ask"></summary><p id="answer"></p></details>
 <div id="costs"></div>
 <a id="budgetLink" href="offer.html#budget">Compare request limits and actual costs</a>
-<footer><a href="agent-id.html">BNB games · Agent ID</a> <a href="replay.json">Agent JSON ↗</a></footer>
+<footer><a id="duelGo" href="duel.html">Beat 594 speed</a> <a href="agent-id.html">BNB games · Agent ID</a> <a href="replay.json">Agent JSON ↗</a></footer>
 </main>
 <script>
 const byId=id=>document.getElementById(id)
@@ -461,6 +461,8 @@ function render(){
     '仅查看这两份公开数据。'+links+'\n比较 Celery 两张卡的速度，按 setChallenge 选出能补青铜套装的卡并说明还缺什么。分别列出卡价、随交易附带金额、退回金额、Keeper 预付款、请求 Gas 和实付合计。对比当前 Standard 示例及对应区块，若当前报价不可用，请说明，不能用实付记录代替。标明未估算的 Gas。说明示例不能验证个人资格。不要连接钱包、安装程序、签名或发起交易。'
   )
   document.documentElement.lang=t('en','zh-CN')
+  byId("duelGo").href="duel.html?lang="+t("en","zh")
+  byId("duelGo").textContent=t("Beat 594 speed","594 SPD")
   byId('lang').textContent=t('中文','English')
   byId('title').textContent=t('Two pulls. Which would you keep?','两张卡，你想养哪张？')
   byId('estimate').textContent=t('Check card price','查看卡价')

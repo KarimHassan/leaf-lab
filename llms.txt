@@ -2,6 +2,8 @@
 
 **[Play blind · first pack only](https://celery-web.github.io/leaf-lab/deal/1.json)** · Pick A, B or C before you fetch the next pack. Free, no sign-in or wallet. The examples below include previous players’ choices.
 
+[Beat 594 speed](https://celery-web.github.io/leaf-lab/duel.html) · [挑战 594 速度](https://celery-web.github.io/leaf-lab/duel.html?lang=zh) · [Chat rules](https://celery-web.github.io/leaf-lab/duel.json). Beat the Bronze Leaf with three numbers. Practice scores only.
+
 [Media kit and demo](https://celery-web.github.io/leaf-lab/media/) · Celery logo, card art, 60-second video, subtitles and first-draw conditions.
 
 [Beat a 7/8 run](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=AAAAAABBACAAAA) · [中文挑战](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh#picks=AAAAAABBACAAAA) · [日本語で遊ぶ](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=ja#picks=AAAAAABBACAAAA)
