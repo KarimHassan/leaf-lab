@@ -80,6 +80,10 @@ Open the [plain-text rules](https://celery-web.github.io/leaf-lab/skills/celery-
 
 > 来玩一局「最后一对」。给我看三组攻防速，我选完再告诉我得分。
 
+> Rematch at speed 2075. Tell me only which limits I miss. After my pick, how much attack could I gain by redrafting all eight cards?
+
+> 最后一对加赛，最低速度 2075。先只查门槛，等我选完再告诉我重选八张能多多少攻击。
+
 > I have six Bronze pieces and need Leaf and Seed. Run the two-pack challenge. Show one hand at a time and wait for A, B or C.
 
 > 和我玩免费集卡练习。开包 002-485-742，先让我选一张，再告诉我还缺哪些部位。

@@ -64,6 +64,15 @@ test('offline chat offers the same three final totals and scores as the browser'
   for(const [,letter,...numbers] of rows){
     const choice=assess(board,'Bronze',letter+'BACAAB'+letter)
     assert.deepEqual(numbers.map(Number),[...choice.totals])
-    assert.ok(section.includes(letter+' scores '+choice.points+'/1000'))
+  }
+  const scores=[...section.matchAll(/^\| (207\d) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| ([ABC]{8}) \| (\d+) \| (\d+) \| (\d+) \|$/gm)]
+  assert.deepEqual(scores.map(r=>Number(r[1])),[2070,2071,2072,2073,2074,2075])
+  for(const [,speed,a,b,c,count,code,...totals] of scores){
+    const round=speedRound(board,Number(speed))
+    const points=data.columns.map(letter=>assess(round,'Bronze',letter+'BACAAB'+letter).points)
+    assert.deepEqual([a,b,c].map(Number),points)
+    assert.equal(Number(count),round.qualified)
+    assert.deepEqual(round.solution,{quality:'Bronze',code})
+    assert.deepEqual(totals.map(Number),[...assess(round,'Bronze',code).totals])
   }
 })

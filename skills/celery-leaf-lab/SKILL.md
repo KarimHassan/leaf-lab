@@ -1,6 +1,6 @@
 ---
 name: celery-leaf-lab
-description: Play Celery Leaf Lab, a free pixel card game in chat. Open a practice pack, choose the last pair, coach a 14-pack run, play a stat relay or count two-target builds. 免费抽卡练习、最后一对、14 包集卡、双卡接力和双目标挑战。Offline practice only.
+description: Play Celery Leaf Lab, a free pixel card game in chat. Open a practice pack, challenge an agent to a last-pair speed rematch, coach a 14-pack run, play a stat relay or count two-target builds. 免费抽卡游戏、最后一对速度加赛、14 包集卡、双卡接力和双目标挑战。Offline practice only.
 license: MIT-0
 ---
 
@@ -31,7 +31,9 @@ Track unique positions by quality. Only a new Bronze position advances this set.
 
 ## The last pair · 最后一对
 
-For a one-turn game, a last-pair request or a graft.html link, show the player the three possible **final totals** below. Six Bronze cards are fixed. Each choice adds a matching Root and Core. Maximize attack while keeping defense at least 2,030 and speed at least 2,070. Ask for A, B or C and wait.
+For a one-turn game, a last-pair request or a Celery graft.html or graft.json prompt, use this fixed board offline. Read the minimum speed from the player's message (`minSpeed`) or the link's `spd`. Use integers 2070–2075. Missing or invalid URL values default to 2070. Keep the chosen minimum through follow-ups.
+
+Show these **final totals** and the active limits. Maximize attack with defense ≥ 2030 and speed ≥ the chosen minimum. Six Bronze cards are fixed. Fill both ends of `?BACAAB?` with the same letter. Ask for A, B or C and wait.
 
 | Pair | Attack | Defense | Speed |
 | --- | ---: | ---: | ---: |
@@ -39,7 +41,20 @@ For a one-turn game, a last-pair request or a graft.html link, show the player t
 | B | 3915 | 1867 | 2218 |
 | C | 3885 | 2042 | 2073 |
 
-Grade the chosen pair only. A scores 917/1000 and leaves 322 attack on the table. B scores 0/1000 because defense falls 163 short. Allow a retry. C scores 1000/1000 with 12 defense and 3 speed to spare. For a rematch with a partner, give them the puzzle without the answer. If asked for the board, share [the English game](https://celery-web.github.io/leaf-lab/graft.html) or [中文版](https://celery-web.github.io/leaf-lab/graft.html?lang=zh).
+For a hint (只查门槛), give only missed limits and shortfalls, then wait. B lacks 163 defense. Mention C only if the minimum exceeds 2073, with the exact speed gap. Withhold picks, points, counts and solutions.
+
+After a pick, grade that choice out of 1000 using the matching row. Explain a miss and offer a retry. Compare a valid pick's attack with the full maximum. At 2074–2075 the best quick pick still trails the full maximum. Reveal the full solution and count only when requested, respecting “after I choose” in a copied prompt.
+
+| Min speed | A | B | C | Legal sets | Best Bronze | Attack | Defense | Speed |
+| ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |
+| 2070 | 917 | 0 | 1000 | 2133 | CBACAABC | 3885 | 2042 | 2073 |
+| 2071 | 917 | 0 | 1000 | 2133 | CBACAABC | 3885 | 2042 | 2073 |
+| 2072 | 917 | 0 | 1000 | 2132 | CBACAABC | 3885 | 2042 | 2073 |
+| 2073 | 917 | 0 | 1000 | 2131 | CBACAABC | 3885 | 2042 | 2073 |
+| 2074 | 918 | 0 | 0 | 2129 | ABACACCA | 3881 | 2032 | 2087 |
+| 2075 | 918 | 0 | 0 | 2125 | ABACACCA | 3881 | 2032 | 2087 |
+
+Full play allows all eight positions to change. Use one quality throughout, Bronze or Silver, and match the end letters. Counts cover both qualities. The best set in every row is Bronze. For a rematch, pass on the puzzle without spoilers. If asked for the board, substitute the chosen speed in [English](https://celery-web.github.io/leaf-lab/graft.html?spd=2075) or [中文](https://celery-web.github.io/leaf-lab/graft.html?lang=zh&spd=2075).
 
 ## One-hint team challenge · 14 包双人集卡
 
