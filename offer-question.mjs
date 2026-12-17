@@ -15,16 +15,16 @@ export function offerQuestion(zh, q) {
     'Celery 规则说明。请求成功时立即支付 Keeper 费用并退回剩余预留款。后续结算失败，原请求仍待处理，已付费用不退。Keeper 可重试，玩家不再付费，无法保证完成。'
   )
   const explain = t(
-    'Explain in plain English which fee can be waived for one card, which BNB amounts still apply and how much BNB to have ready for the default request plus separate network gas. Show what comes back if prices hold. Never add the quoted cost to the reservation. Explain when the Keeper fee is paid and how an on-chain request revert differs from a later failed settlement attempt. Will a Keeper retry charge me again? If the available data does not say, flag that. Explain one way to use the card after settlement. Stop there.',
-    '请用中文说明抽一张卡能免哪部分、仍需支付哪些 BNB、默认请求的钱包余额需包含哪些费用、报价不变时退回多少。请勿将卡价和 Keeper 预付重复加到预留金额上。另列网络 Gas。说明何时支付 Keeper 费用、请求上链后回滚和后续结算失败各会扣哪些费用、Keeper 重试会不会再次收费。资料不足请说明。再说说结算后的卡牌玩法。'
+    'First show the default reservation before gas. Then show the Keeper estimate and card price it covers. List network gas separately. Explain which fee can be waived for one card. Show what comes back if prices hold. Never add the quoted cost to the reservation. Explain when the Keeper fee is paid and how an on-chain request revert differs from a later failed settlement attempt. Will a Keeper retry charge me again? If the available data does not say, flag that. Explain one way to use the card after settlement. Stop there.',
+    '请用中文先列出默认预留额，再列出其中的 Keeper 预估费用和卡价。说明抽一张卡能免哪部分，报价不变时退回多少。请勿将卡价和 Keeper 预付重复加到预留金额上。另列网络 Gas。说明何时支付 Keeper 费用、请求上链后回滚和后续结算失败各会扣哪些费用、Keeper 重试会不会再次收费。资料不足请说明。再说说结算后的卡牌玩法。'
   )
   if (!q) return [label, guard, example, terms, explain].join('\n')
   const context = q.example
     ? t('Example only. My eligibility is unknown.', '仅为示例，无法确认我的资格。')
     : t('Read this snapshot only. Check again before deciding.', '仅查看这份报价，抽卡前需重新核对。')
   const one = t(
-    '1 card · price '+q.cardBNB+' BNB, Keeper '+q.keeperBNB+' BNB, agent reservation '+q.defaultReservationBNB+' BNB.',
-    '1 张 · 卡价 '+q.cardBNB+' BNB，Keeper 预付 '+q.keeperBNB+' BNB，Agent 预留 '+q.defaultReservationBNB+' BNB。'
+    '1 card · Reserve '+q.defaultReservationBNB+' BNB before gas. This covers the Keeper estimate of '+q.keeperBNB+' BNB and the card price of '+q.cardBNB+' BNB.',
+    '1 张 · 默认预留 '+q.defaultReservationBNB+' BNB（不含 Gas），已含 Keeper 预估费用 '+q.keeperBNB+' BNB 和卡价 '+q.cardBNB+' BNB。'
   )
   const both = q.twoCardBatch
   const two = both ? t(

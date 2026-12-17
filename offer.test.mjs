@@ -12,7 +12,7 @@ test('one specific Bronze position uses the same Standard round as the quote',()
     assert.throws(()=>oneBronzePositionPercent(bad),/round/)
   }
   const page=readFileSync(new URL('offer.html',import.meta.url),'utf8')
-  assert.match(page,/id="upfront"[\s\S]+id="targetOdds"[\s\S]+id="breakdown"/)
+  assert.match(page,/id="upfront"[\s\S]+id="included"[\s\S]+id="targetOdds"[\s\S]+id="breakdown"/)
 })
 
 test('reserved cards and holder claims use separate limits',()=>{

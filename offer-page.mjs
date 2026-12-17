@@ -1,4 +1,4 @@
-import {offerQuestion} from './offer-question.mjs?v=5'
+import {offerQuestion} from './offer-question.mjs?v=6'
 import {inspect} from './offer.mjs?v=8'
 const $=id=>document.getElementById(id)
 let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
@@ -80,11 +80,12 @@ function render(){
     none:t('Standard card price applies','这张卡需要支付卡价')
   }
   show('outcome',t('1 card · ','1 张 · ')+names[q.source])
-  show('fundTitle',t('1 CARD · WALLET BALANCE FOR THE DEFAULT REQUEST','抽 1 张 · 默认请求需要的钱包余额'))
+  show('fundTitle',t('1 CARD · HAVE READY FOR THE DEFAULT REQUEST','抽 1 张 · 默认需要准备'))
   show('upfront',q.defaultReservationBNB+t(' BNB + network gas',' BNB + 网络 Gas'))
   show('targetOdds',t('Bronze Leaf · '+q.oneBronzePositionPercent+'% chance on one draw',
     '抽中青铜叶子的概率 · '+q.oneBronzePositionPercent+'%'))
-  show('included',t('This amount already includes the card and Keeper. Use your wallet preview for gas.','预留额已包含卡价和 Keeper 预付。网络 Gas 请看钱包预览。'))
+  show('included',t('This reserve already covers the '+q.keeperBNB+' BNB Keeper estimate and '+q.cardBNB+' BNB card price. Check gas in your wallet.',
+    '预留金额已含 Keeper 预估费用 '+q.keeperBNB+' BNB 和卡价 '+q.cardBNB+' BNB。网络 Gas 请看钱包预览。'))
   const rows=[
     [t('Card price','卡价'),q.cardBNB+' BNB'],
     [t('Keeper prepayment','Keeper 预付'),q.keeperBNB+' BNB'],
