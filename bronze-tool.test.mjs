@@ -56,3 +56,18 @@ test('the agent sees exactly the common packs where picks differ',()=>{
     {firstDifferentPack:3,differentPacks:[3,4,5],outcome:'tie'})
   assert.deepEqual(bronzeRun({picks:fast,rival:fast}).comparison.differentPacks,[])
 })
+
+test('a different replay letter can fill the same album slot',()=>{
+  const samePicks = []
+  for(let n=1;n<=14;n++){
+    const result=bronzeRun({picks:target.slice(0,n-1)})
+    const json=JSON.parse(readFileSync(new URL('./deal/'+n+'.json', import.meta.url)))
+    assert.deepEqual(result.sameAlbumSlot,json.sameAlbumSlot)
+    if(result.sameAlbumSlot)samePicks.push([n,result.sameAlbumSlot])
+  }
+  assert.deepEqual(samePicks,[[4,['A','C']],[5,['B','C']]])
+  const other='ACACAACBBC'
+  assert.deepEqual(bronzeRun({picks:other,rival:fast}).comparison,
+    {firstDifferentPack:4,differentPacks:[4],outcome:'tie'})
+  assert.equal(bronzeRun({picks:other}).filled,8)
+})

@@ -1,5 +1,5 @@
 import {invite} from './race-invite.mjs'
-import {race, raceScore, compareRace, decode, positions, qualities} from './pack.mjs?v=4'
+import {race, raceScore, compareRace, decode, positions, qualities, matchingPicks} from './pack.mjs?v=5'
 
 const play = 'https://celery-web.github.io/leaf-lab/pack.html?race=14'
 const letters = 'ABC'
@@ -28,7 +28,10 @@ export function bronzeRun(input = {}) {
     picks, ...score, missing: positions.filter(pos => !held.has(pos)), play
   }
   if (!score.done) {
-    return {...result, pack: picks.length+1, options: hand(race[picks.length]),
+    const code = race[picks.length]
+    const same = matchingPicks(decode(code))
+    return {...result, pack: picks.length+1, options: hand(code),
+      ...(same.length > 0 && {sameAlbumSlot: same}),
       next: 'Append one letter to picks and send the whole sequence again. Keep rival if comparing.'}
   }
   result.challenge = play + '#picks=' + picks

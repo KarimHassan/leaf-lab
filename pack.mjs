@@ -27,6 +27,13 @@ export function album(collection,q){
   return positions.map((_,i)=>collection.has(q*8+i))
 }
 
+// Replays compare letters, but equal cards fill the very same album slot.
+export function matchingPicks(cards){
+  return cards.flatMap((c,i)=>cards.some((other,j)=>
+    i!==j && c.quality===other.quality && c.position===other.position
+  )?['ABC'[i]]:[])
+}
+
 // A curated sequence so friends can compare strategies on identical hands.
 export const race=Object.freeze([
   '002-485-742','317-148-360','756-772-559','300-163-036','728-612-588',

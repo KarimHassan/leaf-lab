@@ -1,5 +1,5 @@
 import {invite} from './race-invite.mjs'
-import {qualities,positions,weights,decode,deal,add,album,race,raceScore,sharedRace,compareRace} from './pack.mjs?v=4'
+import {qualities,positions,weights,decode,deal,add,album,race,raceScore,sharedRace,compareRace, matchingPicks} from './pack.mjs?v=5'
 import {challenge,opponent} from './race-chat.mjs'
 import {picture} from './pack-art.mjs'
 import {offerQuestion} from './offer-question.mjs'
@@ -96,7 +96,7 @@ function compare(){
   if(first && fastest() && !lead){
     const list=splits.join(t(', ','、','、'))
     text('finish',t('Both finished in 10 packs!','双方都在第 10 包集齐！','二人とも10パックでコンプリート！'))
-    text('difference',t('Different picks in '+splits.length+' of 10. Packs '+list+'.',
+    text('difference',t('Different picks in '+(splits.length===1?'pack ':'packs ')+list+'.',
       '共 '+splits.length+' 次选得不同，在第 '+list+' 包。','選択が違うのは全'+splits.length+'回。第'+list+'パック。'))
   }else if(first){
     const i=first-1, hand=decode(race[i])
@@ -105,6 +105,14 @@ function compare(){
       '第 '+first+' 包首次选得不同。你留了'+choice(moves)+'，对方留了'+choice(rival.picks)+'。',
       '初めて選択が分かれたのは'+first+'パック目。あなたは'+choice(moves)+'、相手は'+choice(rival.picks)+'。'))
   }else text('difference',t('Every pick matched.','每一包都选得一样。','すべて同じカードを選びました。'))
+  for(const pack of splits){
+    const i=pack-1, cards=decode(race[i])
+    const same=matchingPicks(cards)
+    if(!same.includes(moves[i])||!same.includes(rival.picks[i]))continue
+    const card=name(cards['ABC'.indexOf(moves[i])])
+    $('difference').textContent+=t(' Pack '+pack+' gave you both '+card+'.',
+      ' 第 '+pack+' 包两人都得到'+card+'。',' 第'+pack+'パックは二人とも'+card+'です。')
+  }
   const rows=$('routes')
   rows.replaceChildren()
   for(const [label,seq] of [[t('You','你','自分'),moves],[t('Them','对方','相手'),rival.picks]]){
@@ -307,6 +315,16 @@ function render(){
     picked<0?t('Tap the card you want to keep.','点一张你想留下的卡。','残したいカードを選ぼう。'):
     name(cards[picked])+(duplicate?t(' is a duplicate. Try another pack.','已收集过，再开一包吧。','は入手済み。次のパックへ！'):
     t(' added to your set!','已加入图鉴！','を図鑑に追加！')))
+  if(racing && picked===-1){
+    const same=matchingPicks(cards)
+    if(same.length){
+      const match=cards['ABC'.indexOf(same[0])]
+      const card=name(match),bronze=match.quality===0
+      text('tip',t(same.join(' & ')+' both give '+card+'. '+(bronze?'Same slot, different replay letters.':'Neither adds a Bronze piece.'),
+        same.join(' 和 ')+' 都是'+card+'。'+(bronze?'图鉴中都是同一格。':'青铜进度不变。'),
+        same.join('と')+'はどちらも'+card+'。'+(bronze?'図鑑は同じで、記録の文字だけが変わります。':'ブロンズの図鑑は変わりません。')))
+    }
+  }
   const hint=$('lookahead')
   hint.hidden=!racing||round!==2||picked!==-1
   if(hint.hidden){

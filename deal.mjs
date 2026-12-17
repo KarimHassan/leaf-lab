@@ -1,6 +1,6 @@
 import {mkdirSync, writeFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
-import {race, decode, positions, qualities} from './pack.mjs'
+import {race, decode, positions, qualities, matchingPicks} from './pack.mjs'
 
 const base = 'https://celery-web.github.io/leaf-lab/deal/'
 const zh = ['根','茎','叶子','心','种子','花朵','冠','核心']
@@ -8,7 +8,9 @@ const qualityZh = ['青铜','白银','黄金','铂金','钻石']
 
 export function packForChat(n) {
   if (!Number.isInteger(n) || n < 1 || n > race.length) throw new RangeError('Invalid pack')
-  const cards = decode(race[n - 1]).map(({quality,position}, i) => ({
+  const hand = decode(race[n - 1])
+  const same = matchingPicks(hand)
+  const cards = hand.map(({quality,position}, i) => ({
     pick: 'ABC'[i],
     en: qualities[quality] + ' ' + positions[position],
     zh: qualityZh[quality] + zh[position],
@@ -23,6 +25,7 @@ export function packForChat(n) {
       goal: positions, goalZh: zh
     }),
     cards,
+    ...(same.length > 0 && {sameAlbumSlot: same}),
     ...(n === 7 && {optionalHint: base + 'hint.txt'}),
     nextAfterPick: n < race.length ? base + (n + 1) + '.json' : null,
     ...(n >= 10 && {finish: {

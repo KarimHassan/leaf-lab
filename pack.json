@@ -40,6 +40,7 @@
   },
   "zh": "https://celery-web.github.io/leaf-lab/zh/play.json",
   "liveGame": {
+    "firstLook": "For a cost preview without a wallet or address, open offer and choose Review 1 Standard card. For JSON use publicExample. Gas costs extra.",
     "guide": "https://app.celery.trade/agents/#prompt",
     "quote": "https://celery-web.github.io/leaf-lab/offer.html",
     "readOnlyQuote": "https://app.celery.trade/draw",
@@ -55,6 +56,7 @@
     "rules": "Separate on-chain game. Each draw assigns a random card. Eligible addresses may waive the Standard card price once. A slot or credit is used. Keeper prepayment and gas require BNB. Accepted requests are nonrefundable. Practice sets do not transfer."
   },
   "bronzeChallenge": {
+    "sameAlbumSlot": "When a hand lists matching letters, they give the same quality and position. They share one album slot. Only new Bronze pieces advance the challenge. Replays keep the letter you chose.",
     "onePackAtATime": "https://celery-web.github.io/leaf-lab/deal/1.json",
     "browserTool": "celery_bronze_challenge",
     "playerInvite": "On completion WebMCP returns a short, optional invitation with the score, next challenge and replay link. Let the player decide whether to share it.",
