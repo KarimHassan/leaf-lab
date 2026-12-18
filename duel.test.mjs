@@ -33,7 +33,8 @@ test('unbeatable shared targets are labelled for comparison only',()=>{
 
 test('one budget must beat both snapshots with strict speed and a second stat',()=>{
   const {pair,liveGame}=read('duel.json')
-  assert.equal(liveGame.preview,read('replay.json').liveGame.offer)
+  assert.equal(liveGame.preview,read('replay.json').liveGame.offer+'#lifetime-reward')
+  assert.equal(liveGame.preview,read('rematch.json').liveGame.preview)
   assert.equal(liveGame.publicExample,'https://app.celery.trade/api/v1/draw-quote')
   assert.deepEqual(pairScore(pair.try),{remaining:0,wins:[true,false],cleared:false})
   assert.equal(pairScore([79,327,594]).cleared,false)

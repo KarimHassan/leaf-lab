@@ -28,6 +28,12 @@
 <button id="bloom" aria-pressed="true"><img width="32" height="32" src="bloom.svg" alt=""><span id="bloomName">Bloom #1</span></button>
 <button id="leaf" aria-pressed="false"><img width="32" height="32" src="leaf.svg" alt=""><span id="leafName">Leaf #2</span></button>
 </div>
+<details id="lookup">
+<summary id="own">Make a puzzle from a public card #</summary>
+<p class="small" id="explain"></p>
+<form id="read"><label for="token" id="num">Card #</label><input id="token" inputmode="numeric" autocomplete="off" placeholder="2" required><button id="fetch">Read</button></form>
+<p id="response" role="status"></p>
+</details>
 <section class="game" aria-labelledby="origin">
 <h2 id="origin">Silver Bloom #1 · 1,172</h2>
 <div class="grid">
@@ -52,12 +58,6 @@
 <p id="fees">One eligible first Standard draw waives the card price. You need a slot or credit and BNB for Keeper prepayment and gas. Random, nonrefundable once accepted.</p>
 <a id="preview" href="https://app.celery.trade/draw#lifetime-reward">Preview first draw costs ↗</a>
 </section>
-<details id="lookup">
-<summary id="own">Use a public Celery card number</summary>
-<p class="small" id="explain"></p>
-<form id="read"><label for="token" id="num">Card #</label><input id="token" inputmode="numeric" autocomplete="off" placeholder="2" required><button id="fetch">Read</button></form>
-<p id="response" role="status"></p>
-</details>
 <p class="small" id="practice">Free practice. No wallet, prizes or live battles. These edits never change a card.</p>
 <footer><a id="replay" href="replay.html">See both draws</a><a id="agent" href="rematch.json">Play in chat</a></footer>
 </main>

@@ -1,6 +1,7 @@
 {
   "title": "Beat 594 speed",
   "next": "Try both draw snapshots with a minimum-move challenge at https://celery-web.github.io/leaf-lab/rematch.json",
+  "fromCard": "https://celery-web.github.io/leaf-lab/rematch.html#lookup",
   "mode": "Free practice with unverified numbers. No wallet, purchase or prizes. Live ladder play is unavailable.",
   "order": [
     "ATK",
@@ -38,7 +39,7 @@
     "share": "Append #pair=ATK-DEF-SPD to replay your split. Share only the three practice numbers."
   },
   "liveGame": {
-    "preview": "https://app.celery.trade/draw",
+    "preview": "https://app.celery.trade/draw#lifetime-reward",
     "publicExample": "https://app.celery.trade/api/v1/draw-quote",
     "costs": "Preview one Standard card without an address. The example does not confirm personal eligibility. Eligible wallets can waive one card price once on a first single Standard draw. It uses a slot or credit. Keeper prepayment and network gas cost BNB. Accepted requests are random and nonrefundable.",
     "scope": "The practice build has no effect on the random draw. No login, wallet or transaction is needed for practice or the public preview.",

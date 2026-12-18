@@ -4,6 +4,7 @@
   "game": "https://celery-web.github.io/leaf-lab/rematch.html",
   "task": "Choose one start. Reallocate its points to beat both fixed rivals. Can you win with fewer points moved than your agent?",
   "taskZh": "从任意一张样卡出发，重新分配点数，同时击败两张固定样卡。你能比自己的 Agent 挪得更少吗？",
+  "fromCard": "https://celery-web.github.io/leaf-lab/rematch.html#lookup",
   "mode": "Free practice. No sign-in, wallet, prizes or live battles. A split never changes a card.",
   "order": [
     "ATK",

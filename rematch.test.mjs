@@ -10,6 +10,8 @@ test('chat and browser share both public snapshots and an optional gameplay link
   const puzzle=read('rematch.json')
   const cases=read('replay.json').cards
   assert.deepEqual(puzzle.choices,read('duel.json').snapshots)
+  assert.equal(puzzle.fromCard,puzzle.game+'#lookup')
+  assert.equal(read('duel.json').fromCard,puzzle.fromCard)
   assert.deepEqual(puzzle.order,['ATK','DEF','SPD'])
   assert.deepEqual(puzzle.choices.map(c=>c.stats),cases.map(card=>puzzle.order.map(k=>card[k])))
   assert.deepEqual(puzzle.choices.map(c=>c.stats),[bloom,leaf])

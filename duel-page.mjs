@@ -89,7 +89,7 @@ function render(){
     txt('silver','Bloom','花朵','Flor','Bloom')
     txt('challenge','Split 1,000 points. Beat each card on speed and one other stat. How much attack can you keep?','分配 1,000 点。对每张卡都要赢速度，再赢攻击或防御。你最多能保留多少攻击？','Com 1.000 pontos, supere cada carta em velocidade e em ataque ou defesa. Quanto ataque dá para manter?','Bagi 1.000 poin. Ungguli tiap kartu dalam kecepatan (SPD) dan juga dalam serangan (ATK) atau pertahanan (DEF). Berapa poin ATK yang bisa kamu pertahankan?')
     txt('gap','vs Leaf','比叶子','vs. Folha','vs Leaf')
-    txt('share','Share this run','分享本局','Compartilhar','Bagikan hasil')
+    txt('share','Share stats','分享配点','Enviar pontos','Bagikan poin')
     txt('sample','Try a close call','试试差一点的解','Testar exemplo','Coba selisih 1 poin')
     txt('privacy','Share only these three practice stats. Anyone can replay your run. No wallet, prizes or live battles.','分享链接只带本局三项练习数值，所有人都能复盘。练习无需钱包，没有奖励，天梯尚未开放。','O link só inclui os três valores do treino. Qualquer pessoa pode tentar. Não precisa de carteira. Sem prêmios ou batalhas ao vivo.','Tautan hanya memuat tiga angka latihanmu. Siapa pun bisa mencoba lagi dengan angka itu. Latihan gratis tanpa dompet dan tanpa hadiah. Mode peringkat hanya tersedia sebagai pratinjau.')
   }
@@ -98,6 +98,10 @@ function render(){
   txt('agents','Play in chat · JSON','用 AI 试玩 · JSON','Jogar no chat · JSON','Main di chat · JSON')
   $('url').setAttribute('aria-label',t('Challenge URL','挑战链接','Link do desafio','Tautan tantangan'))
   const q='?lang='+lang
+  if($('new-puzzle')){
+    $('new-puzzle').href='rematch.html'+q+'#lookup'
+    txt('new-puzzle','Card # puzzle','用卡号出题','Usar carta nº','Pakai kartu #')
+  }
   if($('rematch')){
     $('rematch').href='rematch.html'+q
     txt('rematch','How few points can you move to beat both cards?','最少挪几点能双胜？','Quantos pontos precisa mover para vencer as duas?','Berapa poin paling sedikit untuk menang atas keduanya?')

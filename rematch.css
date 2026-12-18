@@ -51,7 +51,15 @@ img{image-rendering:pixelated;border-radius:6px}
 .live{background:var(--ink);color:var(--paper);box-shadow:none}
 .live a{display:block;border-radius:8px;text-align:center;padding:10px 8px;color:var(--ink);text-decoration:none}
 .live a:hover{text-decoration:underline}
-summary{line-height:1.6}
+#lookup{scroll-margin-top:8px;padding:0;box-shadow:none;background:#e3f1c9}
+#lookup[open]{padding:0 12px 12px;background:var(--paper)}
+summary{line-height:1.45;padding:10px 12px;min-height:44px}
+#lookup[open] summary{margin:0 -12px;background:#e3f1c9;border-radius:13px 13px 0 0}
+#lookup[open] form{flex-wrap:wrap}
+#lookup #token{min-width:58px}
+#lookup p{margin-bottom:0}
+.tools button{overflow-wrap:anywhere}
+#response{color:#7f3310}
 details form,#share-box{margin-top:10px}
 #token{width:0;flex:1}
 #response:empty{display:none}

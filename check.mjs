@@ -86,11 +86,16 @@ for (const file of ['index.html','llms.txt','README.md']) {
 
 const sitemap=readFileSync(new URL('./sitemap.xml',import.meta.url),'utf8')
 const urls=Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1])
-assert.deepEqual([...urls].sort(),['','replay.html','agent-id.html','gacha.html','offer.html','graft.html','agent-games.html','logicpot/','duel.html','media/','pack.html','zh/']
+assert.deepEqual([...urls].sort(),['','replay.html','agent-id.html','gacha.html','offer.html','graft.html','agent-games.html','logicpot/','duel.html','rematch.html','media/','pack.html','zh/']
   .map(path=>'https://celery-web.github.io/leaf-lab/'+path).sort())
 assert(urls.includes('https://celery-web.github.io/leaf-lab/pack.html'))
 assert(home.includes('href="pack.html"'))
 assert(readFileSync(new URL('./pack.html',import.meta.url),'utf8').includes('href="pack.json"'))
+const rematch=readFileSync(new URL('./rematch.html',import.meta.url),'utf8')
+const duel=readFileSync(new URL('./duel.html',import.meta.url),'utf8')
+assert(duel.includes('id="new-puzzle" href="rematch.html#lookup"'))
+assert(rematch.includes('id="lookup"') && rematch.includes('href="rematch.json"'))
+assert(rematch.includes('rel="canonical" href="https://celery-web.github.io/leaf-lab/rematch.html"'))
 const graft=readFileSync(new URL('./graft.html',import.meta.url),'utf8')
 assert(graft.includes('href="graft.json"') && graft.includes('rel="canonical" href="https://celery-web.github.io/leaf-lab/graft.html"'))
 const eight = readFileSync(new URL('./logicpot/index.html',import.meta.url),'utf8')
