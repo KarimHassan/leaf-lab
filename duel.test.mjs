@@ -48,6 +48,16 @@ test('one budget must beat both snapshots with strict speed and a second stat',(
   assert.equal(readChallenge('#pair=78-327-595'),null)
 })
 
+test('Indonesian practice link opens the one-point challenge from the README',()=>{
+  const {challenge,pair}=read('duel.json')
+  assert.equal(pair.id,challenge+'?lang=id&mode=pair#pair=79-326-595')
+  assert.ok(fs.readFileSync(new URL('README.md',import.meta.url),'utf8').includes(']('+pair.id+')'))
+  const start=readPair(new URL(pair.id).hash)
+  assert.deepEqual(start,pair.try)
+  assert.deepEqual(pairScore(start).wins,[true,false])
+  assert.equal(pairScore(movePoint(start,0,1)).cleared,true)
+})
+
 test('one tap pair wins once in six choices and leaves the original split intact',()=>{
   const {pair}=read('duel.json')
   const start=Object.freeze(readPair(new URL(pair.ptBR).hash))

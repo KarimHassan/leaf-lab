@@ -8,6 +8,8 @@
 
 [Vença as duas cartas](https://celery-web.github.io/leaf-lab/duel.html?lang=pt&mode=pair#pair=79-326-595) · Comece com uma vitória. Mova um ponto para vencer as duas. Treino grátis sem carteira. Na versão on-chain, mesmo com isenção do preço da primeira carta Standard, você gasta uma tentativa ou um crédito e paga o Keeper e o gas em BNB.
 
+[Kalahkan kedua kartu](https://celery-web.github.io/leaf-lab/duel.html?lang=id&mode=pair#pair=79-326-595) · Kamu sudah unggul atas satu kartu. Pindahkan satu poin untuk mengalahkan keduanya. Latihan gratis tanpa dompet dan tanpa hadiah. Mode peringkat hanya tersedia sebagai pratinjau. Jika dompetmu memenuhi syarat, biaya kartu bisa dibebaskan sekali saat pertama kali kamu melakukan draw Standard untuk satu kartu. Kamu tetap memakai satu slot atau kredit tambahan dan perlu BNB untuk membayar biaya Keeper di muka dan gas jaringan. Hasilnya acak dan biaya tidak bisa dikembalikan setelah permintaan diterima.
+
 [Media kit and demo](https://celery-web.github.io/leaf-lab/media/) · [日本語版](https://celery-web.github.io/leaf-lab/media/ja.html) · [Celery Trade](https://celery.trade/) screenshots, card art, the 60-second guide in English and Japanese, and first-draw conditions.
 
 [Beat a 7/8 run](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=AAAAAABBACAAAA) · [中文挑战](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh#picks=AAAAAABBACAAAA) · [日本語で遊ぶ](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=ja#picks=AAAAAABBACAAAA)
