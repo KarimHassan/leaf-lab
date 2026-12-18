@@ -224,6 +224,14 @@ $('jump').onclick = event => {
 }
 window.addEventListener('hashchange', () => {
   const rival = readRival(location.hash)
+  // Pasting another challenge into the same tab may change only the fragment.
+  // Do not compare the previous roll against a newly received score.
+  if (rival !== null && rival !== duel?.rival) {
+    selected = []
+    outcome = null
+    $('math').open = false
+    window.scrollTo(0,0)
+  }
   duel = rival === null ? null : duelGoal(rival)
   render()
 })

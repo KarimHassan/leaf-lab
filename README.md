@@ -232,6 +232,8 @@ Here is how we built this round with Codex.
 3. **Check the edge by hand.** A 17.84% gain on 594 gives 699 after rounding down. One more basis point gives 700. We use integer arithmetic to check all 501 possible gains. Of those, 216 reach the target. Including the chance that the upgrade fails, that is about 41% on one try.
 4. **Test both outcomes.** Run `node --test grow.test.mjs` on Node.js 22 or later. [These tests](grow.test.mjs) cover the material choices, the roll boundaries and the failure path. The browser uses random draws with rejection sampling. The [chat hand](grow.json) exposes the same inputs so an agent can work out the answer independently.
 
+Run `node --test grow-browser.mjs` with Playwright and Chromium installed to test a rematch in the same browser tab. It serves the practice files locally and rejects external requests. Set `PLAYWRIGHT_MODULE` and `CHROMIUM` for custom installation paths.
+
 For the short clip, Playwright opened the mobile layout, chose A and D and pressed the practice button once. We switched languages on the same result, composed the actual screen captures with captions in a browser canvas, and encoded both versions with FFmpeg. Both show the same 709. No live card changed.
 
 ## License
