@@ -6,6 +6,8 @@
 
 [Beat both cards](https://celery-web.github.io/leaf-lab/duel.html?lang=en&mode=pair) · [双卡挑战](https://celery-web.github.io/leaf-lab/duel.html?lang=zh&mode=pair). Use the same 1,000 points to beat both draw snapshots on speed and one more stat. How much attack can you keep? Play for free or [preview a first card](https://app.celery.trade/draw) without a wallet. An eligible card price waiver still requires a slot or credit and BNB for Keeper prepayment and gas.
 
+[Vença as duas cartas](https://celery-web.github.io/leaf-lab/duel.html?lang=pt&mode=pair#pair=79-326-595) · Comece com uma vitória. Mova um ponto para vencer as duas. Treino grátis sem carteira. Na versão on-chain, mesmo com isenção do preço da primeira carta Standard, você gasta uma tentativa ou um crédito e paga o Keeper e o gas em BNB.
+
 [Race the 10-pack replay](https://celery-web.github.io/leaf-lab/pack.html?lang=en&race=14#picks=ACCACACBBC) · [26-second gameplay clip and transcript](https://celery-web.github.io/leaf-lab/media/#race). Practice needs no wallet. The AI sees the full deck.
 
 [Media kit and demo](https://celery-web.github.io/leaf-lab/media/) · Celery logo, card art, 60-second video, subtitles and first-draw conditions.

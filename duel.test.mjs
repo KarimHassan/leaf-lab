@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {leaf,bloom,compare,parseStats,readChallenge,canBeat,readPair,pairScore} from './duel.mjs'
+import {leaf,bloom,compare,parseStats,readChallenge,canBeat,readPair,pairScore,movePoint} from './duel.mjs'
 const read=file=>JSON.parse(fs.readFileSync(new URL(file,import.meta.url)))
 test('duel snapshots match both settlement records and public challenge',()=>{
   const cards=read('replay.json').cards
@@ -48,6 +48,25 @@ test('one budget must beat both snapshots with strict speed and a second stat',(
   assert.equal(readChallenge('#pair=78-327-595'),null)
 })
 
+test('one tap pair wins once in six choices and leaves the original split intact',()=>{
+  const {pair}=read('duel.json')
+  const start=Object.freeze(readPair(new URL(pair.ptBR).hash))
+  assert.deepEqual(start,pair.try)
+  const winners=[]
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+    const moved=movePoint(start,i,j)
+    if(i===j)assert.equal(moved,null)
+    else{
+      assert.equal(pairScore(moved).remaining,0)
+      if(pairScore(moved).cleared)winners.push(moved)
+    }
+  }
+  assert.deepEqual(winners,[[78,327,595]])
+  assert.deepEqual(start,pair.try)
+  for(const [a,i,j]of [[[1,327,672],0,1],[[4,65535,2],2,1],[start,-1,1],[start,2,3],[start,1.5,0],[null,1,2]]){
+    assert.equal(movePoint(a,i,j),null)
+  }
+})
 test('check all 498501 positive splits for the two-card puzzle',()=>{
   let count=0,best=0,unique=0
   for(let a=1;a<=998;a++)for(let d=1;d<1000-a;d++){

@@ -26,7 +26,13 @@ p{margin:8px 0 12px}
 small{font:14px Pixel,Han,monospace}
 img{image-rendering:pixelated;border-radius:10px}
 a{color:inherit;text-underline-offset:3px}
-button,input,.btn{font:inherit;color:inherit;border:2px solid #183e2e;border-radius:9px;background:white;padding:8px 12px;min-height:44px;min-width:0}
+button,input,select,.btn{font:inherit;color:inherit;border:2px solid #183e2e;border-radius:9px;background:white;padding:8px 12px;min-height:44px;min-width:0}
+#lang{font-size:14px;padding:6px;cursor:pointer}
+#move:not([hidden]){display:grid;grid-template-columns:1fr repeat(3,1.1fr);gap:8px;text-align:left;align-items:center}
+#step{font-size:14px;line-height:1.2}
+#move button{font-size:15px;padding:5px 1px}
+#move button[aria-pressed=true]{background:#183e2e;color:#fff}
+#move button:disabled{opacity:.45;cursor:default;box-shadow:none}
 button,.btn{cursor:pointer;box-shadow:1px 2px #183e2e;text-decoration:none}
 button:hover,.btn:hover{background:#e1ffb1}
 :focus-visible{outline:3px solid #1268bd;outline-offset:3px}
@@ -56,11 +62,12 @@ aside p,#privacy{font:15px/1.52 system-ui,Han}
 .board b.silver{background:#dae7fa}
 .pair #result.success{border-radius:8px;padding:9px 11px;background:#ddf7bd}
 #guild{display:inline-block;font:14px/1.4 Han,system-ui;margin-top:12px}
-#after:not([hidden]){display:block;margin-bottom:12px;font-size:15px}
-@media(max-width:420px){.board{gap:5px}.row{gap:8px}button,.btn{font-size:14px;padding:8px}small{font-size:12px}#face{width:70px;height:70px}}
+#after:not([hidden]){display:block;margin-bottom:12px;font-size:15px;padding:10px 12px;border:2px solid;border-radius:9px;background:#d1fa71}
+@media(max-width:420px){.board,#move:not([hidden]){gap:5px}.row{gap:8px}button,.btn{font-size:14px;padding:8px}small{font-size:12px}#face{width:70px;height:70px}#opponent{gap:8px}h2{font-size:18px}#step{font-size:12px}}
+@media(max-width:365px){header{gap:4px}header a{font-size:22px}#intro{font:13px Space,Han,system-ui}#lang{font-size:13px}.board span{font-size:12px}.modes{font-size:13px;gap:6px}.pair #face,#flower{width:40px;height:40px}}
 </style>
 <main>
-<header><a href="./">celery.</a><small id="intro">Free practice</small><button id="lang">中文</button></header>
+<header><a href="./">celery.</a><small id="intro">Free practice</small><select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="zh" lang="zh-CN">中文</option><option value="pt" lang="pt-BR">PT-BR</option></select></header>
 <nav class="modes"><a id="mode" href="duel.html?mode=pair">Two-card challenge →</a><button id="costs">First draw ↓</button></nav>
 <h1 id="title">Can you beat 594 speed?</h1>
 <p id="challenge">Split 1,000 points. Beat Leaf on speed and either attack or defense. A tie earns nothing.</p>
@@ -72,11 +79,15 @@ aside p,#privacy{font:15px/1.52 system-ui,Han}
 </div>
 <p id="warning" hidden></p>
 <div class="board">
-<span></span><label for="a">ATK</label><label for="d">DEF</label><label for="s">SPD</label>
+<span></span><label id="stat0" for="a">ATK</label><label id="stat1" for="d">DEF</label><label id="stat2" for="s">SPD</label>
 <span id="other">Rival</span><b id="ra">250</b><b id="rd">156</b><b id="rs">594</b>
 <span id="silver" hidden>Bloom</span><b id="ba" class="silver" hidden></b><b id="bd" class="silver" hidden></b><b id="bs" class="silver" hidden></b>
 <span id="you">You</span><input id="a" inputmode="numeric" maxlength="5" value="250" autocomplete="off"><input id="d" inputmode="numeric" maxlength="5" value="156" autocomplete="off"><input id="s" inputmode="numeric" maxlength="5" value="594" autocomplete="off">
 <span id="gap">Gap</span><output id="oa" for="a"></output><output id="od" for="d"></output><output id="os" for="s"></output>
+</div>
+<div id="move" role="group" aria-labelledby="step" hidden>
+<span id="step" aria-live="polite">Move 1 from</span>
+<button id="move0">ATK</button><button id="move1">DEF</button><button id="move2">SPD</button>
 </div>
 <p id="result" role="status"></p>
 <a hidden id="after" href="https://app.celery.trade/draw" aria-describedby="fees">Preview the cost of a real draw ↗</a>

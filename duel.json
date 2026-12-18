@@ -30,6 +30,7 @@
   "challenge": "https://celery-web.github.io/leaf-lab/duel.html",
   "pair": {
     "play": "https://celery-web.github.io/leaf-lab/duel.html?mode=pair",
+    "ptBR": "https://celery-web.github.io/leaf-lab/duel.html?lang=pt&mode=pair#pair=79-326-595",
     "goal": "Split 1,000 points into three positive whole numbers and use them against both snapshots. Beat each in speed and at least one other stat. Ties earn nothing. Maximize your remaining attack.",
     "try": [79, 326, 595],
     "share": "Append #pair=ATK-DEF-SPD to replay your split. Share only the three practice numbers."
