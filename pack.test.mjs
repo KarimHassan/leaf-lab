@@ -100,6 +100,10 @@ test('fixed race is solvable in ten hands, with replayable late and losing route
 
 test('the fee shortcut preserves the shared hand and review links open separately',()=>{
   const page=read('pack.html')
+  const ids=Array.from(page.matchAll(/\bid="([^"]+)"/g),m=>m[1])
+  assert.equal(new Set(ids).size,ids.length)
+  assert.match(page,/<div id="first-look" hidden>/)
+  assert.match(page,/<div id="offer-link">\s*<div id="review">\s*<div class="actions"><a id="game"/)
   assert.match(page,/<button id="fees" type="button" aria-controls="live-offer" hidden>/)
   assert.match(page,/<aside id="live-offer" aria-labelledby="live" tabindex="-1">/)
   for(const html of [page,read('zh/index.html')]){

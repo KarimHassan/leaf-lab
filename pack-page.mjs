@@ -235,8 +235,8 @@ function render(){
     text('rule',t('Eight Bronze positions. Keep one per pack. Same hands for everyone. No wallet or prizes.',
       '每包留一张，集齐八个青铜部位。所有人牌序相同，无需钱包，没有奖励。',
       '毎回3枚から1枚を選び、ブロンズを8種集めよう。カードの順番は全員同じ。ウォレット不要、賞品なし。'))
-    if(done())text('open',t('Play again','再来一局','もう一度'))
-    text('share',done()?t('Share my run','分享这局','結果をシェア'):t('Invite a friend','邀请朋友','友達を招待'))
+    if(done())text('open',t('Replay','再来一局','もう一度'))
+    text('share',done()?t('Share run','分享这局','結果をシェア'):t('Invite a friend','邀请朋友','友達を招待'))
   }
   matchLabels()
   $('manual').hidden=true
@@ -248,15 +248,29 @@ function render(){
     '正式游戏每抽随机获得一张卡，无法三选一。符合条件的地址可免一次 Standard 卡价，消耗一次额度或额外次数。仍需用 BNB 预付 Keeper 费用并支付网络 Gas。请求受理后不可退款。',
       '本編では1回につきランダムに1枚が出ます。条件を満たすアドレスは初回のStandardカード1枚分が無料。抽選枠またはクレジットを1回分使い、Keeperへの前払いとネットワークのガス代にはBNBが必要です。受付後の返金はできません。'))
   $('fees').hidden=!racing&&picked===-1
-  text('fees',t('First draw costs · BNB ↓','正式首抽费用 · BNB ↓','本編の初回費用を見る ↓'))
+  // Keep a single preview link so replay and language changes never duplicate it.
+  const finished=done()
+  const destination=$(finished?'first-look':'offer-link')
+  if($('review').parentElement!==destination)destination.append($('review'))
+  $('first-look').hidden=!finished
+  text('first-terms',t(
+    'Practice cards stay here. Live draws are random. Eligible wallets get one Standard card price waived. Each draw uses a slot or credit plus BNB for Keeper prepayment and gas. No refunds once accepted.',
+    '练习卡不带入正式游戏。正式抽卡随机发牌，符合条件可免一次 Standard 卡价。消耗一次额度或额外次数，仍需用 BNB 预付 Keeper 费用并支付 Gas。受理后不可退款。',
+    '練習カードは引き継げません。本編はランダム抽選。条件を満たすとStandardのカード代が1回無料。抽選枠かクレジットを1回分使い、Keeperの前払いとガス代にBNBが必要です。受付後の返金はできません。'))
+  text('fees',finished?t('See two actual draw costs ↓','看两笔首抽实付费用 ↓','初回の支払い例を2件見る ↓'):
+    t('First draw costs · BNB ↓','正式首抽费用 · BNB ↓','本編の初回費用を見る ↓'))
   text('check',t('Example costs ↗','看示例费用 ↗','費用例（英語）↗'))
   text('quote',t('Check my quote ↗','只读查首抽费用 ↗','初回の見積もりを見る ↗'))
   text('watch',t('Keep 1 Standard, choose “Check my quote” then “Watch an address”. The site remembers your public address and sends it to its RPC provider. Example costs need no address.',
     '看示例无需地址。查个人报价时，保留 1 张 Standard，依次点「Check my quote」和「Watch an address」。官网会在浏览器记住公开地址，并用它向 RPC 服务查询。',
     '費用例はアドレス不要です。自分の見積もりは公式サイトでStandard 1枚のまま「Check my quote」→「Watch an address」から確認できます。公開アドレスはブラウザに保存され、RPCサービスに送信されます。'))
   $('check').href='offer.html?lang='+linkedLocale
-  text('game',t('Preview without an address ↗','无需地址，先看费用 ↗','アドレスなしで費用を見る ↗'))
-  text('preview-tip',t('Tap “Review 1 Standard card” to see the Keeper fee. Gas is extra. Your eligibility is checked separately.',
+  text('game',finished?t('Preview first draw costs ↗','去官网看首抽费用 ↗','公式サイトで初回費用を見る ↗'):
+    t('Preview without an address ↗','无需地址，先看费用 ↗','アドレスなしで費用を見る ↗'))
+  text('preview-tip',finished?t('Choose “Review 1 Standard card”. No address needed.',
+    '点「Review 1 Standard card」预览，无需地址。',
+    '「Review 1 Standard card」で確認。アドレス不要。'):
+    t('Tap “Review 1 Standard card” to see the Keeper fee. Gas is extra. Your eligibility is checked separately.',
     '点「Review 1 Standard card」看 Keeper 费用。Gas 另计。是否免卡价需要单独查询。',
     '「Review 1 Standard card」でKeeperの費用を確認。ガス代は別です。カード代の免除条件は別途ご確認ください。'))
   text('guild-link',t('Check your draw on Guild ↗','在 Guild 查看首抽任务 ↗','Guildで初回の結果を確認 ↗'))

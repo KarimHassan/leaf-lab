@@ -21,6 +21,8 @@ test('WebMCP sees one independent choice at a time and a verifiable link on comp
     assert.equal(result.done,true)
     assert.deepEqual(sharedRace(new URL(result.challenge).hash), {picks,filled:result.filled})
     assert.equal(result.liveGame.review,rules.liveGame.offer)
+    assert.equal(result.liveGame.publicExample,rules.liveGame.publicExample)
+    assert.equal(result.liveGame.previewWithoutAddress,rules.liveGame.previewWithoutAddress)
     assert.equal(result.liveGame.guide,rules.liveGame.guide)
   }
   assert.deepEqual(bronzeRun({picks:target}).missing, ['Core'])
