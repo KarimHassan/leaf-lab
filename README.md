@@ -1,5 +1,7 @@
 # Celery Leaf Lab
 
+**[Can Leaf #2 hit 700 speed?](https://celery-web.github.io/leaf-lab/grow.html) · [青铜叶子能升到 700 速度吗？](https://celery-web.github.io/leaf-lab/grow.html?lang=zh)** Match two T1 materials, try a free practice upgrade and [ask an agent to play the same hand](https://celery-web.github.io/leaf-lab/grow.json). No wallet or rewards. This practice uses a fixed mainnet snapshot and fictional materials. It never changes a real card.
+
 **[Beat both cards](https://celery-web.github.io/leaf-lab/rematch.html) · [最少挪几点能双胜？](https://celery-web.github.io/leaf-lab/rematch.html?lang=zh)** Play against two Celery draw snapshots, or [make a puzzle from a public card number](https://celery-web.github.io/leaf-lab/rematch.html#lookup) · [用卡号出题](https://celery-web.github.io/leaf-lab/rematch.html?lang=zh#lookup). The shared link includes just the starting stats. [Play in chat](https://celery-web.github.io/leaf-lab/rematch.json) with no wallet, sign-in or payment. Practice never changes real cards.
 
 **[Play blind · first pack only](https://celery-web.github.io/leaf-lab/deal/1.json)** · Pick A, B or C before you fetch the next pack. Free, no sign-in or wallet. The examples below include previous players’ choices.

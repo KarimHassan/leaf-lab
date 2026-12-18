@@ -1,0 +1,60 @@
+{
+  "game": "Celery · 700 speed",
+  "example": "https://celery-web.github.io/leaf-lab/grow.html",
+  "exampleZh": "https://celery-web.github.io/leaf-lab/grow.html?lang=zh",
+  "mode": "Free offline practice. No login, address, wallet, transaction, reward or new card. All four material cards are fictional.",
+  "prompt": "Which two materials can train Bronze Leaf #2? Pick two letters. What is the probability of at least 700 SPD on the first attempt, including a failed upgrade? Ask the player for both answers before explaining.",
+  "promptZh": "选两张卡给青铜叶子 #2 升阶。哪两个字母能搭配？计入升级失败，一次就达到至少 700 速度的概率是多少？请先等玩家答两问，再揭晓。",
+  "card": {
+    "id": 2,
+    "quality": "Bronze",
+    "position": "Leaf",
+    "tier": 1,
+    "element": "Wind",
+    "power": 164,
+    "attack": 250,
+    "defense": 156,
+    "speed": 594,
+    "baseCELERY": "43.93",
+    "rerollsUsed": 0
+  },
+  "cards": {
+    "A": "Bronze T1 Root",
+    "B": "Silver T1 Leaf",
+    "C": "Bronze T2 Leaf",
+    "D": "Bronze T1 Stem"
+  },
+  "cardsZh": {
+    "A": "青铜 T1 根",
+    "B": "白银 T1 叶子",
+    "C": "青铜 T2 叶子",
+    "D": "青铜 T1 茎"
+  },
+  "rules": [
+    "Use two different cards of the same quality and tier as the main card. Positions can differ. The materials are consumed on either outcome.",
+    "T1 to T2 succeeds 95% of the time in this snapshot. On failure, keep the T1 main card and its stats. On success, keep the main card at T2. Each base stat increases independently by 15.00% to 20.00%, inclusive. Assume equal weight for each step of 0.01%. Round each result down.",
+    "The snapshot uses the rule version and values below. Practice samples do not predict real outcomes."
+  ],
+  "rulesZh": [
+    "两张材料需与主卡同品质、同 T 阶，部位不限。主卡保留，成败均消耗两张材料。",
+    "本例升到 T2 的成功率为 95%，失败保留 T1 原属性。成功时攻、防、速各自增加基础值的 15.00% 到 20.00%，每 0.01% 一档且等概率，结果向下取整。",
+    "只做本地练习，不能预测链上结果。"
+  ],
+  "snapshot": {
+    "chain": "BNB Smart Chain",
+    "block": 140121192,
+    "asOf": "2026-12-18T19:28:52Z",
+    "version": 1,
+    "successBps": 9500,
+    "low": 1500,
+    "high": 2000,
+    "feeBps": 500,
+    "liveUpgrade": "Two eligible materials and a fee are consumed even on failure. The snapshot fee for this main card would be 4.40 CELERY, plus BNB for Keeper and network gas. Check current rules and quote separately.",
+    "source": "https://app.celery.trade/agent/celery/references/gameplay.md",
+    "cardReceipt": "https://celery-web.github.io/leaf-lab/replay.html?card=leaf#ticket"
+  },
+  "liveGame": {
+    "draw": "https://app.celery.trade/draw#lifetime-reward",
+    "terms": "Optional. Eligible first single Standard draw can waive one card price. Requires a slot or credit and BNB for Keeper prepayment and gas. Random. No refund once accepted. Check a personal quote and obtain separate approval before any action. The 3v3 ladder is a preview."
+  }
+}

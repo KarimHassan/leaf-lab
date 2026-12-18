@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a Bronze Leaf reach 700 speed? · Celery</title>
+<meta name="description" content="Pick two cards and try a free T1 to T2 practice upgrade with a real Celery draw. What are your odds of hitting 700 speed? No sign-in or wallet.">
+<link rel="canonical" href="https://celery-web.github.io/leaf-lab/grow.html">
+<link rel="alternate" type="application/json" href="grow.json" title="Play this hand in chat">
+<link rel="icon" href="leaf.svg">
+<link rel="stylesheet" href="embedded.css">
+<link rel="stylesheet" href="grow.css">
+<script src="embedded.js" defer></script>
+<body>
+<main>
+<header>
+ <a href="./" class="brand">celery<span>.</span></a>
+ <span id="free">Free practice</span>
+ <a href="#official" id="jump">Draw fees ↓</a>
+ <button id="lang" lang="zh-CN">中文</button>
+</header>
+<h1 id="title">Can you hit 700 speed?</h1>
+<p id="intro">Try Leaf #2. No wallet, cost or prizes.</p>
+<noscript><a href="grow.json">Play in chat with the same cards</a></noscript>
+<section id="hero" aria-labelledby="name">
+ <div class="portrait">
+  <div id="tier">T1</div><img alt="" src="leaf.svg" width="92" height="92">
+  <span id="wind">Wind</span>
+ </div>
+ <div class="panel">
+  <div class="cap"><strong id="name">Bronze Leaf</strong><span id="power">P 164</span></div>
+  <div class="line"><span id="atk">ATK</span><i><b></b></i><strong>250</strong></div>
+  <div class="line"><span id="def">DEF</span><i><b></b></i><strong>156</strong></div>
+  <div class="line"><span id="spd">SPD</span><i><b></b></i><strong>594</strong></div>
+ </div>
+</section>
+<section class="hand" aria-labelledby="pick">
+ <div class="cap"><h2 id="pick">Pick two materials</h2><strong id="count">0 / 2</strong></div>
+ <p id="rule">Match quality and tier. Positions can differ.</p>
+ <div id="cards" role="group" aria-labelledby="pick"></div>
+ <div role="status" aria-atomic="true">
+  <h3 id="status" hidden></h3>
+  <p id="explain"></p>
+ </div>
+ <button id="try" class="action" disabled>Practice upgrade</button>
+</section>
+<details id="math">
+ <summary id="q">How likely is 700 speed?</summary>
+ <p id="a"></p>
+ <p id="b"></p>
+ <p id="c"></p>
+ <a id="rules" href="https://app.celery.trade/agent/celery/references/gameplay.md" rel="noopener noreferrer" target="_blank">Check rules</a>
+</details>
+<section id="official" class="real" aria-labelledby="live">
+ <div class="cap"><h2 id="live">Draw your own card</h2><img src="bloom.svg" width="30" height="30" alt=""></div>
+ <p id="fees">Eligible first Standard draws waive one card price. A slot or credit and BNB for Keeper and gas are required. Random, nonrefundable once accepted.</p>
+ <a id="draw" class="action" href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer">See first draw costs ↗</a>
+ <a id="receipt" href="replay.html?card=leaf#ticket">Leaf #2 cost 0.0000724402 BNB with gas</a>
+</section>
+<section class="challenge">
+ <h2 id="challenge">Challenge your agent</h2>
+ <p id="challengeText"></p>
+ <button id="share">Copy the question</button>
+ <span id="feedback" role="status"></span>
+ <textarea id="clip" rows="6" aria-labelledby="challenge" hidden readonly></textarea>
+</section>
+<footer><a href="grow.json" id="chat">Chat hand</a><a id="rematch" href="rematch.html#lookup">Play a card number</a><a href="https://app.celery.trade/ladder-preview" id="ladder" target="_blank" rel="noopener noreferrer">3v3 preview ↗</a></footer>
+</main>
+<script type="module" src="grow-page.mjs"></script>
+</body>
+</html>
