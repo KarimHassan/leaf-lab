@@ -98,6 +98,10 @@ function render(){
   txt('agents','Play in chat · JSON','用 AI 试玩 · JSON','Jogar no chat · JSON','Main di chat · JSON')
   $('url').setAttribute('aria-label',t('Challenge URL','挑战链接','Link do desafio','Tautan tantangan'))
   const q='?lang='+lang
+  if($('rematch')){
+    $('rematch').href='rematch.html'+q
+    txt('rematch','How few points can you move to beat both cards?','最少挪几点能双胜？','Quantos pontos precisa mover para vencer as duas?','Berapa poin paling sedikit untuk menang atas keduanya?')
+  }
   $('cards').href='replay.html?lang='+(lang==='zh'?'zh':'en')
   $('again').href='duel.html'+q
   $('mode').href='duel.html'+q+(pair?'':'&mode=pair')
@@ -115,6 +119,7 @@ function show(){
   $('share').disabled=!yours
   $('result').classList.remove('success')
   $('after').hidden=true
+  if($('rematch')) $('rematch').hidden=true
   if(!yours){
     for(const id of ['oa','od','os']){$(id).textContent='–';$(id).className=''}
     txt('result','Enter whole numbers from 1 to 65535.','请输入 1 到 65535 之间的整数。','Use números inteiros de 1 a 65535.','Masukkan bilangan bulat dari 1 sampai 65535.')
@@ -138,6 +143,7 @@ function show(){
       t('Beat Bloom on attack or defense too.','还需要在攻击或防御上赢过花朵。','Supere a Flor também em ataque ou defesa.','Ungguli Bloom juga dalam ATK atau DEF.')
     $('result').classList.toggle('success',cleared)
     $('after').hidden=!cleared
+    if($('rematch')) $('rematch').hidden=!cleared
     $('result').textContent=(left===0?score+'/2 · ':'')+msg
     return
   }
@@ -147,6 +153,7 @@ function show(){
     ahead<2?t('Now beat attack or defense too.','还需赢攻击或防御。','Agora supere também o ataque ou a defesa.','Sekarang, ungguli lawan juga dalam ATK atau DEF.'):t('You won the speed challenge!','挑战成功！','Você venceu o desafio!','Kamu menang!')
   $('result').textContent=t(total+' points · '+ahead+' ahead, '+behind+' behind. ',total+' 点 · 领先 '+ahead+' 项，落后 '+behind+' 项。',total+' pontos · Vence em '+ahead+', perde em '+behind+'. ',total+' poin · Unggul di '+ahead+' atribut, kalah di '+behind+'. ')+result
   $('after').hidden=!(left===0 && delta[2]>0 && ahead>=2)
+  if($('rematch')) $('rematch').hidden=$('after').hidden
 }
 for(const f of fields)f.oninput=()=>{source=null;show()}
 $('sample').onclick=()=>enter(pair?closeCall:bloom)

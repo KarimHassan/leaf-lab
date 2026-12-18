@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Beat both cards · Celery Leaf Lab</title>
+<meta name="description" content="Start with one of two Celery draw snapshots. Move as few points as possible to beat them both. A free pixel card puzzle for you or your agent.">
+<link rel="canonical" href="https://celery-web.github.io/leaf-lab/rematch.html">
+<link rel="alternate" type="application/json" href="rematch.json" title="Play in chat">
+<link rel="icon" href="bloom.svg">
+<link rel="stylesheet" href="embedded.css">
+<link rel="stylesheet" href="rematch.css">
+<script defer src="embedded.js"></script>
+</head>
+<body>
+<main>
+<header>
+<a href="./"><img src="leaf.svg" width="32" height="32" alt=""> Leaf Lab</a>
+<span id="free">Free practice</span>
+<select aria-label="Language" id="language"><option value="en">English</option><option value="zh">中文</option><option value="pt">Português</option><option value="id">Indonesia</option></select>
+</header>
+<h1 id="title">Beat both cards</h1>
+<p id="goal">Move as few points as you can. Beat each card on speed and either attack or defense. Ties don’t count.</p>
+<noscript>JavaScript runs this puzzle. <a href="rematch.json">Play in text instead</a>.</noscript>
+<div class="pick" role="group" aria-labelledby="start">
+<span id="start">Start with</span>
+<button id="bloom" aria-pressed="true"><img width="32" height="32" src="bloom.svg" alt=""><span id="bloomName">Bloom #1</span></button>
+<button id="leaf" aria-pressed="false"><img width="32" height="32" src="leaf.svg" alt=""><span id="leafName">Leaf #2</span></button>
+</div>
+<section class="game" aria-labelledby="origin">
+<h2 id="origin">Silver Bloom #1 · 1,172</h2>
+<div class="grid">
+  <span id="opponent">Rivals</span>
+  <label for="n0" id="atk">ATK</label><label for="n1" id="def">DEF</label><label for="n2" id="spd">SPD</label>
+  <div class="rival"><img src="bloom.svg" alt="" width="29" height="29"><span id="bLabel">#1</span></div>
+  <b id="b0">458</b><b id="b1">326</b><b id="b2">388</b>
+  <div class="rival"><img src="leaf.svg" alt="" width="29" height="29"><span id="lLabel">#2</span></div>
+  <b id="l0">250</b><b id="l1">156</b><b id="l2">594</b>
+  <strong id="you">You</strong>
+  <div class="control"><input id="n0" inputmode="numeric" autocomplete="off" maxlength="5" value="458"><div><button id="sub0">−</button><button id="add0">+</button></div><span id="change0"></span></div>
+  <div class="control"><input id="n1" inputmode="numeric" autocomplete="off" maxlength="5" value="326"><div><button id="sub1">−</button><button id="add1">+</button></div><span id="change1"></span></div>
+  <div class="control"><input id="n2" inputmode="numeric" autocomplete="off" maxlength="5" value="388"><div><button id="sub2">−</button><button id="add2">+</button></div><span id="change2"></span></div>
+</div>
+<div class="verdict" role="status"><strong id="score"></strong><span id="advice"></span></div>
+<div class="tools"><button id="hint">Boost speed</button><button id="reset">Reset</button><button id="send">Share puzzle</button></div>
+<p class="small" id="manual">Type any stat or tap + / −. Points come from the other stats. Keep each at 1 or higher.</p>
+<div id="share-box" hidden><label for="url" id="privacy"></label><input id="url" readonly></div>
+</section>
+<section class="live" aria-labelledby="play">
+<h2 id="play">What would your first card roll?</h2>
+<p id="fees">One eligible first Standard draw waives the card price. You need a slot or credit and BNB for Keeper prepayment and gas. Random, nonrefundable once accepted.</p>
+<a id="preview" href="https://app.celery.trade/draw#lifetime-reward">Preview first draw costs ↗</a>
+</section>
+<details id="lookup">
+<summary id="own">Use a public Celery card number</summary>
+<p class="small" id="explain"></p>
+<form id="read"><label for="token" id="num">Card #</label><input id="token" inputmode="numeric" autocomplete="off" placeholder="2" required><button id="fetch">Read</button></form>
+<p id="response" role="status"></p>
+</details>
+<p class="small" id="practice">Free practice. No wallet, prizes or live battles. These edits never change a card.</p>
+<footer><a id="replay" href="replay.html">See both draws</a><a id="agent" href="rematch.json">Play in chat</a></footer>
+</main>
+<script type="module" src="rematch-page.mjs"></script>
+</body></html>

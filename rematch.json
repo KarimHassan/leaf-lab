@@ -1,0 +1,50 @@
+{
+  "title": "Beat both cards",
+  "source": "Celery Leaf Lab",
+  "game": "https://celery-web.github.io/leaf-lab/rematch.html",
+  "task": "Choose one start. Reallocate its points to beat both fixed rivals. Can you win with fewer points moved than your agent?",
+  "taskZh": "从任意一张样卡出发，重新分配点数，同时击败两张固定样卡。你能比自己的 Agent 挪得更少吗？",
+  "mode": "Free practice. No sign-in, wallet, prizes or live battles. A split never changes a card.",
+  "order": [
+    "ATK",
+    "DEF",
+    "SPD"
+  ],
+  "choices": [
+    {
+      "id": 1,
+      "card": "Silver Bloom",
+      "stats": [
+        458,
+        326,
+        388
+      ]
+    },
+    {
+      "id": 2,
+      "card": "Bronze Leaf",
+      "stats": [
+        250,
+        156,
+        594
+      ]
+    }
+  ],
+  "rules": [
+    "The two opponents always use the numbers above. Redistribute only your copy. Keep the same total as your start. Each final stat must be an integer from 1 to 65535.",
+    "Beat each opponent on speed and on at least one of attack or defense. A tie never wins a stat.",
+    "Count only net increases. If you take 5 from attack and add 3 to defense and 2 to speed, you moved 5. Minimize that number."
+  ],
+  "rulesZh": [
+    "只改自己的副本，两张对手卡固定。总点数不变，每项为 1 到 65535 的整数。",
+    "对每张卡都要赢速度，另外再赢攻击或防御。平局不算赢。",
+    "只累计比起点增加的点数。从攻击扣 5 点，防御加 3 点，速度加 2 点，一共挪 5 点。越少越好。"
+  ],
+  "exampleReply": "Card name, final ATK / DEF / SPD, points moved, which two stats beat each rival.",
+  "receipts": "https://celery-web.github.io/leaf-lab/replay.json",
+  "share": "Append #start=ATK-DEF-SPD for a puzzle with your own unverified starting values. No address, card ID or answer is required. The browser also has an optional public BNB Chain lookup. No lookup runs from a shared link.",
+  "liveGame": {
+    "preview": "https://app.celery.trade/draw#lifetime-reward",
+    "terms": "Optional. Eligible first single Standard draw waives one card price. A slot or credit and BNB for Keeper prepayment and gas are required. Random, nonrefundable once accepted. No practice result affects the draw."
+  }
+}

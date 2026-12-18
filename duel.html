@@ -62,6 +62,7 @@ aside p,#privacy{font:15px/1.52 system-ui,Han}
 .board b.silver{background:#dae7fa}
 .pair #result.success{border-radius:8px;padding:9px 11px;background:#ddf7bd}
 #guild{display:inline-block;font:14px/1.4 Han,system-ui;margin-top:12px}
+#rematch:not([hidden]){display:block;margin-bottom:14px}
 #after:not([hidden]){display:block;margin-bottom:12px;font-size:15px;padding:10px 12px;border:2px solid;border-radius:9px;background:#d1fa71}
 @media(max-width:420px){.board,#move:not([hidden]){gap:5px}.row{gap:8px}button,.btn{font-size:14px;padding:8px}small{font-size:12px}#face{width:70px;height:70px}#opponent{gap:8px}h2{font-size:18px}#step{font-size:12px}}
 @media(max-width:365px){header{gap:4px}header a{font-size:22px}#intro{font:13px Space,Han,system-ui}#lang{font-size:13px}.board span{font-size:12px}.modes{font-size:13px;gap:6px}.pair #face,#flower{width:40px;height:40px}}
@@ -91,6 +92,7 @@ aside p,#privacy{font:15px/1.52 system-ui,Han}
 </div>
 <p id="result" role="status"></p>
 <a hidden id="after" href="https://app.celery.trade/draw" aria-describedby="fees">Preview the cost of a real draw ↗</a>
+<a hidden id="rematch" href="rematch.html">How few points can you move to beat both cards?</a>
 <div class="row"><button id="sample">Try Silver Bloom</button><button id="reset">Reset</button><button id="share">Share my stats</button></div>
 <input id="url" readonly hidden aria-label="Challenge URL">
 <p id="notice" role="status"></p>

@@ -1,5 +1,7 @@
 # Celery Leaf Lab
 
+**[Beat both cards](https://celery-web.github.io/leaf-lab/rematch.html) · [最少挪几点能双胜？](https://celery-web.github.io/leaf-lab/rematch.html?lang=zh)** Play against two Celery draw snapshots, or bring a public card number. [Play in chat](https://celery-web.github.io/leaf-lab/rematch.json) with no wallet, sign-in or payment. Practice never changes real cards.
+
 **[Play blind · first pack only](https://celery-web.github.io/leaf-lab/deal/1.json)** · Pick A, B or C before you fetch the next pack. Free, no sign-in or wallet. The examples below include previous players’ choices.
 
 [Beat 594 speed](https://celery-web.github.io/leaf-lab/duel.html) · [挑战 594 速度](https://celery-web.github.io/leaf-lab/duel.html?lang=zh) · [Chat rules](https://celery-web.github.io/leaf-lab/duel.json). Beat the Bronze Leaf with three numbers. Practice scores only.
