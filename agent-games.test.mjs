@@ -75,3 +75,21 @@ test('the trial directory is discoverable from the comparison, agent index and s
   assert.equal(png.readUInt32BE(16),1200)
   assert.equal(png.readUInt32BE(20),630)
 })
+
+test('the seven-game sample distinguishes a completed move from an untested game',()=>{
+  const {source,games} = data
+  assert.equal(source.selectedGames,games.length)
+  assert.equal(source.appsOutsideSample,source.observedEntries-games.length)
+  assert.equal(new Set(games.map(g=>g.directoryId)).size,games.length)
+  assert.equal(new Set(games.map(g=>g.directoryKey)).size,games.length)
+  for(const g of games){
+    assert.ok(Number.isInteger(g.directoryId) && g.directoryId>0)
+    assert.match(g.directoryKey,/^dapp_name_[a-z0-9]+$/)
+    assert.equal(g.trialStatus,g.trialVerified?'completed_without_wallet':'not_tested')
+    assert.ok(g.observed.length>10)
+  }
+  assert.equal(games.filter(g=>g.trialStatus==='not_tested').length,5)
+  assert.match(markup,/only browsed the other 5/)
+  assert.match(markup,/另外 5 款只看了网页/)
+  for (const name of ['README.md','llms.txt']) assert.match(read(name),/not_tested/)
+})

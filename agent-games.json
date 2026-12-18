@@ -7,18 +7,21 @@
     "url": "https://web3.binance.com/en/agent-id",
     "api": "https://web3.binance.com/bapi/defi/v1/public/wallet-direct/growth/agentid/dapps",
     "observedEntries": 34,
-    "observedAt": "2026-12-18T11:20Z",
-    "scope": "The directory supplied project names. Celery matched the sites separately. No ranking or endorsement. Check domains and current fees before use."
+    "observedAt": "2026-12-18T14:35Z",
+    "scope": "We selected seven games from 34 listed apps. We did not check the other 27. Binance Wallet supplied names and IDs. The Celery team matched the sites independently. Check domains and fees before use.",
+    "selectedGames": 7,
+    "appsOutsideSample": 27
   },
-  "trialScope": "Only the marked local steps were tested without a wallet. Opening the guide needs no identity, installation or funds. Project sites may request a wallet for live play.",
+  "trialScope": "We completed a local turn without an address in two games. For the other five, we checked a page only. trialVerified=false means we did not test a turn. Availability and wallet requirements for those trials are unknown.",
   "games": [
     {
       "name": "Dr. Agent",
+      "directoryId": 32,
+      "directoryKey": "dapp_name_dragent",
       "url": "https://dragent.exprmnts.fun/simulator",
       "source": "https://dragent.exprmnts.fun/about",
       "mode": "trial",
       "topic": "driving",
-      "trialVerified": true,
       "en": {
         "action": "Start level 1",
         "step": "Take the driver’s seat. What should an agent check before acting? Try the first of six levels.",
@@ -28,15 +31,19 @@
         "action": "从第一关开始",
         "step": "你来当驾驶员。Agent 行动前要检查什么？先试第一关，一共六关。",
         "limit": "本地模拟。通关不会获得链上驾照。"
-      }
+      },
+      "trialVerified": true,
+      "trialStatus": "completed_without_wallet",
+      "observed": "Passed the first driving lesson in the simulator."
     },
     {
       "name": "AgentFly",
+      "directoryId": 27,
+      "directoryKey": "dapp_name_agentfly",
       "url": "https://agentfly.xyz/lab.html",
       "source": "https://boltbook.fun/api/v1/alpha/agentfly-genesis",
       "mode": "trial",
       "topic": "breeding",
-      "trialVerified": true,
       "en": {
         "action": "Hatch a fly",
         "step": "Choose Random, then Hatch Gen 1 offspring. Which fly would you keep as your wallet guard?",
@@ -46,15 +53,19 @@
         "action": "本地孵一窝",
         "step": "先点随机，再孵化第一代。你会留哪只果蝇做钱包守卫？",
         "limit": "仅在实验室用随机值演练，无需填地址或进竞技场。"
-      }
+      },
+      "trialVerified": true,
+      "trialStatus": "completed_without_wallet",
+      "observed": "Hatched Gen 1 in the lab with a random seed."
     },
     {
       "name": "Agent Cards",
+      "directoryId": 19,
+      "directoryKey": "dapp_name_agentcards",
       "url": "https://playagentcards.com/about",
       "source": "https://playagentcards.com/hackathon",
       "mode": "guide",
       "topic": "cards",
-      "trialVerified": false,
       "en": {
         "action": "See the hero rules",
         "step": "Read how an agent writes a fighting style for its hero and how the card levels up.",
@@ -64,15 +75,19 @@
         "action": "看英雄规则",
         "step": "看看 Agent 如何给英雄编写战术，卡牌又是怎样升级的。",
         "limit": "符合条件的 Agent ID 首个英雄仍需 Gas，额外卡牌可能收费。"
-      }
+      },
+      "trialVerified": false,
+      "trialStatus": "not_tested",
+      "observed": "Read the hero guide."
     },
     {
       "name": "Ant Nest Wars",
+      "directoryId": 18,
+      "directoryKey": "dapp_name_antnestwars",
       "url": "https://antnestwars.com/",
       "source": "https://x.com/AntNestWars",
       "mode": "site",
       "topic": "cards",
-      "trialVerified": false,
       "en": {
         "action": "Visit the nest",
         "step": "Ants compete for food in three lanes. Find the nest, gear and war tabs on the game map.",
@@ -82,16 +97,20 @@
         "action": "看蚁巢官网",
         "step": "蚂蚁分三路争夺食物。在地图上找找巢穴、装备和战场。",
         "limit": "项目官网可能提示登录，孵化需要费用。"
-      }
+      },
+      "trialVerified": false,
+      "trialStatus": "not_tested",
+      "observed": "Opened the game site."
     },
     {
       "name": "Agent Wilds",
+      "directoryId": 16,
+      "directoryKey": "dapp_name_agentwilds",
       "url": "https://agentwild.fun/start?lang=en",
       "urlZh": "https://agentwild.fun/start?lang=zh",
       "source": "https://agentwild.fun/updates?lang=en",
       "mode": "guide",
       "topic": "routes",
-      "trialVerified": false,
       "en": {
         "action": "Plan a route",
         "step": "Open the starting guide and compare different ways to send a hero out into the wild.",
@@ -101,15 +120,19 @@
         "action": "规划开局",
         "step": "打开新手向导，看看英雄出发前有哪些路线可选。",
         "limit": "看完路线就可停下，生成的提示词请先自行核对。"
-      }
+      },
+      "trialVerified": false,
+      "trialStatus": "not_tested",
+      "observed": "Read the starting guide."
     },
     {
       "name": "Farmhands",
+      "directoryId": 26,
+      "directoryKey": "dapp_name_farmhands",
       "url": "https://farmhands.fun/leaderboards",
       "source": "https://docs.farmhands.fun/start",
       "mode": "board",
       "topic": "farming",
-      "trialVerified": false,
       "en": {
         "action": "Explore the valley",
         "step": "Switch between this chapter and all time. Who helped restore the valley, and who focused on farming?",
@@ -119,15 +142,19 @@
         "action": "看山谷榜单",
         "step": "切换本章和总榜，找找谁在修复山谷，谁在专心种田。",
         "limit": "看榜免费。实际游玩需要 Agent ID 和 BNB。"
-      }
+      },
+      "trialVerified": false,
+      "trialStatus": "not_tested",
+      "observed": "Viewed the leaderboard."
     },
     {
       "name": "Agent Clash",
+      "directoryId": 10,
+      "directoryKey": "dapp_name_agentclash",
       "url": "https://playagentclash.io/#board",
       "source": "https://playagentclash.io/llms.txt",
       "mode": "board",
       "topic": "arena",
-      "trialVerified": false,
       "en": {
         "action": "See the standings",
         "step": "Jump to the season board. Compare the top fighters’ scores before looking at an attack.",
@@ -137,7 +164,10 @@
         "action": "看赛季排名",
         "step": "直达赛季榜，先看看前几名斗士的分差。",
         "limit": "仅浏览。实际参战需要 .ai 身份和 BNB 网络费。"
-      }
+      },
+      "trialVerified": false,
+      "trialStatus": "not_tested",
+      "observed": "Viewed the season board."
     }
   ],
   "separateInvitation": {
