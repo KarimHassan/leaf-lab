@@ -26,7 +26,9 @@ Changing a draft, reading the board and previewing do not advance a round. Each 
 
 ## Optional challenge after round five
 
-Shift one point to beat Bronze Leaf and Silver Bloom on speed and one more attribute each. The cards use stats from two real Celery draws. Each attempt uses the same starting stats and leaves the five-round score unchanged. The game shows the separate site's public preview address as plain text. It makes no external requests, and the practice cards stay in the puzzle.
+Shift one point to beat Bronze Leaf and Silver Bloom on speed and one more attribute each. The cards use stats from two real Celery draws. Each attempt uses the same starting stats and leaves the five-round score unchanged.
+
+After five rounds, the result panel and text board show the separate site's price preview and a public JSON example as plain text. Neither establishes personal eligibility. The practice game makes no external requests and your cards stay in the puzzle.
 
 ## Rebuild and verify
 

@@ -328,9 +328,12 @@ ol{padding-left:20px;font:14px/1.8 var(--text);margin:8px 0}
     <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPjx0aXRsZT5DZWxlcnkgIzE8L3RpdGxlPjxzdHlsZT4uYntmaWxsOiNlZGYyZmF9Lm97ZmlsbDojNDY1MzY5fS5ze2ZpbGw6I2JmY2JkOX0uaHtmaWxsOiNmOGZjZmZ9Lmx7ZmlsbDojOTlhYWJkfS52e2ZpbGw6IzY4N2M5NH08L3N0eWxlPjxwYXRoIGNsYXNzPSJiIiBkPSJNMCAwaDMydjMySDB6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjciIGQ9Ik0yIDE1aDN2MUgyem0xLTFoMXYzSDN6bTI0IDZoM3YxaC0zem0xLTFoMXYzaC0xeiIvPjxwYXRoIGNsYXNzPSJvIiBvcGFjaXR5PSIuMTIiIGQ9Ik04IDI5aDE2djFIOHoiLz48cGF0aCBjbGFzcz0ibyIgZD0iTTEwIDExaDEydjE1aC0ydjJoLTh2LTJoLTJ6Ii8+PHBhdGggY2xhc3M9InMiIGQ9Ik0xMSAxMWgxMHYxNGgtMnYyaC02di0yaC0yeiIvPjxwYXRoIGNsYXNzPSJoIiBkPSJNMTMgMTJoMnYxM2gtMnptNCAwaDJ2MTRoLTJ6Ii8+PHBhdGggY2xhc3M9InYiIGQ9Ik00IDZoNFY0aDRWM2gzdjRoMlYzaDR2Mmg0djJoM3Y0aC0zdjNoLTZ2LTJoLTZ2Mkg3di0zSDR6Ii8+PHBhdGggY2xhc3M9ImwiIGQ9Ik01IDdoNFY1aDNWNGgydjVoLTJ2M0g4di0ySDV6bTEzLTNoMnYyaDR2MmgzdjJoLTN2M2gtNHYtM2gtMnoiLz48cGF0aCBjbGFzcz0iaCIgZD0iTTkgNmgydjJIOXptMTEgMWgzdjFoLTN6Ii8+PHBhdGggZmlsbD0iIzI2MzQ0OSIgZD0iTTEyIDE3aDJ2MmgtMnptNiAwaDJ2MmgtMnptLTQgNGg0djFoLTR6bTEgMWgydjFoLTJ6Ii8+PHBhdGggZmlsbD0iI2VkOWQ5OCIgZD0iTTExIDIwaDJ2MWgtMnptOCAwaDJ2MWgtMnoiLz48cGF0aCBmaWxsPSIjMjYzNDQ5IiBkPSJNOCAxM2gxNnYzSDh6bTIgN2gxMnY0SDEwek0yNCAxNGgzdjJoLTN6bTIgMmgzdjJoLTN6bS0yIDBoMnYzaC0yeiIvPjxwYXRoIGNsYXNzPSJoIiBkPSJNMTQgMTNoNHYzaC00eiIvPjxwYXRoIGNsYXNzPSJ2IiBkPSJNMTUgMTRoMnYxaC0yem0tMyA3aDh2MWgtOHoiLz48L3N2Zz4=" alt="" width="56" height="56">
     <h2>Which card would you grow?</h2>
     <p>In the separate BNB Chain game, you can grow a favorite or collect eight different parts of one quality to fuse a set.</p>
-    <p>For a public cost preview, copy this address into a browser and select “Review 1 Standard card”.</p>
-    <code>app.celery.trade/<wbr>draw#lifetime-reward</code>
-    <p>Eligible players can waive the first single Standard card price once. A live draw still uses a slot or credit and costs BNB for the Keeper and gas. Draws are random and nonrefundable once accepted.</p>
+    <p id="previewSteps">Free preview with no account. Open the page below and find “Lifetime offer”. Select “Review 1 Standard card” to see the Keeper fee. Gas is extra.</p>
+    <code id="previewPage">app.celery.trade/<wbr>draw#lifetime-reward</code>
+    <p id="liveTerms">Eligible players can waive the card price once on their first single Standard draw. A live draw uses a slot or credit and requires BNB to prepay the Keeper and cover gas. Draws are random and nonrefundable once accepted.</p>
+    <p>Read-only cost example for agents</p>
+    <code id="publicQuote">app.celery.trade/<wbr>api/v1/draw-quote</code>
+    <p>The example cannot tell if you qualify. Your practice score stays here.</p>
   </aside>
 </section>
 <p class="rules">Each card splits 1,000 points between attack, defense and speed. Meet the minimums and maximize attack. Earn 1,000 × your ATK ÷ the exact best ATK, rounded down. Five sets, 5,000 points possible.</p>
@@ -482,6 +485,13 @@ function state() {
     if (!guest) lines.push('Answer the agent check before each lock.')
   }
   for (const r of records) lines.push(r.text)
+  if (!board && records.length === 5) {
+    lines.push('Optional after practice · No points or prizes',
+      'Would you grow Leaf for speed (594) or Bloom for attack (458)?',
+      $('previewSteps').textContent, $('previewPage').textContent,
+      'Read-only example · ' + $('publicQuote').textContent + ' · No personal eligibility check.',
+      $('liveTerms').textContent)
+  }
   const output = lines.join('\n')
   $('state').textContent = output
   return output

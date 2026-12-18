@@ -37,6 +37,13 @@ function state() {
     if (!guest) lines.push('Answer the agent check before each lock.')
   }
   for (const r of records) lines.push(r.text)
+  if (!board && records.length === 5) {
+    lines.push('Optional after practice · No points or prizes',
+      'Would you grow Leaf for speed (594) or Bloom for attack (458)?',
+      $('previewSteps').textContent, $('previewPage').textContent,
+      'Read-only example · ' + $('publicQuote').textContent + ' · No personal eligibility check.',
+      $('liveTerms').textContent)
+  }
   const output = lines.join('\n')
   $('state').textContent = output
   return output

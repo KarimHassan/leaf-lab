@@ -196,6 +196,7 @@ async function play(mode) {
     const {quality,code} = solve(b)
     const action = quality+' '+code
     const old = await text('state')
+    assert.doesNotMatch(old, /app\.celery\.trade/)
     for (const rows of Object.values(b.sets)) for (const row of rows) {
       for (const stats of row) assert.ok(old.includes(stats.join('/')))
     }
@@ -248,6 +249,10 @@ async function play(mode) {
   assert.match(await text('state'),/Game over/)
   assert.equal(await run("document.getElementById('duel').hidden"),false)
   const scored = await text('state')
+  assert.match(scored, /Lifetime offer.*Review 1 Standard card/)
+  assert.match(scored, /app\.celery\.trade\/draw#lifetime-reward/)
+  assert.match(scored, /app\.celery\.trade\/api\/v1\/draw-quote .*No personal eligibility check/)
+  assert.match(scored, /BNB to prepay the Keeper and cover gas/)
   for (const [id, message] of [['fromSpeed',/ties/],['fromDefense',/Bloom still wins/],['fromAttack',/78 .* 327 .* 595 beats both/]]) {
     await click(id)
     assert.match(await text('verdict'), message)
@@ -278,11 +283,13 @@ async function play(mode) {
     assert.equal(results[1].details.moves,5)
     assert.equal(results[1].rating,7)
     assert.match(await text('reply'),/recorded/)
+    assert.match(await text('state'),/Result recorded\.[\s\S]+Read-only example/)
     assert.equal(await run('testKit.checks'),7)
   } else {
     await click('submit')
     if (mode==='guest') assert.equal(await run('testKit.submissions.length'),0)
     await click('again')
+    assert.doesNotMatch(await text('state'), /app\.celery\.trade/)
     assert.equal(await run("document.getElementById('duel').hidden"),true)
     assert.match(await text('verdict'), /original stats/)
     assert.equal(await text('total'),'0 / 5000')

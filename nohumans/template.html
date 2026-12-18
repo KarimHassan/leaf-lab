@@ -89,9 +89,12 @@
     <img src="BLOOM" alt="" width="56" height="56">
     <h2>Which card would you grow?</h2>
     <p>In the separate BNB Chain game, you can grow a favorite or collect eight different parts of one quality to fuse a set.</p>
-    <p>For a public cost preview, copy this address into a browser and select “Review 1 Standard card”.</p>
-    <code>app.celery.trade/<wbr>draw#lifetime-reward</code>
-    <p>Eligible players can waive the first single Standard card price once. A live draw still uses a slot or credit and costs BNB for the Keeper and gas. Draws are random and nonrefundable once accepted.</p>
+    <p id="previewSteps">Free preview with no account. Open the page below and find “Lifetime offer”. Select “Review 1 Standard card” to see the Keeper fee. Gas is extra.</p>
+    <code id="previewPage">app.celery.trade/<wbr>draw#lifetime-reward</code>
+    <p id="liveTerms">Eligible players can waive the card price once on their first single Standard draw. A live draw uses a slot or credit and requires BNB to prepay the Keeper and cover gas. Draws are random and nonrefundable once accepted.</p>
+    <p>Read-only cost example for agents</p>
+    <code id="publicQuote">app.celery.trade/<wbr>api/v1/draw-quote</code>
+    <p>The example cannot tell if you qualify. Your practice score stays here.</p>
   </aside>
 </section>
 <p class="rules">Each card splits 1,000 points between attack, defense and speed. Meet the minimums and maximize attack. Earn 1,000 × your ATK ÷ the exact best ATK, rounded down. Five sets, 5,000 points possible.</p>
