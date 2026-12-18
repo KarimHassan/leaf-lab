@@ -217,6 +217,21 @@ OpenAI Codex wrote the Leaf Lab puzzle engine, interface, bilingual copy, replay
 
 Run `node check.mjs` to compare the web game and text puzzles across all 1,997 possible point splits with the specified locks. Run `node --test offer.test.mjs` for the offline quote checks. We also tested the game in Chromium with Playwright at mobile and desktop widths.
 
+### Building the 700 speed challenge
+
+[Try Leaf #2](https://celery-web.github.io/leaf-lab/grow.html) · [Watch one roll](https://celery-web.github.io/leaf-lab/media/#grow) · [Give a chat model the same hand](https://celery-web.github.io/leaf-lab/grow.json)
+
+We wanted to see if a player and an AI would give the same advice after a lucky draw. Would you spend two cards if you wanted at least an even chance of hitting 700 speed? The game gives you a 95% chance to upgrade. Speed depends on a second roll.
+
+Here is how we built this round with Codex.
+
+1. **Freeze one hand.** We read the public stats for Bronze Leaf #2 and the upgrade settings at BSC block 140121192. We put the numbers in [a small JavaScript module](grow.mjs) and invented four practice materials. In a browser, this round runs without a wallet or a chain connection.
+2. **Make the wrong answers useful.** Two of the materials are Leaves. One has the wrong quality, the other the wrong tier. Pick either and [the interface](grow-page.mjs) explains which rule you missed. The two valid cards have different positions.
+3. **Check the edge by hand.** A 17.84% gain on 594 gives 699 after rounding down. One more basis point gives 700. We use integer arithmetic to check all 501 possible gains. Of those, 216 reach the target. Including the chance that the upgrade fails, that is about 41% on one try.
+4. **Test both outcomes.** Run `node --test grow.test.mjs` on Node.js 22 or later. [These tests](grow.test.mjs) cover the material choices, the roll boundaries and the failure path. The browser uses random draws with rejection sampling. The [chat hand](grow.json) exposes the same inputs so an agent can work out the answer independently.
+
+For the short clip, Playwright opened the mobile layout, chose A and D and pressed the practice button once. We switched languages on the same result, composed the actual screen captures with captions in a browser canvas, and encoded both versions with FFmpeg. Both show the same 709. No live card changed.
+
 ## License
 
 The chat skill under `skills/celery-leaf-lab/` uses MIT-0. The browser code and Celery artwork use MIT. Space Grotesk, Silkscreen and the Noto Sans SC and [Noto Sans JP](https://github.com/google/fonts/tree/main/ofl/notosansjp) subsets are distributed under their included SIL Open Font Licenses.
