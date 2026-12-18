@@ -6,7 +6,7 @@
 
 [Beat both cards](https://celery-web.github.io/leaf-lab/duel.html?lang=en&mode=pair) · [双卡挑战](https://celery-web.github.io/leaf-lab/duel.html?lang=zh&mode=pair). Use the same 1,000 points to beat both draw snapshots on speed and one more stat. How much attack can you keep? Play for free or [preview a first card](https://app.celery.trade/draw#lifetime-reward) without a wallet. An eligible card price waiver still requires a slot or credit and BNB for Keeper prepayment and gas.
 
-[Media kit and demo](https://celery-web.github.io/leaf-lab/media/) · Celery logo, card art, 60-second video, subtitles and first-draw conditions.
+[Media kit and demo](https://celery-web.github.io/leaf-lab/media/) · [日本語版](https://celery-web.github.io/leaf-lab/media/ja.html) · [Celery Trade](https://celery.trade/) screenshots, card art, the 60-second guide in English and Japanese, and first-draw conditions.
 
 [Beat a 7/8 run](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=AAAAAABBACAAAA) · [中文挑战](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh#picks=AAAAAABBACAAAA) · [日本語で遊ぶ](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=ja#picks=AAAAAABBACAAAA)
 

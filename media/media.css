@@ -1,0 +1,57 @@
+@font-face{font-family:Space;src:url(../space-grotesk-bold.ttf)}
+@font-face{font-family:Pixel;src:url(../silkscreen.ttf)}
+*{box-sizing:border-box}
+body{margin:0;color:#183c2c;background:#f8faef;font:17px/1.5 system-ui,sans-serif}
+main,header,footer{width:min(970px,90%);margin:auto}
+header,footer,nav{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+header{padding:24px 0;justify-content:space-between}
+a{color:inherit;font-weight:650;text-underline-offset:.21em}
+a:hover{color:#387028}a:focus-visible{outline:3px solid #216fd6;outline-offset:4px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:28px Space,sans-serif}
+.brand img{border-radius:8px}img{image-rendering:pixelated}
+section{padding:34px 0;border-top:2px solid #183c2c}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:28px}
+h1,h2{font-family:Space,sans-serif;line-height:1.02;letter-spacing:-.045em;margin:12px 0}
+h1{font-size:clamp(44px,7vw,76px)}h2{font-size:33px}
+small{font:15px Pixel,monospace;color:#47643c}
+p{margin:16px 0 20px;max-width:66ch}
+.deck{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{text-align:center;padding:9px 9px 14px;border:2px solid;border-radius:12px;background:white;box-shadow:0 5px #183c2c;font:18px Space,sans-serif}
+.card img{width:100%;display:block;border-radius:6px;margin-bottom:10px}
+.card:first-child{transform:translateY(-10px) rotate(-4deg)}
+.card:last-child{transform:translateY(10px) rotate(4deg)}
+.btn{display:inline-block;background:#cdf465;padding:12px 18px;text-decoration:none;border-radius:8px;border:2px solid #183c2c;box-shadow:0 3px #183c2c;font:18px Space,sans-serif}
+.btn:hover{background:#defb98;color:#183c2c}
+.live{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.live p{margin-bottom:0}
+.race{display:grid;grid-template-columns:minmax(0,350px) 1fr;align-items:center;gap:clamp(24px,6vw,68px)}
+.race video{display:block;width:100%;height:auto;max-width:350px;margin:auto;border-radius:14px}
+.race video:focus-visible,summary:focus-visible{outline:3px solid #216fd6;outline-offset:4px}
+.race details{margin-top:22px}.race summary{cursor:pointer;font-weight:650}
+.race h2{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;margin:16px 0}
+.shots a{display:grid;gap:8px;align-content:start}
+.shots img{display:block;box-sizing:border-box;width:100%;height:auto;border:1px solid #94ae88;image-rendering:auto}
+.shots a:hover img{border-color:currentColor}
+footer{padding:20px 0 32px;border-top:1px solid #9ab498}
+@media(max-width:780px){
+.hero,.live,.race{grid-template-columns:1fr}.race video{max-width:250px}.race p{font-size:16px;margin:12px 0}.deck{max-width:370px;margin:12px auto 4px}
+.hero{gap:20px}section{padding:26px 0}header nav{font-size:15px}.card{font-size:16px}
+}
+.home-shot{display:block;margin-top:24px}
+.home-shot img,.tour video{width:100%;height:auto;border-radius:12px;border:1px solid #93a78e;display:block;image-rendering:auto}
+.home-shot strong{display:block;margin-top:8px}
+.tour video{margin-bottom:16px;max-width:740px}
+.tour nav{margin:18px 0 0}
+.tour summary{cursor:pointer;text-decoration:underline;text-underline-offset:.2em;font-weight:650;margin-top:22px}
+.tour li{padding:5px 0;max-width:44em}
+.hero>*{min-width:0}
+html:lang(ja) body{font-family:"Hiragino Sans","Yu Gothic",JP,system-ui,sans-serif;line-height:1.85}
+html:lang(ja) h1,html:lang(ja) h2,html:lang(ja) .btn,html:lang(ja) .card{font-family:JP,Space,system-ui,sans-serif;line-height:1.35;letter-spacing:0}
+html:lang(ja) h1{font-size:clamp(36px,5.5vw,58px);line-height:1.18}
+html:lang(ja) h2{font-size:clamp(25px,3.6vw,34px)}
+html:lang(ja) .btn{font-size:17px;font-weight:700}
+html:lang(ja) .card{font-size:16px}
+@font-face{font-family:JP;src:url(media-ja.woff2);font-display:block;font-weight:100 900;unicode-range:U+3000-30FF,U+3400-9FFF,U+FF00-FFEF}
+html:lang(ja) a:not(.brand),a:lang(ja){font-family:JP,system-ui,sans-serif}html:lang(ja) .hero p{line-break:strict;text-wrap:pretty}html:lang(ja) .deck{margin-top:0}
+@media(max-width:440px){header,footer,nav{gap:12px}html:lang(ja) .card{font-size:14px;padding:6px 4px 12px}html:lang(ja) .deck{gap:8px}.tour ol{padding-left:25px}}
