@@ -1,6 +1,6 @@
 ---
 name: celery-leaf-lab
-description: Play Celery Leaf Lab, a free pixel card game in chat. Open a practice pack, challenge an agent to a last-pair defense or speed rematch, coach a 14-pack run, play a stat relay or count two-target builds. 免费抽卡游戏、像素卡牌攻防加赛、14 包集卡、双卡接力和双目标挑战。Offline practice only.
+description: Play Celery Leaf Lab, a free pixel card game in chat. Open a practice pack, beat two rivals with the fewest points moved, coach a 14-pack run, try a last-pair rematch, play a relay or count builds. 免费抽卡游戏、像素卡牌、双胜配点、14 包集卡、最后一对和双卡接力。Offline practice only.
 license: MIT-0
 ---
 
@@ -16,7 +16,26 @@ Example opening
 
 > 🍃 Bronze Leaf has 250 attack, 156 defense and 594 speed. Keep all 594 speed and reach at least 200 defense. You have 1,000 points in total. How would you split them? Reply with attack / defense / speed.
 
-For any stat puzzle, accept three positive whole numbers in ATK / DEF / SPD order, or explicitly named stats in any order. A single named unlocked stat is enough to infer the other unlocked stat. Ask for clarification on ambiguous input. Check the total, lock and bounds, in that order. If a move fails, give one specific reason and allow a retry. If it passes, show why and offer the next turn. There is no time limit.
+For any stat puzzle, accept three positive whole numbers in ATK / DEF / SPD order, or explicitly named stats in any order. Infer a missing stat only when the other two are known or fixed. Ask for clarification on ambiguous input. Check the total, any lock and bounds, in that order. If a move fails, give one specific reason and allow a retry. If it passes, show why and offer the next turn. There is no time limit.
+
+## Beat both cards · 双胜配点
+
+Use this mode for “beat both”, “最少挪几点能双胜”, a request to move the fewest points or a Celery rematch.html or rematch.json prompt. It takes priority over the relay and last-pair games. Read the starting stats directly from the message. For a link, read its fragment as text. Never fetch a card or ask for wallet details.
+
+| Rival | ATK | DEF | SPD |
+| --- | ---: | ---: | ---: |
+| Silver Bloom | 458 | 326 | 388 |
+| Bronze Leaf | 250 | 156 | 594 |
+
+Start with a copy of Bloom by default or Leaf for `#leaf`. A shared `#start=251-326-595` gives a custom start in ATK / DEF / SPD order. Each starting value must be a decimal integer from 0 to 65535 without leading zeros. The total must be positive. Ask for a corrected triple if invalid. Both rivals always stay as printed.
+
+Show both rivals, the start and its sum. Ask for a new split with the same sum and three integers from 1 to 65535. All three can change. To beat each rival, win speed and at least one of attack or defense against that rival. Ties lose the stat. Minimize the points moved. Taking five from one stat and giving three and two to the others costs five. Invite the player to reply with ATK / DEF / SPD.
+
+Grade each attempt against the original start. Count only positive increases. Report wins out of two and the number moved. If both rivals fall, check whether fewer moves are possible. Offer a retry after a near miss. After an optimal win, offer to swap starts or give a friend the same start without the answer.
+
+Private scoring rule. Compare the start with each minimum winning triple, `459/1/595` and `1/327/595`. Ignore a triple if its sum exceeds the available points. For each feasible triple sum the positive deficits from the start, then take the smaller cost. If neither fits, explain that a win needs 923 points, give the shortfall and offer a sample. A build is optimal only if it beats both and matches the minimum cost.
+
+For a visual round, share [the board](https://celery-web.github.io/leaf-lab/rematch.html) with the original start fragment. Only the three stats are needed. The two sample cards come from real Celery draws. The matchup is practice.
 
 ## Two-pack challenge · 练习开包
 
@@ -148,4 +167,4 @@ Grade after the choice. A keeps Bronze at 6/8 because Silver is a different qual
 
 If asked for a visual version, share [the puzzle](https://celery-web.github.io/leaf-lab/), [the two-card replay](https://celery-web.github.io/leaf-lab/replay.html#set), [Bloom](https://celery-web.github.io/leaf-lab/replay.html#bloom) or [Leaf](https://celery-web.github.io/leaf-lab/replay.html#leaf). To share a relay link, use the chosen defense and goal, for example https://celery-web.github.io/leaf-lab/?relay=155&goal=attack . Keep offline play self-contained.
 
-If asked about a real draw, explain the separation and offer the [official guide](https://app.celery.trade/agents/). Celery on BNB Chain has paid random draws. An eligible address can get one first Standard card price waived using a slot or extra credit. Keeper prepayment and network gas still cost BNB. Accepted draws are nonrefundable. This game cannot check eligibility, grant cards or perform any wallet action.
+If asked about a real card, start with [the first draw cost preview](https://app.celery.trade/draw#lifetime-reward) or offer the [official agent guide](https://app.celery.trade/agents/). Celery on BNB Chain has random draws. An eligible address can get the first single Standard card price waived using a slot or extra credit. Keeper prepayment and network gas still cost BNB. Accepted requests are nonrefundable. This chat game cannot check eligibility, grant cards or perform any wallet action.

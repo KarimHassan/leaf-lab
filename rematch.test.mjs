@@ -19,9 +19,28 @@ test('chat and browser share both public snapshots and an optional gameplay link
 const options=[
   [bloom,208,[[250,327,595],[459,118,595]]],
   [leaf,172,[[78,327,595]]],
+  [[251,326,595],1,[[250,327,595]]],
   [[0,325,598],3,[[1,327,595]]],
   [[1,327,595],0,[[1,327,595]]]
 ]
+test('offline chat hosts see the same fixed rivals, start fragment and scoring thresholds',()=>{
+  const read=path=>readFileSync(new URL(path,import.meta.url),'utf8')
+  const guide=read('skills/celery-leaf-lab/SKILL.md')
+  const chat=guide.split('## Beat both cards')[1].split('\n## ')[0]
+  const puzzle=JSON.parse(read('rematch.json'))
+  const rivals=[...chat.matchAll(/^\| (Silver Bloom|Bronze Leaf) \| (\d+) \| (\d+) \| (\d+) \|$/gm)]
+  assert.deepEqual(rivals.map(m=>[m[1],m.slice(2).map(Number)]),puzzle.choices.map(c=>[c.card,c.stats]))
+  assert.ok(chat.includes(puzzle.game))
+  assert.ok(guide.includes(puzzle.liveGame.preview))
+  assert.deepEqual(readStart(chat.match(/#start=[\d-]+/)[0]),[251,326,595])
+  const targets=[...chat.matchAll(/`(\d+)\/(\d+)\/(\d+)`/g)].map(m=>m.slice(1).map(Number))
+  assert.equal(targets.length,2)
+  assert.equal(Math.min(...targets.map(sum)),Number(chat.match(/needs (\d+) points/)[1]))
+  for(const start of [...options.map(x=>x[0]),[0,0,922],[0,922,1],[1,326,596],[460,0,595],[65535,65535,0]]){
+    const costs=targets.filter(t=>sum(t)<=sum(start)).map(t=>sum(t.map((v,i)=>Math.max(0,v-start[i]))))
+    assert.equal(Math.min(...costs),minimum(start))
+  }
+})
 for(const [opening,expected,solutions] of options){
   test('all legal splits from '+opening.join('/'),()=>{
     const total=sum(opening)

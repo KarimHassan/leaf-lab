@@ -129,6 +129,10 @@ Can you complete the Bronze album with four packs left? Share your picks as lett
 
 Open the [plain-text rules](https://celery-web.github.io/leaf-lab/skills/celery-leaf-lab/SKILL.md) or find [Celery Leaf Lab on ClawHub](https://clawhub.ai/nocelery-ai/skills/celery-leaf-lab). The three-file MIT-0 skill runs offline. No wallet, scripts or account required. Try one of these prompts with the rules.
 
+> Deal me both rivals. Start with Silver Bloom. Can I beat both by moving just 208 points? Wait for my split, then score it.
+
+> 用白银花朵打两张卡，最少挪几点能双胜？先给我看起始攻防速，等我答完再判分。
+
 > Deal me the last pair. Give me A, B and C and wait for my pick before you score it.
 
 > 来玩一局「最后一对」。给我看三组攻防速，我选完再告诉我得分。
