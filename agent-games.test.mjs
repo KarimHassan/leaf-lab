@@ -62,6 +62,17 @@ test('an independent local challenge uses both public snapshots and one winning 
   assert.equal(trial.game,'https://app.celery.trade/draw#lifetime-reward')
 })
 
+test('the directory links both Celery paths up front and keeps them separate from the listed games',()=>{
+  const intro=markup.split('<div class="intro">')[1].split('<nav id="filters"')[0]
+  for (const text of ['href="#celery"','href="#live-fees"','separate from the 34 apps','不在上面 34 款之内','首抽费用','Free Celery puzzle']) assert.ok(intro.includes(text),text)
+  const costs=markup.split('id="live-fees"')[1].split('</section>')[0]
+  assert.ok(costs.includes('href="'+trial.game+'"'))
+  const example=JSON.parse(read('replay.json')).cards.find(c=>c.id===2)
+  assert.ok(costs.includes(example.totalCostBNB+' BNB'))
+  assert.ok(costs.indexOf('Keeper prepayment')<costs.indexOf(trial.game))
+  assert.match(costs,/免地址看首抽费用示例/)
+})
+
 test('the trial directory is discoverable from the comparison, agent index and sitemap',()=>{
   for(const file of ['llms.txt','README.md']){
     assert.ok(read(file).includes(data.page))

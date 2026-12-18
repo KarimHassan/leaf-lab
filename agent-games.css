@@ -1,6 +1,6 @@
 @font-face{font-family:Space;src:url(space-grotesk-bold.ttf);font-display:swap}
 @font-face{font-family:Pixel;src:url(silkscreen.ttf);font-display:swap}
-@font-face{font-family:Han;src:url(agent-games-cn.ttf);font-display:swap}
+@font-face{font-family:Han;src:url(agent-games-cn.ttf?v=2);font-display:swap}
 *{box-sizing:border-box}
 :root{--ink:#13392c;--paper:#f4f6e9;--card:#fffef8;--lime:#ccfb73;--faint:#456655;--line:#afc4a5}
 body{margin:0;background:radial-gradient(#d1dfc2 .9px,transparent 1px) 0 0/15px 15px,var(--paper);color:var(--ink);font:16px/1.5 system-ui,Han,sans-serif}
@@ -23,7 +23,11 @@ small,code{font:600 13px/1.4 ui-monospace,Han,monospace}
 h1{font-size:clamp(34px,7vw,72px);letter-spacing:-.055em;line-height:1.13;margin:8px 0 10px}
 .lead{font-size:clamp(18px,3vw,24px);max-width:720px;line-height:1.25}
 .context{color:var(--faint);font-size:15px;margin:10px 0 8px;max-width:790px}
-.jump{display:inline-block;line-height:1.6}
+.shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.shortcuts span{color:var(--faint);font-size:14px}
+.jump{display:inline-flex;align-items:center;min-height:44px;line-height:1.3}
+@media(max-width:820px){.shortcuts span{flex-basis:100%}}
+@media(max-width:480px){.shortcuts{gap:0 14px}.jump{font-size:15px}}
 nav{gap:8px;margin-bottom:16px}
 button[aria-pressed=true]{background:var(--ink);color:var(--lime)}
 #games,.match{display:grid;grid-template-columns:1fr 1fr;gap:16px}

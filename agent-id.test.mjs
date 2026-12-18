@@ -79,15 +79,24 @@ test('a reverted request and a failed settlement have different fee outcomes',()
   assert.ok(read('offer.html').includes('agent-id.html?lang=en#settlement'))
 })
 
-test('a player can read a sample before the wallet-specific offer or preparation guide',()=>{
-  const {readOnlyGuide,guide,offer} = celery
+test('the guest fee link leads directly to the sample and labels the personal check separately',()=>{
+  const {readOnlyGuide,guide,offer,guestQuote} = celery
+  assert.equal(offer,'https://app.celery.trade/draw#lifetime-reward')
   assert.equal(readOnlyGuide,'https://app.celery.trade/guides/ai-agent')
-  const firstLinks = markup.match(/<div class="links"><a id="read-quote"[\s\S]*?<\/div>/)[0]
-  assert.ok(firstLinks.includes('href="'+readOnlyGuide+'"'))
-  assert.ok(firstLinks.includes('免地址看报价示例'))
-  for (const url of [guide,offer]) {
-    assert.ok(markup.indexOf(readOnlyGuide)<markup.indexOf(url))
+  assert.equal(guestQuote.addressNeededForSample,false)
+  assert.equal(guestQuote.sampleConfirmsWaiver,false)
+  const top = markup.split('<section id="quest">')[1].split('<div id="task39">')[0]
+  assert.ok(top.includes(celery.sample.totalSpentBNB+' BNB'))
+  assert.match(top,/sample needs no address/i)
+  assert.match(top,/示例无需地址/)
+  for (const step of ['Watch an address','Check my quote','public address','No signature']) {
+    assert.ok(guestQuote.eligibility.includes(step) && top.includes(step),step)
   }
+  assert.ok(top.includes('公开地址，无需签名'))
+  assert.ok(top.includes('id="read-quote" class="primary" href="'+offer+'"'))
+  assert.ok(top.includes('href="'+readOnlyGuide+'"'))
+  assert.ok(top.indexOf(offer)<top.indexOf(readOnlyGuide))
+  assert.ok(markup.indexOf(offer)<markup.indexOf(guide))
   for (const file of ['README.md','llms.txt']) assert.ok(read(file).includes(readOnlyGuide))
 })
 

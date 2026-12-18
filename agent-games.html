@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://celery-web.github.io/leaf-lab/agent-games.html">
 <link rel="alternate" type="application/json" title="Game links and trial steps" href="agent-games.json">
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="agent-games.css">
+<link rel="stylesheet" href="agent-games.css?v=2">
 <meta property="og:title" content="7 Agent ID games · Two you can try without a wallet">
 <meta property="og:description" content="Take a driving test or hatch a fly in your browser. The Celery team checked seven game sites on BNB Chain.">
 <meta property="og:image" content="https://celery-web.github.io/leaf-lab/agent-games.png">
@@ -31,7 +31,11 @@
   <h1 data-zh="7 款 Agent ID 游戏">7 Agent ID games</h1>
   <p class="lead" data-zh="先考驾照，或是孵一只果蝇。这两款都能在浏览器里试玩，无需钱包。">Start with a driving test or breed a fly. Both demos run in your browser without a wallet.</p>
   <p class="context"><a href="https://web3.binance.com/en/agent-id" data-zh="币安钱包列出 34 个应用。">Binance Wallet listed 34 apps.</a> <span data-zh="我们选了其中 7 款游戏。2 款亲手玩过，1 款看了回放，4 款只查看了网页。游玩前请核对域名和费用。">We picked 7 games. We played 2, watched a replay in 1 and browsed pages for 4. Check domains and fees before live play.</span></p>
-  <a href="#celery" class="jump" data-zh="玩 Celery 的 1 点翻盘题 ↓">Play Celery’s one-point puzzle ↓</a>
+  <div class="shortcuts">
+    <span data-zh="我们开发的独立游戏 · 不在上面 34 款之内">Our own game, separate from the 34 apps</span>
+    <a href="#celery" class="jump" data-zh="免费玩 Celery 翻盘题 ↓">Free Celery puzzle ↓</a>
+    <a href="#live-fees" id="first-cost" class="jump" data-zh="看正式首抽费用 ↓">First draw costs in BNB ↓</a>
+  </div>
 </div>
 <nav id="filters" aria-label="Filter games" hidden>
   <button type="button" data-filter="all" aria-pressed="true" data-zh="全部 7">All 7</button>
@@ -160,8 +164,9 @@
     <h3 data-zh="想要一张自己的像素卡？">Want your own pixel card?</h3>
     <p data-zh="养成一张卡，或集齐同品质的八个部位来合成 CELERY。Agent ID 可选。">Grow one card or collect eight positions of the same quality to fuse for CELERY. Agent ID is optional.</p>
     <p class="conditions" data-zh="符合条件的地址可享一次 Standard 单张免卡价，仍需抽卡额度或额外次数。请备足 BNB 支付 Keeper 预付款、预留余量和网络费。抽卡结果随机，受理后不可退款。">Eligible addresses pay no card price for their first Standard card. One per address. You need a slot or credit and BNB for the Keeper prepayment, a buffer and gas. Accepted draws are random and nonrefundable.</p>
+    <p data-zh="青铜叶子这次免卡价，含 Gas 实付 0.0000724402 BNB。你的费用会变。">With the waiver, Bronze Leaf cost 0.0000724402 BNB including gas. Your quote may differ.</p>
     <div class="actions">
-      <a href="https://app.celery.trade/draw#lifetime-reward" class="out" data-zh="免连接预览一张的费用 ↗">Preview 1 card without a wallet ↗</a>
+      <a href="https://app.celery.trade/draw#lifetime-reward" class="out" data-zh="免地址看首抽费用示例 ↗">See a sample without an address ↗</a>
       <a href="https://app.celery.trade/guides/ai-agent" data-zh="Agent 预留与退回">Agent budget &amp; refunds</a>
       <a href="https://celery.trade/" data-zh="游戏玩法">How to play</a>
     </div>

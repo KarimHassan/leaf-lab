@@ -56,7 +56,8 @@ for(const file of ['index.html','replay.html','agent-id.html','gacha.html','offe
   const markup=readFileSync(new URL('./'+file,import.meta.url),'utf8')
   const links=[...markup.matchAll(/href="(https:\/\/app\.celery\.trade\/draw[^"]*)"/g)]
   assert.equal(links.length,['gacha.html','offer.html'].includes(file)?2:1)
-  for(const [,href] of links)assert.equal(href,offer)
+  const target=file==='agent-id.html' ? offer+'#lifetime-reward' : offer
+  for(const [,href] of links)assert.equal(href,target)
 }
 
 function wei(decimal) {

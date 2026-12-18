@@ -1,5 +1,5 @@
 @font-face{font-family:Space;src:url(space-grotesk-bold.ttf);font-display:swap}
-@font-face{font-family:Han;src:url(agent-id-cn.ttf?v=6);font-display:swap}
+@font-face{font-family:Han;src:url(agent-id-cn.ttf?v=7);font-display:swap}
 *{box-sizing:border-box}
 :root{--ink:#16392e;--lime:#cbf877;--milk:#fffef7}
 body{margin:0;background:radial-gradient(#d6dfc5 1px,transparent 1px) 0 0/16px 16px,#f1f3e4;color:var(--ink);font:16px/1.52 system-ui,Han,sans-serif}
@@ -92,7 +92,7 @@ footer{padding:8px 4px}
 #quest .note{margin-bottom:0}
 #guild{display:inline-block;font-weight:700}
 
-#task39{scroll-margin-top:20px;border-bottom:1px dashed #839574;margin-bottom:14px}
+#task39{scroll-margin-top:20px;border-block:1px dashed #839574;padding-top:14px;margin-bottom:14px}
 #slotTitle{font-size:clamp(20px,3vw,26px);line-height:1.2;margin:5px 0}
 #slotControls{display:flex;flex-wrap:wrap;gap:6px}
 #slotControls button{padding:10px 12px;flex:1 0 auto}

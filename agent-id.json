@@ -67,7 +67,13 @@
       "exampleQuote": "https://app.celery.trade/api/v1/draw-quote",
       "guide": "https://app.celery.trade/agents/#prompt",
       "card": "https://app.celery.trade/item/2",
-      "offer": "https://app.celery.trade/draw",
+      "offer": "https://app.celery.trade/draw#lifetime-reward",
+      "guestQuote": {
+        "addressNeededForSample": false,
+        "sampleConfirmsWaiver": false,
+        "exampleReceipt": "First draw example with gas",
+        "eligibility": "Choose Check my quote, then Watch an address. Enter a public address only for a personal quote. No signature needed."
+      },
       "practiceQuest": {
         "url": "https://quests.sndct.app/celery/q/fdc15fcf-19ce-4ebc-a219-9aec9af2181e",
         "explainer": "https://celery-web.github.io/leaf-lab/agent-id.html#practice",
