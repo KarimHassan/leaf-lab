@@ -40,6 +40,8 @@ function render() {
     ? zh ? '只有练习免费，正式抽卡需要 BNB。' : 'Free practice only. The live draw costs BNB.'
     : zh ? '符合条件的游戏 · ' + count : count + (count === 1 ? ' game' : ' games')
   const lang = zh ? 'zh' : 'en'
+  const sevenSites = byId('seven-sites')
+  if (sevenSites) sevenSites.href = 'agent-games.html?lang=' + lang
   byId('practice').hidden = filter !== 'practice'
   byId('practice-run').href = 'pack.html?lang=' + lang + '&race=14#picks=AAAAAABBACAAAA'
   byId('try').href = 'pack.html?race=14&lang=' + lang

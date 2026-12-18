@@ -86,7 +86,7 @@ for (const file of ['index.html','llms.txt','README.md']) {
 
 const sitemap=readFileSync(new URL('./sitemap.xml',import.meta.url),'utf8')
 const urls=Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1])
-assert.deepEqual([...urls].sort(),['','replay.html','agent-id.html','gacha.html','offer.html','graft.html','logicpot/','duel.html','media/','pack.html','zh/']
+assert.deepEqual([...urls].sort(),['','replay.html','agent-id.html','gacha.html','offer.html','graft.html','agent-games.html','logicpot/','duel.html','media/','pack.html','zh/']
   .map(path=>'https://celery-web.github.io/leaf-lab/'+path).sort())
 assert(urls.includes('https://celery-web.github.io/leaf-lab/pack.html'))
 assert(home.includes('href="pack.html"'))
