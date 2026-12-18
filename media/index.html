@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Celery · Media kit and playable demo</title>
-<meta name="description" content="Try a free eight-part card puzzle, replay two BNB Chain draws, and download the Celery logo, two cards, screenshots and a 60-second walkthrough.">
+<meta name="description" content="Race an AI in a free card puzzle, replay two BNB Chain draws, and download the Celery gameplay clip, logo, cards, screenshots and live game walkthrough.">
 <link rel="canonical" href="https://celery-web.github.io/leaf-lab/media/">
 <link rel="icon" href="celery.png">
 <meta property="og:image" content="https://celery-web.github.io/leaf-lab/media/celery.png">
@@ -35,13 +35,18 @@ p{margin:16px 0 20px;max-width:66ch}
 .btn:hover{background:#defb98;color:#183c2c}
 .live{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .live p{margin-bottom:0}
+.race{display:grid;grid-template-columns:minmax(0,350px) 1fr;align-items:center;gap:clamp(24px,6vw,68px)}
+.race video{display:block;width:100%;height:auto;max-width:350px;margin:auto;border-radius:14px}
+.race video:focus-visible,summary:focus-visible{outline:3px solid #216fd6;outline-offset:4px}
+.race details{margin-top:22px}.race summary{cursor:pointer;font-weight:650}
+.race h2{font-size:clamp(32px,5vw,48px);text-wrap:balance}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;margin:16px 0}
 .shots a{display:grid;gap:8px;align-content:start}
 .shots img{display:block;box-sizing:border-box;width:100%;height:auto;border:1px solid #94ae88;image-rendering:auto}
 .shots a:hover img{border-color:currentColor}
 footer{padding:20px 0 32px;border-top:1px solid #9ab498}
 @media(max-width:780px){
-.hero,.live{grid-template-columns:1fr}.deck{max-width:370px;margin:12px auto 4px}
+.hero,.live,.race{grid-template-columns:1fr}.race video{max-width:250px}.race p{font-size:16px;margin:12px 0}.deck{max-width:370px;margin:12px auto 4px}
 .hero{gap:20px}section{padding:26px 0}header nav{font-size:15px}.card{font-size:16px}
 }
 </style>
@@ -63,6 +68,20 @@ footer{padding:20px 0 32px;border-top:1px solid #9ab498}
 <div class="deck">
 <a class="card" href="../leaf.svg" download="bronze-leaf.svg" aria-label="Download Bronze Leaf SVG"><img src="../leaf.svg" alt="Pixel art of card 2">Bronze Leaf ↓</a>
 <a class="card" href="../bloom.svg" download="silver-bloom.svg" aria-label="Download Silver Bloom SVG"><img src="../bloom.svg" alt="Pixel art of card 1">Silver Bloom ↓</a>
+</div>
+</section>
+<section id="race" class="race" aria-labelledby="race-heading">
+<video controls playsinline preload="none" width="864" height="1080" poster="bronze-race.png" aria-label="Two runs on the same Bronze deck, with English text and no audio" src="bronze-race.mp4"></video>
+<div>
+<small>Free practice · 26 seconds</small>
+<h2 id="race-heading">Can you match the AI in 10 packs?</h2>
+<p>Play the same deck as the video. Keep one card per pack. Your goal is to fill all eight Bronze slots. No wallet or payment needed.</p>
+<p>To race your own AI, choose <strong>Race your AI</strong>, copy the challenge to your chat and paste its picks back into the game. Your AI can see the whole deck up front.</p>
+<nav aria-label="Race"><a class="btn" href="../pack.html?lang=en&amp;race=14#picks=ACCACACBBC">Race the AI →</a><a href="bronze-race.mp4" download>MP4 · 1.3 MB</a></nav>
+<details><summary>Read the replay with spoilers</summary>
+<p>The first run takes Bloom in pack 2 and Root in pack 7. Core never appears again, so the album ends at 7/8 after 14 packs.</p>
+<p>The AI takes Root in pack 2, Core in pack 7 and Bloom in pack 9. Crown completes the set in pack 10. Compare <code>AAAAAABBACAAAA</code> with <code>ACCACACBBC</code>.</p>
+</details>
 </div>
 </section>
 <section class="live">

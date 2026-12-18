@@ -440,3 +440,11 @@ for (const file of ['celery.png','celery-media.zip','home.png','draw.png','fusio
 }
 assert(media.includes('https://app.celery.trade/draw#lifetime-reward'))
 assert(media.includes('BNB for Keeper prepayment and network gas'))
+const filmedRace = media.match(/race=14#picks=([ABC]+)"/)[1]
+assert.deepEqual(raceScore(filmedRace), {filled:8, done:true})
+assert.equal(filmedRace.length, 10)
+assert(media.includes('poster="bronze-race.png"'))
+assert(media.includes('src="bronze-race.mp4"'))
+assert(media.includes('href="bronze-race.mp4" download'))
+assert.equal(readFileSync(new URL('./media/bronze-race.mp4',import.meta.url)).toString('ascii',4,8),'ftyp')
+assert.equal(readFileSync(new URL('./media/bronze-race.png',import.meta.url)).toString('ascii',1,4),'PNG')
