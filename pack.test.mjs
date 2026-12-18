@@ -13,6 +13,17 @@ test('pack two preview matches the fixed Bronze deck',()=>{
   assert.deepEqual(packsWith('Core'),[7])
   assert.deepEqual(packsWith('Root'),[2,7,14])
 })
+test('the second pack preview stops at seven, including in Chinese and Japanese',()=>{
+  const hints=Array.from(read('pack-page.mjs').matchAll(/text\('clue',t\(([^)]+)\)\)/g),m=>m[1])
+  assert.equal(hints.length,2)
+  for(const part of ['Seed','Root','Core','种子','根','核心','種','コア']){
+    assert(hints[0].includes(part))
+  }
+  assert.equal(hints[0].match(/7/g)?.length,3)
+  assert.doesNotMatch(hints[0],/14|fourteen|十四/i)
+  assert.equal(hints[1].match(/14/g)?.length,3)
+  assert.match(hints[1],/Root.*14/)
+})
 test('all 800 codes have exact weights at each position',()=>{
   assert.deepEqual([spec.qualities,spec.positions,spec.percent],[qualities,positions,weights])
   const counts=qualities.map(()=>positions.map(()=>0))

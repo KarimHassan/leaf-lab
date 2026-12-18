@@ -339,17 +339,24 @@ function render(){
     }
   }
   const hint=$('lookahead')
-  hint.hidden=!racing||round!==2||picked!==-1
+  hint.hidden=!racing||picked!==-1||(round!==2&&round!==7)
   if(hint.hidden){
     hint.open=false
     $('spoiler').open=false
   }else{
     text('nudge',t('Get a hint','看提示','手がかり'))
     text('softClue',t('You’ll see Bronze Core only once.','青铜核心只有一张。','ブロンズのコアは一度だけ。'))
-    text('peek',t('Reveal pack 7','查看第 7 包','7パック目を見る'))
-    text('clue',t('Pack 7 has Seed, Root and the only Bronze Core. After that, Root returns in pack 14. Which card would you save now?',
-      '第 7 包有种子、根和唯一的青铜核心。错过那次的根，就要等到第 14 包。现在你留哪张？',
-      '7パック目は種、根、そして一度しか出ないブロンズのコア。次に根が出るのは14パック目。今どれを取る？'))
+    $('spoiler').hidden=round===7&&album(collection,0)[positions.indexOf('Root')]
+    if(round===2){
+      text('peek',t('Reveal pack 7','查看第 7 包','7パック目を見る'))
+      text('clue',t('Pack 7 has Seed, Root and the only Bronze Core. Which card would you save now?',
+        '第 7 包有种子、根和唯一的青铜核心。现在你留哪张？',
+        '7パック目は種、根、そして一度しか出ないブロンズのコア。今どれを取る？'))
+    }else{
+      text('peek',t('One more clue','再看一条提示','もう一つの手がかり'))
+      text('clue',t('Bronze Root comes back in pack 14.',
+        '错过这次的根，就要等到第 14 包。','次に根が出るのは14パック目。'))
+    }
   }
   if(racing&&picked!==-1){
     const n=raceScore(moves).filled
