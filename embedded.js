@@ -32,9 +32,9 @@ if (window.top !== window.self) {
       heading.textContent = text('Check your first Standard draw', '查看首抽条件', '初回の Standard の条件を見る')
       const tip = document.createElement('p')
       tip.textContent = text(
-        'Scroll up on GameHavn and tap “View website” above the player. Look for “Sample costs” at the top of Draw.',
-        '在 GameHavn 页面向上滚动，点游戏上方的「View website」，在新标签页查看首抽条件。',
-        'GameHavn のページを上にスクロールし、ゲームの上の「View website」を押すと、初回の条件が新しいタブで開きます。')
+        'On GameHavn, open “View website” above the player, then “Play now”. Or copy the direct link below. Look for “Sample costs”.',
+        '在 GameHavn 点游戏上方的「View website」，再点「Play now」。也可复制下方直达链接查看「Sample costs」。',
+        'GameHavn の「View website」から「Play now」の順に進むか、下のリンクをコピーしてください。「Sample costs」で確認できます。')
       const fee = document.createElement('p')
       fee.textContent = text(
         'Eligible wallets can waive the first card price. Keeper and gas still cost BNB.',

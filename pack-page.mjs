@@ -427,7 +427,23 @@ $('language').onchange=()=>{
   history.replaceState(null,'','?lang='+locale+(racing?'&race=14':'')+location.hash)
   render()
 }
+let preparingSheet=false
 $('share').onclick=async()=>{
+  // Only load the poster renderer if the player asks for a completed run.
+  // Earlier hands, embedded browsers and offline copies retain text sharing.
+  if(done() && typeof HTMLDialogElement!=='undefined' && HTMLDialogElement.prototype.showModal){
+    if(preparingSheet)return
+    const finished=moves, language=locale
+    preparingSheet=true
+    try{
+      const {resultCard,shareResult}=await import('./result-card.mjs')
+      if(finished!==moves || language!==locale || !done())return
+      shareResult(resultCard(finished,language),language)
+      return
+    }catch{
+      if(finished!==moves || language!==locale || !done())return
+    }finally{preparingSheet=false}
+  }
   const chosen=picked<0?'':t('I kept '+name(cards[picked])+'. ','我留了'+name(cards[picked])+'。',
       '私が選んだのは'+name(cards[picked])+'。')
   let prompt=t('Celery Leaf Lab · free practice. No wallet or prizes. ','Celery Leaf Lab 免费练习，无需钱包，没有奖励。',

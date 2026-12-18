@@ -177,7 +177,7 @@ try {
       link.click()
       const popup=doc.querySelector('dialog[open]')
       const details=popup.querySelector('details')
-      if(!popup.innerText.includes('View website') || !popup.innerText.includes('BNB') || details.open) return false
+      if(!popup.innerText.includes('View website') || !popup.innerText.includes('Play now') || !popup.innerText.includes('BNB') || details.open) return false
       details.querySelector('summary').click()
       if(!details.open || details.querySelector('textarea').value!==link.href) return false
       popup.querySelector('button').click()

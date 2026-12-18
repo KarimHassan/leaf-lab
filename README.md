@@ -217,6 +217,12 @@ Open [Leaf Lab](https://celery-web.github.io/leaf-lab/) or [the two-card challen
 
 The quote tool fetches [one public example](https://app.celery.trade/api/v1/draw-quote) without cookies or a personal wallet address. On a six-second timeout or HTTP 502, 503 or 504 it checks the pinned deployment from celery-pub.github.io and reads the same synthetic example for round 1 at a finalized block via bsc-dataseed.bnbchain.org. Report the returned source, block and time. If the check fails, show the quote as unavailable. Never substitute a past receipt. Network gas is extra. The four practice tools run locally using the game files. Your board stays unchanged. When browser tools are unavailable, use [challenge.json](https://celery-web.github.io/leaf-lab/challenge.json) and [replay.json](https://celery-web.github.io/leaf-lab/replay.json). The examples cannot tell if you qualify. For a live draw, eligible addresses can get one Standard card price waived. Keeper prepayment and network gas require BNB. A draw uses a slot or credit, is random and cannot be refunded once accepted.
 
+## Share a finish
+
+After a [14-pack game](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en), choose **Share run** to see your album. Copy the text challenge, save the image or use the device’s share sheet where supported. A friend scanning the code gets the same hands, and can compare picks after finishing. The link contains the choices you made. The practice game never asks for an address or awards real cards. Pictures and QR codes are made in your browser.
+
+The QR encoder is [uqr 0.1.3](https://github.com/unjs/uqr) under its [MIT license](vendor/uqr-LICENSE.txt). It loads locally when you choose to share a finished game.
+
 ## Game directory artwork
 
 [Celery cover, 222 × 277 PNG](celery-card-cover.png) features the Bronze Leaf and Silver Bloom cards used in the puzzles.
