@@ -2,6 +2,14 @@
 
 **[Can Leaf #2 hit 700 speed?](https://celery-web.github.io/leaf-lab/grow.html) · [青铜叶子能升到 700 速度吗？](https://celery-web.github.io/leaf-lab/grow.html?lang=zh)** Match two T1 materials, try a free practice upgrade and [ask an agent to play the same hand](https://celery-web.github.io/leaf-lab/grow.json). No wallet or rewards. This practice uses a fixed mainnet snapshot and fictional materials. It never changes a real card.
 
+**[Challenge the latest card](https://celery-web.github.io/leaf-lab/duel.html?lang=en#board) · [挑战最新卡](https://celery-web.github.io/leaf-lab/duel.html?lang=zh#board)**
+
+Start tied. Move just two points to win speed and one more stat. Play a sample immediately or tap to read the newest card issued by a draw or upgrade on BNB Chain. Copy its three numbers for a friend or [play in chat](https://celery-web.github.io/leaf-lab/duel.json). Try a rematch using the same stats against both snapshots. Free practice needs no wallet and has no prizes. Links share unverified numbers only.
+
+新卡也能出题。移动两点，赢下速度和另一项。可用样卡直接玩，也能主动读取最新发行的卡或填公开卡号。把属性发给朋友或 AI，再用这张卡起手挑战双胜。练习免钱包，无奖品。正式版符合条件的首次单张标准抽卡免卡价，消耗一次额度或点数，Keeper 预付款和 Gas 仍需 BNB，受理后随机且不可退款。
+
+[Live draw preview](https://app.celery.trade/draw#lifetime-reward) · [Agent guide](https://app.celery.trade/agents/) · Eligible first single Standard draws waive the card price once and use a slot or credit. Keeper prepayment and gas cost BNB. Accepted draws are random and nonrefundable.
+
 [Beat 709 in one roll](https://celery-web.github.io/leaf-lab/grow.html?lang=en#beat=709) · [一局能超过 709 吗？](https://celery-web.github.io/leaf-lab/grow.html?lang=zh#beat=709) Pick two materials, roll once, then copy your score to invite a friend. A tie only wins at the maximum of 712. The shared link contains a language and an unverified score. Each player rolls independently.
 
 **[Beat both cards](https://celery-web.github.io/leaf-lab/rematch.html) · [最少挪几点能双胜？](https://celery-web.github.io/leaf-lab/rematch.html?lang=zh)** Play against two Celery draw snapshots, or [make a puzzle from a public card number](https://celery-web.github.io/leaf-lab/rematch.html#lookup) · [用卡号出题](https://celery-web.github.io/leaf-lab/rematch.html?lang=zh#lookup). The shared link includes just the starting stats. [Play in chat](https://celery-web.github.io/leaf-lab/rematch.json) with no wallet, sign-in or payment. Practice never changes real cards.
@@ -237,6 +245,8 @@ Here is how we built this round with Codex.
 2. **Make the wrong answers useful.** Two of the materials are Leaves. One has the wrong quality, the other the wrong tier. Pick either and [the interface](grow-page.mjs) explains which rule you missed. The two valid cards have different positions.
 3. **Check the edge by hand.** A 17.84% gain on 594 gives 699 after rounding down. One more basis point gives 700. We use integer arithmetic to check all 501 possible gains. Of those, 216 reach the target. Including the chance that the upgrade fails, that is about 41% on one try.
 4. **Test both outcomes.** Run `node --test grow.test.mjs` on Node.js 22 or later. [These tests](grow.test.mjs) cover the material choices, the roll boundaries and the failure path. The browser uses random draws with rejection sampling. The [chat hand](grow.json) exposes the same inputs so an agent can work out the answer independently.
+
+Run `node --test rematch.test.mjs duel-browser.mjs` with Node 22+, Playwright and Chromium to check the latest-card challenge offline. The browser test supplies an imaginary rival. The reader test checks the two calls use the same finalized block. To check a live hand, open the card picker and choose Play the latest card. This sends a read to a public BNB Chain node. A shared hand only replays the stats.
 
 Run `node --test grow-browser.mjs` with Playwright and Chromium installed to test a rematch in the same browser tab. It serves the practice files locally and rejects external requests. Set `PLAYWRIGHT_MODULE` and `CHROMIUM` for custom installation paths.
 

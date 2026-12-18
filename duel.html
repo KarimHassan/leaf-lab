@@ -3,8 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Can you beat 594 speed? · Celery Leaf Lab</title>
-<meta name="description" content="Split 1,000 points to beat a Bronze Leaf on speed and one other stat. Or bring your own three stats. Free, no wallet.">
+<title>Beat a Celery card with two points · BNB Chain card puzzle</title>
+<meta name="description" content="Move two points to beat a Bronze Leaf or play the newest Celery card on BNB Chain. Free practice in your browser or chat, no wallet or prizes. Live draws cost BNB.">
 <link rel="canonical" href="https://celery-web.github.io/leaf-lab/duel.html">
 <link rel="icon" href="leaf.svg">
 <link rel="alternate" type="application/json" href="duel.json" title="Play in chat">
@@ -13,7 +13,7 @@
 <style>
 @font-face{font-family:Space;src:url(space-grotesk-bold.ttf);font-display:swap}
 @font-face{font-family:Pixel;src:url(silkscreen.ttf);font-display:swap}
-@font-face{font-family:Han;src:url(duel-cn.ttf);font-display:swap}
+@font-face{font-family:Han;src:url(duel-cn.ttf?v=2);font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;color:#183e2e;background:radial-gradient(#cfdebf 1px,transparent 1px) 0 0/15px 15px,#f2f5e7;font:16px/1.45 Space,Han,system-ui}
 main{width:min(720px,92%);margin:0 auto 30px}
@@ -68,23 +68,53 @@ aside p,#privacy{font:15px/1.52 system-ui,Han}
 .pair #face{width:52px;height:52px}
 .board [hidden]{display:none}
 .board b.silver{background:#dae7fa}
-.pair #result.success{border-radius:8px;padding:9px 11px;background:#ddf7bd}
 #guild{display:inline-block;font:14px/1.4 Han,system-ui;margin-top:12px}
 #rematch:not([hidden]){display:block;margin-bottom:14px}
 #after:not([hidden]){display:block;margin-bottom:12px;font-size:15px;padding:10px 12px;border:2px solid;border-radius:9px;background:#d1fa71}
 @media(max-width:420px){.board,#move:not([hidden]){gap:5px}.row{gap:8px}button,.btn{font-size:14px;padding:8px}small{font-size:12px}#face{width:70px;height:70px}#opponent{gap:8px}h2{font-size:18px}#step{font-size:12px}}
 @media(max-width:365px){header{gap:4px}header a{font-size:22px}#intro{font:13px Space,Han,system-ui}#lang{font-size:13px}.board span{font-size:12px}.modes{font-size:13px;gap:6px}.pair #face,#flower{width:40px;height:40px}}
+#board{margin:10px 0 12px;border:1px solid #9bb18a;border-radius:13px;background:#e7f0dc}
+#board summary{cursor:pointer;padding:11px 14px;font-size:16px}
+#board summary:hover{text-decoration:underline}
+#board[open] summary{border-bottom:1px solid #beceaf}
+#board form{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:12px}
+#board form>label{font-size:15px}
+#newest{grid-column:1/-1;background:#d1fa71}
+#number{width:100%;padding-inline:8px}
+#board p{font:14px/1.45 system-ui,Han;margin:0 13px 11px}
+#board #cardMessage{font:15px/1.4 Space,Han,system-ui}
+#cardMessage:empty{display:none}
+#board button:disabled{box-shadow:none;opacity:.65;cursor:progress}
+#opponent>div{min-width:0;overflow-wrap:anywhere}
+#opponent #source.chain{font:14px/1.4 Space,Han,system-ui}
+#opponent img{flex-shrink:0}
+#move:not([hidden]){margin-bottom:13px}
+#table #result.success{border-radius:8px;padding:9px 11px;background:#ddf7bd}
+#targetLink{background:#fff9de}
+#cardTip{font:15px/1.5 system-ui,Han}
+@media(max-width:365px){#board form{gap:6px;padding:9px}#board p{margin:1px 10px 9px}#rival{font-size:17px}}
 </style>
 <main>
 <header><a href="./">celery.</a><small id="intro">Free practice</small><select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="zh" lang="zh-CN">中文</option><option value="pt" lang="pt-BR">PT-BR</option><option value="id" lang="id" title="Bahasa Indonesia">Indonesia</option></select></header>
 <nav class="modes"><a id="mode" href="duel.html?mode=pair">Two-card challenge →</a><a id="new-puzzle" href="rematch.html#lookup">Card # puzzle</a><button id="costs">First draw ↓</button></nav>
 <h1 id="title">Can you beat 594 speed?</h1>
 <p id="challenge">Split 1,000 points. Beat Leaf on speed and either attack or defense. A tie earns nothing.</p>
+<details id="board">
+<summary id="chooseCard">Challenge the newest Celery card</summary>
+<form id="picker">
+<button type="button" id="newest">Play the newest card</button>
+<label for="number" id="numberLabel">Card #</label>
+<input type="text" id="number" maxlength="20" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="2" required>
+<button type="submit" id="byNumber">Play this card</button>
+</form>
+<p id="cardMessage" role="status"></p>
+<p id="publicRead">Read the latest card or choose a public card number. The public BNB Chain RPC gets the number. No wallet, login or fee.</p>
+</details>
 <div id="table">
 <div id="opponent">
 <img id="face" src="leaf.svg" width="84" height="84" alt="">
 <img id="flower" src="bloom.svg" width="52" height="52" alt="" hidden>
-<div><h2 id="rival">Bronze Leaf #2</h2><small id="source">Draw snapshot</small></div>
+<div><h2 tabindex="-1" id="rival">Bronze Leaf #2</h2><small id="source">Draw snapshot</small></div>
 </div>
 <p id="warning" hidden></p>
 <div class="board">
@@ -101,13 +131,15 @@ aside p,#privacy{font:15px/1.52 system-ui,Han}
 <p id="result" role="status"></p>
 <a hidden id="after" href="https://app.celery.trade/draw#lifetime-reward" aria-describedby="fees">Preview the cost of a real draw ↗</a>
 <a hidden id="rematch" href="rematch.html">How few points can you move to beat both cards?</a>
-<div class="row"><button id="sample">Try Silver Bloom</button><button id="reset">Reset</button><button id="share">Share my stats</button></div>
+<div class="row"><button id="sample">Try Silver Bloom</button><button id="reset">Reset</button><button id="targetLink" hidden>Copy rival</button><button id="share">Share my stats</button></div>
 <input id="url" readonly hidden aria-label="Challenge URL">
 <p id="notice" role="status"></p>
 <p id="privacy">Enter three displayed stats or make up a build. Shared numbers are unverified. No wallet, prizes or live battles.</p>
 </div>
 <aside>
 <h2 id="live">What will your first card roll?</h2>
+<a id="openBoard" hidden href="duel.html#board">Play the latest card or enter a card number</a>
+<p id="cardTip">When you draw a card, a friend can challenge a copy of it here. A card with the same position can have different stats.</p>
 <p id="fees">Eligible first single Standard draws waive the card price once. You need one slot or credit and BNB for Keeper prepayment and gas. Accepted draws are random and nonrefundable.</p>
 <nav><a class="btn" id="preview" href="https://app.celery.trade/draw#lifetime-reward">Preview without an address ↗</a><a id="ladder" href="https://app.celery.trade/ladder-preview">3v3 preview ↗</a></nav>
 <a id="guild" href="https://guild.xyz/celery/quests/828b67b2-4bc0-47ac-9d48-529c88a0048d">Already drawn? Check 100 Guild XP · no cash value ↗</a>
@@ -115,5 +147,5 @@ aside p,#privacy{font:15px/1.52 system-ui,Han}
 <nav><a id="again" href="duel.html">Challenge Leaf</a><a id="cards" href="replay.html">Both snapshots</a><a id="agents" href="duel.json">Play in chat · JSON</a></nav>
 <noscript>Open the JSON to play in chat. The practice board needs JavaScript.</noscript>
 </main>
-<script type="module" src="duel-page.mjs"></script>
+<script type="module" src="duel-page.mjs?v=2"></script>
 </html>

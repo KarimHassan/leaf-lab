@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {sum,minimum,score,adjust,readStart,shortfall} from './rematch.mjs'
-import {decodeStats,readCard} from './rematch-card.mjs'
+import {decodeStats,readCard,decodeRival,readRival,readLatestCard} from './rematch-card.mjs'
 import {leaf,bloom} from './duel.mjs'
 
 test('chat and browser share both public snapshots and an optional gameplay link',()=>{
@@ -114,4 +114,76 @@ test('read fails before network access with invalid IDs, before RPC with invalid
   assert.equal(calls,0)
   await assert.rejects(()=>readCard('3',fetcher))
   assert.equal(calls,1)
+})
+
+const leafAttributes=[
+  ...attrs,
+  {trait_type:'Quality',value:'Bronze'},
+  {trait_type:'Position',value:'Leaf'},
+  {trait_type:'Position index',value:2},
+  {trait_type:'Set tier',value:1},
+  {trait_type:'State',value:'Available'}
+]
+function face(changes={}){
+  return encode(leafAttributes.map(a=>({...a,value:changes[a.trait_type]??a.value})))
+}
+
+test('rival art and archival status come only from recognized, unambiguous fields',()=>{
+  const target={stats:leaf,quality:0,position:2,tier:1,archived:false,pending:false}
+  assert.deepEqual(decodeRival(face()),target)
+  assert.deepEqual(decodeRival(face({State:'Consumed','Set tier':2})),{...target,archived:true,tier:2})
+  assert.deepEqual(decodeRival(face({State:'Upgrade pending'})),{...target,pending:true})
+  for(const changes of [{Quality:'? '},{'Position index':7},{'Set tier':0},{State:'<img>'},{SPD:0}])
+    assert.throws(()=>decodeRival(face(changes)))
+  assert.throws(()=>decodeRival(encode(leafAttributes.concat(leafAttributes[7]))))
+})
+
+test('latest ID and card use one finalized block, even when the prior card is gone',async t=>{
+  // Use an imaginary deployment fixture. The real pin rejection is covered separately.
+  const digest=Buffer.from('73aa2d0fb924c262c6b4fc05c3795d503d93fc96e66998cb59a13c1e579aaee5','hex')
+  t.mock.method(crypto.subtle,'digest',async()=>new Uint8Array(digest).buffer)
+  const nft='0x'+'1'.repeat(40)
+  const data=[],rpcCalls=[]
+  let last=2,stale=false
+  async function fake(url,options){
+    assert.equal(options.credentials,'omit')
+    assert.equal(options.referrerPolicy,'no-referrer')
+    assert.equal(options.redirect,'error')
+    if(!options.method){
+      assert.ok(url.endsWith('/deployments/bsc-mainnet.json'))
+      return Response.json({chainId:56,deploymentBlock:9,nft})
+    }
+    assert.equal(options.method,'POST')
+    assert.equal(url,'https://bsc-dataseed.bnbchain.org/')
+    const {method,params,id}=JSON.parse(options.body)
+    rpcCalls.push(method)
+    let result
+    if(method==='eth_chainId') result='0x38'
+    else if(method==='eth_getBlockByNumber'){
+      assert.deepEqual(params,['finalized',false])
+      const time=Math.floor(Date.now()/1000)-(stale?600:0)
+      result={number:'0x30',hash:'0x'+'a'.repeat(64),timestamp:'0x'+time.toString(16)}
+    }else{
+      assert.equal(method,'eth_call')
+      const [call,block]=params
+      assert.equal(block,'0x30')
+      assert.deepEqual(Object.keys(call).sort(),['data','to'])
+      assert.equal(call.to,nft)
+      data.push(call.data)
+      result=call.data==='0xf84ddf0b'?'0x'+last.toString(16).padStart(64,'0'):face()
+    }
+    return Response.json({result,id,jsonrpc:'2.0'})
+  }
+  const card=await readLatestCard(fake)
+  assert.deepEqual(card,{id:'2',block:48,...decodeRival(face())})
+  assert.deepEqual(rpcCalls,['eth_chainId','eth_getBlockByNumber','eth_call','eth_call'])
+  assert.deepEqual(data.splice(0),['0xf84ddf0b','0x5af61300'+'2'.padStart(64,'0')])
+  assert.deepEqual(await readRival('2',fake),card)
+  assert.deepEqual(data.splice(0),['0x5af61300'+'2'.padStart(64,'0')])
+  last=0
+  await assert.rejects(readLatestCard(fake))
+  assert.deepEqual(data.splice(0),['0xf84ddf0b'])
+  stale=true
+  await assert.rejects(readLatestCard(fake))
+  assert.deepEqual(data,[])
 })

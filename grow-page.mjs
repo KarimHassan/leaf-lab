@@ -116,6 +116,8 @@ function render() {
     '请它挑出两张材料，再对比你们算出的概率。练习不会改动真实卡牌。')
   set('share','Copy the question','复制题目')
   set('chat','Chat hand','题目数据')
+  set('newest','Challenge the latest card','挑战最新卡')
+  $('newest').href = 'duel.html?lang='+lang()+'#board'
   set('rematch','Play a card number','用卡号出题')
   $('rematch').href = 'rematch.html?lang='+lang()+'#lookup'
   set('ladder','3v3 preview ↗','3v3 预告 ↗')

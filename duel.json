@@ -30,6 +30,14 @@
   ],
   "goal": "Pick three positive whole numbers adding up to 1000. Beat Bronze Leaf in SPD and at least one more stat. Ties do not win. Reply with only your three numbers. Practice choices cannot predict reforge outcomes.",
   "challenge": "https://celery-web.github.io/leaf-lab/duel.html",
+  "newest": {
+    "play": "https://celery-web.github.io/leaf-lab/duel.html?lang=en#board",
+    "playZh": "https://celery-web.github.io/leaf-lab/duel.html?lang=zh#board",
+    "how": "Select Play the latest card or enter a public card number. No wallet. This optional lookup checks the newest issuance at a finalized BNB Chain block. An upgrade or draw may issue a card. Archived cards can still be replayed. An ID alone says nothing about its owner.",
+    "chat": "Ask for the three displayed numbers in ATK, DEF, SPD order, or use 250, 156, 594 from the second snapshot. Keep this particular total. Move two points from one stat to beat the rival on speed and one other stat. Use whole numbers from 1 to 65535. No tie counts as a win.",
+    "share": "Copy rival shares the starting triple. Share my build sends your reply as a new target. Links contain public numbers only, without proof or a card ID. For a harder puzzle, start the two-card rematch from the chosen rival.",
+    "docs": "https://app.celery.trade/agents/"
+  },
   "pair": {
     "play": "https://celery-web.github.io/leaf-lab/duel.html?mode=pair",
     "ptBR": "https://celery-web.github.io/leaf-lab/duel.html?lang=pt&mode=pair#pair=79-326-595",
