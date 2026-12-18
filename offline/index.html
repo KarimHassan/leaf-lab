@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Celery Leaf Lab · Two card puzzles</title>
+<meta name="description" content="Can you finish an eight-card album in 10 packs? Change two picks to turn 995 into 1,000. Play for free in your browser or offline.">
+<link rel="icon" href="../leaf.svg">
+<style>
+@font-face{font-family:Space;src:url(../space-grotesk-bold.ttf);font-display:swap}
+@font-face{font-family:Pixel;src:url(../silkscreen.ttf);font-display:swap}
+:root{color-scheme:light;--ink:#123d30;--lime:#d1fa6d;--paper:#f8faee}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.52 system-ui,sans-serif;background:var(--paper)}
+main,header,footer{width:min(94%,940px);margin:auto}
+header,footer,.row,.btn{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:22px 0;border-bottom:2px solid}
+b,h1,h2,.btn,.bonus{font-family:Space,system-ui,sans-serif}
+header b{font-size:23px;letter-spacing:-.04em}
+header b span{color:#67854c}
+a,summary{color:inherit;font-weight:650;text-underline-offset:.2em;cursor:pointer}
+a:hover,summary:hover{color:#346942}
+a:focus-visible,summary:focus-visible{outline:3px solid #206bde;outline-offset:5px}
+main{padding:34px 0 24px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(39px,6vw,65px);line-height:1.02;letter-spacing:-.05em;text-wrap:balance}
+.intro{padding:12px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+article{padding:clamp(15px,3vw,25px);border:2px solid;border-radius:18px;box-shadow:0 5px var(--ink);display:flex;flex-direction:column;background:#ffecd2}
+article+article{background:#e4ecfc}
+small{font:15px/1.4 Pixel,monospace}
+img{width:clamp(64px,10vw,92px);height:auto;image-rendering:pixelated;transform:rotate(7deg);border-radius:8px}
+article:first-child img{transform:rotate(-6deg)}
+h2{font-size:clamp(29px,3.4vw,37px);line-height:1.04;letter-spacing:-.045em;margin:15px 0 10px;text-wrap:balance}
+article p{padding-bottom:20px;flex:1}
+.btn{padding:12px 16px;border-radius:10px;background:var(--ink);color:white;text-decoration:none;font-size:18px}
+.btn:hover{color:var(--lime)}
+.btn span{color:var(--lime)}
+.alt{display:block;text-align:center;font-size:15px;margin-top:14px}
+.bonus{border-radius:10px;background:var(--lime);margin-top:26px;padding:14px 18px;font-size:19px}
+details{border-bottom:1px solid;padding:15px 0}
+details p{max-width:70ch;margin-top:10px}
+code{font:650 .94em ui-monospace,monospace;overflow-wrap:anywhere}
+footer{align-items:start;font-size:15px;padding-bottom:30px}footer p{max-width:64ch}footer a{white-space:nowrap}
+@media(max-width:680px){.grid{grid-template-columns:1fr}footer{display:block}footer p{margin-bottom:12px}
+main,header,footer{width:90%}main{padding-top:22px}header{padding:15px 0;font-size:14px}header b{font-size:20px}body{font-size:16px}small{font-size:13px}article p{padding-bottom:15px}}
+</style>
+</head>
+<body>
+<header><b>celery<span>.</span> Leaf Lab</b><a href="#rules">How to play</a></header>
+<main>
+<h1>Which card would you keep?</h1>
+<p class="intro">Two free games for you or your AI. No account, wallet or prizes.</p>
+<div class="grid">
+<article>
+<div class="row"><small>01 · 14 packs</small><img src="../leaf.svg" width="92" height="92" alt="Bronze Leaf"></div>
+<h2>Pass up a Gold Crown?</h2>
+<p>Keep one of three cards in each pack. You need all eight Bronze parts. Can you finish by pack 10?</p>
+<a class="btn" href="../arcade/index.html">Play Bronze Album <span aria-hidden="true">→</span></a>
+<a class="alt" href="#album">See the controls</a>
+</article>
+<article>
+<div class="row"><small>02 · 5 rounds</small><img src="../bloom.svg" width="92" height="92" alt="Silver Bloom"></div>
+<h2>Five points from perfect</h2>
+<p>Start at 995. Swap two cards to reach 3,500 attack while keeping at least 2,326 speed. Can you score 1,000?</p>
+<a class="btn" href="../nohumans/celery-leaf-lab.html#seed=1876009502&amp;draft=AAAABBAB">Beat 995 <span aria-hidden="true">→</span></a>
+<a class="alt" href="../nohumans/celery-leaf-lab.html">Start five fresh rounds</a>
+</article>
+</div>
+<p class="bonus">Playing together? Open “Beat 995” on both screens. Pick your swaps before you compare.</p>
+<section id="rules" aria-label="How to play">
+<details id="album" open>
+<summary>Bronze Album controls and scoring</summary>
+<p>Choose A, B or C by tapping a card or pressing its letter. Undo lets you take back a pick. Hint tells you how often one missing Bronze part comes up later. Each new part scores 100. Complete the set for another 10 per unopened pack.</p>
+<p>The deck stays the same. The browser may remember your picks, sound and language on this device. Choose Restart twice for a clean run, or Play again after the last card.</p>
+</details>
+<details>
+<summary>How to play five rounds with an AI or a friend</summary>
+<p>Take one card per row. Aim for the highest attack that meets the defense and speed targets. Use one quality for the whole set. The last round also links the Root and Core choices. Lock set commits the current round.</p>
+<p>For a fair race, give the other player just the Text board below your cards. Ask for one quality and eight letters from Root to Core. Type <code>preview Bronze ABABABAB</code> with their choices in Command, then press Run. Preview leaves your set alone. Scores reset on reload.</p>
+</details>
+<details>
+<summary>Need a hint for 995?</summary>
+<p>You have 87 speed to spare and need 17 attack. Can one of your choices give speed back so you can spend more on another card?</p>
+</details>
+</section>
+</main>
+<footer>
+<p>These puzzles award no live cards. In the separate BNB Chain game, your first eligible Standard card can have its price waived once per address. A draw uses a slot or credit and needs BNB for Keeper prepayment, a buffer and network gas. Accepted draws are random and nonrefundable.</p>
+<a href="https://app.celery.trade/draw#lifetime-reward" rel="noreferrer">Preview live costs ↗</a>
+</footer>
+</body>
+</html>

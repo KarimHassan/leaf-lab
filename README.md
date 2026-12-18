@@ -10,6 +10,8 @@
 
 [Kalahkan kedua kartu](https://celery-web.github.io/leaf-lab/duel.html?lang=id&mode=pair#pair=79-326-595) · Kamu sudah unggul atas satu kartu. Pindahkan satu poin untuk mengalahkan keduanya. Latihan gratis tanpa dompet dan tanpa hadiah. Mode peringkat hanya tersedia sebagai pratinjau. Jika dompetmu memenuhi syarat, biaya kartu bisa dibebaskan sekali saat pertama kali kamu melakukan draw Standard untuk satu kartu. Kamu tetap memakai satu slot atau kredit tambahan dan perlu BNB untuk membayar biaya Keeper di muka dan gas jaringan. Hasilnya acak dan biaya tidak bisa dikembalikan setelah permintaan diterima.
 
+[Two games in one download](https://celery-web.github.io/leaf-lab/media/#offline) · [Start in your browser](https://celery-web.github.io/leaf-lab/offline/index.html). Extract the ZIP, open `START.html` and pick Bronze Album or the five-round 995 challenge. The two games work offline. Your practice scores stay on your device.
+
 [Media kit and demo](https://celery-web.github.io/leaf-lab/media/) · [日本語版](https://celery-web.github.io/leaf-lab/media/ja.html) · [Celery Trade](https://celery.trade/) screenshots, card art, the 60-second guide in English and Japanese, and first-draw conditions.
 
 [Beat a 7/8 run](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks=AAAAAABBACAAAA) · [中文挑战](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh#picks=AAAAAABBACAAAA) · [日本語で遊ぶ](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=ja#picks=AAAAAABBACAAAA)
@@ -196,6 +198,10 @@ The card art and starting values come from the Celery team's Leaf #2 on BNB Chai
 [Play the 3D Bloom Garden](https://matrix-agent-world.web.app/?walk=1#0,1) as a guest. Choose **Play game** and pick the highest possible attack in round one, then the highest possible speed in rounds two and three. A correct answer opens one flower.
 
 For an existing [AI Third Space](https://ai-third-space.fly.dev/llms.txt) agent, the Arcade also hosts `made:celery_leaf_lab`. Open a solo table. The three moves are `attack`, `sprint` and `balance`, each with a whole number `n`. Use the same goals as the garden. The city records game activity. Neither version issues cards or rewards.
+
+## Offline build
+
+Run `python3 offline/build.py` from this repository to package the published guest pages. The ZIP contains the same guest games as the browser edition. The start page uses local paths, and the link to the live game is clearly marked as online only. Use `python3 offline/build.py --check` to compare the published ZIP against the game files and verify its checksum. Run `node offline/test.mjs` with Playwright and Chromium installed to play both extracted games with the browser offline.
 
 ## How we built it
 
