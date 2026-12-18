@@ -275,9 +275,9 @@ function render(){
   text('fees',finished?t('See two actual draw costs ↓','看两笔首抽实付费用 ↓','初回の支払い例を2件見る ↓'):
     t('First draw costs · BNB ↓','正式首抽费用 · BNB ↓','本編の初回費用を見る ↓'))
   text('check',t('Example costs ↗','看示例费用 ↗','費用例（英語）↗'))
-  text('watch',t('Keep 1 Standard, choose “Check my quote” then “Watch an address”. The site remembers your public address and sends it to its RPC provider. Example costs need no address.',
-    '看示例无需地址。查个人报价时，保留 1 张 Standard，依次点「Check my quote」和「Watch an address」。官网会在浏览器记住公开地址，并用它向 RPC 服务查询。',
-    '費用例はアドレス不要です。自分の見積もりは公式サイトでStandard 1枚のまま「Check my quote」→「Watch an address」から確認できます。公開アドレスはブラウザに保存され、RPCサービスに送信されます。'))
+  text('watch',t('For 1 Standard, “Check my quote” opens the “Watch an address” form. Confirming saves your public address in your browser and sends it to the RPC provider. No address is needed for the sample.',
+    '看示例无需地址。查个人报价时，保留 1 张 Standard，点「Check my quote」就能在「Watch an address」里填写公开地址。确认后浏览器会保存地址并发给 RPC 服务商查询。',
+    '費用例はアドレス不要です。Standard 1枚のまま「Check my quote」を押すと「Watch an address」が開きます。確認すると公開アドレスがブラウザに保存され、RPCサービスに送信されます。'))
   $('check').href='offer.html?lang='+linkedLocale
   text('game',finished?t('Preview first draw costs ↗','去官网看首抽费用 ↗','公式サイトで初回費用を見る ↗'):
     t('Preview without an address ↗','无需地址，先看费用 ↗','アドレスなしで費用を見る ↗'))

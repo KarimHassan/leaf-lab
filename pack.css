@@ -1,6 +1,6 @@
 @font-face{font-family:Space;src:url(space-grotesk-bold.ttf);font-weight:100 900;font-display:swap}
 @font-face{font-family:Pixel;src:url(silkscreen.ttf);font-display:swap}
-@font-face{font-family:Garden;src:url(pack-cn.ttf?v=5);font-weight:100 900;font-display:swap}
+@font-face{font-family:Garden;src:url(pack-cn.ttf?v=6);font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
 :root{--ink:#17352a;--lime:#cdf668;--cream:#fffef3;--yellow:#ffcd7c}
 body{margin:0;color:var(--ink);font:16px/1.35 Space,Garden,system-ui;background:#f1f1df radial-gradient(#c5ceac 1px,transparent 1px) center/12px 12px}

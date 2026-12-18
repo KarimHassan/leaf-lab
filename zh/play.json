@@ -18,7 +18,8 @@
     "scope": "只读示例，无需钱包。仅适用于示例地址，不能确认个人资格或结算服务状态。",
     "readOnlyQuote": {
       "url": "https://app.celery.trade/draw",
-      "steps": ["Check my quote", "Watch an address"],
+      "steps": ["Check my quote"],
+      "formTitle": "Watch an address",
       "scope": "只读查看一张 Standard 的报价。官网会在浏览器保存公开地址并向 RPC 服务查询。无需连接钱包或签名。只看示例不需要个人地址。"
     },
     "offer": "https://app.celery.trade/draw"

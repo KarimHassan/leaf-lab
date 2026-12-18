@@ -244,7 +244,10 @@ test('the last slot uses the one-card example and links to the read-only tools',
     assert.match(anchor,/target="_blank" rel="noopener noreferrer"/)
   }
   assert.match(html,/<details id="last-slot" hidden>/)
-  assert.deepEqual(quoteSteps,['Check my quote','Watch an address'])
+  assert.deepEqual(quoteSteps,['Check my quote'])
+  assert.equal(spec.liveGame.formTitle,'Watch an address')
+  assert.ok(html.includes('opens the “'+spec.liveGame.formTitle+'” form'))
+  assert.ok(read('pack-page.mjs').includes('opens the “'+spec.liveGame.formTitle+'” form'))
   for(const step of quoteSteps)assert.ok(html.includes('“'+step+'”'))
   assert.deepEqual(weights.map(w=>w/positions.length),[7.5,3.125,1.25,0.5,0.125])
 })

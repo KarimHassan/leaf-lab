@@ -83,7 +83,7 @@ Try the fifth round with seed 39. A human can pick just Root and Core. Ask an ag
 
 [Raise speed to 2075](https://celery-web.github.io/leaf-lab/graft.html?spd=2075) · [中文加赛](https://celery-web.github.io/leaf-lab/graft.html?lang=zh&spd=2075). Choose **Check limits** for a hint that only flags shortfalls. Pick a pair to reveal how many full sets qualify. Share the URL to compare the same speed target with a teammate.
 
-[首抽只读查价](https://app.celery.trade/draw) · 打开 Check my quote，再选 Watch an address。官网会保留公开地址并向 RPC 服务查询，无需签名。符合条件的地址首次抽一张 Standard 免卡价，消耗一次机会或额外额度，仍需 BNB 预付 Keeper 和支付网络 Gas。正式抽卡结果随机，结算可能失败，受理后不退。[不填地址看示例](https://celery-web.github.io/leaf-lab/offer.html?lang=zh)。
+[首抽只读查价](https://app.celery.trade/draw) · 点 Check my quote，直接在 Watch an address 表单里填公开地址。确认后浏览器会保存地址并向 RPC 服务查询，无需签名。符合条件的地址首次抽一张 Standard 免卡价，消耗一次机会或额外额度，仍需 BNB 预付 Keeper 和支付网络 Gas。正式抽卡结果随机，结算可能失败，受理后不退。[不填地址看示例](https://celery-web.github.io/leaf-lab/offer.html?lang=zh)。
 
 [中文集卡挑战](https://celery-web.github.io/leaf-lab/zh/) · [中文 Agent 玩法](https://celery-web.github.io/leaf-lab/zh/play.json) · 两包补齐青铜套装，无需钱包或 JavaScript。
 

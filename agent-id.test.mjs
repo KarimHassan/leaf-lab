@@ -93,6 +93,9 @@ test('the guest fee link leads directly to the sample and labels the personal ch
     assert.ok(guestQuote.eligibility.includes(step) && top.includes(step),step)
   }
   assert.ok(top.includes('公开地址，无需签名'))
+  assert.ok(top.includes('会打开「Watch an address」表单'))
+  assert.match(top,/“Check my quote” opens the “Watch an address” form/)
+  assert.ok(top.includes('RPC provider') && guestQuote.eligibility.includes('RPC provider'))
   assert.ok(top.includes('id="read-quote" class="primary" href="'+offer+'"'))
   assert.ok(top.includes('href="'+readOnlyGuide+'"'))
   assert.ok(top.indexOf(offer)<top.indexOf(readOnlyGuide))
