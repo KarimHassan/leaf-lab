@@ -16,6 +16,7 @@ for (const zh of [false,true]) {
       assert.ok(!text.includes(example.buyer) && !text.includes('do not share'))
       assert.match(text,zh?/不要连接钱包.*签名或发起交易/:/Never ask.*sign or send transactions/)
       assert.ok(text.includes('https://app.celery.trade/api/v1/draw-quote')===!quote)
+      assert.match(text,zh?/同一笔交易内.*退回.*卡牌另行结算/:/returns any excess in the same transaction, before the card arrives/)
       assert.match(text,zh?/回滚.*结算失败.*Keeper 重试.*资料不足/:/request revert.*failed settlement.*Keeper retry.*flag that/)
       if(quote)assert.ok(text.indexOf('0.0001422')<text.indexOf('0.0000474'))
       assert.match(text,zh?/先列出默认预留额.*Keeper 预估费用/:/First show the default reservation.*Keeper estimate/)

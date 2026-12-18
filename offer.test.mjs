@@ -105,6 +105,9 @@ test('the read-only quote shows request and settlement outcomes beside the amoun
   const html=readFileSync(new URL('offer.html',import.meta.url),'utf8')
   const js=readFileSync(new URL('offer-page.mjs',import.meta.url),'utf8')
   assert.match(html,/<dl id="breakdown"><\/dl>\s*<div id="feeOutcomes">/)
+  assert.match(html,/id="upfront"[\s\S]+id="change"[\s\S]+id="targetOdds"/)
+  assert.match(js,/request succeeds at this quote.*q\.unusedAtQuoteBNB.*same transaction, before the card arrives/)
+  assert.match(js,/按当前报价请求成功.*同一笔交易内退回.*q\.unusedAtQuoteBNB/)
   for(const field of ['onRevert','onPaid']){
     const english=html.split('<p id="'+field+'">')[1].split('</p>')[0]
     assert.ok(js.includes("show('"+field+"', t('"+english+"'"))

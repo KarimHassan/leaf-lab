@@ -11,8 +11,8 @@ export function offerQuestion(zh, q) {
     '请只查 https://app.celery.trade/api/v1/draw-quote 的公开示例，列出区块。查询失败时请说明，跳过金额。示例不能确认我的资格。'
   )
   const terms = t(
-    'Celery terms. An accepted request pays the Keeper immediately and returns the excess. A later failed settlement stays pending without a refund. The Keeper may retry at no further player charge. Completion is not guaranteed.',
-    'Celery 规则说明。请求成功时立即支付 Keeper 费用并退回剩余预留款。后续结算失败，原请求仍待处理，已付费用不退。Keeper 可重试，玩家不再付费，无法保证完成。'
+    'Celery terms. The successful request pays the Keeper and returns any excess in the same transaction, before the card arrives. A later failed settlement stays pending without a refund. The Keeper may retry at no further player charge. Completion is not guaranteed.',
+    'Celery 规则说明。请求成功时，在同一笔交易内支付 Keeper 费用并退回剩余预留款。卡牌另行结算。后续结算失败，原请求仍待处理，已付费用不退。Keeper 可重试，玩家不再付费，无法保证完成。'
   )
   const explain = t(
     'First show the default reservation before gas. Then show the Keeper estimate and card price it covers. List network gas separately. Explain which fee can be waived for one card. Show what comes back if prices hold. Never add the quoted cost to the reservation. Explain when the Keeper fee is paid and how an on-chain request revert differs from a later failed settlement attempt. Will a Keeper retry charge me again? If the available data does not say, flag that. Explain one way to use the card after settlement. Stop there.',

@@ -1,4 +1,4 @@
-import {offerQuestion} from './offer-question.mjs?v=6'
+import {offerQuestion} from './offer-question.mjs?v=7'
 import {inspect} from './offer.mjs?v=8'
 const $=id=>document.getElementById(id)
 let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
@@ -86,11 +86,13 @@ function render(){
     '抽中青铜叶子的概率 · '+q.oneBronzePositionPercent+'%'))
   show('included',t('This reserve already covers the '+q.keeperBNB+' BNB Keeper estimate and '+q.cardBNB+' BNB card price. Check gas in your wallet.',
     '预留金额已含 Keeper 预估费用 '+q.keeperBNB+' BNB 和卡价 '+q.cardBNB+' BNB。网络 Gas 请看钱包预览。'))
+  show('change',t('If the request succeeds at this quote, '+q.unusedAtQuoteBNB+' BNB comes back in the same transaction, before the card arrives.',
+    '按当前报价请求成功时，会在同一笔交易内退回 '+q.unusedAtQuoteBNB+' BNB。卡牌另行结算。'))
   const rows=[
     [t('Card price','卡价'),q.cardBNB+' BNB'],
     [t('Keeper prepayment','Keeper 预付'),q.keeperBNB+' BNB'],
     [t('Quoted cost before gas','预计花费（不含 Gas）'),q.subtotalBNB+' BNB'],
-    [t('Returned if prices hold','报价不变时退回'),q.unusedAtQuoteBNB+' BNB']
+    [t('Back in the request transaction at this quote','按当前报价在请求交易内退回'),q.unusedAtQuoteBNB+' BNB']
   ]
   const table=(id,items)=>$(id).replaceChildren(...items.map(([name,val])=>{
     const row=document.createElement('div')
@@ -140,7 +142,7 @@ function render(){
   const quota=q.source==='invite'?t('Your invitation reward includes its own slot and never expires.','邀请奖励自带一次抽卡机会，永久有效。'):
     q.source==='holder'||q.source==='streak'?t('This task reward includes its own draw.','该任务奖励自带抽卡次数。'):
     q.extraCredits?t('Uses one extra credit.','会消耗一次额外额度。'):t('Uses one draw slot.','会消耗一次抽卡机会。')
-  show('details',t('For 1 card · ','抽 1 张 · ')+quota+' '+t('The agent sets aside 102% of the card price and 3× the Keeper quote. If the request succeeds, unused BNB comes back in the same transaction. Gas costs extra. Prices may change. Keeper health is unknown.','Agent 默认预留卡价的 102% 和三倍 Keeper 报价。请求受理后，多余的 BNB 在同一笔交易内退回。网络 Gas 另付。报价会变，未核实 Keeper 运行状态。'))
+  show('details',t('For 1 card · ','抽 1 张 · ')+quota+' '+t('The agent sets aside 102% of the card price and 3× the Keeper quote. Gas costs extra. Prices may change. Keeper health is unknown.','Agent 默认预留卡价的 102% 和三倍 Keeper 报价。网络 Gas 另付。报价会变，未核实 Keeper 运行状态。'))
   show('stamp','BSC #'+q.block+' · '+q.gasPriceGwei+' Gwei · '+q.at.slice(11,19)+' UTC')
 }
 let expiry
@@ -159,6 +161,7 @@ async function lookup(example){
     $('personal').open=false
   }
   if(!example && !input){status='address';render();return}
+  const startY=window.scrollY
   busy=true
   status='reading'
   render()
@@ -169,6 +172,11 @@ async function lookup(example){
   }catch(e){
     status=['address','stale','round','deployment'].includes(e.message)?e.message:'unknown'
   }finally{busy=false;render()}
+  // Keep the example and its eligibility caveat together when the costs fall below the fold.
+  if(result && example && window.self===window.top && window.scrollY===startY &&
+     !$('budget').open && !$('personal').open && $('change').getBoundingClientRect().bottom>window.innerHeight){
+    $('result').scrollIntoView({block:'start'})
+  }
 }
 $('account').oninput=clear
 $('check').onclick=()=>lookup(false)
