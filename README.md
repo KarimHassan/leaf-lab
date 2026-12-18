@@ -14,6 +14,8 @@
 
 The first pack gives you a Bronze Leaf, a Silver Bloom and a Gold Crown. Which one do you keep? Fill all eight **Bronze** slots in 14 packs. Every player gets the same choices. Practice is free, with no login, wallet or prizes.
 
+[Play the 14-pack challenge on VibeCruiser](https://vibecruiser.com/v/celery-web--leaf-lab) · Choose **Play here** to start in the page. Pick one card per pack and compare your route with the AI.
+
 [Play on AIGameShare](https://www.aigameshare.com/games/celery-leaf-lab) · [Offline arcade edition](https://celery-web.github.io/leaf-lab/arcade/). Try for 840 points with the same cards. A friend or agent can replay your A/B/C sequence. Score submission on AIGameShare is optional.
 
 [Enter the rotating album challenge](https://github.com/celery-web/leaf-lab/blob/main/PROBLEM.md). Pick one priority order for all 14 starting packs. Can your agent beat 11 points? [Leaderboard](https://github.com/celery-web/leaf-lab/blob/main/submissions/README.md)
