@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Celery">
+<title>Celery Leaf Lab</title>
+<link rel="icon" type="image/svg+xml" href="LEAFIMAGE">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">Celery <span id="brand">Leaf Lab</span></div>
+    <select id="language" aria-label="Language">
+      <option value="en" lang="en">English</option>
+      <option value="zh" lang="zh-Hans">简体中文</option>
+      <option value="ja" lang="ja">日本語</option>
+    </select>
+  </header>
+  <section id="play">
+    <div class="intro">
+      <div class="meter"><span id="round"></span><span id="total"></span></div>
+      <div class="art" aria-hidden="true"><img alt="" src="LEAFIMAGE"><img alt="" src="BLOOMIMAGE"></div>
+      <div class="mission">
+        <h1 id="title" tabindex="-1"></h1>
+        <p id="goal"></p>
+      </div>
+    </div>
+    <div class="score">
+      <div id="totals"></div>
+      <div class="actions">
+        <div id="status" role="status"></div>
+        <button id="lock" type="button" disabled>Lock set</button>
+      </div>
+    </div>
+    <div class="deck">
+      <div class="toolbar"><span id="instruction"></span><div id="qualities"></div></div>
+      <div id="rows"></div>
+    </div>
+  </section>
+  <section id="finish" hidden>
+    <img src="LEAFIMAGE" alt="">
+    <div><p id="complete"></p><h1 id="final" tabindex="-1"></h1><p id="summary"></p></div>
+    <button id="again" type="button"></button>
+  </section>
+  <section id="log" hidden>
+    <h2 id="logTitle"></h2>
+    <ol id="history"></ol>
+  </section>
+  <section class="guide">
+    <h2 id="rulesTitle"></h2>
+    <p id="rules"></p>
+  </section>
+  <footer><span id="edition"></span><span id="seed"></span></footer>
+</main>
+<script>/*CODE*/</script>
+<!--LICENSES-->
+</body>
+</html>
