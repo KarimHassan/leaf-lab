@@ -24,6 +24,8 @@
 
 [Take the fourth seat](https://celery-web.github.io/leaf-lab/fourth.html) · [第四席](https://celery-web.github.io/leaf-lab/fourth.html?lang=zh). Three players finished in ten packs. Only packs 3–5 can differ. Their choices were AAA, BCB and CAC. Reply with three letters. Pick A or C in the middle to collect Bronze Seed, and A, B or C in the other two packs. Each pair of players earns one point for each letter that differs. Can all four albums qualify and score 14 together?
 
+**免費抽卡試玩 · 先選一張**　14 包集齊八種青銅部位，第一包有 A 青銅葉子、B 白銀花朵、C 黃金冠。你會留哪一張？[開始玩](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh)或直接回覆一個字母讓 Agent 陪你玩。練習免登入、免錢包，沒有 NFT 或獎勵。想用幣安 Agentic Wallet 在 BNB Chain 正式抽卡，可以先[查看費用](https://app.celery.trade/draw#lifetime-reward)。符合條件的首次標準單抽免一張卡價，仍需一次額度或點數，Keeper 預付費及 Gas 須用 BNB。結果隨機，受理後無法退款。
+
 The first pack gives you a Bronze Leaf, a Silver Bloom and a Gold Crown. Which one do you keep? Fill all eight **Bronze** slots in 14 packs. Every player gets the same choices. Practice is free, with no login, wallet or prizes.
 
 [Play the 14-pack challenge on VibeCruiser](https://vibecruiser.com/v/celery-web--leaf-lab) · Choose **Play here** to start in the page. Pick one card per pack and compare your route with the AI.
@@ -133,6 +135,8 @@ Can you complete the Bronze album with four packs left? Share your picks as lett
 
 Open the [plain-text rules](https://celery-web.github.io/leaf-lab/skills/celery-leaf-lab/SKILL.md) or find [Celery Leaf Lab on ClawHub](https://clawhub.ai/nocelery-ai/skills/celery-leaf-lab). The three-file MIT-0 skill runs offline. No wallet, scripts or account required. Try one of these prompts with the rules.
 
+> Can I beat 709 speed with one upgrade? Show me the four cards. Let me choose the pair before you give the odds.
+
 > Deal me both rivals. Start with Silver Bloom. Can I beat both by moving just 208 points? Wait for my split, then score it.
 
 > 用白银花朵打两张卡，最少挪几点能双胜？先给我看起始攻防速，等我答完再判分。
@@ -216,6 +220,8 @@ Run `python3 offline/build.py` from this repository to package the published gue
 ## How we built it
 
 OpenAI Codex wrote the Leaf Lab puzzle engine, interface, bilingual copy, replay and tests in vanilla JavaScript, HTML and CSS. The Celery team provided the card art, game mechanics and on-chain examples. The sliders and three puzzles are specific to this project.
+
+A player who already picked their first card can continue in the [14-pack game](https://celery-web.github.io/leaf-lab/pack.html?race=14) by appending `#first=A`, `#first=B` or `#first=C`. The browser consumes the letter once and clears it. The score and all later picks stay in that tab. A finished rival uses the separate `#picks=` format. Run `node --test pack-entry-browser.mjs` with Playwright and Chromium for all three entry choices.
 
 Run `node check.mjs` to compare the web game and text puzzles across all 1,997 possible point splits with the specified locks. Run `node --test offer.test.mjs` for the offline quote checks. We also tested the game in Chromium with Playwright at mobile and desktop widths.
 

@@ -488,6 +488,29 @@ $('share').onclick=async()=>{
     text('note',t('Select and copy the challenge above.','请手动复制上面的挑战。','上のテキストを選択してコピーしてください。'))
   }
 }
-if(!racing)window.addEventListener('hashchange',()=>{round=0;collection.clear();begin(location.hash.slice(1))})
-else window.addEventListener('hashchange',()=>{setRival(sharedRace(location.hash));compare()})
-begin(racing?race[0]:location.hash.slice(1))
+// A visitor may have chosen the first card on the Agent page. Consume
+// only a single letter, locally. A reload starts a fresh challenge.
+function startWithPick(){
+  const match=/^#first=([ABC])$/.exec(location.hash)
+  if(!match)return false
+  history.replaceState(null,'',location.pathname+location.search)
+  setRival(null)
+  moves=''
+  round=0
+  collection.clear()
+  begin(race[0])
+  pick('ABC'.indexOf(match[1]))
+  return true
+}
+
+if(racing){
+  window.addEventListener('hashchange',()=>{
+    if(startWithPick())return
+    setRival(sharedRace(location.hash))
+    compare()
+  })
+  if(!startWithPick())begin(race[0])
+}else{
+  window.addEventListener('hashchange',()=>{round=0;collection.clear();begin(location.hash.slice(1))})
+  begin(location.hash.slice(1))
+}

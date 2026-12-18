@@ -123,3 +123,20 @@ test('a shared score sets a reachable goal but never an outcome',()=>{
     for (const url of [data.challenge.example,data.challenge.exampleZh]) assert.ok(read(name).includes(url))
   }
 })
+
+test('offline host teaches the same pair, thresholds and tie rule as the practice game',()=>{
+  const skill=read('skills/celery-leaf-lab/SKILL.md').split('## Beat 709')[1].split('\n## ')[0]
+  for (const [letter,name] of Object.entries(data.cards)) assert.ok(skill.includes(letter+' · '+name))
+  assert.equal(issue(pair),null)
+  assert.match(skill,/Only A \+ D fits/)
+  assert.match(skill,/709 reaches 700 and loses against 709/)
+  assert.match(skill,/The first value 19 fails/)
+  for (const goal of [700,710,712]){
+    const {hits,steps,allAttempts}=odds(goal)
+    assert.ok(skill.includes(hits+' of '+steps))
+    assert.ok(skill.includes((100*allAttempts).toFixed(2)+'%'))
+  }
+  for (let k=0;k<=500;k++){
+    assert.equal(practice(pair,sample(0,0,0,k)).stats[2],Math.floor(594*(11500+k)/10000))
+  }
+})

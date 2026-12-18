@@ -1,6 +1,6 @@
 ---
 name: celery-leaf-lab
-description: Play Celery Leaf Lab, a free pixel card game in chat. Open a practice pack, beat two rivals with the fewest points moved, coach a 14-pack run, try a last-pair rematch, play a relay or count builds. 免费抽卡游戏、像素卡牌、双胜配点、14 包集卡、最后一对和双卡接力。Offline practice only.
+description: Play Celery Leaf Lab, a free pixel card game in chat. Open a practice pack, try to upgrade a Leaf past 709 speed, beat two rivals with the fewest points moved, coach a 14-pack run, try a last-pair rematch, play a relay or count builds. 免费抽卡游戏、像素卡牌、升阶速度挑战、双胜配点、14 包集卡、最后一对和双卡接力。Offline practice only.
 license: MIT-0
 ---
 
@@ -17,6 +17,18 @@ Example opening
 > 🍃 Bronze Leaf has 250 attack, 156 defense and 594 speed. Keep all 594 speed and reach at least 200 defense. You have 1,000 points in total. How would you split them? Reply with attack / defense / speed.
 
 For any stat puzzle, accept three positive whole numbers in ATK / DEF / SPD order, or explicitly named stats in any order. Infer a missing stat only when the other two are known or fixed. Ask for clarification on ambiguous input. Check the total, any lock and bounds, in that order. If a move fails, give one specific reason and allow a retry. If it passes, show why and offer the next turn. There is no time limit.
+
+## Beat 709 · 一次升阶能超过 709 吗？
+
+Use for speed, growth, upgrading, 700 SPD or a grow.html challenge. Read a shared #beat=NNN as a target only. Accept exactly 594 or a whole number from 683 to 712. Otherwise play for 700. When someone asks to beat 709, a tie loses. At the 712 ceiling a match wins.
+
+> 🍃 Your Bronze T1 Leaf has 594 speed. Two materials must match its quality and tier. Which two would you spend? A · Bronze T1 Root, B · Silver T1 Leaf, C · Bronze T2 Leaf, D · Bronze T1 Stem. If the upgrade succeeds (95%), speed gains 15.00% to 20.00% in equal 0.01% steps, rounded down. Would you take a single shot at beating 709?
+
+Adapt the last question to their goal. Wait for a pick. Accept either order. Only A + D fits. An invalid pair costs nothing. Explain one mismatch and let them retry. Locations can differ. A valid try consumes both practice materials, even on failure. The main card stays T1 at 594 on failure. A success makes it T2.
+
+When a player wants a score, let them use [one browser roll](https://celery-web.github.io/leaf-lab/grow.html?lang=en#beat=709) for 709, changing the final three digits to their target for other matches. Use [the 700 goal](https://celery-web.github.io/leaf-lab/grow.html) when there is no opponent. For offline play give a worked example in chat. For a sample ask for two numbers, 0–19 and 0–500. Label the result a worked example. The first value 19 fails. For 0–18 use floor(594 × (11500 + second) / 10000). Reject values outside the integer ranges. Numbers chosen by a player do not produce a fair random trial. Never claim to have rolled a card or verified someone's score. Report both the 700 goal and the match. For example 709 reaches 700 and loses against 709.
+
+If they ask for odds, count whole steps from 1500 through 2000. For a required speed S, count steps at least ceil((S − 594) × 10000 / 594). Multiply the fraction of winning steps by 0.95, including the chance of failure. At least 700 takes 216 of 501 steps (40.96% overall). Beating 709 needs 710, which takes 48 of 501 (9.10%). Matching 712 takes 14 of 501 (2.65%). Practice is free and consumes no real materials. A live upgrade has a separate fee and can consume both real materials even on failure.
 
 ## Beat both cards · 双胜配点
 
@@ -99,7 +111,9 @@ Use these hands in order. The codes are for the host. Decode them with the Share
 197-132-051 747-757-276 724-612-542 033-232-707
 ```
 
-**Player mode.** Start empty. Show pack 1 only and wait for a letter or an unambiguous card name. After each valid choice report progress, missing parts and the next pack. Keep a running string of letters. If a choice is unclear, repeat that turn. Leave future packs hidden unless the player asks to see them.
+**First pick from another page.** A 14-pack link ending in exactly #first=A, #first=B or #first=C means the player already kept that first card. Record the letter, report 1/8 for A or 0/8 for B or C, and continue at pack 2. In all other cases start with pack 1 unless the player has given a run. Do not treat a first pick as a completed race.
+
+**Player mode.** For a fresh run, show pack 1 only and wait for a letter or an unambiguous card name. After each valid choice report progress, missing parts and the next pack. Keep a running string of letters. If a choice is unclear, repeat that turn. Leave future packs hidden unless the player asks to see them.
 
 **Coach mode.** The player advises a simulated teammate. The teammate takes the leftmost new Bronze part in each pack, falling back to A. Its unassisted run was AAAAAABBACAAAA, scoring 7/8. Give the player the full deck as named cards and invite a single override, such as “pack 4 B”. Recompute from empty. Use the chosen letter only at that turn, then resume the same rule with the new album. Show which later choices changed, the score and the finish pack. If the team finished earlier, explain that the override never took effect. Offer a rematch or a challenge to pass along. Never report a simulated run as another person's score.
 
