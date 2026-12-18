@@ -5,6 +5,39 @@ import {picture} from './pack-art.mjs'
 import {qualities,positions,weights,card,decode,deal,album,add,race,raceScore,sharedRace,compareRace} from './pack.mjs'
 const read=file=>readFileSync(new URL(file,import.meta.url),'utf8')
 const spec=JSON.parse(read('pack.json'))
+test('a shared run can reveal only the current rival pick, by consent',async()=>{
+  const {runInNewContext}=await import('node:vm')
+  const js=read('pack-page.mjs'),markup=read('pack.html')
+  const ui=Object.fromEntries(['pace','pace-toggle','pace-pick','pace-label'].map(k=>[k,{}]))
+  const ctx={$:k=>ui[k],text:(k,label)=>{ui[k].textContent=label},t:en=>en,round:1,done:()=>false}
+  const refresh=()=>ui['pace-toggle'].onchange()
+  assert.match(markup,/<div id="pace" hidden>/)
+  assert.doesNotMatch(markup.match(/<input[^>]+id="pace-toggle"[^>]*>/)[0],/checked/)
+  runInNewContext('let rival=null;'+js.slice(js.indexOf('function setRival('),js.indexOf('function compare(')),ctx)
+  refresh()
+  assert.equal(ui.pace.hidden,true)
+  ctx.setRival(sharedRace('#picks=AAAAAABBACAAAA'))
+  refresh()
+  assert.equal(ui.pace.hidden,false)
+  assert.equal(ui['pace-pick'].textContent,'')
+  ui['pace-toggle'].checked=true
+  for(const [i,letter] of [...'AAAAAABBACAAAA'].entries()){
+    ctx.round=i+1
+    refresh()
+    assert.equal(ui['pace-pick'].textContent,'Pack '+ctx.round+' · '+letter)
+  }
+  ctx.setRival(sharedRace('#picks=ACAAAACBBC'))
+  assert.equal(ui['pace-toggle'].checked,false)
+  refresh()
+  assert.equal(ui.pace.hidden,true)
+  assert.equal(ui['pace-pick'].textContent,'')
+  ctx.round=10
+  ctx.done=()=>true
+  ui['pace-toggle'].checked=true
+  refresh()
+  assert.equal(ui.pace.hidden,true)
+  assert.equal(ui['pace-pick'].textContent,'')
+})
 test('pack two preview matches the fixed Bronze deck',()=>{
   const hands=race.map(code=>decode(code).filter(c=>c.quality===0).map(c=>positions[c.position]))
   const packsWith=name=>hands.flatMap((cards,i)=>cards.includes(name)?[i+1]:[])

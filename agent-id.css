@@ -1,5 +1,5 @@
 @font-face{font-family:Space;src:url(space-grotesk-bold.ttf);font-display:swap}
-@font-face{font-family:Han;src:url(agent-id-cn.ttf?v=5);font-display:swap}
+@font-face{font-family:Han;src:url(agent-id-cn.ttf?v=6);font-display:swap}
 *{box-sizing:border-box}
 :root{--ink:#16392e;--lime:#cbf877;--milk:#fffef7}
 body{margin:0;background:radial-gradient(#d6dfc5 1px,transparent 1px) 0 0/16px 16px,#f1f3e4;color:var(--ink);font:16px/1.52 system-ui,Han,sans-serif}
@@ -26,6 +26,9 @@ button:hover{box-shadow:2px 2px var(--ink)}
 article{padding:clamp(16px,3vw,24px);border:2px solid;border-radius:18px;box-shadow:3px 4px var(--ink);background:var(--milk)}
 #celery{border-top:8px solid var(--ink)}
 #match{margin:-5px 0 -8px}
+#practice{grid-column:1/-1;border:2px solid;border-radius:16px;padding:16px 18px;background:var(--milk);scroll-margin-top:12px}
+#practice h3{margin-top:3px}
+#practice .note{margin-bottom:0}
 .hero img{image-rendering:pixelated;border-radius:14px;max-width:30%;height:auto;background:#f7e1cc;border:2px solid}
 nav,.links{flex-wrap:wrap;gap:10px}
 .note,footer,details{font-size:14px}

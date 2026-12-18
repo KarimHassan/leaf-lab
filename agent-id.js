@@ -40,6 +40,8 @@ function render() {
     ? zh ? '只有练习免费，正式抽卡需要 BNB。' : 'Free practice only. The live draw costs BNB.'
     : zh ? '符合条件的游戏 · ' + count : count + (count === 1 ? ' game' : ' games')
   const lang = zh ? 'zh' : 'en'
+  byId('practice').hidden = filter !== 'practice'
+  byId('practice-run').href = 'pack.html?lang=' + lang + '&race=14#picks=AAAAAABBACAAAA'
   byId('try').href = 'pack.html?race=14&lang=' + lang
   byId('askfees').href = 'offer.html?lang=' + lang + '#ask'
   byId('pass').value = 'https://celery-web.github.io/leaf-lab/agent-id.html?lang=' + lang + '#duo'
@@ -57,6 +59,7 @@ function update() {
 
 for (const btn of controls) btn.addEventListener('click', () => {
   filter = btn.dataset.filter
+  if (location.hash === '#practice' && filter !== 'practice') history.replaceState(null,'',location.pathname + location.search)
   update()
 })
 byId('lang').addEventListener('click', () => {
@@ -64,6 +67,12 @@ byId('lang').addEventListener('click', () => {
   update()
 })
 function followSection() {
+  if (location.hash === '#practice') {
+    filter = 'practice'
+    update()
+    byId('practice').scrollIntoView()
+    return
+  }
   if (location.hash === '#links' || location.hash === '#duo') {
     byId('links').open = true
     byId(location.hash.slice(1)).scrollIntoView()

@@ -5,6 +5,26 @@ const read = name => readFileSync(new URL(name,import.meta.url),'utf8')
 const sheet = JSON.parse(read('agent-id.json'))
 const markup = read('agent-id.html')
 const [celery,reef,moon] = sheet.games
+test('the free filter offers a guest run before wallet tasks, with a separate optional quiz',()=>{
+  const quest=celery.practiceQuest
+  assert.equal(quest.explainer,sheet.url+'#practice')
+  assert.equal(new URL(quest.url).origin,'https://quests.sndct.app')
+  assert.match(new URL(quest.url).pathname,/^\/celery\/q\/[a-f0-9-]{36}$/)
+  assert.equal(quest.costBNB,'0')
+  assert.equal(quest.communityPoints,100)
+  for(const key of ['loginToPlay','walletRequired','cashValue','airdrop','countsTowardGuildQuest','transfersToLiveGame'])assert.equal(quest[key],false)
+  const start=markup.indexOf('<section id="practice"')
+  assert.ok(start>0&&start<markup.indexOf('<section id="quest">'))
+  const section=markup.slice(start,markup.indexOf('</section>',start))
+  for (const value of [quest.url,'100 Syndicate XP','No login or wallet','正式抽卡需要 BNB','Live draws cost BNB.'])assert.ok(section.includes(value))
+  const guest=section.match(/id="practice-run" href="([^"]+)"/)[1].replaceAll('&amp;','&')
+  assert.equal(new URL(guest,sheet.url).href,quest.play)
+  assert.equal(new URL(quest.play).hash,'#picks=AAAAAABBACAAAA')
+  assert.ok(!section.includes(celery.guildQuest.url))
+  for(const file of ['README.md','llms.txt']){
+    for(const link of [quest.url,quest.explainer,quest.play])assert.ok(read(file).includes(link))
+  }
+})
 test('the listed sample reconciles with both the payment and the settlement snapshot',()=>{
   const card = JSON.parse(read('replay.json')).cards.find(c=>c.id===2)
   const ex = celery.sample

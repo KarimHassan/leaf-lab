@@ -15,11 +15,11 @@
 <meta property="og:description" content="Check Agent ID eligibility and the next fee. Practice with a pixel card, no wallet needed.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="leaf.svg">
-<link rel="stylesheet" href="agent-id.css?v=6">
+<link rel="stylesheet" href="agent-id.css?v=7">
 <link rel="stylesheet" href="embedded.css">
 <script defer src="embedded.js"></script>
 <script defer src="nohumans/engine.js"></script>
-<script defer src="agent-id.js?v=6"></script>
+<script defer src="agent-id.js?v=7"></script>
 </head>
 <body>
 <main>
@@ -67,6 +67,16 @@
 <button data-filter="practice" data-zh="免费练习" aria-pressed="false">Free practice</button>
 </nav>
 <div role="status" id="match"></div>
+<section id="practice" aria-labelledby="challenge">
+<small data-zh="CELERY · 免费练习">CELERY · FREE PRACTICE</small>
+<h3 id="challenge" data-zh="只差一张！改两次选择，能集齐 8 张吗？">One card short. Can you finish the set by changing two picks?</h3>
+<p data-zh="每包三选一，共 14 包。可勾选查看对方每包的选择。无需登录或钱包，练习卡只在本局使用。">Keep one of three cards in each of 14 packs. Use “Show rival’s pick” to follow along. No login or wallet. Practice cards stay in this game.</p>
+<div class="links">
+<a class="primary" id="practice-run" href="pack.html?lang=en&amp;race=14#picks=AAAAAABBACAAAA" data-zh="开始免费练习">Play the free challenge</a>
+<a id="practice-task" href="https://quests.sndct.app/celery/q/fdc15fcf-19ce-4ebc-a219-9aec9af2181e" data-zh="可选任务 · Syndicate 100 XP">Optional quest · 100 Syndicate XP</a>
+</div>
+<p class="note" data-zh="登录 Syndicate 完成任务可领社区积分，无现金价值或空投。练习不计入 Guild 首抽任务，正式抽卡需要 BNB。">Sign in to Syndicate to complete the quest for community points. No cash value or airdrop. Practice does not count toward the Guild quest. Live draws cost BNB.</p>
+</section>
 <article id="celery" data-kind="optional practice">
 <div class="hero">
 <img src="leaf.svg" width="114" height="114" alt="Bronze Leaf">

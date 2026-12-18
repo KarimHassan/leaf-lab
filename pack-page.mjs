@@ -71,7 +71,7 @@ $('load-code').onclick=()=>{
       '只填 A、B 或 C。集齐即停，没集齐要填满 14 包。','A、B、Cだけを入力。8種揃った時点か、14パック目で終了します。'))
     return
   }
-  rival=other
+  setRival(other)
   $('ai-code').value=rival.picks
   $('ai-code').removeAttribute('aria-invalid')
   text('ai-status',t('Rival ready!','对手已就位！','対戦相手を設定しました！'))
@@ -80,7 +80,22 @@ $('load-code').onclick=()=>{
   dest.scrollIntoView({block:'nearest'})
 }
 
+function setRival(other){
+  rival=other
+  $('pace-toggle').checked=false
+}
+
+function showRivalPick(){
+  const letter=rival&&!done()&&rival.picks[round-1]
+  $('pace').hidden=!letter
+  text('pace-label',t('Show rival’s pick','显示对方每包的选择','相手の選択を見る'))
+  text('pace-pick',letter&&$('pace-toggle').checked?t('Pack '+round+' · '+letter,
+    '第 '+round+' 包 · '+letter,round+'パック目 · '+letter):'')
+}
+$('pace-toggle').onchange=showRivalPick
+
 function compare(){
+  showRivalPick()
   $('rival').hidden=!rival
   $('comparison').hidden=true
   if(!rival)return
@@ -474,5 +489,5 @@ $('share').onclick=async()=>{
   }
 }
 if(!racing)window.addEventListener('hashchange',()=>{round=0;collection.clear();begin(location.hash.slice(1))})
-else window.addEventListener('hashchange',()=>{rival=sharedRace(location.hash);compare()})
+else window.addEventListener('hashchange',()=>{setRival(sharedRace(location.hash));compare()})
 begin(racing?race[0]:location.hash.slice(1))

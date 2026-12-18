@@ -68,6 +68,22 @@
       "guide": "https://app.celery.trade/agents/#prompt",
       "card": "https://app.celery.trade/item/2",
       "offer": "https://app.celery.trade/draw",
+      "practiceQuest": {
+        "url": "https://quests.sndct.app/celery/q/fdc15fcf-19ce-4ebc-a219-9aec9af2181e",
+        "explainer": "https://celery-web.github.io/leaf-lab/agent-id.html#practice",
+        "play": "https://celery-web.github.io/leaf-lab/pack.html?lang=en&race=14#picks=AAAAAABBACAAAA",
+        "publishedAt": "2026-12-18T08:09:05Z",
+        "platform": "Syndicate",
+        "condition": "Open the practice challenge and answer the question on Syndicate. Sign in there to claim points. Showing the rival's pick is optional.",
+        "loginToPlay": false,
+        "walletRequired": false,
+        "costBNB": "0",
+        "communityPoints": 100,
+        "cashValue": false,
+        "airdrop": false,
+        "countsTowardGuildQuest": false,
+        "transfersToLiveGame": false
+      },
       "guildQuest": {
         "url": "https://guild.xyz/celery/quests/828b67b2-4bc0-47ac-9d48-529c88a0048d",
         "explainer": "https://celery-web.github.io/leaf-lab/agent-id.html#quest",
