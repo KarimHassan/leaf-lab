@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { feeCents, issue, leaf, materials, odds, pick, practice, rules } from './grow.mjs'
+import { feeCents, issue, leaf, materials, odds, pick, practice, rules, readRival, duelGoal, scoreLink } from './grow.mjs'
 const read = name => readFileSync(new URL(name,import.meta.url),'utf8')
 const data = JSON.parse(read('grow.json'))
 const cards = JSON.parse(read('replay.json')).cards
@@ -89,4 +89,37 @@ test('paths for agents and people expose the same optional, fee-disclosed next s
   assert.match(data.liveGame.terms,/Keeper prepayment and gas/i)
   assert.match(data.liveGame.terms,/random.*refund/i)
   assert.doesNotMatch(read('grow-page.mjs')+read('grow.mjs'),/fetch\(|XMLHttpRequest|sendBeacon|window\.ethereum|localStorage|sessionStorage|\.request\(/)
+})
+
+test('a shared score sets a reachable goal but never an outcome',()=>{
+  const possible = new Set([594,...Array.from({length:501},(_,step)=>practice(pair,sample(0,0,0,step)).stats[2])])
+  for (let n=0; n<=999; n++){
+    assert.equal(readRival('#beat='+n),possible.has(n)?n:null)
+    if (!possible.has(n)) continue
+    const goal = duelGoal(n)
+    assert.equal(goal.match,n===712)
+    assert.equal(goal.required,Math.min(712,n+1))
+    assert.ok(goal.chance.hits>0)
+    assert.equal(goal.chance.hits,Array.from({length:501},(_,step)=>practice(pair,sample(0,0,0,step)).stats[2]).filter(x=>x>=goal.required).length)
+    for (const lang of ['en','zh']){
+      const url = new URL(scoreLink(n,lang))
+      assert.equal(url.href,data.example+'?lang='+lang+'#beat='+n)
+      assert.equal(readRival(url.hash),n)
+    }
+  }
+  for (const bad of [null,[],undefined,'#beat=-700','#beat=0709','#beat=709.0','#beat=710x','#beat=709&key=x','#beat=699%20','#beat=712\n','#official']){
+    assert.equal(readRival(bad),null)
+  }
+  for (const bad of [null,'709',712.5,Infinity,NaN,595,682,713]) assert.throws(()=>scoreLink(bad),RangeError)
+  assert.throws(()=>scoreLink(710,'en#beat=711'),RangeError)
+  assert.equal(duelGoal(594).chance.allAttempts,.95)
+  assert.equal(duelGoal(709).chance.hits,48)
+  assert.equal(duelGoal(709).chance.cutoff,1953)
+  assert.equal((100*duelGoal(709).chance.allAttempts).toFixed(2),'9.10')
+  assert.equal(odds(709).hits,64)
+  assert.equal(data.challenge.example,scoreLink(709))
+  assert.equal(data.challenge.exampleZh,scoreLink(709,'zh'))
+  for (const name of ['README.md','llms.txt']) {
+    for (const url of [data.challenge.example,data.challenge.exampleZh]) assert.ok(read(name).includes(url))
+  }
 })

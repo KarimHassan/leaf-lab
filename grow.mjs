@@ -57,3 +57,26 @@ export function practice(pair, sample) {
   const power = Math.floor(leaf.power * (stats[0] + stats[1] + stats[2]) / 1000)
   return { rolls, stats, power, success, reached: stats[2] >= target }
 }
+
+// Only accept scores this practice hand can actually produce. A link sets a
+// target, never a roll, outcome, identity, or verified record.
+export function readRival(hash) {
+  const match = typeof hash === 'string' && /^#beat=([0-9]{3})$/.exec(hash)
+  if (!match) return null
+  const speed = Number(match[1])
+  const { min, max } = odds()
+  return speed === leaf.stats[2] || (speed >= min && speed <= max) ? speed : null
+}
+
+export function duelGoal(rival) {
+  if (!Number.isInteger(rival) || readRival('#beat='+rival) !== rival) throw new RangeError('score')
+  // A perfect 712 can only be matched. All other scores must be beaten outright.
+  const match = rival === odds().max
+  const required = match ? rival : rival + 1
+  return { rival, match, required, chance: odds(required) }
+}
+
+export function scoreLink(speed, lang = 'en') {
+  if (lang !== 'en' && lang !== 'zh') throw new RangeError('language')
+  return 'https://celery-web.github.io/leaf-lab/grow.html?lang='+lang+'#beat='+duelGoal(speed).rival
+}

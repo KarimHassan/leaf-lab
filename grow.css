@@ -69,6 +69,15 @@ details a{display:inline-block}
 #draw{color:var(--ink);box-shadow:none}
 #receipt{display:block;font-size:13px;margin-top:9px}
 #share{background:#edffca}
+#match{background:#ffedcf;padding:7px 10px;border-radius:8px;margin-top:9px;font-size:15px}
+#match.won,#sendScore{background:var(--lime)}
+#match:not([hidden])+#status{margin-top:6px}
+#versus{font-weight:bold;color:#213a21}
+#moves.done{display:grid;grid-template-columns:1fr 1.45fr;gap:8px}
+#moves.done #try{background:var(--paper)}
+#moves.done button{font-size:15px;line-height:1.15;padding:6px}
+#moves.done #sendScore:hover{background:#ecffae}
+#scoreMessage:not(:empty){display:block;margin-top:9px;font-size:14px;text-align:center}
 textarea{display:block;width:100%;padding:9px;margin-top:10px;font-size:16px}
 textarea[hidden]{display:none}
 #feedback{font-size:14px}

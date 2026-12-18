@@ -5,6 +5,12 @@
   "mode": "Free offline practice. No login, address, wallet, transaction, reward or new card. All four material cards are fictional.",
   "prompt": "Which two materials can train Bronze Leaf #2? Pick two letters. What is the probability of at least 700 SPD on the first attempt, including a failed upgrade? Ask the player for both answers before explaining.",
   "promptZh": "选两张卡给青铜叶子 #2 升阶。哪两个字母能搭配？计入升级失败，一次就达到至少 700 速度的概率是多少？请先等玩家答两问，再揭晓。",
+  "challenge": {
+    "example": "https://celery-web.github.io/leaf-lab/grow.html?lang=en#beat=709",
+    "exampleZh": "https://celery-web.github.io/leaf-lab/grow.html?lang=zh#beat=709",
+    "rules": "A score link sets a separate practice goal. Use one roll. Beat the given speed strictly, or match 712 if the score is already the maximum. A direct request for a match overrides the default 700 goal. Compare both outcomes. Distinguish a calculation from an actual roll. Shared scores are unverified.",
+    "rulesZh": "挑战链接另设对手速度，一次严格超过才赢。若对手已达上限 712，追平就赢。单独报告是否达到 700。请区分只算概率和实际试过一次。分享的分数未经验证。"
+  },
   "card": {
     "id": 2,
     "quality": "Bronze",
