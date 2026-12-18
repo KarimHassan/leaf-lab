@@ -260,19 +260,18 @@ function render(){
   text('fees',finished?t('See two actual draw costs ↓','看两笔首抽实付费用 ↓','初回の支払い例を2件見る ↓'):
     t('First draw costs · BNB ↓','正式首抽费用 · BNB ↓','本編の初回費用を見る ↓'))
   text('check',t('Example costs ↗','看示例费用 ↗','費用例（英語）↗'))
-  text('quote',t('Check my quote ↗','只读查首抽费用 ↗','初回の見積もりを見る ↗'))
   text('watch',t('Keep 1 Standard, choose “Check my quote” then “Watch an address”. The site remembers your public address and sends it to its RPC provider. Example costs need no address.',
     '看示例无需地址。查个人报价时，保留 1 张 Standard，依次点「Check my quote」和「Watch an address」。官网会在浏览器记住公开地址，并用它向 RPC 服务查询。',
     '費用例はアドレス不要です。自分の見積もりは公式サイトでStandard 1枚のまま「Check my quote」→「Watch an address」から確認できます。公開アドレスはブラウザに保存され、RPCサービスに送信されます。'))
   $('check').href='offer.html?lang='+linkedLocale
   text('game',finished?t('Preview first draw costs ↗','去官网看首抽费用 ↗','公式サイトで初回費用を見る ↗'):
     t('Preview without an address ↗','无需地址，先看费用 ↗','アドレスなしで費用を見る ↗'))
-  text('preview-tip',finished?t('Choose “Review 1 Standard card”. No address needed.',
-    '点「Review 1 Standard card」预览，无需地址。',
-    '「Review 1 Standard card」で確認。アドレス不要。'):
-    t('Tap “Review 1 Standard card” to see the Keeper fee. Gas is extra. Your eligibility is checked separately.',
-    '点「Review 1 Standard card」看 Keeper 费用。Gas 另计。是否免卡价需要单独查询。',
-    '「Review 1 Standard card」でKeeperの費用を確認。ガス代は別です。カード代の免除条件は別途ご確認ください。'))
+  text('preview-tip',finished?t('Read “Sample costs” at the top. No address needed.',
+    '看页面上方的「Sample costs」，无需地址。',
+    '「Sample costs」で確認。アドレス不要。'):
+    t('See “Sample costs” at the top for the Keeper estimate. Gas is extra. Your eligibility is checked separately.',
+    '在「Sample costs」查看 Keeper 费用。Gas 另计。是否免卡价需要单独查询。',
+    '「Sample costs」でKeeperの費用を確認。ガス代は別です。カード代の免除条件は別途ご確認ください。'))
   text('guild-link',t('Check your draw on Guild ↗','在 Guild 查看首抽任务 ↗','Guildで初回の結果を確認 ↗'))
   text('guild-note',t('Already have a settled draw? Use the same wallet for 100 Celery XP. Practice and pending draws do not count. Community points have no cash value.',
     '正式抽卡已结算？用同一钱包领取 100 Celery XP。练习和未结算的抽卡不计入。社区积分无现金价值。',

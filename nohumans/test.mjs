@@ -249,8 +249,8 @@ async function play(mode) {
   assert.match(await text('state'),/Game over/)
   assert.equal(await run("document.getElementById('duel').hidden"),false)
   const scored = await text('state')
-  assert.match(scored, /Lifetime offer.*Review 1 Standard card/)
-  assert.match(scored, /app\.celery\.trade\/draw#lifetime-reward/)
+  assert.match(scored, /Sample costs.*Keeper estimate/)
+  assert.match(scored, /app\.celery\.trade\/draw/)
   assert.match(scored, /app\.celery\.trade\/api\/v1\/draw-quote .*No personal eligibility check/)
   assert.match(scored, /BNB to prepay the Keeper and cover gas/)
   for (const [id, message] of [['fromSpeed',/ties/],['fromDefense',/Bloom still wins/],['fromAttack',/78 .* 327 .* 595 beats both/]]) {
@@ -259,7 +259,7 @@ async function play(mode) {
     assert.equal(await text('state'), scored)
     assert.equal(await text('total'),'5000 / 5000')
   }
-  assert.equal(await run("document.querySelector('#duel code').textContent"),'app.celery.trade/draw#lifetime-reward')
+  assert.equal(await run("document.querySelector('#duel code').textContent"),'app.celery.trade/draw')
   for (const width of [320, 375, 800, 1024]) {
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:1,mobile:false})
     assert.equal(await run("document.documentElement.scrollWidth <= innerWidth"),true)

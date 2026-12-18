@@ -108,8 +108,9 @@ test('the fee shortcut preserves the shared hand and review links open separatel
   assert.match(page,/<aside id="live-offer" aria-labelledby="live" tabindex="-1">/)
   for(const html of [page,read('zh/index.html')]){
     const links=html.match(/<a [^>]*href="(?:https:\/\/app\.celery\.trade\/(?:draw|agents)|(?:\.\.\/)?offer\.html)[^>]*>/g)
-    const expected = 4
+    const expected = 3
     assert.equal(links.length,expected)
+    assert.equal(links.filter(l=>l.includes('href="https://app.celery.trade/draw"')).length,1)
     assert.equal(new Set(links.map(link=>link.match(/href="([^"]+)"/)[1])).size,expected)
     assert(links.some(link=>link.includes('href="'+spec.liveGame.offer+'"')))
     for(const link of links){
@@ -128,7 +129,7 @@ test('players can start with an example before sharing a public address',()=>{
   assert.match(offer.slice(0,panel.index),/<button[^>]+id="example" aria-describedby="without"/)
   for(const page of ['pack.html','offer.html']){
     assert.match(read(page),/<p id="watch">[^<]*Watch an address[^<]*RPC/)
-    assert.match(read(page),/<a [^>]*aria-describedby="[^"]*watch[^"]*"[^>]*href="https:\/\/app\.celery\.trade\/draw#lifetime-reward"/)
+    assert.match(read(page),/<a [^>]*aria-describedby="[^"]*watch[^"]*"[^>]*href="https:\/\/app\.celery\.trade\/draw"/)
   }
 })
 test('first draw examples match both receipts, open separately and keep the current hand',()=>{
@@ -193,7 +194,7 @@ test('the last slot uses the one-card example and links to the read-only tools',
   assert.equal(readOnlyQuote,'https://app.celery.trade/draw')
   assert.equal(oddsCalculator,'https://app.celery.trade/guides/draw-odds')
   const html=read('pack.html')
-  for(const [id,url] of [['quote',readOnlyQuote],['last-calc',oddsCalculator]]){
+  for(const [id,url] of [['game',readOnlyQuote],['last-calc',oddsCalculator]]){
     const anchor=html.match(new RegExp('<a id="'+id+'"[^>]+>'))[0]
     assert.ok(anchor.includes('href="'+url+'"'))
     assert.match(anchor,/target="_blank" rel="noopener noreferrer"/)
@@ -209,9 +210,10 @@ test('preview comes before wallet-specific checks and Guild uses the settled dra
   const {guildQuest}=JSON.parse(read('agent-id.json')).games.find(game=>game.name==='Celery')
   const {liveGame}=spec
   const preview=html.match(/<a id="game"[^>]+>/)[0]
-  assert.ok(html.indexOf(preview)<html.indexOf('<a id="quote"'))
+  assert.ok(html.indexOf(preview)<html.indexOf('<p id="watch"'))
+  assert.equal(liveGame.offer,'https://app.celery.trade/draw')
   assert.ok(preview.includes('href="'+liveGame.offer+'"'))
-  for(const s of [liveGame.previewWithoutAddress,html,read('pack-page.mjs')])assert.ok(s.includes('Review 1 Standard card'))
+  for(const s of [liveGame.previewWithoutAddress,html,read('pack-page.mjs')])assert.ok(s.includes('Sample costs'))
   assert.equal(liveGame.guildQuest,guildQuest.url)
   const link=html.match(/<a id="guild-link"[^>]+>/)[0]
   assert.ok(link.includes('href="'+guildQuest.url+'"'))

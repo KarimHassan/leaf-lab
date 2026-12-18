@@ -102,7 +102,7 @@ function exercise() {
     check(byId('controls').hidden, 'finished all three stages')
     const offer=byId('next'), preview=byId('packs')
     check(offer.nextElementSibling===byId('action'), 'fee preview precedes replay')
-    check(preview.href==='https://app.celery.trade/draw#lifetime-reward', 'production offer')
+    check(preview.href==='https://app.celery.trade/draw', 'production offer')
     check(preview.getAttribute('aria-describedby')==='cost' && /Keeper/.test(byId('cost').innerText) &&
       /BNB/.test(byId('cost').innerText) && /nonrefundable|不可退款/.test(byId('cost').innerText), 'fees visible')
     check(document.querySelectorAll('#next').length===1 && offer.scrollWidth<=offer.clientWidth+1,'one offer fits')
@@ -146,7 +146,7 @@ try {
     frame.sandbox='allow-scripts allow-same-origin'
     frame.referrerPolicy='no-referrer'
     const ready=new Promise(resolve=>{frame.onload=resolve})
-    frame.srcdoc='<a target="_blank" href="https://app.celery.trade/draw#lifetime-reward">Offer</a><script>'+${JSON.stringify(embedded)}+'</script>'
+    frame.srcdoc='<a target="_blank" href="https://app.celery.trade/draw">Offer</a><script>'+${JSON.stringify(embedded)}+'</script>'
     document.body.append(frame)
     await ready
     const doc=frame.contentDocument
@@ -158,7 +158,7 @@ try {
     return !box.open
   })()`),true)
   // Isolate GameHavn's sandbox. The website button leads specifically to the
-  // lifetime offer, so the guide and other links must keep the plain fallback.
+  // draw page, so the guide and other links must keep the plain fallback.
   assert.equal(await run(`(async()=>{
     const frame=document.createElement('iframe')
     frame.sandbox='allow-scripts allow-same-origin'
@@ -173,7 +173,7 @@ try {
     const link=doc.getElementById('dest')
     for(const lang of ['en','zh-CN','ja']) {
       doc.documentElement.lang=lang
-      link.href='https://app.celery.trade/draw#lifetime-reward'
+      link.href='https://app.celery.trade/draw'
       link.click()
       const popup=doc.querySelector('dialog[open]')
       const details=popup.querySelector('details')

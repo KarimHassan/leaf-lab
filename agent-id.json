@@ -67,7 +67,7 @@
       "exampleQuote": "https://app.celery.trade/api/v1/draw-quote",
       "guide": "https://app.celery.trade/agents/#prompt",
       "card": "https://app.celery.trade/item/2",
-      "offer": "https://app.celery.trade/draw#lifetime-reward",
+      "offer": "https://app.celery.trade/draw",
       "guildQuest": {
         "url": "https://guild.xyz/celery/quests/828b67b2-4bc0-47ac-9d48-529c88a0048d",
         "explainer": "https://celery-web.github.io/leaf-lab/agent-id.html#quest",

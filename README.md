@@ -4,7 +4,7 @@
 
 [Beat 594 speed](https://celery-web.github.io/leaf-lab/duel.html) · [挑战 594 速度](https://celery-web.github.io/leaf-lab/duel.html?lang=zh) · [Chat rules](https://celery-web.github.io/leaf-lab/duel.json). Beat the Bronze Leaf with three numbers. Practice scores only.
 
-[Beat both cards](https://celery-web.github.io/leaf-lab/duel.html?lang=en&mode=pair) · [双卡挑战](https://celery-web.github.io/leaf-lab/duel.html?lang=zh&mode=pair). Use the same 1,000 points to beat both draw snapshots on speed and one more stat. How much attack can you keep? Play for free or [preview a first card](https://app.celery.trade/draw#lifetime-reward) without a wallet. An eligible card price waiver still requires a slot or credit and BNB for Keeper prepayment and gas.
+[Beat both cards](https://celery-web.github.io/leaf-lab/duel.html?lang=en&mode=pair) · [双卡挑战](https://celery-web.github.io/leaf-lab/duel.html?lang=zh&mode=pair). Use the same 1,000 points to beat both draw snapshots on speed and one more stat. How much attack can you keep? Play for free or [preview a first card](https://app.celery.trade/draw) without a wallet. An eligible card price waiver still requires a slot or credit and BNB for Keeper prepayment and gas.
 
 [Media kit and demo](https://celery-web.github.io/leaf-lab/media/) · [日本語版](https://celery-web.github.io/leaf-lab/media/ja.html) · [Celery Trade](https://celery.trade/) screenshots, card art, the 60-second guide in English and Japanese, and first-draw conditions.
 
@@ -132,7 +132,7 @@ Open the [plain-text rules](https://celery-web.github.io/leaf-lab/skills/celery-
 
 > 和我玩一局青铜集套。先给我看两张卡，等我选完再告诉我还缺哪个位置。最后给我一道速度题，让我发给朋友挑战。
 
-For a real card, check [your Standard offer](https://app.celery.trade/draw#lifetime-reward) separately. Eligible addresses can use a draw slot or extra credit to waive the first Standard card price. Keeper prepayment and network gas still require BNB. Accepted draws are random and nonrefundable.
+For a real card, check [your Standard offer](https://app.celery.trade/draw) separately. Eligible addresses can use a draw slot or extra credit to waive the first Standard card price. Keeper prepayment and network gas still require BNB. Accepted draws are random and nonrefundable.
 
 ## Pass a Leaf to a second player
 

@@ -159,7 +159,7 @@ details p{margin:10px 0 0;font-size:15px}
 <aside id="nextStep" aria-labelledby="realDraw">
 <b id="realDraw">Your first Standard card on BNB Chain</b>
 <p id="bottom">Eligible addresses get one first Standard card price waived. A draw uses a slot or extra credit. Keeper prepayment and gas cost BNB. Accepted draws are random and nonrefundable.</p>
-<a id="live" aria-describedby="bottom" href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer">Check 1 Standard · Lifetime offer ↗</a>
+<a id="live" aria-describedby="bottom" href="https://app.celery.trade/draw" target="_blank" rel="noopener noreferrer">See sample costs ↗</a>
 </aside>
 <nav><a id="try" href="./">Play 3 Bronze Leaf puzzles →</a><a id="estimate" href="offer.html">Check card price</a><a id="eight" href="logicpot/">Build an eight-card set</a><a id="compare" href="gacha.html">Compare fees</a></nav>
 <details id="agent">
@@ -501,7 +501,7 @@ function render(){
   const {attachedBNB,returnedBNB}=records[0]
   byId('ask').textContent=t('Why did both requests send '+attachedBNB+' BNB?','卡价为零，为什么两次都转了 '+attachedBNB+' BNB？')
   byId('answer').textContent=t('Both draws used the waiver. Each request included a reserve for the Keeper. The Keeper received 0.0000474 BNB and the unused '+returnedBNB+' BNB went back to the payer in that transaction. The totals below include network gas. Your cost and wait time may vary.','两次都免了卡价。每次请求都预留了结算费用。Keeper 实收 0.0000474 BNB，剩余的 '+returnedBNB+' BNB 在同一笔交易中退回。下方合计包含网络 Gas。实际费用和结算时间会变化。')
-  byId('live').textContent=t('Check 1 Standard · Lifetime offer ↗','查看首抽条件 · Lifetime offer ↗')
+  byId('live').textContent=t('See sample costs ↗','查看首抽费用示例 ↗')
   byId('costs').innerHTML=records.map(r=>'<div>#'+r.id+' · '+r.seconds+t('s',' 秒')+' · '+t('Total','合计')+' '+r.totalCostBNB+' BNB<b>Gas '+r.gas+' BNB</b><a href="https://bscscan.com/tx/'+r.request+'">'+t('Request','请求')+'</a> / <a href="https://bscscan.com/tx/'+r.settlement+'">'+t('Settlement','结算')+'</a></div>').join('')
 }
 for(const btn of buttons)btn.onclick=()=>{btn.setAttribute('aria-pressed',btn.getAttribute('aria-pressed')==='false');render()}

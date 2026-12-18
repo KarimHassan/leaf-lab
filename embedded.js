@@ -15,7 +15,7 @@ if (window.top !== window.self) {
     event.preventDefault()
     const lang = document.documentElement.lang
     const text = (en, zh, ja) => lang.startsWith('zh') ? zh : lang.startsWith('ja') ? ja : en
-    const offer = gameHavn && url.href === 'https://app.celery.trade/draw#lifetime-reward'
+    const offer = gameHavn && url.href === 'https://app.celery.trade/draw'
     const box = document.createElement('dialog')
     box.className = 'practice-link'
     const label = document.createElement('label')
@@ -32,7 +32,7 @@ if (window.top !== window.self) {
       heading.textContent = text('Check your first Standard draw', '查看首抽条件', '初回の Standard の条件を見る')
       const tip = document.createElement('p')
       tip.textContent = text(
-        'Scroll up on GameHavn and tap “View website” above the player. It opens the Lifetime offer in a new tab.',
+        'Scroll up on GameHavn and tap “View website” above the player. Look for “Sample costs” at the top of Draw.',
         '在 GameHavn 页面向上滚动，点游戏上方的「View website」，在新标签页查看首抽条件。',
         'GameHavn のページを上にスクロールし、ゲームの上の「View website」を押すと、初回の条件が新しいタブで開きます。')
       const fee = document.createElement('p')

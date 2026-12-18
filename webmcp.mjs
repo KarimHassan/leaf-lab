@@ -202,7 +202,7 @@ function summary(source, block, timestamp, cardBNB, keeperBNB, totalBeforeGasBNB
     fees: 'Have the default reservation available plus network gas. The reservation includes the quoted cost. Do not add them together. If prices hold, a successful request returns unusedAtQuoteBNB in the same transaction. Network gas costs extra BNB and is unknown here. Confirm fees in your wallet.',
     terms: 'Eligible wallets can get one Standard card price waived. This uses a slot or credit. The draw is random and nonrefundable once accepted. Settlement service availability is unverified.',
     guide: 'https://app.celery.trade/agent/celery/references/quickstart.md',
-    offer: 'https://app.celery.trade/draw#lifetime-reward'
+    offer: 'https://app.celery.trade/draw'
   }
 }
 

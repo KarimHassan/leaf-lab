@@ -101,7 +101,7 @@
   "puzzle": "https://celery-web.github.io/leaf-lab/challenge.json",
   "liveGame": {
     "readOnlyOffer": "https://celery-web.github.io/leaf-lab/offer.html",
-    "offer": "https://app.celery.trade/draw#lifetime-reward",
+    "offer": "https://app.celery.trade/draw",
     "quoteExample": "https://app.celery.trade/api/v1/draw-quote",
     "guide": "https://app.celery.trade/agents/#prompt",
     "terms": "Check one Standard card. Eligible wallets get one automatic card-price waiver using one slot or credit. Keeper prepayment and gas still cost BNB. The sample cannot determine eligibility. Accepted draws are random and nonrefundable. The wallet owner decides."

@@ -42,9 +42,9 @@ export function bronzeRun(input = {}) {
   }
   result.liveGame = {
     rules: 'Practice cards stay here. Live draws are random. Eligible wallets can have one Standard card price waived. A slot or credit is used. Keeper prepayment and gas cost BNB. Accepted draws are nonrefundable.',
-    review: 'https://app.celery.trade/draw#lifetime-reward',
+    review: 'https://app.celery.trade/draw',
     publicExample: 'https://app.celery.trade/api/v1/draw-quote',
-    previewWithoutAddress: 'Open the offer. Tap Review 1 Standard card for the Keeper fee estimate. Gas is extra. This does not verify personal eligibility.',
+    previewWithoutAddress: 'See Sample costs at the top of Draw for the card price and Keeper estimate. Gas is extra. This does not verify personal eligibility.',
     guide: 'https://app.celery.trade/agents/#prompt'
   }
   return result

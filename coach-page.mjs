@@ -17,7 +17,7 @@ if(zh){
     packLabel:'卡包',rule:'机器人从左向右选第一个还缺的青铜部位。都不需要就选 A。你帮它选一张，之后它继续按规则选。',
     clear:'重置',replay:'玩完整的 14 包',live:'正式版每次随机抽一张',
     cost:'练习卡不会带入正式版。在 BNB Chain 上，你可以培养单卡，或集齐同品质八个部位后融合。符合条件的地址首次可免一张 Standard 卡价，仍消耗一次抽卡机会或额外额度，需用 BNB 预付 Keeper 和支付网络 Gas。抽卡受理后不可退款。',
-    offer:'预览一张 Standard ↗',cases:'两笔首抽实付',preview:'点「Review 1 Standard card」无需提供地址就能查看预付费用。个人资格需另行核实。',
+    offer:'预览一张 Standard ↗',cases:'两笔首抽实付',preview:'在「Sample costs」无需提供地址就能查看预付费用。个人资格需另行核实。',
     guide:'Agent 指南 ↗',deck:'剧透 · 全部 14 包（JSON）'}
   for(const [id,label] of Object.entries(labels))$(id).textContent=label
   $('lang').href='?lang=en'

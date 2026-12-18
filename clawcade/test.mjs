@@ -56,7 +56,7 @@ for(const [width,height] of [[320,568],[390,664],[390,844],[844,390],[320,320],[
  assert.deepEqual(await pg.evaluate(()=>window.scores),[])
  await x('#about').tap()
  assert.match(await x('#cost').textContent(),/Keeper.*gas/)
- assert.match(await x('#rules code').textContent(),/^app[.]celery[.]trade[/]draw#lifetime-reward$/)
+ assert.match(await x('#rules code').textContent(),/^app[.]celery[.]trade[/]draw$/)
  await snap('rules')
  await x('#close').tap()
  await x('#post').tap()

@@ -50,7 +50,7 @@ for(const card of replay.cards){
   assert(art.includes('<title>Celery #'+card.id+'</title>'))
 }
 
-const offer='https://app.celery.trade/draw#lifetime-reward'
+const offer='https://app.celery.trade/draw'
 for(const doc of [spec,replay])assert.equal(doc.liveGame.offer,offer)
 for(const file of ['index.html','replay.html','agent-id.html','gacha.html','offer.html','graft.html']){
   const markup=readFileSync(new URL('./'+file,import.meta.url),'utf8')
@@ -438,7 +438,7 @@ for (const file of ['celery.png','celery-media.zip','home.png','draw.png','fusio
   assert(media.includes('href="'+file+'"'))
   assert(readFileSync(new URL('./media/'+file,import.meta.url)).length)
 }
-assert(media.includes('https://app.celery.trade/draw#lifetime-reward'))
+assert(media.includes('href="'+offer+'"'))
 assert(media.includes('BNB for Keeper prepayment and network gas'))
 const filmedRace = media.match(/race=14#picks=([ABC]+)"/)[1]
 assert.deepEqual(raceScore(filmedRace), {filled:8, done:true})

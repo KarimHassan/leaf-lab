@@ -46,7 +46,7 @@ test('Chinese choices and artwork match all six codes and exactly one winning pa
 test('the Chinese quote path starts at the introduction and keeps address-free options',()=>{
   const {readOnlyQuote,offer,publicExample}=spec.live
   assert.equal(readOnlyQuote.url,'https://app.celery.trade/draw')
-  assert.equal(offer,readOnlyQuote.url+'#lifetime-reward')
+  assert.equal(offer,readOnlyQuote.url)
   const box=page.split('<section class="quote"')[1].split('</section>')[0]
   const steps=[...box.matchAll(/<b lang="en">([^<]+)<\/b>/g)].map(x=>x[1])
   assert.deepEqual(steps,readOnlyQuote.steps)
