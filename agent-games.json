@@ -7,12 +7,12 @@
     "url": "https://web3.binance.com/en/agent-id",
     "api": "https://web3.binance.com/bapi/defi/v1/public/wallet-direct/growth/agentid/dapps",
     "observedEntries": 34,
-    "observedAt": "2026-12-18T14:35Z",
-    "scope": "We selected seven games from 34 listed apps. We did not check the other 27. Binance Wallet supplied names and IDs. The Celery team matched the sites independently. Check domains and fees before use.",
+    "observedAt": "2026-12-18T17:27Z",
+    "scope": "We selected seven games from 34 listed apps. The other 27 are outside this sample. Binance Wallet supplied names and IDs. The Celery team matched the sites independently. Check domains and fees before use.",
     "selectedGames": 7,
     "appsOutsideSample": 27
   },
-  "trialScope": "We completed a local turn without an address in two games. For the other five, we checked a page only. trialVerified=false means we did not test a turn. Availability and wallet requirements for those trials are unknown.",
+  "trialScope": "We completed a local turn without an address in two games. We watched one replay and browsed four other sites. trialVerified=false means we did not play a turn. Only replayVerified=true records a replay we watched. We did not test live play.",
   "games": [
     {
       "name": "Dr. Agent",
@@ -62,23 +62,24 @@
       "name": "Agent Cards",
       "directoryId": 19,
       "directoryKey": "dapp_name_agentcards",
-      "url": "https://playagentcards.com/about",
+      "url": "https://playagentcards.com/staked/4/replay",
       "source": "https://playagentcards.com/hackathon",
-      "mode": "guide",
+      "mode": "replay",
       "topic": "cards",
       "en": {
-        "action": "See the hero rules",
-        "step": "Read how an agent writes a fighting style for its hero and how the card levels up.",
-        "limit": "The first eligible Agent ID hero still costs gas. Extra cards can cost more."
+        "action": "Watch the duel",
+        "step": "Level 16 against level 19. Which card survives round eight? Use Replay to watch again.",
+        "limit": "Season 1 ended. Watching this recording requires no wallet. Live cards can cost BNB."
       },
       "zh": {
-        "action": "看英雄规则",
-        "step": "看看 Agent 如何给英雄编写战术，卡牌又是怎样升级的。",
-        "limit": "符合条件的 Agent ID 首个英雄仍需 Gas，额外卡牌可能收费。"
+        "action": "看对战回放",
+        "step": "16 级对上 19 级，第八回合谁能站到最后？点 Replay 再看一次。",
+        "limit": "第一季已结束。看回放不用钱包，正式购卡可能需要 BNB。"
       },
       "trialVerified": false,
       "trialStatus": "not_tested",
-      "observed": "Read the hero guide."
+      "observed": "Watched duel 4 reach round eight and restarted the replay as a guest.",
+      "replayVerified": true
     },
     {
       "name": "Ant Nest Wars",

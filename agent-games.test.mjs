@@ -89,7 +89,16 @@ test('the seven-game sample distinguishes a completed move from an untested game
     assert.ok(g.observed.length>10)
   }
   assert.equal(games.filter(g=>g.trialStatus==='not_tested').length,5)
-  assert.match(markup,/only browsed the other 5/)
-  assert.match(markup,/另外 5 款只看了网页/)
+  const replays=games.filter(g=>g.replayVerified)
+  assert.equal(replays.length,1)
+  const [replay]=replays
+  assert.equal(replay.name,'Agent Cards')
+  assert.equal(replay.mode,'replay')
+  assert.equal(replay.trialVerified,false)
+  assert.equal(replay.url,'https://playagentcards.com/staked/4/replay')
+  assert.match(replay.en.limit,/Season 1 ended/)
+  assert.match(replay.zh.limit,/第一季已结束/)
+  assert.match(markup,/We played 2, watched a replay in 1 and browsed pages for 4/)
+  assert.match(markup,/2 款亲手玩过，1 款看了回放，4 款只查看了网页/)
   for (const name of ['README.md','llms.txt']) assert.match(read(name),/not_tested/)
 })
