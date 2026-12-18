@@ -4,6 +4,14 @@ import {sharedRace, raceScore} from './pack.mjs'
 import {bronzeRun} from './bronze-tool.mjs'
 import {invite} from './race-invite.mjs'
 
+test('Japanese invites respect the eight-card album limit',()=>{
+  const rival=invite('AABABABBBCBBBB','ja')
+  assert.equal(rival.target,'全8種を揃えられる？')
+  assert.equal(invite('AAAAAAAAAAAAAA','ja').target,'6種以上を集められる？')
+  assert.equal(raceScore('AABABACBBCBBBB').filled,8)
+  assert.equal(invite('AABABACBBCBBBB','ja').target,'13パック以内に8種を集められる？')
+})
+
 const eleven = 'ACAAAACBACA'
 test('the challenge matches the actual deck result, including a ten-pack tie',()=>{
   for (const [picks,target] of [
