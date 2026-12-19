@@ -73,7 +73,9 @@ h2:lang(zh){letter-spacing:0}
 .empty img{filter:grayscale(1) contrast(.65);opacity:.44}
 #ledger small{line-height:1.2;font-size:12px;text-align:center;overflow-wrap:anywhere}
 .next{margin-top:19px;border-top:1px dashed #99a27d;padding-top:18px;display:grid;align-items:center;grid-template-columns:1fr auto;gap:30px}
-h3{font-size:20px;margin-bottom:4px}
+h2.charge{font-size:20px;margin-bottom:4px;letter-spacing:-.5px}
+#drawHead{font-size:clamp(25px,4vw,39px);letter-spacing:-1.2px;margin:7px 0 8px}
+main{padding-bottom:28px}
 #fees,details p{font-size:15px;font-weight:400;font-family:system-ui,Han,sans-serif;line-height:1.55}
 .links{display:grid;text-align:center;gap:14px}
 .under{font-size:14px}

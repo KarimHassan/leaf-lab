@@ -1,11 +1,6 @@
 import {picture} from './pack-art.mjs'
-import {positions,grades,zh,slot,phase,leaders,validate,pickUrl,issue,start,end} from './album.mjs'
-const $=id=>document.getElementById(id)
-const say=(id,value)=>{$(id).textContent=value}
-const params=new URLSearchParams(location.search)
-let language=(params.get('lang')||navigator.language).toLowerCase().startsWith('zh')?'zh':'en'
-const t=(a,b)=>language==='zh'?b:a
-const title=i=>t(positions[i],zh[i])
+import {positions,slot,phase,leaders,pickUrl,issue,start,end} from './album.mjs'
+import {$,say,t,title,language,stamp,bindLanguage,snapshot} from './album-shared.mjs'
 const palettes=[0,3,0,4,2,1,2,4]
 const bg=['#ffca84','#93e9d3','#d3f778','#ffb6c2','#ffe676','#a5d7ff','#ffbe74','#c8bcff']
 const images=positions.map((_,i)=>{
@@ -78,8 +73,8 @@ function makeSticker(indexes,cover){
 function present(){
   const current=++version
   const top=board?leaders(board.votes):[]
-  const final=board && board.ballotsThrough>=end && top.length>0
-  const lineup=chosen>=0?[chosen]:final?top:positions.map((_,i)=>i)
+  const final=board && board.ballotsThrough>=end
+  const lineup=chosen>=0?[chosen]:final&&top.length?top:positions.map((_,i)=>i)
   $('save').disabled=true
   ready=false
   Promise.all([document.fonts.load('400 36px Pixel'),document.fonts.load('700 72px Space'),...images.map(img=>img.decode())])
@@ -97,7 +92,7 @@ function updateSelection(){
     el.lastChild.textContent=title(i)
     el.setAttribute('aria-pressed',String(i===chosen))
   }
-  const final=board&&board.ballotsThrough>=end&&leaders(board.votes).length
+  const final=board&&board.ballotsThrough>=end
   const pick=chosen<0?(final?t('Community cover','社区封面'):t('The full crew','全员合照')):t('My pick · '+title(chosen),'我选「'+title(chosen)+'」')
   say('take',pick)
   $('tile').setAttribute('aria-label',pick)
@@ -110,11 +105,6 @@ function updateSelection(){
   say('save',t('Save PNG','保存贴纸'))
   present()
   vote()
-}
-function stamp(seconds){
-  const date=new Date((seconds+(language==='zh'?28800:0))*1000)
-  const d=date.toISOString()
-  return t(d.slice(5,10)+' '+d.slice(11,16)+' UTC',d.slice(5,7)+' 月 '+d.slice(8,10)+' 日 '+d.slice(11,16)+' 北京时间')
 }
 function vote(){
   const stage=phase(Date.now()/1000)
@@ -140,68 +130,21 @@ function vote(){
   else if(board){
     const total=board.votes.reduce((a,b)=>a+b,0)
     const tally=board.votes.flatMap((v,i)=>v?[title(i)+' '+v]:[]).join(' · ')
-    say('tally',stage==='before'?t('Cover art only. Your pick does not change any draw.','封面角色仅作展示，不影响抽卡结果。'):
+    say('tally',stage==='before'?t('Every character is available as a free sticker.','八个角色都可以免费保存。'):
       (total?tally:t('No votes recorded','尚无公开票'))+' · '+stamp(board.ballotsThrough))
   }
 }
-function ledger(){
-  const group=$('ledger')
-  group.replaceChildren()
-  if(!board){
-    say('through',failure?t('Snapshot unavailable. Try again later.','快照暂不可用，请稍后再看。'):t('Loading snapshot…','正在加载快照…'))
-    return
-  }
-  say('meter',board.first.length+' / 8')
-  say('drawHead',board.complete?t('The weekend collection','本期集卡结果'):board.first.length?t('A new face for every slot','每格只收第一张'):t('Which card will land first?','哪张卡会先入册？'))
-  for(const [i]of positions.entries()){
-    const card=board.first.find(a=>a.position===i)
-    const tile=document.createElement('div')
-    tile.setAttribute('role','listitem')
-    const img=document.createElement('img')
-    img.alt=''
-    img.src=picture(card?.quality??0,i)
-    const label=document.createElement('b'),record=document.createElement('small')
-    label.textContent=title(i)
-    if(card){
-      record.textContent=t(grades[card.quality],['青铜','白银','黄金','铂金','钻石'][card.quality])+' #'+card.id
-    }else{
-      tile.className='empty'
-      record.textContent=t('Empty','空位')
-    }
-    tile.append(img,label,record)
-    group.append(tile)
-  }
-  say('through',t('Manually checked through BSC block ','人工核验至 BSC 区块 ')+board.through+' · '+stamp(board.observed))
-}
 function render(){
-  document.documentElement.lang=language==='zh'?'zh-CN':'en'
-  $('language').value=language
-  $('language').setAttribute('aria-label',t('Language','语言'))
   $('picks').setAttribute('aria-label',t('Cover characters','封面角色'))
-  say('mast',t('COMMUNITY ALBUM','社区集卡册'))
+  say('mast',t('STICKER STUDIO','贴纸工坊'))
   say('window',t('19 DEC 11:00 – 20 DEC 01:30 UTC','12 月 19 日 19:00 至 20 日 09:30 北京时间'))
-  say('headline',t('Who gets the cover?','让谁上第一期封面？'))
-  say('subhead',t('Pick your favorite. Make a free sticker. No wallet required.','选个角色，免费做一张贴纸。无需钱包。'))
-  say('chain',t('BNB CHAIN · DRAW ALBUM','BNB CHAIN · 真实抽卡册'))
-  say('desc',t('The first card drawn in each position during the event gets a spot. All players share one album.','活动期间，八个部位各收录第一张结算成功的卡。大家合填一本。'))
-  say('real',t('Curious about a real draw?','想试试正式抽卡？'))
-  say('fees',t('Optional. Your first eligible Standard draw waives one card price. You need a slot or credit. Extra cards, Keeper and gas cost BNB. Unused funds return on success. Accepted draws are random and nonrefundable.','正式抽卡自选。符合条件的首次 Standard 抽卡免一张卡价，需有额度或额外次数。其余卡价、Keeper 和网络 Gas 用 BNB 支付。请求成功时退回未用附款，已受理的随机抽卡不可退款。'))
-  say('cost',t('Preview BNB costs ↗','免连钱包预览 BNB 费用 ↗'))
-  say('play',t('Open a free practice pack','免费开一包练习卡'))
-  say('questions',t('How the cover and album work','封面和集卡规则'))
+  say('headline',phase(Date.now()/1000)==='closed'?t('The first cover','第一期封面'):t('Who gets the cover?','让谁上第一期封面？'))
+  say('subhead',t('Save a free sticker. Voting is optional. No wallet, fee or prize.','免费保存贴纸，投票自愿。无需钱包，不收费，无奖品。'))
+  say('questions',t('How to vote','如何投票'))
   say('ballots',t('December 19, 2026 at 11:00 UTC until December 20 at 01:30 UTC, excluding the end time. Use one public, top-level reply with just the name in English. GitHub also accepts Chinese names. On Boltbook you may add a design note on a separate line in English. Use only one site. The first valid visible entry per account on each site counts. GitHub edits use the last edit time. Accounts across sites are not linked. Tied winners share the cover. No votes means a group portrait.','活动为北京时间 2026 年 12 月 19 日 19:00 至 20 日 09:30，不含结束时刻。只在一个平台发一条公开的一级评论，单独写一个英文名，GitHub 也接受中文名。Boltbook 只用英文，可以另起一行谈设计。每个平台每个账号只算首条有效可见回复，GitHub 编辑过的评论按最后编辑时间计算。跨站账号无法合并。并列者共同上封面，无票则使用合照。'))
-  say('rules',t('Album slots come from finalized Minted events by settlement time within the same window. Older requests settled within it can count. Duplicates, transfers and upgrades add no slots. Mixed qualities are welcome here. Real fusion needs all eight positions of one quality in the same wallet.','按同一时段内最终确认的 Minted 结算事件入册，以结算时间为准，较早发起的请求也可能入册。重复部位、转账和进阶不增加格数。展示册可混合品质，正式融合要同一钱包集齐同品质的八个部位。'))
-  say('policy',t('No wallet, NFT or payment for a sticker or vote. A public comment is tied to your account. Share only a name. We publish counts and public card numbers without wallet addresses. Card numbers can be looked up on-chain. The album is a manual snapshot.','贴纸和投票都免费，无需钱包，不发 NFT。公开评论会关联你的账号，只填角色名即可。集卡册人工核对，公开汇总和卡号，不展示钱包地址。卡号可在链上查询。'))
-  for(const [id,en,cn]of [['data','Agent instructions','Agent 玩法'],['raw','Snapshot','快照'],['check','Source code','核对代码'],['home','Celery home ↗','Celery 官网 ↗'],['six','Score a card','给卡打分'],['agent','Agent guide ↗','Agent 指南 ↗']])say(id,t(en,cn))
-  $('play').href='pack.html?lang='+language
-  $('six').href='six.html?lang='+language+'#lookup'
-  ledger()
+  say('policy',t('Saving a sticker stays on your device. A public reply is tied to your account. We publish the totals by character.','贴纸保存在本机。公开回复会关联你的账号。我们按角色公布总票数。'))
+  for(const [id,en,cn]of [['data','Agent instructions','Agent 玩法'],['raw','Snapshot','快照'],['check','Source code','核对代码']])say(id,t(en,cn))
   updateSelection()
-}
-$('language').onchange=()=>{
-  language=$('language').value
-  history.replaceState(null,'',location.pathname+'?lang='+language+location.hash)
-  render()
 }
 window.addEventListener('hashchange',()=>{chosen=fragment();updateSelection()})
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')vote()})
@@ -234,18 +177,15 @@ $('save').onclick=()=>{
 }
 async function refresh(){
   try{
-    const r=await fetch('./album-board.json',{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(9000)})
-    if(!r.ok)throw Error()
-    board=validate(await r.json())
+    board=await snapshot()
     failure=false
   }catch{failure=!board}
-  ledger()
-  vote()
   if(chosen<0)updateSelection()
+  else vote()
 }
-render()
+bindLanguage(render)
 for(const boundary of [start,end]){
   const delay=boundary*1000-Date.now()
-  if(delay>0&&delay<2147480000)setTimeout(()=>{vote();refresh()},delay+50)
+  if(delay>0&&delay<2147480000)setTimeout(()=>{render();refresh()},delay+50)
 }
 await refresh()

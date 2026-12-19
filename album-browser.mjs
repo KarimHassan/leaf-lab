@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import {start,end,opens,closes,positions,issue} from './album.mjs'
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright')
 const base='https://celery-web.github.io/leaf-lab/'
-const allowed=new Set(['album.html','album.mjs','album-page.mjs','album.css','album-cn.woff2','pack-art.mjs','space-grotesk-bold.ttf','silkscreen.ttf','leaf.svg'])
+const allowed=new Set(['album.html','album-shared.mjs','collection.html','collection-page.mjs','album.mjs','album-page.mjs','album.css','album-cn.woff2','pack-art.mjs','space-grotesk-bold.ttf','silkscreen.ttf','leaf.svg'])
 test('album: local sticker, explicit copy, phase changes, privacy and mobile',async t=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM})
   t.after(()=>browser.close())
@@ -41,8 +41,12 @@ test('album: local sticker, explicit copy, phase changes, privacy and mobile',as
   await page.waitForFunction(()=>!document.querySelector('#save').disabled)
   assert.ok(await el('github').isHidden())
   assert.ok((await el('take').textContent()).includes('Leaf'))
-  assert.equal(await page.locator('#ledger > div.empty').count(),8)
-  assert.equal(await el('cost').getAttribute('href'),'https://app.celery.trade/draw#lifetime-reward')
+  const noPaidRoutes=async()=>{
+    assert.equal(await page.locator('#cost, #ledger, #play, #agent, #home, #six').count(),0)
+    assert.deepEqual((await page.locator('a').evaluateAll(list=>list.map(n=>n.id))).sort(),['bolt','check','data','github','raw'])
+    assert.doesNotMatch(await page.content(),/celery\.trade|collection\.html|pack\.html|BNB/)
+  }
+  await noPaidRoutes()
   await page.clock.fastForward(31000)
   await el('github').waitFor({state:'visible'})
   assert.equal(await el('github').getAttribute('href'),issue)
@@ -72,14 +76,29 @@ test('album: local sticker, explicit copy, phase changes, privacy and mobile',as
   board.first=[{id:'7',quality:0,position:1}]
   board.votes=[0,0,1,0,0,1,0,0]
   await page.clock.fastForward((end-start+2)*1000)
-  await page.waitForFunction(()=>document.querySelector('#meter').textContent==='1 / 8')
+  await page.waitForFunction(()=>document.querySelector('#voteHint').textContent.includes(' · '))
   assert.ok(await el('bolt').isHidden()&&await el('github').isHidden())
   assert.match(await el('voteHint').textContent(),/叶子 · 花朵/)
-  assert.equal(await page.locator('#ledger > div.empty').count(),7)
+  await noPaidRoutes()
   await page.goto(base+'album.html?lang=en#pick=bad')
-  await page.waitForFunction(()=>document.querySelector('#meter').textContent==='1 / 8')
+  await page.waitForFunction(()=>document.querySelector('#voteHint').textContent.includes(' · '))
   assert.match(await el('voteHint').textContent(),/Leaf · Bloom/)
   assert.equal(await page.locator('.pick[aria-pressed=true]').count(),0)
+  board.votes.fill(0)
+  await page.reload()
+  await page.waitForFunction(()=>document.querySelector('#take').textContent==='Community cover'&&!document.querySelector('#save').disabled)
+  assert.match(await el('voteHint').textContent(),/All eight/)
+  await page.goto(base+'collection.html?lang=en')
+  await page.waitForFunction(()=>document.querySelector('#meter').textContent==='1 / 8')
+  assert.equal(await page.locator('#ledger > div.empty').count(),7)
+  assert.equal(await page.locator('#picks, #voteBar, #save').count(),0)
+  assert.equal(await el('cost').getAttribute('href'),'https://app.celery.trade/draw#lifetime-reward')
+  assert.match(await el('fees').textContent(),/slot or credit.*full amount.*Keeper.*gas.*random and nonrefundable/)
+  for(const lang of ['zh','en']){
+    await el('language').selectOption(lang)
+    assert.ok((await el('play').getAttribute('href')).endsWith('?lang='+lang))
+    for(const w of [320,375,720,722,1280])await small(w)
+  }
   board.first[0].position=46
   await page.reload()
   await page.waitForFunction(()=>document.querySelector('#through').textContent.includes('unavailable'))

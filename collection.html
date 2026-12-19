@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>First cards by position · Celery on BNB Chain</title>
+<meta name="description" content="Read the first confirmed cards at all eight positions during the weekend. Check the BNB required for a draw before deciding.">
+<link rel="canonical" href="https://celery-web.github.io/leaf-lab/collection.html">
+<link rel="alternate" type="application/json" href="collection.json" title="How to read this record">
+<link rel="alternate" type="application/json" href="album-board.json" title="Verified snapshot">
+<link rel="icon" href="leaf.svg">
+<link rel="stylesheet" href="album.css">
+</head>
+<body>
+<main>
+<header><a href="./" class="brand"><img width="34" height="34" src="leaf.svg" alt="">celery<span>.</span></a>
+<p id="mast">CARD RECORD</p>
+<select id="language" aria-label="Language"><option value="en">English</option><option value="zh">中文</option></select>
+</header>
+<section class="book" aria-labelledby="drawHead">
+ <div class="subtop"><div><p class="eyebrow" id="chain">BNB CHAIN · DRAW ALBUM</p><h1 id="drawHead">Which card will land first?</h1></div><b id="meter">– / 8</b></div>
+ <p id="desc">The first card drawn at each position gets a spot here. All players share one album.</p>
+ <div id="ledger" role="list"></div>
+ <p id="through"></p>
+ <div class="next">
+  <div><h2 class="charge" id="real">What a draw costs</h2><p id="fees">An eligible first Standard draw waives one card price. You need a slot or credit. Have enough BNB for the full amount shown up front, including the Keeper reserve and any additional cards, plus network gas. Unused funds return on success. Accepted draws are random and nonrefundable.</p></div>
+  <div class="links"><a class="action" id="cost" href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer">Preview BNB costs ↗</a><a id="play" href="pack.html" class="under">Open a free practice pack</a></div>
+ </div>
+</section>
+<details><summary id="questions">What counts in this record?</summary>
+ <p id="rules"></p><p id="policy"></p>
+ <div class="refs"><a href="collection.json" id="data">Record format</a><a href="album-board.json" id="raw">Snapshot</a><a id="check" href="https://github.com/celery-web/leaf-lab/blob/main/album-check.mjs">Source code</a></div>
+</details>
+<noscript>Read the <a href="collection.json">rules</a> and <a href="album-board.json">verified snapshot</a>.</noscript>
+<footer><a id="home" href="https://celery.trade/">Celery home ↗</a><a id="six" href="six.html#lookup">Score a card</a><a id="agent" href="https://app.celery.trade/agents/">Agent guide ↗</a></footer>
+</main>
+<script type="module" src="collection-page.mjs"></script>
+</body>
+</html>

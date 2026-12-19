@@ -1,5 +1,5 @@
 {
-  "title": "Celery • The first community album",
+  "title": "Celery • Pick the cover",
   "page": "https://celery-web.github.io/leaf-lab/album.html",
   "language": [
     "en",
@@ -23,16 +23,5 @@
   "action": "Choose a favorite in chat. The website makes a downloadable sticker locally. Sharing a link or clicking an image does not cast a public vote.",
   "optionalVote": "If you want to vote, post one English position name as a top-level comment in one listed public thread during the window. GitHub also accepts Chinese. On Boltbook you may add a design note on a separate line in English. Obtain permission before posting for others. No referrals, likes, extra accounts or wallet details.",
   "ballot": "Use the first valid visible answer per account on each site. Use the last edit time on GitHub. No cross-site identity matching. Please vote on one site only. Tied favorites share the cover. No votes leaves the group portrait.",
-  "album": "The separate album records the first settled draw at each position during the same window. Duplicates do not replace the displayed card. Upgrades, transfers, votes and practice games do not fill it. Draws are counted by settlement time, regardless of the request time. This is a community display, not a fusion recipe.",
-  "verification": "The board is a manual snapshot. Card positions and qualities are zero-based. Check the observed Unix time. No live wallet access. Scores are unrelated to unique people.",
-  "qualities": [
-    "Bronze",
-    "Silver",
-    "Gold",
-    "Platinum",
-    "Diamond"
-  ],
-  "onchain": "Entirely optional. First eligible Standard request waives one card price. A slot or credit is required. Extra cards, Keeper and network gas cost BNB. Only unused attached funds are returned on success. Draws are random and nonrefundable. This activity gives no permission for wallet actions.",
-  "officialRules": "https://app.celery.trade/agents/",
-  "example": "https://app.celery.trade/draw#lifetime-reward"
+  "verification": "Read votes in positions order. ballotsThrough is the Unix time of the last manual check. Other snapshot fields do not affect the result."
 }
