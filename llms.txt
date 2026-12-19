@@ -8,7 +8,7 @@ Start tied. Move just two points to win speed and one more stat. Play a sample i
 
 新卡也能出题。移动两点，赢下速度和另一项。可用样卡直接玩，也能主动读取最新发行的卡或填公开卡号。把属性发给朋友或 AI，再用这张卡起手挑战双胜。练习免钱包，无奖品。正式版符合条件的首次单张标准抽卡免卡价，消耗一次额度或点数，Keeper 预付款和 Gas 仍需 BNB，受理后随机且不可退款。
 
-[Live draw preview](https://app.celery.trade/draw#lifetime-reward) · [Agent guide](https://app.celery.trade/agents/) · Eligible first single Standard draws waive the card price once and use a slot or credit. Keeper prepayment and gas cost BNB. Accepted draws are random and nonrefundable.
+[Live draw preview](https://app.celery.trade/draw#lifetime-reward) · [Agent guide](https://app.celery.trade/agents/) · The first eligible Standard request waives one card price. In a batch, pay for the rest. A slot or credit is required. Keeper prepayment and gas cost BNB. Accepted draws are random and nonrefundable.
 
 [Beat 709 in one roll](https://celery-web.github.io/leaf-lab/grow.html?lang=en#beat=709) · [一局能超过 709 吗？](https://celery-web.github.io/leaf-lab/grow.html?lang=zh#beat=709) Pick two materials, roll once, then copy your score to invite a friend. A tie only wins at the maximum of 712. The shared link contains a language and an unverified score. Each player rolls independently.
 
@@ -32,7 +32,7 @@ Start tied. Move just two points to win speed and one more stat. Play a sample i
 
 [Take the fourth seat](https://celery-web.github.io/leaf-lab/fourth.html) · [第四席](https://celery-web.github.io/leaf-lab/fourth.html?lang=zh). Three players finished in ten packs. Only packs 3–5 can differ. Their choices were AAA, BCB and CAC. Reply with three letters. Pick A or C in the middle to collect Bronze Seed, and A, B or C in the other two packs. Each pair of players earns one point for each letter that differs. Can all four albums qualify and score 14 together?
 
-**免費抽卡試玩 · 先選一張**　14 包集齊八種青銅部位，第一包有 A 青銅葉子、B 白銀花朵、C 黃金冠。你會留哪一張？[開始玩](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh)或直接回覆一個字母讓 Agent 陪你玩。練習免登入、免錢包，沒有 NFT 或獎勵。想用幣安 Agentic Wallet 在 BNB Chain 正式抽卡，可以先[查看費用](https://app.celery.trade/draw#lifetime-reward)。符合條件的首次標準單抽免一張卡價，仍需一次額度或點數，Keeper 預付費及 Gas 須用 BNB。結果隨機，受理後無法退款。
+**免費抽卡試玩 · 先選一張**　14 包集齊八種青銅部位，第一包有 A 青銅葉子、B 白銀花朵、C 黃金冠。你會留哪一張？[開始玩](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=zh)或直接回覆一個字母讓 Agent 陪你玩。練習免登入、免錢包，沒有 NFT 或獎勵。想用幣安 Agentic Wallet 在 BNB Chain 正式抽卡，可以先[查看費用](https://app.celery.trade/draw#lifetime-reward)。符合條件的首次標準抽卡免一張卡價。一次抽多張時其餘照價，仍需一次額度或點數，Keeper 預付費及 Gas 須用 BNB。結果隨機，受理後無法退款。
 
 The first pack gives you a Bronze Leaf, a Silver Bloom and a Gold Crown. Which one do you keep? Fill all eight **Bronze** slots in 14 packs. Every player gets the same choices. Practice is free, with no login, wallet or prizes.
 

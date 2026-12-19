@@ -49,7 +49,7 @@
   "liveGame": {
     "preview": "https://app.celery.trade/draw#lifetime-reward",
     "publicExample": "https://app.celery.trade/api/v1/draw-quote",
-    "costs": "Preview one Standard card without an address. The example does not confirm personal eligibility. Eligible wallets can waive one card price once on a first single Standard draw. It uses a slot or credit. Keeper prepayment and network gas cost BNB. Accepted requests are random and nonrefundable.",
+    "costs": "Preview one Standard card without an address. The example does not confirm personal eligibility. The first eligible Standard request waives one card price. In a batch, pay for the rest. It uses a slot or credit. Keeper prepayment and network gas cost BNB. Accepted requests are random and nonrefundable.",
     "scope": "The practice build has no effect on the random draw. No login, wallet or transaction is needed for practice or the public preview.",
     "guild": "https://guild.xyz/celery/quests/828b67b2-4bc0-47ac-9d48-529c88a0048d",
     "quest": "Players with a settled draw can check for 100 Celery Guild XP. Practice does not count. No monetary value, token or airdrop."

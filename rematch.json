@@ -46,6 +46,6 @@
   "share": "Append #start=ATK-DEF-SPD for a puzzle with your own unverified starting values. No address, card ID or answer is required. The browser also has an optional public BNB Chain lookup. No lookup runs from a shared link.",
   "liveGame": {
     "preview": "https://app.celery.trade/draw#lifetime-reward",
-    "terms": "Optional. Eligible first single Standard draw waives one card price. A slot or credit and BNB for Keeper prepayment and gas are required. Random, nonrefundable once accepted. No practice result affects the draw."
+    "terms": "Optional. The first eligible Standard request waives one card price. In a batch, pay for the rest. A slot or credit and BNB for Keeper prepayment and gas are required. Random, nonrefundable once accepted. No practice result affects the draw."
   }
 }

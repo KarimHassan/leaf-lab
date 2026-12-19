@@ -106,8 +106,8 @@ function render() {
     'BSC 区块 '+rules.block+' 的规则快照。正式升阶要另备两张符合条件的青铜 T1。无论成败，主卡保留，两张材料和费用都会消耗。按示例计算需 '+fee+' CELERY，另用 BNB 支付 Keeper 和 Gas。操作前要重新核价。')
   set('rules','See the upgrade rules ↗','查看正式升阶规则 ↗')
   set('live','Your first Celery card','抽一张自己的卡')
-  set('fees','On BNB Chain, eligible first Standard draws waive one card price. You need a slot or credit and BNB for Keeper prepayment and gas. Cards are random. No refunds once accepted.',
-    'BNB Chain 上，符合条件的首次标准单抽免一张卡价。仍需一次额度或额外次数，用 BNB 预付 Keeper 并支付网络 Gas。抽卡随机，受理后不可退款。')
+  set('fees','The first eligible Standard request waives one card price. In a batch, pay for the rest. You need a slot or credit and BNB for Keeper prepayment and gas. Cards are random. No refunds once accepted.',
+    'BNB Chain 上，符合条件的首次 Standard 抽卡免一张卡价。一次抽多张，其余照价。仍需一次额度或额外次数，用 BNB 预付 Keeper 并支付网络 Gas。抽卡随机，受理后不可退款。')
   set('draw','See first draw costs ↗','先看首抽费用 ↗')
   set('receipt','Leaf #2 cost 0.0000724402 BNB with gas','叶子 #2 含 Gas 实付 0.0000724402 BNB')
   $('receipt').href = 'replay.html?lang='+lang()+'&card=leaf#ticket'

@@ -1,6 +1,6 @@
 @font-face{font-family:Space;src:url(space-grotesk-bold.ttf);font-display:swap}
 @font-face{font-family:Pixel;src:url(silkscreen.ttf);font-display:swap}
-@font-face{font-family:Han;src:url(grow-cn.woff2);font-display:swap}
+@font-face{font-family:Han;src:url(grow-cn.woff2?v=2);font-display:swap}
 :root{--ink:#153e2d;--base:#f5f7e9;--paper:#fffef8;--lime:#cefa68;--line:2px solid var(--ink);--edge:0 3px 0 var(--ink)}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:radial-gradient(#ced8bc 1px,transparent 1px) 0 0/14px 14px,var(--base);font:16px/1.4 Space,Han,system-ui,sans-serif}

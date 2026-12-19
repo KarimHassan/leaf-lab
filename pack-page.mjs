@@ -259,9 +259,9 @@ function render(){
   text('album',t('Your set','图鉴','図鑑'))
   $('grade').replaceChildren(...qualities.map((_,i)=>new Option(q(i),String(i))))
   text('live',t('Draw on BNB Chain','在 BNB Chain 正式抽卡','BNB Chain の本編'))
-  text('cost',t('The live game assigns one random card per draw. An eligible address can waive the Standard card price once. A draw uses a slot or credit. Keeper prepayment and network gas still cost BNB. Accepted draws are nonrefundable.',
-    '正式游戏每抽随机获得一张卡，无法三选一。符合条件的地址可免一次 Standard 卡价，消耗一次额度或额外次数。仍需用 BNB 预付 Keeper 费用并支付网络 Gas。请求受理后不可退款。',
-      '本編では1回につきランダムに1枚が出ます。条件を満たすアドレスは初回のStandardカード1枚分が無料。抽選枠またはクレジットを1回分使い、Keeperへの前払いとネットワークのガス代にはBNBが必要です。受付後の返金はできません。'))
+  text('cost',t('The live game assigns one random card per draw. The first eligible Standard request waives one card price. In a batch, pay for the rest. A draw uses a slot or credit. Keeper prepayment and network gas still cost BNB. Accepted draws are nonrefundable.',
+    '正式游戏每抽随机获得一张卡，无法三选一。符合条件的首次 Standard 抽卡免一张卡价。一次抽多张，其余照价。消耗一次额度或额外次数。仍需用 BNB 预付 Keeper 费用并支付网络 Gas。请求受理后不可退款。',
+      '本編では1回につきランダムに1枚が出ます。条件を満たすと初回のStandard抽選で1枚分が無料。まとめて引く場合も無料は1枚分だけです。抽選枠またはクレジットを1回分使い、Keeperへの前払いとネットワークのガス代にはBNBが必要です。受付後の返金はできません。'))
   $('fees').hidden=!racing&&picked===-1
   // Keep a single preview link so replay and language changes never duplicate it.
   const finished=done()
@@ -269,9 +269,9 @@ function render(){
   if($('review').parentElement!==destination)destination.append($('review'))
   $('first-look').hidden=!finished
   text('first-terms',t(
-    'Practice cards stay here. Live draws are random. Eligible wallets get one Standard card price waived. Each draw uses a slot or credit plus BNB for Keeper prepayment and gas. No refunds once accepted.',
-    '练习卡不带入正式游戏。正式抽卡随机发牌，符合条件可免一次 Standard 卡价。消耗一次额度或额外次数，仍需用 BNB 预付 Keeper 费用并支付 Gas。受理后不可退款。',
-    '練習カードは引き継げません。本編はランダム抽選。条件を満たすとStandardのカード代が1回無料。抽選枠かクレジットを1回分使い、Keeperの前払いとガス代にBNBが必要です。受付後の返金はできません。'))
+    'Practice cards stay here. Live draws are random. The first eligible Standard request waives one card price. In a batch, pay for the rest. Each draw uses a slot or credit plus BNB for Keeper prepayment and gas. No refunds once accepted.',
+    '练习卡不带入正式游戏。正式抽卡随机发牌。符合条件的首次 Standard 抽卡免一张卡价。一次抽多张，其余照价。消耗一次额度或额外次数，仍需用 BNB 预付 Keeper 费用并支付 Gas。受理后不可退款。',
+    '練習カードは引き継げません。本編はランダム抽選。条件を満たすと初回のStandard抽選で1枚分が無料。まとめて引く場合も無料は1枚分だけです。抽選枠かクレジットを1回分使い、Keeperの前払いとガス代にBNBが必要です。受付後の返金はできません。'))
   text('fees',finished?t('See two actual draw costs ↓','看两笔首抽实付费用 ↓','初回の支払い例を2件見る ↓'):
     t('First draw costs · BNB ↓','正式首抽费用 · BNB ↓','本編の初回費用を見る ↓'))
   text('check',t('Example costs ↗','看示例费用 ↗','費用例（英語）↗'))

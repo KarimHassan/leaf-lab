@@ -92,3 +92,21 @@ test('two edits can rescue a 7/8 blind run on pack 11 or pack 14', () => {
     {picks:'ACAAAACBACA', edits:2}
   ])
 })
+
+test('practice handoffs distinguish a one-card waiver from a free batch', () => {
+  const entries = ['README.md', 'llms.txt', 'agent-id.html', 'budget-page.mjs',
+    'pack.html', 'pack-page.mjs', 'duel.json', 'rematch.json', 'grow.json',
+    'media/index.html', 'nohumans/celery-leaf-lab.html', 'skills/celery-leaf-lab/SKILL.md',
+    ...['duel', 'rematch', 'grow'].flatMap(game => [game+'.html', game+'-page.mjs'])]
+  for (const page of entries) {
+    const body = read(page)
+    assert.match(body, /In a batch, pay for the rest\./, page)
+    for (const term of [/Keeper/i, /gas/i, /BNB/, /slot or (extra )?credit/i]) assert.match(body, term, page)
+    assert.doesNotMatch(body, /first single Standard|首次单抽|首次标准单抽|標準單抽|Standard単発/i, page)
+  }
+  const ja = read('media/ja.html')
+  const subtitle = read('media/celery-v1-ja.srt').split('\n')[2]
+  assert.match(subtitle, /カード1枚分が無料/)
+  assert.ok(ja.includes(subtitle))
+  assert.match(ja, /残りのカードは有料/)
+})

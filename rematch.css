@@ -1,5 +1,5 @@
 @font-face{font-family:Space;src:url(space-grotesk-bold.ttf);font-display:swap}
-@font-face{font-family:Han;src:url(rematch-cn.ttf);font-display:swap}
+@font-face{font-family:Han;src:url(rematch-cn.ttf?v=2);font-display:swap}
 :root{--ink:#153e2b;--lime:#cef567;--paper:#fffef7;--tint:#e7efdb;--edge:2px solid var(--ink)}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.38 Space,Han,system-ui,sans-serif;color:var(--ink);background:radial-gradient(#c8d9b8 1px,transparent 1px) 0 0/15px 15px,#f2f5e7}

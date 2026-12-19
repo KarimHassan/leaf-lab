@@ -61,6 +61,6 @@
   },
   "liveGame": {
     "draw": "https://app.celery.trade/draw#lifetime-reward",
-    "terms": "Optional. Eligible first single Standard draw can waive one card price. Requires a slot or credit and BNB for Keeper prepayment and gas. Random. No refund once accepted. Check a personal quote and obtain separate approval before any action. The 3v3 ladder is a preview."
+    "terms": "Optional. The first eligible Standard request waives one card price. In a batch, pay for the rest. Requires a slot or credit and BNB for Keeper prepayment and gas. Random. No refund once accepted. Check a personal quote and obtain separate approval before any action. The 3v3 ladder is a preview."
   }
 }

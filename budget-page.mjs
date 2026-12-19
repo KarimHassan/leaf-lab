@@ -97,8 +97,8 @@ function render(){
     label('capTag','REQUEST CEILING · EXAMPLE','示例 · 请求上限')
     $('sampleCap').textContent=estimate.maxRequestBNB+' BNB'
     label('costToggle','Where did the BNB go?','查看费用明细')
-    label('costRules','Eligible players pay no card price on their first single Standard draw. You still need a slot or credit and BNB for Keeper and gas. Draws are random and nonrefundable.',
-      '符合条件的首抽免一张 Standard 卡价，仍消耗额度，需用 BNB 预付 Keeper 并支付 Gas。抽卡随机，受理后不可退款。')
+    label('costRules','The first eligible Standard request waives one card price. In a batch, pay for the rest. You still need a slot or credit and BNB for Keeper and gas. Draws are random and nonrefundable.',
+      '符合条件的首次 Standard 抽卡免一张卡价。一次抽多张，其余照价。仍消耗额度或额外次数，需用 BNB 预付 Keeper 并支付 Gas。抽卡随机，受理后不可退款。')
     label('costPlay','Preview one Standard card ↗','查看一张 Standard 报价 ↗')
     rows.push([t('BNB sent','交易附带金额'),card.attachedBNB],
       [t('Gas limit','Gas 上限'),r.gasLimit,'gas'],
