@@ -125,10 +125,11 @@ details p{margin:10px 0 0;font-size:15px}
 <div id="build" hidden>
 <button id="two-goals" aria-pressed="false"></button>
 <label id="buildGoal" for="defense"></label>
+<p id="practiceNote"></p>
 <output id="points" for="defense"></output>
 <div id="tune">
 <button id="minus" aria-controls="defense">−1</button>
-<input id="defense" type="range" min="1" aria-describedby="score">
+<input id="defense" type="range" min="1" aria-describedby="practiceNote score">
 <button id="plus" aria-controls="defense">+1</button>
 </div>
 <p id="score" role="status"></p>
@@ -474,6 +475,7 @@ function render(){
   byId("duelGo").href="duel.html?lang="+t("en","zh")
   byId("duelGo").textContent=t("Beat 594 speed","594 SPD")
   byId('lang').textContent=t('中文','English')
+  byId('practiceNote').textContent=t('Practice only. Moving points here won’t change your live card.','配点仅用于练习，不影响实卡属性。')
   byId('title').textContent=t('Two pulls. Which would you keep?','两张卡，你想养哪张？')
   byId('estimate').textContent=t('Check card price','查看卡价')
   byId('budgetLink').href='offer.html?lang='+t('en','zh')+'#budget'
