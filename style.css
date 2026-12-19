@@ -17,7 +17,7 @@ button:active,a:active{transform:translateY(2px)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ba4393;outline-offset:3px}
 button:disabled{opacity:.55;cursor:default}
 .badge{margin-left:auto;font-size:13px}
-#albumChallenge:not([hidden]){display:flex;align-items:center;justify-content:center;gap:12px;min-height:42px;background:var(--mint);box-shadow:2px 2px var(--ink)}
+#albumChallenge:not([hidden]){display:flex;align-items:center;justify-content:center;gap:12px;min-height:42px;background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:3px;font-size:15px}
 #albumChallenge::before{content:'';width:11px;height:15px;border:2px solid;border-radius:3px;background:var(--milk);box-shadow:-3px 0 #ffba78,-5px 0 var(--ink);transform:rotate(9deg)}
 #albumChallenge:hover{background:#e3ffa6}
 @media(max-width:760px){
@@ -40,6 +40,8 @@ img{display:block;width:100%;border-block:2px solid var(--ink);image-rendering:p
 h1{font-size:clamp(26px,4vw,38px);line-height:1.05;margin:15px 0 7px;letter-spacing:-1.5px}
 #goal{font-size:17px;min-height:45px;line-height:1.32}
 .stat{height:53px;width:100%;margin-top:9px;border-color:#dbdfcf;display:grid;grid-template-columns:54px 50px 1fr 70px;text-align:left}
+.stat.start{background:var(--mint);border-color:var(--ink);box-shadow:0 3px var(--ink)}
+.stat.start small{background:var(--ink);color:var(--milk)}
 .stat[aria-pressed=true]{border-color:var(--ink);background:#e7fdb5}
 .stat b{font:17px Pixel}
 .stat em{height:11px;border-radius:3px;background:#e4e8db;overflow:hidden}

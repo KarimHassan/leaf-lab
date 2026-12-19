@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id)
 const tags = ['ATK','DEF','SPD']
 const base = [250,156,594]
 const levels = [
-  {title:['Save the sprinter','保住速度'],goal:['Keep 594 SPD. Raise DEF to 200 or more.','速度保持 594，防御至少 200。'],ok:([a,d,s])=>s===594 && d>=200,lock:2},
+  {title:['Save the sprinter','保住速度'],goal:['Lock SPD at 594. Slide left to raise DEF to 200 or more.','点 SPD 锁定 594 速度，左滑让 DEF 达到 200 或以上。'],ok:([a,d,s])=>s===594 && d>=200,lock:2},
   {title:['Build a wall','铜墙铁壁'],goal:['Keep 250 ATK. Reach 400 DEF and at least 300 SPD.','攻击保持 250，防御至少 400，速度至少 300。'],ok:([a,d,s])=>a===250 && d>=400 && s>=300,lock:0},
   {title:['A close race','势均力敌'],goal:['Keep 156 DEF. Give ATK a 10–40 point lead over SPD.','防御保持 156，攻击比速度高 10 到 40 点。'],ok:([a,d,s])=>d===156 && a-s>=10 && a-s<=40,lock:1}
 ]
@@ -109,7 +109,7 @@ function draw(){
   $('lang').textContent=t('中文','English')
   const albumChallenge = $('albumChallenge')
   albumChallenge.hidden = relay !== null
-  albumChallenge.textContent = t('Play the 14-pack challenge →','和 AI 比一比 · 14 包集卡挑战 →')
+  albumChallenge.textContent = t('Switch to the 14-pack game →','切换到 14 包集卡挑战 →')
   albumChallenge.href = 'pack.html?race=14&lang='+t('en','zh')
   $('total').textContent=t('1,000 POINTS','1,000 属性点')
   $('reset').textContent=t('Restart','重新开始')
@@ -128,7 +128,9 @@ function draw(){
     row.disabled=done || Boolean(relay)
     row.querySelector('span').textContent=points[i]
     row.querySelector('i').style.width=points[i]/10+'%'
-    row.querySelector('small').textContent=changed?(i===lock?t('Unlock','解锁'):t('Switch','更换')):
+    const start=level===0 && lock<0 && i===task.lock
+    row.classList.toggle('start',start)
+    row.querySelector('small').textContent=start?t('Start','开始'):changed?(i===lock?t('Unlock','解锁'):t('Switch','更换')):
       i===lock?t('Locked','已锁定'):t('Lock','锁定')
   })
   const [a,b]=moving()
@@ -158,11 +160,14 @@ function draw(){
   if(lock>=0)$('split').setAttribute('aria-valuetext',tags[a]+' '+points[a]+', '+tags[b]+' '+points[b])
   else $('split').removeAttribute('aria-valuetext')
   $('advice').textContent=done?t('Practice complete. Your build stays here.','练习结束。配点仅限本局。'):
+    lock<0 && level===0?t('Tap the green SPD row to start.','点绿色的 SPD 行开始。'):
     lock<0?t('Lock one stat. Then slide to split the remaining points.','锁定一项属性，再拖动滑块分配剩余点数。'):
     level===2 && lock===1?raceFeedback(points,zh):
     cleared()?t('Perfect fit! Your build meets every target.','达标啦！这套配点满足了所有条件。'):
+    level===0 && lock===task.lock?t('Slide left. DEF needs '+(200-points[1])+' more.','向左拖动，防御还差 '+(200-points[1])+' 点。'):
+    level===0?t('Lock SPD to keep your speed at 594.','点 SPD 锁住 594 速度。'):
     hint?(lock!==task.lock?t('Try locking ','试试锁定 ')+tags[task.lock]+t('.','。'):
-      [t('Move the slider left to give DEF more points.','向左拖动，给防御多分一些点。'),t('Aim for 400–450 DEF.','试着把防御调到 400 到 450 之间。')][level]):
+      t('Aim for 400–450 DEF.','试着把防御调到 400 到 450 之间。')):
     t('Slide right for more '+tags[a]+', left for more '+tags[b]+'.','向左拖动提高 '+tags[b]+'，反向提高 '+tags[a]+'。')
   $('action').disabled=!done && lock<0
   $('action').textContent=done?t('Play again','再玩一次'):cleared()?(level===2?t('Finish  ★','完成挑战  ★'):t('Next stage  →','下一关  →')):t('Check my build','检查配点')

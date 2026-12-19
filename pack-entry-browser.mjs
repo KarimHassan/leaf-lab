@@ -24,6 +24,27 @@ test('resume a first pick once without affecting shared races or free play', asy
   })
   const start = base+'pack.html?race=14&lang=en'
   const selected = page.locator('#hand .picked')
+  for (const [locale,rule,notice,noBronze] of [
+    ['en', /8 different Bronze/i, /random.+BNB/i, /No Bronze/],
+    ['zh', /8 个不同的青铜/, /随机.+BNB/, /没有青铜/],
+    ['ja', /ブロンズ.*8種/, /ランダム.+BNB/, /ブロンズなし/],
+  ]) {
+    await page.goto(base+'pack.html?race=14&lang='+locale)
+    const hand=page.locator('#hand button')
+    await hand.first().waitFor()
+    assert.match(await page.innerText('#rule'),rule)
+    assert.match(await page.innerText('#fees'),notice)
+    assert.equal(await selected.count(),0)
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    await hand.nth(2).click()
+    assert.equal(await page.innerText('#count'),'0 / 8')
+    await page.locator('#open').click()
+    await hand.first().click()
+    await page.locator('#open').click()
+    assert.match(await page.innerText('#tip'),noBronze)
+    await hand.nth(1).click()
+    assert.equal(await page.innerText('#count'),'1 / 8')
+  }
   for(const [i,letter] of Array.from('ABC').entries()){
     await page.goto(start+'#first='+letter)
     await selected.waitFor()

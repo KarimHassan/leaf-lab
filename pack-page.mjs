@@ -19,7 +19,7 @@ let collection=new Set(),round=0,grade=0,code='',cards=[],picked=-1,duplicate=fa
 const racing=new URLSearchParams(location.search).get('race')==='14'
 let moves=''
 const done=()=>racing&&raceScore(moves).done
-// In this deck, packs 3 and 5 contain no Bronze. Ten is the fastest finish.
+// Ten is the fastest finish. Some packs have no Bronze at all.
 const fastest=()=>done()&&moves.length===10
 const raceURL=()=> 'https://celery-web.github.io/leaf-lab/pack.html?race=14&lang='+locale
 let rival=racing?sharedRace(location.hash):null
@@ -247,9 +247,9 @@ function render(){
   if(racing){
     text('title',t('Bronze in 14 packs','14 包集齐青铜套装','14パックで全8種'))
     text('round',t('PACK ','第 ','パック ')+round+' / 14')
-    text('rule',t('Eight Bronze positions. Keep one per pack. Same hands for everyone. No wallet or prizes.',
-      '每包留一张，集齐八个青铜部位。所有人牌序相同，无需钱包，没有奖励。',
-      '毎回3枚から1枚を選び、ブロンズを8種集めよう。カードの順番は全員同じ。ウォレット不要、賞品なし。'))
+    text('rule',t('Tap one card per pack. Collect 8 different Bronze pieces. No wallet or prizes.',
+      '每包点选一张，集齐 8 个不同的青铜部位。无需钱包，没有奖励。',
+      '毎回3枚から1枚を選び、ブロンズを全8種集めよう。ウォレット不要、賞品なし。'))
     if(done())text('open',t('Replay','再来一局','もう一度'))
     text('share',done()?t('Share run','分享这局','結果をシェア'):t('Invite a friend','邀请朋友','友達を招待'))
   }
@@ -273,7 +273,7 @@ function render(){
     '练习卡不带入正式游戏。正式抽卡随机发牌。符合条件的首次 Standard 抽卡免一张卡价。一次抽多张，其余照价。消耗一次额度或额外次数，仍需用 BNB 预付 Keeper 费用并支付 Gas。受理后不可退款。',
     '練習カードは引き継げません。本編はランダム抽選。条件を満たすと初回のStandard抽選で1枚分が無料。まとめて引く場合も無料は1枚分だけです。抽選枠かクレジットを1回分使い、Keeperの前払いとガス代にBNBが必要です。受付後の返金はできません。'))
   text('fees',finished?t('See two actual draw costs ↓','看两笔首抽实付费用 ↓','初回の支払い例を2件見る ↓'):
-    t('First draw costs · BNB ↓','正式首抽费用 · BNB ↓','本編の初回費用を見る ↓'))
+    t('Live draws are random · BNB costs ↓','正式版随机抽卡 · 查看 BNB 费用 ↓','本編はランダム抽選 · BNB 費用 ↓'))
   text('check',t('Example costs ↗','看示例费用 ↗','費用例（英語）↗'))
   text('watch',t('For 1 Standard, “Check my quote” opens the “Watch an address” form. Confirming saves your public address in your browser and sends it to the RPC provider. No address is needed for the sample.',
     '看示例无需地址。查个人报价时，保留 1 张 Standard，点「Check my quote」就能在「Watch an address」里填写公开地址。确认后浏览器会保存地址并发给 RPC 服务商查询。',
@@ -345,12 +345,18 @@ function render(){
     t(' added to your set!','已加入图鉴！','を図鑑に追加！')))
   if(racing && picked===-1){
     const same=matchingPicks(cards)
-    if(same.length){
+    if(round===1){
+      text('tip',t('Silver and Gold add no points.',
+        '只有青铜计分。白银和黄金都不加分。','シルバーとゴールドは0点。'))
+    }else if(!same.length && !cards.some(c=>c.quality===0)){
+      text('tip',t('No Bronze this time. Pick any card to move on.',
+        '这包没有青铜，选任意一张继续。','今回はブロンズなし。好きな1枚を選んで進もう。'))
+    }else if(same.length){
       const match=cards['ABC'.indexOf(same[0])]
       const card=name(match),bronze=match.quality===0
-      text('tip',t(same.join(' & ')+' both give '+card+'. '+(bronze?'Same slot, different replay letters.':'Neither adds a Bronze piece.'),
-        same.join(' 和 ')+' 都是'+card+'。'+(bronze?'图鉴中都是同一格。':'青铜进度不变。'),
-        same.join('と')+'はどちらも'+card+'。'+(bronze?'図鑑は同じで、記録の文字だけが変わります。':'ブロンズの図鑑は変わりません。')))
+      text('tip',t(same.join(' & ')+' both give '+card+'. '+(bronze?'Same slot, different replay letters.':'No Bronze here. Pick any card.'),
+        same.join(' 和 ')+' 都是'+card+'。'+(bronze?'图鉴中都是同一格。':'没有青铜，任选一张。'),
+        same.join('と')+'はどちらも'+card+'。'+(bronze?'図鑑は同じで、記録の文字だけが変わります。':'ブロンズなし。好きな1枚を選ぼう。')))
     }
   }
   const hint=$('lookahead')
