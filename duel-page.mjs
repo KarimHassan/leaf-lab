@@ -163,13 +163,13 @@ function render(){
   txt('live','What will your first card roll?','你的第一张实卡会有多少速度？','Como será sua primeira carta?','Seperti apa kartu pertamamu?')
   txt('fees','Eligible wallets get the card price waived once on their first single Standard draw. A draw uses one slot or credit. Keeper prepayment and gas cost BNB. Accepted draws are random and nonrefundable.','符合条件的地址首次单抽 Standard 可免一次卡价。消耗一次额度或额外次数，仍需用 BNB 预付 Keeper 费用并支付网络 Gas。抽卡结果随机，受理后不可退款。','Ao tirar uma única carta Standard pela primeira vez, carteiras elegíveis não pagam o preço da carta. Você usa uma tentativa ou um crédito e precisa de BNB para adiantar a taxa do Keeper e pagar o gas da rede. A carta é aleatória. Após a aceitação do pedido, não há reembolso.','Jika dompetmu memenuhi syarat, biaya kartu bisa dibebaskan sekali saat pertama kali kamu melakukan draw Standard untuk satu kartu. Kamu tetap memakai satu slot atau satu kredit tambahan dan perlu BNB untuk membayar biaya Keeper di muka serta gas jaringan. Hasil draw acak. Setelah permintaan diterima, biaya tidak bisa dikembalikan.')
   txt('preview','Preview without an address ↗','免地址预览费用 ↗','Simular sem endereço (em inglês) ↗','Lihat contoh biaya tanpa alamat dompet (bahasa Inggris) ↗')
-  txt('after','Preview a draw · Keeper and gas cost BNB ↗','预览费用 · Keeper 和 Gas 需 BNB ↗','Ver custos · Keeper e gas em BNB ↗','Cek biaya draw · Keeper dan gas dibayar dengan BNB ↗')
+  txt('after','Draw costs · Keeper + gas in BNB ↗','预览费用 · Keeper 和 Gas 需 BNB ↗','Ver custos · Keeper e gas em BNB ↗','Biaya draw · Keeper + gas dalam BNB ↗')
   txt('ladder','3v3 preview ↗','3v3 预览 ↗','Prévia 3v3 ↗','Pratinjau mode peringkat 3v3 ↗')
   txt('guild','Already drawn? Check 100 Guild XP · no cash value ↗','已抽过卡？查看 100 点公会经验 · 无现金价值 ↗','Já tirou uma carta? Confira 100 XP no Guild, sem valor em dinheiro ↗','Sudah dapat kartu dari draw? Cek 100 XP di Guild. XP tidak bernilai uang ↗')
   txt('costs','First draw costs ↓','首抽费用 ↓','Custo da 1ª carta ↓','Biaya draw pertama ↓')
   txt('mode',pair?'← One-card challenge':'Two-card challenge →',pair?'← 单卡挑战':'双卡挑战 →',pair?'← Uma carta':'Duas cartas →',pair?'← Satu kartu':'Dua kartu →')
   $('table').classList.toggle('pair',pair)
-  for(const id of ['flower','silver','ba','bd','bs'])$(id).hidden=!pair
+  for(const id of ['flower','silver','ba','bd','bs','gapBloom','fa','fd','fs'])$(id).hidden=!pair
   for(const [i,id] of ['ba','bd','bs'].entries())$(id).textContent=bloom[i]
   if(pair){
     txt('title','Beat both cards','一组配点，赢两张卡','Vença as duas cartas','Kalahkan kedua kartu')
@@ -178,8 +178,9 @@ function render(){
     txt('source','Two real draw snapshots','两次实抽的属性快照','Duas cartas reais','Dua kartu asli')
     txt('other','Leaf','叶子','Folha','Leaf')
     txt('silver','Bloom','花朵','Flor','Bloom')
-    txt('challenge','Split 1,000 points. Beat each card on speed and one other stat. How much attack can you keep?','分配 1,000 点。对每张卡都要赢速度，再赢攻击或防御。你最多能保留多少攻击？','Com 1.000 pontos, supere cada carta em velocidade e em ataque ou defesa. Quanto ataque dá para manter?','Bagi 1.000 poin. Ungguli tiap kartu dalam kecepatan (SPD) dan juga dalam serangan (ATK) atau pertahanan (DEF). Berapa poin ATK yang bisa kamu pertahankan?')
+    txt('challenge','Win speed and one more stat per card. Ties don’t count. How much of your 1,000 can you keep in ATK?','分配 1,000 点。每张都要赢速度，再赢攻击或防御。平局不算赢。最多能留多少攻击？','Vença em VEL e em ATQ ou DEF contra cada carta. Empate não vale. Dos 1.000 pontos, quantos sobram em ATQ?','Menang SPD dan ATK atau DEF tiap kartu. Seri tak dihitung. Dari 1.000 poin, berapa ATK tersisa?')
     txt('gap','vs Leaf','比叶子','vs. Folha','vs Leaf')
+    txt('gapBloom','vs Bloom','比花朵','vs. Flor','vs Bloom')
     txt('share','Share stats','分享配点','Enviar pontos','Bagikan poin')
     txt('sample','Try a close call','试试差一点的解','Testar exemplo','Coba selisih 1 poin')
     txt('privacy','Share only these three practice stats. Anyone can replay your run. No wallet, prizes or live battles.','分享链接只带本局三项练习数值，所有人都能复盘。练习无需钱包，没有奖励，天梯尚未开放。','O link só inclui os três valores do treino. Qualquer pessoa pode tentar. Não precisa de carteira. Sem prêmios ou batalhas ao vivo.','Tautan hanya memuat tiga angka latihanmu. Siapa pun bisa mencoba lagi dengan angka itu. Latihan gratis tanpa dompet dan tanpa hadiah. Mode peringkat hanya tersedia sebagai pratinjau.')
@@ -212,6 +213,13 @@ function render(){
   else show()
   lastHash=location.hash
 }
+function gaps(ids,delta){
+  for(const [i,id] of ids.entries()){
+    const d=delta?.[i]
+    $(id).textContent=d==null?'–':(d>0?'+':'')+d
+    $(id).className=d>0?'win':d<0?'loss':''
+  }
+}
 function show(){
   $('url').hidden=true
   $('notice').textContent=''
@@ -221,17 +229,14 @@ function show(){
   $('result').classList.remove('success')
   $('after').hidden=true
   if($('rematch')) $('rematch').hidden=true
+  const comparison=yours&&compare(yours,rival)
+  gaps(['oa','od','os'],comparison?.delta)
+  if(pair)gaps(['fa','fd','fs'],yours&&compare(yours,bloom).delta)
   if(!yours){
-    for(const id of ['oa','od','os']){$(id).textContent='–';$(id).className=''}
     txt('result','Enter whole numbers from 1 to 65535.','请输入 1 到 65535 之间的整数。','Use números inteiros de 1 a 65535.','Masukkan bilangan bulat dari 1 sampai 65535.')
     return
   }
-  const {delta,ahead,behind,total}=compare(yours,rival)
-  for(const [i,id]of ['oa','od','os'].entries()){
-    const d=delta[i]
-    $(id).textContent=(d>0?'+':'')+d
-    $(id).className=d>0?'win':d<0?'loss':''
-  }
+  const {delta,ahead,behind,total}=comparison
   const left=rival.reduce((a,b)=>a+b)-total
   if(pair){
     const {wins,cleared}=pairScore(yours)
@@ -241,6 +246,7 @@ function show(){
       cleared&&yours[0]===78?t('Perfect! 78 is the most attack you can keep.','满分！最多可保留 78 点攻击。','Perfeito! 78 é o máximo de ataque possível.','Sempurna! 78 adalah nilai ATK tertinggi yang bisa kamu pertahankan.'):
       cleared?t('Both beaten! '+yours[0]+' attack left. Can a friend do better?','双卡挑战成功！保留了 '+yours[0]+' 攻击。发给朋友比一比？','Vitória dupla com '+yours[0]+' de ataque! Alguém consegue mais?','Kamu mengalahkan kedua kartu dengan '+yours[0]+' ATK! Bisakah temanmu mempertahankan lebih banyak ATK?'):
       yours[2]<=leaf[2]?t('Speed must beat 594.','速度需要超过 594。','A velocidade precisa passar de 594.','SPD harus lebih dari 594.'):
+      yours[1]===bloom[1]?t('Tied on DEF with Bloom.','防御和花朵打平了。','Defesa empatada com a Flor.','DEF seri dengan Bloom.'):
       t('Beat Bloom on attack or defense too.','还需要在攻击或防御上赢过花朵。','Supere a Flor também em ataque ou defesa.','Ungguli Bloom juga dalam ATK atau DEF.')
     $('result').classList.toggle('success',cleared)
     $('after').hidden=!cleared

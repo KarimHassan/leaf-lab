@@ -65,6 +65,9 @@ aside p,#privacy{font:15px/1.52 system-ui,Han}
 }
 #costs{padding:0;min-height:36px;text-decoration:underline;border:none;background:none;box-shadow:none}
 #table.pair{border-color:#285740;background:linear-gradient(#f9fff2,#fffef6)}
+.pair .board{margin-top:10px}
+.pair .board :is(b,output){padding-block:3px}
+.pair .board output{font-size:clamp(16px,3.5vw,22px)}
 .pair #face{width:52px;height:52px}
 .board [hidden]{display:none}
 .board b.silver{background:#dae7fa}
@@ -123,6 +126,7 @@ aside p,#privacy{font:15px/1.52 system-ui,Han}
 <span id="silver" hidden>Bloom</span><b id="ba" class="silver" hidden></b><b id="bd" class="silver" hidden></b><b id="bs" class="silver" hidden></b>
 <span id="you">You</span><input id="a" inputmode="numeric" maxlength="5" value="250" autocomplete="off"><input id="d" inputmode="numeric" maxlength="5" value="156" autocomplete="off"><input id="s" inputmode="numeric" maxlength="5" value="594" autocomplete="off">
 <span id="gap">Gap</span><output id="oa" for="a"></output><output id="od" for="d"></output><output id="os" for="s"></output>
+<span id="gapBloom" hidden>vs Bloom</span><output id="fa" for="a" hidden></output><output id="fd" for="d" hidden></output><output id="fs" for="s" hidden></output>
 </div>
 <div id="move" role="group" aria-labelledby="step" hidden>
 <span id="step" aria-live="polite">Move 1 from</span>
@@ -147,5 +151,5 @@ aside p,#privacy{font:15px/1.52 system-ui,Han}
 <nav><a id="again" href="duel.html">Challenge Leaf</a><a id="cards" href="replay.html">Both snapshots</a><a id="agents" href="duel.json">Play in chat · JSON</a></nav>
 <noscript>Open the JSON to play in chat. The practice board needs JavaScript.</noscript>
 </main>
-<script type="module" src="duel-page.mjs?v=2"></script>
+<script type="module" src="duel-page.mjs?v=3"></script>
 </html>
