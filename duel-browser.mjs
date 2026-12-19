@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url'
 import {test} from 'node:test'
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright')
 const base='https://celery-web.github.io/leaf-lab/'
-const local=new Set(['duel.html','duel.mjs','duel-page.mjs','pack-art.mjs','embedded.css',
+const local=new Set(['hold.mjs','duel.html','duel.mjs','duel-page.mjs','pack-art.mjs','embedded.css',
   'embedded.js','duel-cn.ttf','silkscreen.ttf','space-grotesk-bold.ttf','leaf.svg','bloom.svg'])
 
 test('a public number becomes a replayable stats-only hand without automatic lookup',async t=>{
@@ -91,6 +91,7 @@ test('a public number becomes a replayable stats-only hand without automatic loo
   await page.evaluate(()=>window.release())
   assert.deepEqual(await hand(),['377','326','388'])
   await page.goto(base+'duel.html?lang=en&mode=pair#pair=79-326-595')
+  assert.equal(await el('hold').getAttribute('href'),'hold.html?lang=en#vs=250-156-594~458-326-388')
   assert.equal(await el('board').isVisible(),false)
   assert.equal(await el('cardTip').isVisible(),false)
   assert.equal(await el('openBoard').getAttribute('href'),'duel.html?lang=en#board')

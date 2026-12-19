@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://celery-pub.github.io https://bsc-dataseed.bnbchain.org; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Hold the line · Celery Leaf Lab</title>
+<meta name="description" content="Two rivals, 1,000 points and one counter move. Protect your speed and keep as much attack as you can. Play free and make your own puzzle.">
+<link rel="icon" href="leaf.svg">
+<link rel="canonical" href="https://celery-web.github.io/leaf-lab/hold.html">
+<link rel="alternate" type="application/json" href="hold.json" title="Play in chat">
+<link rel="stylesheet" href="embedded.css">
+<link rel="stylesheet" href="six.css?v=2">
+<link rel="stylesheet" href="hold.css">
+<script defer src="embedded.js"></script>
+</head>
+<body>
+<main>
+<header><a href="./">celery<span>.</span></a><span id="free">Free practice</span>
+<select id="lang" aria-label="Language">
+<option value="en" lang="en">English</option><option value="zh" lang="zh">中文</option>
+<option value="pt" lang="pt-BR">Português</option><option value="id" lang="id">Indonesia</option>
+</select></header>
+<h1 id="headline">Hold the line.</h1>
+<p id="rule">Beat both rivals on speed and either attack or defense. Keep the most attack after planning for a one-point move.</p>
+<noscript><a href="hold.json">Play the text version</a></noscript>
+<div class="tabs" role="group" id="set"><button id="default">Thorn + Moss</button><button id="sample">Leaf + Bloom</button></div>
+<p id="status" role="status"></p>
+<table class="match" id="rival">
+<thead><tr><th scope="col" id="pair">Rivals</th><th scope="col" id="atk">ATK</th><th scope="col" id="def">DEF</th><th scope="col" id="spd">SPD</th></tr></thead>
+<tbody id="cards"></tbody>
+</table>
+<section class="practice" aria-labelledby="you">
+<form id="play" novalidate autocomplete="off">
+<div class="line"><h2 id="you">Your build</h2><span id="track">1,000</span></div>
+<p id="tip"></p>
+<div id="pool">
+ <div class="bank"><span id="attack">ATK</span><output id="power" for="armor pace">498</output></div>
+ <div class="knob"><label for="armor" id="defense">DEF</label>
+  <div><button type="button" id="dm">−</button><input id="armor" inputmode="numeric" maxlength="3" value="101"><button type="button" id="dp">+</button></div>
+ </div>
+ <div class="knob"><label for="pace" id="speed">SPD</label>
+  <div><button type="button" id="sm">−</button><input id="pace" inputmode="numeric" maxlength="3" value="401"><button type="button" id="sp">+</button></div>
+ </div>
+</div>
+<div id="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="line choices"><button type="submit" class="cta" id="lock">Lock in</button><button id="impossible" type="button">Impossible?</button></div>
+</form>
+<div id="outcome" role="status" aria-atomic="true" tabindex="-1"></div>
+<button hidden id="answer" class="quiet">Show best build</button>
+</section>
+<div class="line tools"><button id="share">Send the puzzle</button><a href="hold.json" id="chat">Play in chat</a></div>
+<p id="notice" role="status"></p><input id="manual" readonly hidden aria-label="Challenge link">
+<details id="maker">
+ <summary id="create">Choose two rivals</summary>
+ <p id="privacy"></p>
+ <form id="edit" novalidate autocomplete="off">
+  <div id="custom"></div>
+  <button class="cta" id="apply">Play these rivals</button>
+ </form>
+ <h2 id="own">Use a public card</h2>
+ <p id="how"></p>
+ <form id="read" autocomplete="off">
+  <select id="slot" aria-label="Rival"><option value="0">A</option><option value="1">B</option></select>
+  <input id="number" inputmode="numeric" placeholder="Card #" maxlength="20">
+  <button id="lookup">Read</button>
+ </form>
+ <p id="message" role="status"></p>
+</details>
+<section id="live" class="live" aria-labelledby="title">
+<h2 id="title">Bring a card into the game</h2>
+<p id="about"></p>
+<a id="cost" target="_blank" rel="noopener noreferrer" href="https://app.celery.trade/draw#lifetime-reward">Preview fees without a wallet ↗</a>
+</section>
+<footer><a href="six.html" id="six">Pick a card</a><a href="rematch.html" id="rematch">Move points</a><a href="replay.html" id="records">Draw receipts</a></footer>
+</main>
+<script type="module" src="hold-page.mjs"></script>
+</body>
+</html>

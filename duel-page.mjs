@@ -1,3 +1,4 @@
+import {boardHash} from './hold.mjs'
 import {picture} from './pack-art.mjs'
 import {leaf,bloom,readChallenge,readPair,pairScore,parseStats,compare,canBeat,movePoint} from './duel.mjs'
 const $=id=>document.getElementById(id)
@@ -195,6 +196,10 @@ function render(){
   txt('agents','Play in chat · JSON','用 AI 试玩 · JSON','Jogar no chat · JSON','Main di chat · JSON')
   $('url').setAttribute('aria-label',t('Challenge URL','挑战链接','Link do desafio','Tautan tantangan'))
   const q='?lang='+lang
+  if($('hold')){
+    $('hold').href='hold.html'+q+(pair?boardHash([leaf,bloom]):'')
+    txt('hold','Can you hold both wins?','挪一点还能赢吗？','Ainda vence se moverem 1 ponto?','Masih menang jika 1 poin dipindah?')
+  }
   if($('six')){
     $('six').href='six.html?lang='+lang
     txt('six','Which card scores four?','哪张卡能拿 4 分？','Qual carta faz 4 pontos?','Kartu mana yang dapat 4 poin?')

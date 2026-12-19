@@ -1,3 +1,4 @@
+import {boardHash} from './hold.mjs'
 import {hands,letters,play,readShared,rivals,sharedURL,versus} from './six.mjs?v=2'
 import {picture} from './pack-art.mjs'
 
@@ -209,6 +210,11 @@ function draw(){
     'Jogar no chat (EN)','Main di chat (EN)')
   set('practice','Move points','挪点挑战',
     'Mover pontos','Pindah poin')
+  if($('hold')){
+    set('hold','Hold the line','再战一点','Segure a linha','Jaga pertahanan')
+    const other=shown&&shown.stats.join('-')===rivals[0].join('-')?rivals[1]:rivals[0]
+    $('hold').href='hold.html?lang='+lang()+(shown?boardHash([shown.stats,other]):'')
+  }
   set('records','Draw receipts','两笔实付',
     'Recibos (EN)','Bukti biaya (EN)')
   $('records').href='replay.html?lang='+t('en','zh')

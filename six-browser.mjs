@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url'
 import {test} from 'node:test'
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright')
 const base='https://celery-web.github.io/leaf-lab/'
-const local=new Set(['six.html','six.mjs','six-page.mjs','six.css','six-cn.woff2',
+const local=new Set(['hold.mjs','six.html','six.mjs','six-page.mjs','six.css','six-cn.woff2',
   'duel.mjs','pack-art.mjs','embedded.css','embedded.js','silkscreen.ttf','space-grotesk-bold.ttf','leaf.svg','bloom.svg'])
 
 test('six: play, score, read on demand, share only stats and restore history',async t=>{
@@ -129,6 +129,7 @@ test('six: play, score, read on demand, share only stats and restore history',as
     await page.waitForFunction(text=>document.getElementById('track').textContent===text,verify)
     assert((await score()).includes(stat))
     assert.equal(await l('practice').getAttribute('href'),'rematch.html?lang='+lang+'#start=458-326-388')
+    assert.equal(await l('hold').getAttribute('href'),'hold.html?lang='+lang+'#vs=458-326-388~250-156-594')
     assert.equal(await l('records').getAttribute('href'),'replay.html?lang=en')
     await l('copy').click()
     assert((await page.evaluate(()=>window.link)).endsWith('six.html?lang='+lang+'#stats=458-326-388'))

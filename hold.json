@@ -1,0 +1,52 @@
+{
+  "title": "Keep your attack",
+  "source": "Celery Leaf Lab",
+  "game": "https://celery-web.github.io/leaf-lab/hold.html",
+  "order": [
+    "attack",
+    "defense",
+    "speed"
+  ],
+  "goal": "Keep the most attack when you lock in. Find a build that holds against both rivals, or show why none exists.",
+  "rules": [
+    "Split exactly 1,000 points between three positive integers. The two opponents stay fixed, even if their totals differ.",
+    "You must beat each opponent in speed and at least one other stat. Ties do not win.",
+    "After you lock in, the challenger can move a single point from one of YOUR stats greater than 1 to another of yours. Beat both before and after every legal move. Score your original attack."
+  ],
+  "host": "Show both rivals. Wait for one triple before explaining anything. Try every legal transfer on the original build, one at a time. If the player loses, show a single counterexample and offer a retry. Reveal the best attack only if asked.",
+  "hostZh": "展示两张对手卡，每次等我分配完 1,000 点再判分。攻、防、速均须为正整数。逐一检验从我方大于 1 的属性挪 1 点到另一个属性的所有选择，每次都从原始配点开始。每次变动前后，对两张卡都要严格赢速度，再严格赢攻击或防御。尽可能保留锁定时的攻击。失败时只展示一个反例，等我要求再说最优解。",
+  "boards": [
+    {
+      "name": "Thorn and Moss",
+      "rivals": [
+        [
+          600,
+          100,
+          300
+        ],
+        [
+          100,
+          500,
+          400
+        ]
+      ]
+    },
+    {
+      "name": "Leaf and Bloom",
+      "rivals": [
+        [
+          250,
+          156,
+          594
+        ],
+        [
+          458,
+          326,
+          388
+        ]
+      ]
+    }
+  ],
+  "share": "Use #vs=ATK-DEF-SPD~ATK-DEF-SPD with the two rivals, positive integers 1 to 65535. No player answer, account or card ID. Shared numbers are unverified.",
+  "scope": "Free practice only. No wallet, signing, payment, prize or change to real cards. A player can optionally read a public card on the web page to create a challenge. Practice builds are hypothetical."
+}
