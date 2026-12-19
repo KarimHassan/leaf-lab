@@ -1,0 +1,112 @@
+{
+  "title": "Which card scores four?",
+  "source": "Celery Leaf Lab",
+  "game": "https://celery-web.github.io/leaf-lab/six.html",
+  "task": "Pick A, B or C in each hand. Try to get four points in all three.",
+  "scoring": "Compare each number separately against the matching number on each rival. Add one per strictly higher number. A tie adds nothing. Six comparisons per pick. Speed counts once per rival, like the other two stats.",
+  "chat": "Play one hand at a time. Show both rivals and the three options. Ask for a letter, then show the points per stat and the total before offering the next hand. Keep a running total. No login, wallet, installation, signatures or transactions.",
+  "order": [
+    "attack",
+    "defense",
+    "speed"
+  ],
+  "rivals": {
+    "Leaf": [
+      250,
+      156,
+      594
+    ],
+    "Bloom": [
+      458,
+      326,
+      388
+    ]
+  },
+  "hands": [
+    {
+      "A": {
+        "name": "Crown",
+        "stats": [
+          458,
+          328,
+          214
+        ]
+      },
+      "B": {
+        "name": "Core",
+        "stats": [
+          459,
+          395,
+          146
+        ]
+      },
+      "C": {
+        "name": "Leaf",
+        "stats": [
+          254,
+          326,
+          420
+        ]
+      }
+    },
+    {
+      "A": {
+        "name": "Bloom",
+        "stats": [
+          457,
+          155,
+          388
+        ]
+      },
+      "B": {
+        "name": "Root",
+        "stats": [
+          122,
+          490,
+          388
+        ]
+      },
+      "C": {
+        "name": "Stem",
+        "stats": [
+          254,
+          357,
+          389
+        ]
+      }
+    },
+    {
+      "A": {
+        "name": "Heart",
+        "stats": [
+          280,
+          331,
+          389
+        ]
+      },
+      "B": {
+        "name": "Seed",
+        "stats": [
+          250,
+          250,
+          500
+        ]
+      },
+      "C": {
+        "name": "Crown",
+        "stats": [
+          410,
+          386,
+          204
+        ]
+      }
+    }
+  ],
+  "scope": "Free, fixed practice examples and two real draw snapshots. No rewards, ownership proof, official matches or claim about live draw probabilities.",
+  "compare": "Replace ATK, DEF, SPD with positive integers up to 65535. This shares public numbers only. Anyone can type them.",
+  "statsLink": "https://celery-web.github.io/leaf-lab/six.html#stats=ATK-DEF-SPD",
+  "optionalLookup": "https://celery-web.github.io/leaf-lab/six.html#lookup",
+  "drawReceipts": "https://celery-web.github.io/leaf-lab/replay.html#ticket",
+  "costPreview": "https://app.celery.trade/draw#lifetime-reward",
+  "liveGame": "The first eligible Standard request waives one card price. A slot or credit is required. Additional cards, Keeper and network gas cost BNB. Draws are random and nonrefundable once accepted."
+}

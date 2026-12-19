@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://celery-pub.github.io https://bsc-dataseed.bnbchain.org; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Can one card score four points? · Celery Leaf Lab</title>
+<meta name="description" content="Pick one of three pixel cards. Compare it with two real Celery draws across attack, defense and speed. Free practice with no login or wallet.">
+<link rel="canonical" href="https://celery-web.github.io/leaf-lab/six.html">
+<link rel="icon" href="leaf.svg">
+<link rel="alternate" type="application/json" href="six.json" title="Play in chat">
+<link rel="stylesheet" href="embedded.css">
+<link rel="stylesheet" href="six.css">
+<script defer src="embedded.js"></script>
+</head>
+<body>
+<main>
+<header><a href="./">celery<span>.</span></a><span id="free">Free practice</span><button id="lang" lang="zh">中文</button></header>
+<h1 id="headline">Which card scores 4?</h1>
+<p id="rule">Pick one. Compare its three stats with each rival. Win a stat for 1 point. Ties score 0.</p>
+<noscript><a href="six.json">Play a hand in chat</a></noscript>
+<section class="match" aria-labelledby="rivals">
+ <h2 id="rivals">Two rivals</h2>
+ <div id="versus"></div>
+</section>
+<section class="practice" aria-labelledby="your">
+ <div class="line"><h2 id="your">Your pick</h2><span id="track"></span></div>
+ <div id="picks"></div>
+ <div id="outcome" role="status" aria-atomic="true" tabindex="-1"></div>
+ <div id="moves" hidden><button class="cta" id="next"></button><button id="copy"></button></div>
+ <p id="notice" role="status"></p>
+ <input id="manual" readonly hidden aria-label="Challenge link">
+</section>
+<details id="lookup">
+ <summary id="own">Score a real card</summary>
+ <p id="how"></p>
+ <form id="read"><label for="number" id="label">Card #</label><input id="number" type="text" inputmode="numeric" maxlength="20" placeholder="2" required autocomplete="off"><button id="byNumber">Score</button></form>
+ <button id="recent">Play the latest card</button>
+ <p id="message" role="status"></p>
+</details>
+<section class="live" aria-labelledby="more">
+ <h2 id="more">How would your own card do?</h2>
+ <p id="about"></p>
+ <a href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer" id="cost"></a>
+</section>
+<footer><a href="six.json" id="chat">Play in chat</a><a id="practice" href="rematch.html">Move points</a><a id="records" href="replay.html">Draw receipts</a></footer>
+</main>
+<script type="module" src="six-page.mjs"></script>
+</body>
+</html>

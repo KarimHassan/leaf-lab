@@ -1,5 +1,7 @@
 # Celery Leaf Lab
 
+**[Which card scores four?](https://celery-web.github.io/leaf-lab/six.html)** Choose A, B or C. Beat a rival on one stat for one point. Ties score zero. Try three fixed hands against two real draw snapshots, or [score a public card](https://celery-web.github.io/leaf-lab/six.html#lookup). No wallet, fees or prizes in practice. Shared numbers are unverified. [Play in chat](https://celery-web.github.io/leaf-lab/six.json) · [中文](https://celery-web.github.io/leaf-lab/six.html?lang=zh)
+
 **[Can Leaf #2 hit 700 speed?](https://celery-web.github.io/leaf-lab/grow.html) · [青铜叶子能升到 700 速度吗？](https://celery-web.github.io/leaf-lab/grow.html?lang=zh)** Match two T1 materials, try a free practice upgrade and [ask an agent to play the same hand](https://celery-web.github.io/leaf-lab/grow.json). No wallet or rewards. This practice uses a fixed mainnet snapshot and fictional materials. It never changes a real card.
 
 **[Challenge the latest card](https://celery-web.github.io/leaf-lab/duel.html?lang=en#board) · [挑战最新卡](https://celery-web.github.io/leaf-lab/duel.html?lang=zh#board)**
@@ -288,3 +290,9 @@ The QR encoder is [uqr 0.1.3](https://github.com/unjs/uqr) under its [MIT licens
 ### 日本語でプレイ
 
 [14パックで全8種](https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=ja)で、毎回3枚のうち1枚を選びます。ブロンズの8種を揃えて、友達と選び方を比べよう。無料練習はウォレット不要で、NFTや賞品はありません。別の本編では初回のカード代が免除されてもKeeper手数料とガス代にBNBが必要です。
+
+### Reproduce the three-hand challenge
+
+Run `node --test six.test.mjs` for the picks and `node six-audit.mjs` for the unmodified T1 inputs. Each line covers one position in Root, Stem, Leaf, Heart, Seed, Bloom, Crown, Core order. Left columns count scores from zero to six. Right columns count zero, one or two wins under the separate speed duel rule.
+
+For each position, vary all three base weights by integers from −100 to +200 inclusive. Floor attack and defense as fractions of 1,000 and give the remainder to speed. Among the 218,167,208 raw triples, each position has some inputs scoring four and none score higher. None win both speed duels unchanged. Many inputs produce identical cards. These counts do not establish draw odds or a maximum for upgraded cards. The comparisons use the original Leaf and Bloom snapshots. A lookup shows the card's current stats.

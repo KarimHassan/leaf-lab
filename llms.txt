@@ -1,5 +1,7 @@
 # Celery Leaf Lab
 
+**[Which card scores four?](https://celery-web.github.io/leaf-lab/six.html)** Choose A, B or C. Beat a rival on one stat for one point. Ties score zero. Try three fixed hands against two real draw snapshots, or [score a public card](https://celery-web.github.io/leaf-lab/six.html#lookup). No wallet, fees or prizes in practice. Shared numbers are unverified. [Play in chat](https://celery-web.github.io/leaf-lab/six.json) · [中文](https://celery-web.github.io/leaf-lab/six.html?lang=zh)
+
 **[Can Leaf #2 hit 700 speed?](https://celery-web.github.io/leaf-lab/grow.html) · [青铜叶子能升到 700 速度吗？](https://celery-web.github.io/leaf-lab/grow.html?lang=zh)** Match two T1 materials, try a free practice upgrade and [ask an agent to play the same hand](https://celery-web.github.io/leaf-lab/grow.json). No wallet or rewards. This practice uses a fixed mainnet snapshot and fictional materials. It never changes a real card.
 
 **[Challenge the latest card](https://celery-web.github.io/leaf-lab/duel.html?lang=en#board) · [挑战最新卡](https://celery-web.github.io/leaf-lab/duel.html?lang=zh#board)**

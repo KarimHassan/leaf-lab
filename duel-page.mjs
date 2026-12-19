@@ -195,6 +195,10 @@ function render(){
   txt('agents','Play in chat · JSON','用 AI 试玩 · JSON','Jogar no chat · JSON','Main di chat · JSON')
   $('url').setAttribute('aria-label',t('Challenge URL','挑战链接','Link do desafio','Tautan tantangan'))
   const q='?lang='+lang
+  if($('six')){
+    $('six').href='six.html?lang='+(lang==='zh'?'zh':'en')
+    txt('six','Which card scores four?','哪张卡能拿 4 分？','Qual carta faz 4 pontos? (EN)','Kartu mana yang dapat 4 poin? (EN)')
+  }
   if($('new-puzzle')){
     $('new-puzzle').href='rematch.html'+q+'#lookup'
     txt('new-puzzle','Card # puzzle','用卡号出题','Usar carta nº','Pakai kartu #')

@@ -66,6 +66,10 @@ function refresh(){
   document.documentElement.lang={en:'en',zh:'zh-CN',pt:'pt-BR',id:'id'}[lang]
   for(const [key,translations] of Object.entries(words)) set(key,...translations)
   document.title=$('title').textContent+' · Celery Leaf Lab'
+  if($('six')){
+    $('six').href='six.html?lang='+(lang==='zh'?'zh':'en')+'#stats='+start.join('-')
+    set('six','Score this card','用起手牌比一局','Pontuar carta (EN)','Skor kartu (EN)')
+  }
   $('grow').href = 'grow.html?lang='+(lang==='zh'?'zh':'en')
   set('grow','Try T2','试升 T2','T2 em inglês','T2 (EN)')
   $('replay').href='replay.html?lang='+(lang==='zh'?'zh':'en')+(source==='leaf'?'&card=leaf':'')+'#ticket'
