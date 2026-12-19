@@ -113,7 +113,7 @@ Try the fifth round with seed 39. A human can pick just Root and Core. Ask an ag
 
 [中文集卡挑战](https://celery-web.github.io/leaf-lab/zh/) · [中文 Agent 玩法](https://celery-web.github.io/leaf-lab/zh/play.json) · 两包补齐青铜套装，无需钱包或 JavaScript。
 
-[Play three stat puzzles](https://celery-web.github.io/leaf-lab/) in English or Chinese. Pick one stat to lock, move the slider and solve three builds around Bronze Leaf #2. Each stage starts from 250 ATK, 156 DEF and 594 SPD.
+[Play three stat puzzles](https://celery-web.github.io/leaf-lab/) in English or Chinese. A lock keeps one stat at its starting value. Drag the slider for big changes, then tap −1 or +1 to move a single point between the other two stats. Each stage starts from 250 ATK, 156 DEF and 594 SPD.
 
 [![Play Celery Leaf Lab on Joystumble](https://joystumble.com/badge/g45dkfad.svg)](https://joystumble.com/g/g45dkfad)
 

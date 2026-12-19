@@ -151,24 +151,24 @@ function draw(){
     $('packs').textContent=t('Preview fees without a wallet ↗','免钱包查看首抽费用 ↗')
   }
   $('split').disabled=done || lock<0
-  $('caption').textContent=lock<0?t('Pick a stat above to unlock the slider.','选好属性后就能移动滑块。'):
-    tags[a]+' + '+tags[b]+' = '+budget()+t(' points',' 点')
+  $('caption').textContent=lock<0?t('Locking keeps that stat at its starting value.','锁定的属性保持在起始值。'):
+    tags[a]+' + '+tags[b]+' = '+budget()
+  $('adjust').hidden=lock<0
+  $('adjust').textContent=lock<0?'':t('Adjust ','调整 ')+tags[a]+' · '+points[a]
+  if(lock<0)$('split').setAttribute('aria-label',t('Lock a stat first','请先锁定一项属性'))
+  else $('split').removeAttribute('aria-label')
+  $('less').hidden=$('more').hidden=lock<0
+  $('less').disabled=done || lock<0 || points[a]<=1
+  $('more').disabled=done || lock<0 || points[b]<=1
+  $('less').setAttribute('aria-label',t('Decrease '+tags[a]+' by 1',tags[a]+' 少 1 点'))
+  $('more').setAttribute('aria-label',t('Increase '+tags[a]+' by 1',tags[a]+' 加 1 点'))
   $('bounds').hidden=lock<0
   $('bounds').textContent=lock<0?'':t(
     'Each needs at least 1 point. Max '+tags[a]+' is '+$('split').max+'.',
     '两项都至少留 1 点，'+tags[a]+' 最多 '+$('split').max+' 点。')
   if(lock>=0)$('split').setAttribute('aria-valuetext',tags[a]+' '+points[a]+', '+tags[b]+' '+points[b])
   else $('split').removeAttribute('aria-valuetext')
-  $('advice').textContent=done?t('Practice complete. Your build stays here.','练习结束。配点仅限本局。'):
-    lock<0 && level===0?t('Tap the green SPD row to start.','点绿色的 SPD 行开始。'):
-    lock<0?t('Lock one stat. Then slide to split the remaining points.','锁定一项属性，再拖动滑块分配剩余点数。'):
-    level===2 && lock===1?raceFeedback(points,zh):
-    cleared()?t('Perfect fit! Your build meets every target.','达标啦！这套配点满足了所有条件。'):
-    level===0 && lock===task.lock?t('Slide left. DEF needs '+(200-points[1])+' more.','向左拖动，防御还差 '+(200-points[1])+' 点。'):
-    level===0?t('Lock SPD to keep your speed at 594.','点 SPD 锁住 594 速度。'):
-    hint?(lock!==task.lock?t('Try locking ','试试锁定 ')+tags[task.lock]+t('.','。'):
-      t('Aim for 400–450 DEF.','试着把防御调到 400 到 450 之间。')):
-    t('Slide right for more '+tags[a]+', left for more '+tags[b]+'.','向左拖动提高 '+tags[b]+'，反向提高 '+tags[a]+'。')
+  $('advice').textContent=adviceFor(task)
   $('action').disabled=!done && lock<0
   $('action').textContent=done?t('Play again','再玩一次'):cleared()?(level===2?t('Finish  ★','完成挑战  ★'):t('Next stage  →','下一关  →')):t('Check my build','检查配点')
   $('note').textContent=t('No cards or rewards in practice. Live reforges are random and cost extra.','练习不发卡或奖励。正式游戏重铸结果随机且另收费。')
@@ -191,7 +191,6 @@ function draw(){
     const target=attackGoal?t('ATK','攻击'):t('SPD','速度')
     $('goal').textContent=t('DEF is fixed at '+relay+'. Get the highest '+target+' you can with ATK 10–40 points ahead of SPD.','锁定 '+relay+' 防御。攻击比速度高 10 到 40 点，让'+target+'达到最高值。')
     Array.from($('stats').children).forEach((row,i)=>row.querySelector('small').textContent=i===1?t('Locked','已锁定'):'')
-    $('advice').textContent=raceFeedback(points,zh,attackGoal)
     $('action').disabled=!done && !cleared()
     $('action').textContent=done?t('Try again','再来一次'):cleared()?t('Finish  ★','完成挑战  ★'):
       attackGoal?t('Aim for max attack','攻击越高越好'):t('Aim for max speed','速度越高越好')
@@ -206,13 +205,43 @@ function draw(){
   }
   $('guide').textContent=t('Celery game guide ↗','查看 Celery 玩法 ↗')
 }
+function adviceFor(task){
+  if(relay)return raceFeedback(points,zh,attackGoal)
+  if(done)return t('Practice complete. Your build stays here.','练习结束。配点仅限本局。')
+  const fixed=tags[task.lock]
+  if(lock<0)return level===0?t('Tap the green SPD row to start.','点绿色的 SPD 行开始。'):
+    t('Lock '+fixed+', then split the other points.','锁定 '+fixed+'，再分配剩余点数。')
+  if(lock!==task.lock)return hint?
+    t('Switch to '+fixed+'. Your split will reset.','更换为 '+fixed+'，配点会重置。'):
+    t('Lock '+fixed+' to keep '+base[task.lock]+'.','点 '+fixed+' 锁定 '+base[task.lock]+' 点。')
+  if(level===2){
+    if(hint && !cleared())return t('Keep ATK between 427 and 442.','把攻击调到 427 到 442 之间。')
+    return raceFeedback(points,zh)
+  }
+  if(cleared())return t('Perfect fit! Your build meets every target.','达标啦！这套配点满足了所有条件。')
+  if(level===0){
+    if(hint)return t('Every point you take from ATK goes to DEF.','把攻击的点数分给防御。')
+    return t('Slide left. DEF needs '+(200-points[1])+' more.','向左拖动，防御还差 '+(200-points[1])+' 点。')
+  }
+  if(hint)return t('Keep DEF between 400 and 450.','把防御调到 400 到 450 之间。')
+  if(points[1]<400)return t('Slide right. DEF needs '+(400-points[1])+' more.','向右拖动，防御还差 '+(400-points[1])+' 点。')
+  return t('Slide left. SPD needs '+(300-points[2])+' more.','向左拖动，速度还差 '+(300-points[2])+' 点。')
+}
 $('split').oninput=()=>{
   if(done || lock<0)return
+  hint=false
   const [a,b]=moving()
   points[a]=+$('split').value
   points[b]=budget()-points[a]
   draw()
 }
+function stepSplit(amount){
+  if($('split').disabled)return
+  $('split').stepUp(amount)
+  $('split').dispatchEvent(new Event('input',{bubbles:true}))
+}
+$('less').onclick=()=>stepSplit(-1)
+$('more').onclick=()=>stepSplit(1)
 $('lang').onclick=()=>{zh=!zh;draw()}
 $('reset').onclick=()=>{done=false;firstAttack=null;level=relay?2:0;select(relay?1:-1)}
 $('action').onclick=()=>{

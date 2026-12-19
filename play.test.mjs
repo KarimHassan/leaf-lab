@@ -49,6 +49,7 @@ async function run(expression) {
 function exercise() {
   const byId = id => document.getElementById(id)
   const slider = byId('split'), warning = byId('lockWarning'), rows = [...document.querySelectorAll('.stat')]
+  const less = byId('less'), more = byId('more'), adjustLabel = byId('adjust')
   const values = () => rows.map(r => Number(r.querySelector('span').textContent))
   const check = (ok, message) => { if (!ok) throw new Error(message + ' at width ' + innerWidth) }
   const adjust = n => {
@@ -72,12 +73,16 @@ function exercise() {
     check(dest.pathname.endsWith('/pack.html') && dest.searchParams.get('race') === '14', 'fixed deck')
     check(dest.searchParams.get('lang') === lang.slice(0,2), 'pack language')
     check(warning.hidden && slider.disabled, 'initial state')
+    check(less.hidden && more.hidden && adjustLabel.hidden, 'no active adjustment before locking')
+    check(/starting value|起始值/.test(byId('caption').innerText),'lock preserves the starting number')
     check(/Switch to|切换到/.test(link.innerText), 'header distinguishes the other game')
     check(/SPD.+594.+DEF.+200/.test(byId('goal').innerText), 'show the first move and the goal together')
     check(rows[2].classList.contains('start') && /Start|开始/.test(rows[2].innerText), 'first move is visible on the button')
     rows[2].click()
     check(!slider.disabled && !rows.some(r=>r.classList.contains('start')), 'first move reveals slider')
     check(/44/.test(byId('advice').innerText), 'live defense gap before first adjustment')
+    adjust(300)
+    check(/94/.test(byId('advice').innerText) && values()[1]===106, 'live hint at the reported split')
     adjust(207)
     check(/\b1\b/.test(byId('advice').innerText), 'one point short')
     adjust(206)
@@ -93,20 +98,56 @@ function exercise() {
     rows[1].click()
     check(String(values())==='250,156,594' && warning.hidden && slider.disabled, 'unlock restores base')
     for (const [fixed,total,win] of [[2,406,206],[0,750,400],[1,844,427]]) {
+      if(fixed!==2){
+        rows[(fixed+1)%3].click()
+        check(byId('advice').innerText.includes(fixed===0?'ATK':'DEF'), 'wrong lock explained before checking')
+      }
       rows[fixed].click()
       check(rows.every(r=>r.getAttribute('aria-describedby')==='lockWarning'), 'accessible warning')
       check(byId('caption').textContent.includes(total), 'combined points')
       check(slider.min==='1' && +slider.max===total-1 && slider.step==='1', 'range')
       check(byId('bounds').textContent.includes(total-1) && /at least 1|至少留 1/.test(byId('bounds').textContent), 'range help')
       const moving = [0,1,2].filter(i=>i!==fixed)
+      const tag = fixed===0?'DEF':'ATK'
+      check(!adjustLabel.hidden && adjustLabel.control===slider && adjustLabel.innerText.includes(tag), 'label names the stat being adjusted')
+      for(const step of [less,more]) {
+        check(!step.disabled && !step.hidden && step.getAttribute('aria-label').includes(tag),'one-point action names the stat')
+        check(step.offsetHeight>=44 && step.offsetWidth>=44, 'touch target')
+      }
+      if(fixed===0){
+        adjust(300)
+        check(/right.*100|右.*100/.test(byId('advice').innerText), 'live DEF shortfall in stage two')
+        byId('action').click()
+        check(/400.*450/.test(byId('advice').innerText),'manual hint when requested')
+        adjust(451)
+        check(/left.*1 more|左.*1 点/.test(byId('advice').innerText), 'recover live SPD hint after checking')
+        less.click()
+        check(/Next stage|下一关/.test(byId('action').innerText), '450 passes')
+      }
       for (const v of [0,total,win]) {
         adjust(v)
         const [a,b] = moving
         check(values()[a]===Math.max(1,Math.min(total-1,v)) && values()[b]===total-values()[a], 'range limit')
         check(!warning.hidden && /resets your split|重置本关配点/.test(warning.innerText), 'warning visible')
         check(rows[fixed].getAttribute('aria-pressed')==='true', 'locked indicator')
+        check(less.disabled===(v===0) && more.disabled===(v===total), 'only legal one-point moves')
+        check(adjustLabel.innerText.includes(values()[a]), 'label tracks changed value')
+        const saved=String(values())
+        if(v!==win)(v===0 ? less : more).click()
+        check(String(values())===saved, 'stepper does not cross the bound')
         layout()
       }
+      const start=values()
+      // Stage one caps attack. Stages two and three start at the lower bound.
+      const delta = fixed===2?1:-1
+      const [away,back] = delta===1?[more,less]:[less,more]
+      away.click()
+      check(Number(slider.value)===win+delta && values()[moving[0]]===win+delta &&
+        values()[moving[1]]===total-win-delta && values()[fixed]===start[fixed], 'one point moves between the two free stats')
+      check(/Check my build|检查配点/.test(byId('action').innerText), 'one step outside target')
+      back.click()
+      check(String(values())===String(start) && slider.getAttribute('aria-valuetext').includes(tag+' '+win),'recover exact solution')
+      if(fixed===1)check(/Maximum speed|速度已达最高值/.test(byId('advice').innerText),'427 gives maximum speed')
       byId('action').click()
       check(warning.hidden && slider.disabled,'warning removed after advancing')
     }
@@ -142,6 +183,14 @@ try {
       assert.ok(await run("document.getElementById('albumChallenge').hidden"))
       assert.ok(await run(`document.getElementById('lockWarning').hidden && document.getElementById('split').max === '${999-defense}' &&
         document.getElementById('bounds').textContent.includes('${999-defense}') && document.getElementById('caption').textContent.includes('${1000-defense}')`))
+      assert.ok(await run(`(() => {
+        const by = id => document.getElementById(id)
+        by('split').value = Math.ceil((1000-${defense}+10)/2)-1
+        by('split').dispatchEvent(new Event('input'))
+        if(!by('action').disabled)return false
+        by('more').click()
+        return !by('action').disabled && by('adjust').innerText.includes('ATK')
+      })()`))
     } else {
       await run('document.fonts.ready.then(()=>true)')
       for (const width of [320,360,390,680,681,768,1280]) {

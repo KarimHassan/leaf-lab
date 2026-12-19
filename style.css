@@ -55,7 +55,12 @@ h1{font-size:clamp(26px,4vw,38px);line-height:1.05;margin:15px 0 7px;letter-spac
 #stats.changed + #lockWarning,#stats.changed .stat[aria-pressed=false] small{background:#ffdaaa;color:#5b310e}
 #controls{font-size:14px;min-height:58px;line-height:1.4}
 #bounds:not([hidden]){display:block;font:14px/1.4 Han,system-ui;color:#365245}
-#split{width:100%;accent-color:#204f39;height:26px;margin:3px 0 8px}
+.split-title,.split-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.split-title{flex-wrap:wrap}
+#adjust{font-size:15px;white-space:nowrap}
+.split-row{margin:4px 0 10px;gap:10px}
+.split-row button{flex:0 0 44px;height:44px;padding:0;font-size:18px;line-height:1}
+#split{flex:1;min-width:0;width:100%;accent-color:#204f39;height:44px;margin:0}
 #action{background:var(--mint);width:100%;padding:11px;box-shadow:0 4px var(--ink);border-color:var(--ink);font-size:18px}
 #action:hover{background:#dbff90}
 #next.after-play{display:block;margin:0 0 10px;background:#f3f8e8;border-color:#bed3a0;padding:10px 12px}
