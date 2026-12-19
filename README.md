@@ -4,6 +4,8 @@
 
 **[Can you hold both wins?](https://celery-web.github.io/leaf-lab/hold.html)** Split 1,000 points between attack, defense and speed. Win on speed and one other stat against each rival. Stay ahead even after a friend moves one of your points. Keep as much attack as you can. Free practice with no wallet, fees, prizes or live battles. The puzzle link shares only the rivals’ six stats and the language. [Host in chat](https://celery-web.github.io/leaf-lab/hold.json) · [中文](https://celery-web.github.io/leaf-lab/hold.html?lang=zh) · [Português](https://celery-web.github.io/leaf-lab/hold.html?lang=pt) · [Bahasa Indonesia](https://celery-web.github.io/leaf-lab/hold.html?lang=id)
 
+On either page, choose **Copy for chat** to hand the game to a friend or your agent. You can inspect the text before copying. It contains the practice rules, numbers and an optional link to preview real costs after the round. No answer, card number or wallet address is included. English, Chinese, Portuguese and Indonesian work without a browser tool.
+
 **[Can Leaf #2 hit 700 speed?](https://celery-web.github.io/leaf-lab/grow.html) · [青铜叶子能升到 700 速度吗？](https://celery-web.github.io/leaf-lab/grow.html?lang=zh)** Match two T1 materials, try a free practice upgrade and [ask an agent to play the same hand](https://celery-web.github.io/leaf-lab/grow.json). No wallet or rewards. This practice uses a fixed mainnet snapshot and fictional materials. It never changes a real card.
 
 **[Challenge the latest card](https://celery-web.github.io/leaf-lab/duel.html?lang=en#board) · [挑战最新卡](https://celery-web.github.io/leaf-lab/duel.html?lang=zh#board)**

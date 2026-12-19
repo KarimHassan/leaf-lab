@@ -11,7 +11,7 @@
 <link rel="icon" href="leaf.svg">
 <link rel="alternate" type="application/json" href="six.json" title="Play in chat">
 <link rel="stylesheet" href="embedded.css">
-<link rel="stylesheet" href="six.css?v=2">
+<link rel="stylesheet" href="six.css?v=3">
 <script defer src="embedded.js"></script>
 </head>
 <body>
@@ -35,6 +35,14 @@
  <p id="notice" role="status"></p>
  <input id="manual" readonly hidden aria-label="Challenge link">
 </section>
+<div class="chatTools">
+  <div class="chatLine">
+    <button type="button" id="prompt">Copy for chat</button>
+    <button type="button" id="showText" aria-controls="fullText" aria-expanded="false">See text</button>
+  </div>
+  <p id="chatStatus" role="status"></p>
+  <textarea hidden readonly spellcheck="false" rows="7" aria-label="See text" id="fullText"></textarea>
+</div>
 <details id="lookup">
  <summary id="own">Score a real card</summary>
  <p id="how"></p>
@@ -47,8 +55,8 @@
  <p id="about"></p>
  <a href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer" id="cost"></a>
 </section>
-<footer><a href="six.json" id="chat">Play in chat</a><a id="practice" href="rematch.html">Move points</a><a id="hold" href="hold.html">Hold the line</a><a id="records" href="replay.html">Draw receipts</a></footer>
+<footer><a href="six.json" id="chat">JSON</a><a id="practice" href="rematch.html">Move points</a><a id="hold" href="hold.html">Hold the line</a><a id="records" href="replay.html">Draw receipts</a></footer>
 </main>
-<script type="module" src="six-page.mjs?v=3"></script>
+<script type="module" src="six-page.mjs?v=4"></script>
 </body>
 </html>

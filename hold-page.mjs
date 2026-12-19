@@ -1,5 +1,6 @@
-import {garden,table,boardFrom,boardHash,shareBoard,grade,solve,validBoard,validBuild,budget} from './hold.mjs'
-import {labels} from './hold-words.mjs'
+import {updateChat} from './practice-chat.mjs'
+import {garden,table,boardFrom,boardHash,shareBoard,grade,solve,validBoard,validBuild,budget} from './hold.mjs?v=2'
+import {labels} from './hold-words.mjs?v=2'
 import {parseStats} from './duel.mjs'
 import {picture} from './pack-art.mjs'
 
@@ -59,6 +60,7 @@ function setupLabels(){
   }
   $('power').setAttribute('aria-labelledby','attack')
   $('track').textContent=num(budget)
+  updateChat(lang,{rivals})
   $('six').href='six.html?lang='+lang
   $('rematch').href='rematch.html?lang='+lang
   $('records').href='replay.html?lang='+(lang==='zh'?'zh':'en')

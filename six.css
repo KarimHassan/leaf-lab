@@ -80,3 +80,10 @@ small{font-size:13px;display:block}
  .row{grid-template-columns:minmax(0,2.12fr) repeat(3,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){#picks button.row{transition:none}}
+
+.chatTools{margin:14px 0 8px}
+.chatLine{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chatLine button{flex:1 1 auto;min-height:44px;font-size:15px;background:#e8f5d3;padding:7px 9px}
+.chatLine #showText{box-shadow:none;flex:0 0 auto;text-decoration:underline;background:transparent;border:0;padding:6px}
+#chatStatus:not(:empty){font:15px/1.38 system-ui,sans-serif;margin-top:9px}
+#fullText{resize:vertical;margin-top:9px;font:16px/1.45 system-ui,sans-serif;display:block;width:100%;border:var(--edge);border-radius:9px;padding:9px;background:white;color:var(--ink)}

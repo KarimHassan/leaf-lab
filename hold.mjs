@@ -5,11 +5,11 @@ import {bloom, leaf, movePoint, parseStats} from './duel.mjs'
 export const budget = 1000
 export const garden = [leaf, bloom]
 export const table = [[600,100,300], [100,500,400]]
-const line = t => Array.isArray(t) && t.length===3 && [0,1,2].every(i =>
+export const validStatLine = t => Array.isArray(t) && t.length===3 && [0,1,2].every(i =>
   Number.isInteger(t[i]) && t[i] >= 1 && t[i] <= 65535)
 export const validBoard = rivals => Array.isArray(rivals) && rivals.length===2 &&
-  line(rivals[0]) && line(rivals[1])
-export const validBuild = v => line(v) && v[0]+v[1]+v[2]===budget
+  validStatLine(rivals[0]) && validStatLine(rivals[1])
+export const validBuild = v => validStatLine(v) && v[0]+v[1]+v[2]===budget
 
 // Fragments are not sent to a server. Whitelist the six numbers only.
 export function boardFrom(hash) {

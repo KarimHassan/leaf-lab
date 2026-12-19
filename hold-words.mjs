@@ -17,9 +17,9 @@ export const labels={
   lock:['Lock in','锁定配点','Confirmar','Kunci'],
   impossible:['No solution?','我猜无解','Sem solução?','Mustahil?'],
   answer:['Show best build','查看最优解','Ver melhor solução','Lihat solusi terbaik'],
-  share:['Send the puzzle','把题发给朋友','Enviar desafio','Kirim tantangan'],
+  share:['Copy link','复制题目链接','Copiar link','Salin tautan'],
   manual:['Challenge link','挑战链接','Link do desafio','Tautan tantangan'],
-  chat:['Play in chat','聊天版','Chat (EN)','Obrolan (EN)'],
+  chat:['JSON','JSON','JSON','JSON'],
   create:['Set your own rivals','自己出题','Escolher rivais','Buat tantangan'],
   privacy:[
     'Set three numbers per rival. Use 1 to 65,535. Each card may have a different total. A shared link includes just the six numbers, never the solution.',

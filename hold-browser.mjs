@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url'
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright')
 const root='https://celery-web.github.io/leaf-lab/'
 const url=root+'hold.html'
-const local=new Set(['hold.html','hold-page.mjs','hold.mjs','hold-words.mjs','hold-cn.woff2','hold.css',
+const local=new Set(['practice-chat.mjs','hold.html','hold-page.mjs','hold.mjs','hold-words.mjs','hold-cn.woff2','hold.css',
  'duel.mjs','pack-art.mjs','embedded.css','embedded.js','space-grotesk-bold.ttf','leaf.svg','bloom.svg','six.css','silkscreen.ttf','six-cn.woff2'])
 
 test('hold: a player can share two opponents without disclosing the build or reading a wallet',async t=>{
@@ -55,8 +55,13 @@ test('hold: a player can share two opponents without disclosing the build or rea
   assert.match(await score(),/82,866/)
   await click('share')
   assert.equal(await page.evaluate(()=>window.shared),url+'?lang=en#vs=600-100-300~100-500-400')
+  await click('prompt')
+  const quiz=await page.evaluate(()=>window.shared)
+  assert.match(quiz,/600\/100\/300 \| 100\/500\/400/)
+  assert.doesNotMatch(quiz,/496|ignore|82,866/)
   await click('sample')
   assert.equal(await score(),'')
+  assert.equal(await get('chatStatus').innerText(),'')
   await click('impossible')
   assert.match(await score(),/solution exists/)
   await click('answer')
@@ -94,6 +99,13 @@ test('hold: a player can share two opponents without disclosing the build or rea
   await page.evaluate(()=>{navigator.clipboard.writeText=()=>Promise.reject()})
   await click('share')
   assert.equal(await get('manual').inputValue(),page.url())
+  await click('prompt')
+  assert(await get('fullText').isVisible())
+  const custom=await get('fullText').inputValue()
+  assert.match(custom,/请用中文/)
+  assert.match(custom,/417\/156\/594 \| 250\/156\/594/)
+  assert.doesNotMatch(custom,/82472|#vs|#41/)
+  await fit()
   await page.goto(url+'?lang=pt#vs=2-2-996~2-2-996')
   await click('impossible')
   assert.match(await score(),/Acertou/)

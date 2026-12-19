@@ -2,7 +2,7 @@
 body{font-family:Space,LabHan,system-ui,sans-serif;--peach:#ffb68d;--blue:#b9e2fa;--mint:#b3eace}
 h1{font-size:clamp(28px,8vw,39px);margin-block:14px 5px}
 .line{justify-content:space-between}
-.tabs,.choices,.tools{display:flex;gap:8px;margin-top:12px}
+.tabs,.choices{display:flex;gap:8px;margin-top:12px}
 .tabs button,.choices button{flex:1;padding-inline:6px}
 .warning{color:#a02516}
 .knob button:disabled{cursor:default;opacity:.45}
@@ -38,9 +38,6 @@ h1{font-size:clamp(28px,8vw,39px);margin-block:14px 5px}
 #outcome.success{background:#e5fac1;border-color:#609528}
 #outcome h3{font-size:17px;margin:0 0 4px}
 .quiet{border:none;box-shadow:none;background:none;text-decoration:underline;padding:6px 0}
-.tools{margin:14px auto 8px}
-.tools button{flex:1;background:#e8f5d3}
-.tools a{font-size:14px;text-align:center;padding:10px 0}
 #notice,#message{font-size:14px}
 #edit{margin:10px 0 18px}
 #custom>div{display:grid;grid-template-columns:1.3em 1fr 1fr 1fr;align-items:center;gap:5px;margin:8px 0}
@@ -57,9 +54,9 @@ details p,.live p{font:15px/1.47 system-ui,LabHan,sans-serif}
  #pool{gap:4px;grid-template-columns: .67fr 1.16fr 1.16fr}
  .knob input{font-size:16px}.knob button{font-size:17px}
  #power{font-size:22px}.choices button{font-size:14px}
- #custom input{padding-inline:1px}.tools{gap:7px}.tools button{padding-inline:6px}
+ #custom input{padding-inline:1px}
 }
 @media(max-width:344px){
  .tag img{width:27px;height:27px}#rival tbody th,#rival thead th{font-size:12px}
- .tools a,.tools button{font-size:13px}
+ .chatLine button{padding-inline:5px;font-size:14px}
 }

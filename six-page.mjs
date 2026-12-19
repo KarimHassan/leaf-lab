@@ -1,4 +1,5 @@
-import {boardHash} from './hold.mjs'
+import {updateChat} from './practice-chat.mjs'
+import {boardHash} from './hold.mjs?v=2'
 import {hands,letters,play,readShared,rivals,sharedURL,versus} from './six.mjs?v=2'
 import {picture} from './pack-art.mjs'
 
@@ -206,8 +207,8 @@ function draw(){
     'O treino não exige carteira e não dá prêmios nem conta no ranking. Para jogar com sua carta do Celery, digite o número acima. O primeiro pedido Standard elegível isenta o preço de uma carta e usa uma chance ou crédito. Cartas extras, Keeper e gás custam BNB. O sorteio é aleatório. Após a aceitação, não há reembolso.','Latihan tanpa dompet, hadiah, atau peringkat. Untuk memainkan kartu Celery milikmu, masukkan nomornya di atas. Pada permintaan Standard pertama yang memenuhi syarat, harga satu kartu digratiskan. Perlu satu kesempatan atau kredit. Kartu ekstra, Keeper dan gas dibayar dengan BNB. Hasilnya acak. Setelah diterima, dana tidak bisa dikembalikan.')
   set('cost','Preview draw costs without a wallet ↗','免连钱包查看抽卡费用 ↗',
     'Ver custos sem conectar carteira (EN) ↗','Lihat biaya tanpa koneksi dompet (EN) ↗')
-  set('chat','Play in chat','聊天试玩',
-    'Jogar no chat (EN)','Main di chat (EN)')
+  set('chat','JSON','JSON')
+  updateChat(language,{rivals,hands,card:shown?.stats})
   set('practice','Move points','挪点挑战',
     'Mover pontos','Pindah poin')
   if($('hold')){

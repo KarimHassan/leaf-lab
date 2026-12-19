@@ -11,8 +11,8 @@
 <link rel="canonical" href="https://celery-web.github.io/leaf-lab/hold.html">
 <link rel="alternate" type="application/json" href="hold.json" title="Play in chat">
 <link rel="stylesheet" href="embedded.css">
-<link rel="stylesheet" href="six.css?v=2">
-<link rel="stylesheet" href="hold.css">
+<link rel="stylesheet" href="six.css?v=3">
+<link rel="stylesheet" href="hold.css?v=2">
 <script defer src="embedded.js"></script>
 </head>
 <body>
@@ -50,7 +50,15 @@
 <div id="outcome" role="status" aria-atomic="true" tabindex="-1"></div>
 <button hidden id="answer" class="quiet">Show best build</button>
 </section>
-<div class="line tools"><button id="share">Send the puzzle</button><a href="hold.json" id="chat">Play in chat</a></div>
+<div class="chatTools">
+  <div class="chatLine">
+    <button type="button" id="share">Copy link</button>
+    <button type="button" id="prompt">Copy for chat</button>
+    <button type="button" id="showText" aria-controls="fullText" aria-expanded="false">See text</button>
+  </div>
+  <p id="chatStatus" role="status"></p>
+  <textarea hidden readonly spellcheck="false" rows="7" aria-label="See text" id="fullText"></textarea>
+</div>
 <p id="notice" role="status"></p><input id="manual" readonly hidden aria-label="Challenge link">
 <details id="maker">
  <summary id="create">Choose two rivals</summary>
@@ -73,8 +81,8 @@
 <p id="about"></p>
 <a id="cost" target="_blank" rel="noopener noreferrer" href="https://app.celery.trade/draw#lifetime-reward">Preview fees without a wallet ↗</a>
 </section>
-<footer><a href="six.html" id="six">Pick a card</a><a href="rematch.html" id="rematch">Move points</a><a href="replay.html" id="records">Draw receipts</a></footer>
+<footer><a href="hold.json" id="chat">JSON</a><a href="six.html" id="six">Pick a card</a><a href="rematch.html" id="rematch">Move points</a><a href="replay.html" id="records">Draw receipts</a></footer>
 </main>
-<script type="module" src="hold-page.mjs"></script>
+<script type="module" src="hold-page.mjs?v=2"></script>
 </body>
 </html>

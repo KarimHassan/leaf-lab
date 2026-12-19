@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url'
 import {test} from 'node:test'
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright')
 const base='https://celery-web.github.io/leaf-lab/'
-const local=new Set(['hold.mjs','six.html','six.mjs','six-page.mjs','six.css','six-cn.woff2',
+const local=new Set(['practice-chat.mjs','hold.mjs','six.html','six.mjs','six-page.mjs','six.css','six-cn.woff2',
   'duel.mjs','pack-art.mjs','embedded.css','embedded.js','silkscreen.ttf','space-grotesk-bold.ttf','leaf.svg','bloom.svg'])
 
 test('six: play, score, read on demand, share only stats and restore history',async t=>{
@@ -42,12 +42,21 @@ test('six: play, score, read on demand, share only stats and restore history',as
   const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   await page.goto(base+'six.html?lang=en')
   await page.evaluate(()=>document.fonts.ready)
+  assert(await l('fullText').isHidden())
+  await l('showText').click()
+  assert.match(await l('fullText').inputValue(),/1\. A 458\//)
+  await l('prompt').click()
+  assert.equal(await page.evaluate(()=>window.link),await l('fullText').inputValue())
+  assert.match(await l('chatStatus').innerText(),/Paste/)
   await fit()
   assert.deepEqual(lookup,[])
   await page.locator('#picks button').nth(1).click()
   assert.match(await score(),/Best pick!/)
   await l('lang').selectOption('zh')
   assert.match(await score(),/最佳选择/)
+  assert(await l('fullText').isHidden())
+  assert.match(await l('fullText').inputValue(),/请用中文/)
+  assert.equal(await l('chatStatus').innerText(),'')
   await fit()
   await l('next').click()
   await page.locator('#picks button').nth(2).click()
@@ -93,6 +102,10 @@ test('six: play, score, read on demand, share only stats and restore history',as
   await page.evaluate(()=>{navigator.clipboard.writeText=()=>Promise.reject()})
   await l('copy').click()
   assert((await l('manual').inputValue()).endsWith(shared))
+  await l('prompt').click()
+  assert(await l('fullText').isVisible())
+  assert.match(await l('fullText').inputValue(),/My card · 458\/326\/388/)
+  assert.doesNotMatch(await l('fullText').inputValue(),/stats=|#lookup|1\. A /)
   await page.goto(base+'six.html?lang=en#stats=458-326-388&id=41')
   await page.waitForFunction(()=>document.querySelector('#picks button'))
   assert.equal(await l('manual').inputValue(),'')
@@ -111,6 +124,8 @@ test('six: play, score, read on demand, share only stats and restore history',as
     const lang=locale.split('-')[0]
     assert.equal(await page.locator('html').getAttribute('lang'),html)
     assert.equal(await l('lang').inputValue(),lang)
+    await l('prompt').click()
+    assert.match(await page.evaluate(()=>window.link),lang==='pt'?/português/:/bahasa Indonesia/)
     assert((await l('headline').textContent()).includes(header))
     assert((await l('about').innerText()).includes('BNB'))
     assert((await l('about').innerText()).includes('Keeper'))
