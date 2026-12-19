@@ -3,6 +3,11 @@ const copy = {
     brand:'Leaf Lab', language:'Language', edition:'Free edition by Celery', seed:'Seed',
     names, titles, Bronze:'Bronze', Silver:'Silver', stats:['ATK','DEF','SPD'],
     round:n=>'Round '+n+' / 5', instruction:'One card per row', lock:'Lock set',
+    pageLabel:'Card rows', previous:'← Previous', nextPage:'Next →', page:(first,last)=>'Rows '+first+'–'+last,
+    shortMissions:['Meet speed, maximize attack.', 'Meet defense and speed; maximize attack.',
+      'Compare Bronze and Silver; all eight must share a quality.',
+      'Three choices per row. Meet both targets; maximize attack.',
+      'Root and Core: same letter. Meet both targets; maximize attack.'],
     missions:[
       'Meet the speed target and maximize attack.',
       'Meet both the defense and speed targets, then maximize attack.',
@@ -22,6 +27,9 @@ const copy = {
     titles:['新芽冲刺','稳扎稳打','白银登场','三选一','最后的嫁接'],
     Bronze:'青铜', Silver:'白银', stats:['攻击','防御','速度'],
     round:n=>'第 '+n+' / 5 轮', instruction:'每行选一张', lock:'锁定计分',
+    pageLabel:'卡牌行', previous:'← 上一页', nextPage:'下一页 →', page:(first,last)=>'第 '+first+'–'+last+' 行',
+    shortMissions:['速度达标，再提高攻击。','防御和速度达标，再提高攻击。',
+      '比较青铜和白银，八张须同品质。','每行三选一，达标后提高攻击。','根和核心同字母；达标后提高攻击。'],
     missions:[
       '先让速度达标，再尽量提高攻击。',
       '让防御和速度同时达标，看看攻击最多能有多高。',
@@ -41,6 +49,10 @@ const copy = {
     titles:['芽吹き','しっかり根を張ろう','シルバー登場','三つの選択肢','最後の接ぎ木'],
     Bronze:'ブロンズ', Silver:'シルバー', stats:['攻撃','防御','速さ'],
     round:n=>'ラウンド '+n+' / 5', instruction:'各行から1枚', lock:'確定する',
+    pageLabel:'カードの行', previous:'← 前へ', nextPage:'次へ →', page:(first,last)=>first+'〜'+last+'行目',
+    shortMissions:['速さを満たして攻撃を伸ばそう。','防御と速さを満たして攻撃を伸ばそう。',
+      'ブロンズとシルバーを比較。8枚は同じランク。','各行3枚から選び、両条件を満たして攻撃を伸ばそう。',
+      '根とコアは同じ文字。条件を満たして攻撃を伸ばそう。'],
     missions:[
       '速さの目標をクリアして、攻撃をできるだけ高くしよう。',
       '防御と速さの条件を両方満たして、攻撃を最大にしよう。',
@@ -62,9 +74,21 @@ const statKeys = ['atk','def','spd']
 const params = new URLSearchParams(location.search)
 let lang = ['zh','ja'].includes(params.get('lang')) ? params.get('lang') : 'en'
 let t = copy[lang]
-let seed, board, quality, picks, rounds
+let seed, board, quality, picks, rounds, pageNumber = 1
 const current = () => assess(board, quality, picks[quality])
 const score = () => rounds.reduce((sum, r) => sum + r.points, 0)
+
+// Keep instructions and previous results available without taking the board's
+// first screen on phones. On wider screens they retain the expanded layout.
+const narrowScreen = matchMedia('(max-width: 820px)')
+const tinyScreen = matchMedia('(max-width: 340px) and (max-height: 620px)')
+function arrangeDetails(event) {
+  $('guide').open = !event.matches
+  $('log').open = !event.matches
+}
+arrangeDetails(narrowScreen)
+narrowScreen.addEventListener('change', arrangeDetails)
+tinyScreen.addEventListener('change', () => showPage(1))
 
 function feedback(r) {
   if (r.valid) {
@@ -95,6 +119,20 @@ function update() {
   set('status',feedback(r))
   $('status').classList.toggle('valid', r.valid)
   $('lock').disabled = !r.valid
+}
+
+function showPage(n) {
+  const pageSize = tinyScreen.matches ? 3 : 4
+  const pages = Math.ceil(8 / pageSize)
+  pageNumber = Math.max(1, Math.min(n, pages))
+  $('rows').dataset.page = String(pageNumber)
+  $('rows').dataset.pageSize = String(pageSize)
+  $('pager').setAttribute('aria-label', t.pageLabel)
+  set('prevPage',t.previous)
+  set('nextPage',t.nextPage)
+  set('pageNumber',t.page((pageNumber-1)*pageSize+1,Math.min(pageNumber*pageSize,8)))
+  $('prevPage').disabled = pageNumber === 1
+  $('nextPage').disabled = pageNumber === pages
 }
 
 function drawCards() {
@@ -147,6 +185,7 @@ function drawCards() {
     }
     return line
   }))
+  showPage(pageNumber)
   update()
 }
 
@@ -177,6 +216,7 @@ function render() {
   set('round',t.round(board.round))
   set('title',t.titles[board.round-1])
   set('goal',t.missions[board.round-1])
+  set('shortGoal',t.shortMissions[board.round-1])
   drawCards()
 }
 
@@ -184,6 +224,7 @@ function next() {
   board = rounds.length === 5 ? null : deal(seed,rounds.length+1)
   quality = 'Bronze'
   picks = {Bronze:'--------',Silver:'--------'}
+  pageNumber = 1
   render()
 }
 function start() {
@@ -196,6 +237,8 @@ $('language').onchange = event => {
   t = copy[lang]
   render()
 }
+$('prevPage').onclick = () => showPage(pageNumber-1)
+$('nextPage').onclick = () => showPage(pageNumber+1)
 $('lock').onclick = () => {
   if (!board) return
   const r = current()

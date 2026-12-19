@@ -26,8 +26,8 @@
   "finish": {
     "score": "At 8/8 or after pack 14, stop. Report letters, packs used, unique Bronze parts out of 8 and any missing parts. More parts wins, then fewer packs.",
     "scoreZh": "集齐或开完第 14 包时结束。报告字母串、开包数、集齐的青铜部位数和还缺的部位。先比部位数，再比谁用的包少。",
-    "share": "To challenge a friend, share your letters and say whether you used the hint or knew the deck. The browser replay link is optional.",
-    "shareZh": "想约朋友对局，可以分享字母串和是否看过提示或牌序。也可以自愿分享浏览器挑战链接。",
+    "share": "Report your group with your letters. Compare blind, assisted, open-deck and replay results separately. The browser replay link is optional.",
+    "shareZh": "分享字母串时注明盲开、有提示、明牌或重玩。分组比较成绩。也可以自愿分享浏览器挑战链接。",
     "compare": "https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks={letters}"
   }
 }

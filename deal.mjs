@@ -1,3 +1,4 @@
+import {fixedRules} from './race-group.mjs'
 import {mkdirSync, writeFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {race, decode, positions, qualities, matchingPicks} from './pack.mjs'
@@ -20,8 +21,9 @@ export function packForChat(n) {
     game: 'Celery Leaf Lab',
     pack: n, total: race.length,
     ...(n === 1 && {
-      rules: 'Free practice. No wallet, rewards or sign-in. Keep one card per pack. Add only new Bronze positions. Show the three cards and wait for a choice before opening the next pack. Stop at 8/8 or after pack 14. Record your letters in chat.',
-      rulesZh: '免费练习，无需登录或钱包，无奖励。每包留一张，只有新青铜部位加分。展示三张卡，等玩家选择后再读下一包。集齐八个部位或开完第十四包就结束。字母记录留在聊天里。',
+      scoring: fixedRules,
+      rules: 'Free practice. Explain the goal and information rules first. No wallet, rewards or sign-in. Keep one card per pack. Add only new Bronze positions. Show the three cards and wait for a choice before opening the next pack. Stop at 8/8 or after pack 14. Record your letters in chat.',
+      rulesZh: '选牌前先说明计分和组别。免费练习，无需登录或钱包，无奖励。每包留一张，只有新青铜部位加分。展示三张卡，等玩家选择后再读下一包。集齐八个部位或开完第十四包就结束。字母记录留在聊天里。',
       goal: positions, goalZh: zh
     }),
     cards,
@@ -31,8 +33,8 @@ export function packForChat(n) {
     ...(n >= 10 && {finish: {
       score: 'At 8/8 or after pack 14, stop. Report letters, packs used, unique Bronze parts out of 8 and any missing parts. More parts wins, then fewer packs.',
       scoreZh: '集齐或开完第 14 包时结束。报告字母串、开包数、集齐的青铜部位数和还缺的部位。先比部位数，再比谁用的包少。',
-      share: 'To challenge a friend, share your letters and say whether you used the hint or knew the deck. The browser replay link is optional.',
-      shareZh: '想约朋友对局，可以分享字母串和是否看过提示或牌序。也可以自愿分享浏览器挑战链接。',
+      share: 'Report your group with your letters. Compare blind, assisted, open-deck and replay results separately. The browser replay link is optional.',
+      shareZh: '分享字母串时注明盲开、有提示、明牌或重玩。分组比较成绩。也可以自愿分享浏览器挑战链接。',
       compare: 'https://celery-web.github.io/leaf-lab/pack.html?race=14&lang=en#picks={letters}'
     }})
   }

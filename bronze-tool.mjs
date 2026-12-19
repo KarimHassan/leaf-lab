@@ -1,4 +1,5 @@
-import {invite} from './race-invite.mjs'
+import {fixedRules} from './race-group.mjs'
+import {invite} from './race-invite.mjs?v=2'
 import {race, raceScore, compareRace, decode, positions, qualities, matchingPicks} from './pack.mjs?v=5'
 
 const play = 'https://celery-web.github.io/leaf-lab/pack.html?race=14'
@@ -25,6 +26,7 @@ export function bronzeRun(input = {}) {
   }
   const result = {
     rules: 'Free practice. Pick one card per pack to collect eight different Bronze positions in at most 14 packs. No wallet, prize or transfer to the live game.',
+    scoring:fixedRules.score, information:fixedRules.play,
     picks, ...score, missing: positions.filter(pos => !held.has(pos)), play
   }
   if (!score.done) {
@@ -38,6 +40,7 @@ export function bronzeRun(input = {}) {
   result.playerInvite = invite(picks).text
   if (rival !== undefined) {
     const {first, lead, splits} = compareRace(picks, rival)
+    result.comparisonScope = 'Raw score only. Letters do not reveal a play group.'
     result.comparison = {firstDifferentPack: first, differentPacks: splits, outcome: ['loss','tie','win'][lead+1]}
   }
   result.liveGame = {

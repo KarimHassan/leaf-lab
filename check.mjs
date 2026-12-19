@@ -87,10 +87,10 @@ for (const file of ['index.html','llms.txt','README.md']) {
 
 const sitemap=readFileSync(new URL('./sitemap.xml',import.meta.url),'utf8')
 const urls=Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1])
-assert.deepEqual([...urls].sort(),['','replay.html','agent-id.html','gacha.html','offer.html','graft.html','agent-games.html','logicpot/','duel.html','rematch.html','grow.html','hold.html','six.html','media/','pack.html','zh/']
+assert.deepEqual([...urls].sort(),['','album.html','collection.html','replay.html','agent-id.html','gacha.html','offer.html','graft.html','agent-games.html','logicpot/','duel.html','rematch.html','grow.html','hold.html','six.html','media/','pack.html','zh/']
   .map(path=>'https://celery-web.github.io/leaf-lab/'+path).sort())
 assert(urls.includes('https://celery-web.github.io/leaf-lab/pack.html'))
-for (const file of ['hold.html', 'six.html']) {
+for (const file of ['hold.html', 'six.html', 'album.html', 'collection.html']) {
   const page=readFileSync(new URL(file,import.meta.url),'utf8')
   assert(page.includes('rel="canonical" href="https://celery-web.github.io/leaf-lab/'+file+'"'))
 }

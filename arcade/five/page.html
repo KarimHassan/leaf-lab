@@ -25,6 +25,7 @@
       <div class="mission">
         <h1 id="title" tabindex="-1"></h1>
         <p id="goal"></p>
+        <p id="shortGoal"></p>
       </div>
     </div>
     <div class="score">
@@ -36,7 +37,12 @@
     </div>
     <div class="deck">
       <div class="toolbar"><span id="instruction"></span><div id="qualities"></div></div>
-      <div id="rows"></div>
+      <div id="rows" data-page="1"></div>
+      <nav id="pager" aria-label="Card rows">
+        <button id="prevPage" type="button"></button>
+        <span id="pageNumber" aria-live="polite"></span>
+        <button id="nextPage" type="button"></button>
+      </nav>
     </div>
   </section>
   <section id="finish" hidden>
@@ -44,14 +50,16 @@
     <div><p id="complete"></p><h1 id="final" tabindex="-1"></h1><p id="summary"></p></div>
     <button id="again" type="button"></button>
   </section>
-  <section id="log" hidden>
-    <h2 id="logTitle"></h2>
-    <ol id="history"></ol>
-  </section>
-  <section class="guide">
-    <h2 id="rulesTitle"></h2>
-    <p id="rules"></p>
-  </section>
+  <div class="extras">
+    <details id="log" hidden open>
+      <summary id="logTitle"></summary>
+      <ol id="history"></ol>
+    </details>
+    <details id="guide" class="guide" open>
+      <summary id="rulesTitle"></summary>
+      <p id="rules"></p>
+    </details>
+  </div>
   <footer><span id="edition"></span><span id="seed"></span></footer>
 </main>
 <script>/*CODE*/</script>

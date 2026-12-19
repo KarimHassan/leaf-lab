@@ -1,12 +1,12 @@
 {
   "opens": "2026-12-19T11:00:00Z",
   "closes": "2026-12-20T01:30:00Z",
-  "through": 140250793,
-  "observed": 1797680478,
+  "through": 140260537,
+  "observed": 1797684866,
   "complete": false,
   "first": [],
   "settled": 0,
-  "ballotsThrough": 1797680496,
+  "ballotsThrough": 1797684883,
   "votes": [
     0,
     0,

@@ -74,3 +74,66 @@ test('resume a first pick once without affecting shared races or free play', asy
   assert.equal(await selected.count(),0)
   assert.deepEqual(errors,[])
 })
+
+test('an assisted run, an open-deck opponent and a replay are never mistaken for blind wins', async t=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM || undefined})
+  t.after(()=>browser.close())
+  const page=await browser.newPage({viewport:{width:375,height:812},serviceWorkers:'block'})
+  const errors=[]
+  page.setDefaultTimeout(12000)
+  page.on('pageerror',error=>errors.push(error.message))
+  await page.route('**/*', route=>{
+    const url=route.request().url(), file=new URL(url).pathname.split('/').pop()
+    if (!url.startsWith(base) || !/^[a-z0-9.-]+\.(?:html|js|mjs|svg|css|ttf)$/.test(file)) {
+      errors.push(url)
+      return route.abort()
+    }
+    return route.fulfill({path:fileURLToPath(new URL(file,import.meta.url))})
+  })
+  const start=base+'pack.html?race=14&lang=en'
+  const next=async (picks)=>{
+    for(const [i,pick] of Array.from(picks).entries()){
+      if(i || await page.locator('#hand button').first().isDisabled())await page.locator('#open').click()
+      await page.locator('#hand button').nth('ABC'.indexOf(pick)).click()
+    }
+  }
+  const group=page.locator('#group')
+  const rival='#picks=AAAAAABBACAAAA'
+  await page.goto(start+'&group=blind'+rival)
+  await group.waitFor()
+  assert.equal(await group.inputValue(),'')
+  await group.selectOption('blind')
+  await page.locator('#pace-toggle').check()
+  assert.equal(await group.inputValue(),'hint')
+  await page.locator('#pace-toggle').uncheck()
+  assert(await page.locator('#mode-blind').evaluate(o=>o.disabled && o.matches(':disabled')))
+  await page.selectOption('#language','ja')
+  assert.equal(await group.inputValue(),'hint')
+  assert.equal(new URL(page.url()).searchParams.get('group'),'blind')
+  await page.selectOption('#language','en')
+  await next('ACAAAACBBC')
+  assert.equal(await page.innerText('#finish'),'Compare routes only')
+  await page.locator('#open').click()
+  assert.equal(await group.inputValue(),'replay')
+  assert(await page.locator('#mode-blind').evaluate(o=>o.disabled && o.matches(':disabled')))
+  await page.goto(start+'&group=blind'+rival)
+  await group.selectOption('blind')
+  await next('ACAAAACBBC')
+  assert.match(await page.innerText('#finish'),/beat the shared run/)
+  await page.goto(start+rival)
+  await group.selectOption('blind')
+  await next('A')
+  await page.locator('#open').click()
+  await page.locator('#nudge').click()
+  await page.waitForFunction(()=>document.querySelector('#group').value==='hint')
+  await page.locator('#nudge').click()
+  assert(await page.locator('#mode-blind').evaluate(o=>o.disabled && o.matches(':disabled')))
+  await page.locator('#duel').click()
+  await page.locator('#send-hand').click()
+  assert.equal(await group.inputValue(),'open')
+  await next('CAAAACBBC')
+  assert.equal(await page.innerText('#finish'),'Compare routes only')
+  await page.goto(base+'pack.html?lang=en')
+  assert(await page.locator('#play-mode').isHidden())
+  assert.deepEqual(errors,[])
+})

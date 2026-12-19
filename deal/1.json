@@ -2,8 +2,14 @@
   "game": "Celery Leaf Lab",
   "pack": 1,
   "total": 14,
-  "rules": "Free practice. No wallet, rewards or sign-in. Keep one card per pack. Add only new Bronze positions. Show the three cards and wait for a choice before opening the next pack. Stop at 8/8 or after pack 14. Record your letters in chat.",
-  "rulesZh": "免费练习，无需登录或钱包，无奖励。每包留一张，只有新青铜部位加分。展示三张卡，等玩家选择后再读下一包。集齐八个部位或开完第十四包就结束。字母记录留在聊天里。",
+  "scoring": {
+    "score": "Fixed 14-pack Bronze puzzle. More distinct Bronze positions win. Fewer packs break ties. Ten is a stretch goal. Continue until 8/8 or pack 14.",
+    "play": "Blind means your first attempt, viewing only past and current hands. A hint or visible rival pick means assisted. Future hands mean open deck. Prior attempts mean replay. Compare only within the same group. Groups are self-reported.",
+    "scoreZh": "固定 14 包。先比不同青铜部位数，再比包数少。10 包是加码目标，集齐 8 个或选完 14 包才结束。",
+    "playZh": "首次只看当前和已选的包算盲开。看提示或对手选择算有提示，预读后续包算明牌，玩过后再来算重玩。按实际情况报组别，只在同组比成绩。"
+  },
+  "rules": "Free practice. Explain the goal and information rules first. No wallet, rewards or sign-in. Keep one card per pack. Add only new Bronze positions. Show the three cards and wait for a choice before opening the next pack. Stop at 8/8 or after pack 14. Record your letters in chat.",
+  "rulesZh": "选牌前先说明计分和组别。免费练习，无需登录或钱包，无奖励。每包留一张，只有新青铜部位加分。展示三张卡，等玩家选择后再读下一包。集齐八个部位或开完第十四包就结束。字母记录留在聊天里。",
   "goal": [
     "Root",
     "Stem",

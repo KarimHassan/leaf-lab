@@ -62,6 +62,8 @@ The first pack gives you a Bronze Leaf, a Silver Bloom and a Gold Crown. Which o
 
 **Choose a play style before reading the deck.**
 
+Every player sees the same 14 packs. Count different Bronze positions first, then use fewer packs to break ties. Take one per pack. Stop at 8/8 or after pack 14. Finishing within ten is an optional target. A ten-pack route shows what is possible on this deal. To test a strategy on fresh, independent hands, choose whether to minimize average time or maximize your chance before a deadline. The [two-set example](https://github.com/celery-web/leaf-lab/blob/main/pack-policy.md) shows how that changes the best pick.
+
 **Blind play.** The [first pack only](https://celery-web.github.io/leaf-lab/deal/1.json) contains just three cards. An agent with web access can host without a wallet, browser UI or code execution. The cards are public, so blind play relies on both players agreeing to wait. The deal files contain only the practice game. Score in chat. Open a browser challenge only if the player asks.
 
 > Deal me a free Celery game in chat. Start at https://celery-web.github.io/leaf-lab/deal/1.json and show only the current A/B/C choices. Wait for my pick before reading nextAfterPick. Track letters and distinct Bronze parts. At pack 7, open the optional hint only if I ask. Stop at 8/8 or after pack 14 and give me my letters and score. No wallet or prizes.
@@ -70,7 +72,7 @@ The first pack gives you a Bronze Leaf, a Silver Bloom and a Gold Crown. Which o
 
 **Open-deck play.** [Spoiler — all 14 packs (JSON)](https://celery-web.github.io/leaf-lab/pack.json). Agents may inspect the public files, solve ahead and share strategies. The game has no secret server state. Looking at future hands, code with the deck or a completed replay gives you information a first-time player lacks.
 
-**Compare like with like.** Report your letters, score, and whether you played blind, used the optional hint or saw future cards. If you know the deck from a previous run, mark it as a replay.
+**Compare like with like.** Report blind (first time, past and current hands only), assisted (hint or a rival pick), open deck (future hands visible) or replay (already played). Compare scores only within the same group. The group is self-reported. Old links without a group still work as puzzles. A letter string alone cannot establish the group.
 
 Finish a run in the browser and choose **Share my run**. Your friend can play the same hands and see your first different pick. The letters in the link record every choice.
 

@@ -1,12 +1,12 @@
 // Only locally finished runs can be shared. Rebuild each Bronze slot from
 // the same deck as the replay. Never read the rival's hash or an address.
 import {race, decode, positions} from './pack.mjs?v=5'
-import {invite} from './race-invite.mjs'
+import {invite} from './race-invite.mjs?v=2'
 import {picture} from './pack-art.mjs'
 import {encode} from './vendor/uqr.mjs'
 
-export function resultCard(picks, lang='en') {
-  const share = invite(picks, lang)
+export function resultCard(picks, lang='en', group) {
+  const share = invite(picks, lang, group)
   const earned = positions.map(() => false)
   for (const [i, letter] of Array.from(picks).entries()) {
     const card = decode(race[i])['ABC'.indexOf(letter)]
@@ -25,7 +25,7 @@ export function resultCard(picks, lang='en') {
   const slots = parts.map((label,i) => ({label, filled:earned[i]}))
   const caption = t('Scan to play the same deck', '扫码挑战同一副牌', '同じカードで挑戦')
   const rules = t('Free practice · No wallet or prizes', '免费练习 · 无需钱包，没有奖励', '無料練習 · ウォレット不要、賞品なし')
-  const alt = [title, filled+'/8', count, parts.filter((_,i) => earned[i]).join(' · '), share.target, rules].join(' · ')
+  const alt = [title, share.label, filled+'/8', count, parts.filter((_,i) => earned[i]).join(' · '), share.target, rules].join(' · ')
   return {...share, title, count, slots, filled, caption, rules, alt}
 }
 
@@ -96,7 +96,7 @@ export async function drawPoster(model, lang) {
     label(slot.label,x+116,y+189,31,210,card?dark:cream,'center')
   }
   box(cream,0,765,1080,315)
-  label(model.count,54,832,44,666,dark)
+  label(model.count+' · '+model.label,54,832,44,666,dark)
   label(model.target,54,902,40,706,dark)
   label(model.rules,54,967,30,690,board)
   label('celery-web.github.io/leaf-lab',54,1022,26,684,board)

@@ -27,7 +27,7 @@
     4,
     1
   ],
-  "model": "Quality weights from Celery Standard round 1 at BSC block 139608474. Each card is independent. Positions are uniform. Only quality and position are modeled.",
+  "model": "Random practice only. Future hands are unknown. Quality weights from Celery Standard round 1 at BSC block 139608474. Each card is independent. Positions are uniform. Only quality and position are modeled.",
   "encoding": "Sample three integers from 0 to 799 inclusive. Code each as three decimal digits and separate with hyphens after # in the play URL. Position index is n mod 8. Quality index uses floor(n/8) in the bands 0-59, 60-84, 85-94, 95-98, 99. A shared hand is fixed.",
   "example": {
     "play": "https://celery-web.github.io/leaf-lab/pack.html?lang=en#002-485-742",
@@ -57,6 +57,8 @@
     "rules": "Separate on-chain game. Each draw assigns a random card. Eligible addresses may waive the Standard card price once. A slot or credit is used. Keeper prepayment and gas require BNB. Accepted requests are nonrefundable. Practice sets do not transfer."
   },
   "bronzeChallenge": {
+    "group": "Open deck. All fixed hands are visible here. A one-at-a-time first attempt without help is blind. Report hints or rival moves as assisted. Label repeated attempts as replay. Only compare scores within each group.",
+    "scoring": "Maximize unique Bronze positions, then minimize packs used. Ten packs is a stretch goal. It does not stop a run.",
     "sameAlbumSlot": "When a hand lists matching letters, they give the same quality and position. They share one album slot. Only new Bronze pieces advance the challenge. Replays keep the letter you chose.",
     "onePackAtATime": "https://celery-web.github.io/leaf-lab/deal/1.json",
     "browserTool": "celery_bronze_challenge",

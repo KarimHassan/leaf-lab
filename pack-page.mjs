@@ -1,6 +1,7 @@
-import {invite} from './race-invite.mjs'
+import {invite} from './race-invite.mjs?v=2'
+import {runGroup,runLabel,includeInfo} from './race-group.mjs'
 import {qualities,positions,weights,decode,deal,add,album,race,raceScore,sharedRace,compareRace, matchingPicks} from './pack.mjs?v=5'
-import {challenge,opponent} from './race-chat.mjs'
+import {challenge,opponent} from './race-chat.mjs?v=2'
 import {picture} from './pack-art.mjs'
 import {offerQuestion} from './offer-question.mjs'
 
@@ -23,6 +24,57 @@ const done=()=>racing&&raceScore(moves).done
 const fastest=()=>done()&&moves.length===10
 const raceURL=()=> 'https://celery-web.github.io/leaf-lab/pack.html?race=14&lang='+locale
 let rival=racing?sharedRace(location.hash):null
+
+
+// A group is an optional declaration, never proof of the player's history.
+// Once extra information is shown here, hiding it cannot reclaim a blind run.
+const modes=['blind','hint','open','replay']
+let group='',minimum='',opponentGroup=rival?runGroup(new URLSearchParams(location.search).get('group')):null
+function drawMode(){
+  $('play-mode').hidden=!racing
+  if(!racing)return
+  const label=runLabel(group,locale)
+  text('mode-label',t('Your run','本局','今回'))
+  text('group-unknown',t('Choose group','选择组别','区分を選択'))
+  for(const k of modes){
+    const item=$('mode-'+k)
+    item.textContent=runLabel(k,locale)
+    item.disabled=!!minimum&&includeInfo(k,minimum)!==k
+  }
+  $('group-unknown').disabled=!!minimum
+  $('group').value=group
+  text('mode-guide',done()
+    ?t('Self-reported · '+label+'. Compare only within your group.','自报组别 · '+label+'。只在同组比较成绩。','自己申告 · '+label+'。同じ区分で比べよう。')
+    :t('First try with no hints? Choose Blind. Know future packs? Open deck. Played before? Replay.',
+      '首次不看提示和后续包算盲开。已知后续牌选明牌，玩过选重玩。',
+      '初見ならヒントも先読みもなし。先読みは全公開、二度目からは再挑戦。'))
+}
+function revealMode(value) {
+  if(!racing||done())return
+  minimum=includeInfo(minimum||'blind',value)
+  group=includeInfo(group||'blind',minimum)
+  drawMode()
+}
+function resetGroup(){
+  minimum=group='replay'
+  $('pace-toggle').checked=false
+  $('match').hidden=true
+  $('duel').setAttribute('aria-expanded','false')
+}
+$('group').onchange=()=>{
+  const choice=runGroup($('group').value)||''
+  group=minimum?includeInfo(minimum,choice||'blind'):choice
+  drawMode()
+  compare()
+}
+$('lookahead').addEventListener('toggle',()=>{
+  if($('lookahead').open)revealMode('hint')
+})
+$('pace-toggle').addEventListener('change',()=>{
+  if($('pace-toggle').checked&&rival)revealMode('hint')
+})
+$('fullDeck').addEventListener('click',()=>revealMode('open'))
+$('send-hand').addEventListener('click',()=>revealMode('open'))
 
 function matchLabels(){
   $('duel').hidden=!racing
@@ -71,6 +123,8 @@ $('load-code').onclick=()=>{
       '只填 A、B 或 C。集齐即停，没集齐要填满 14 包。','A、B、Cだけを入力。8種揃った時点か、14パック目で終了します。'))
     return
   }
+  opponentGroup='open'
+  if(!done())revealMode('open')
   setRival(other)
   $('ai-code').value=rival.picks
   $('ai-code').removeAttribute('aria-invalid')
@@ -100,15 +154,16 @@ function compare(){
   $('comparison').hidden=true
   if(!rival)return
   const target=rival.filled+'/8'
-  const score=t('Rival · '+target+' in '+rival.picks.length+' packs','对方 · '+rival.picks.length+' 包 '+target,
+  const score=runLabel(opponentGroup,locale)+' · '+t('Rival · '+target+' in '+rival.picks.length+' packs','对方 · '+rival.picks.length+' 包 '+target,
     '相手の記録 · '+rival.picks.length+'パックで'+target)
   text('rival',done()?score:score+' · '+invite(rival.picks,locale).target)
   if(!done())return
   const {first,lead,splits}=compareRace(moves,rival.picks)
   $('comparison').hidden=false
-  text('finish',lead>0?t('You beat the shared run!','你赢了这局！','相手の記録を超えた！'):
+  const sameGroup=group&&opponentGroup===group
+  text('finish',!sameGroup?t('Compare routes only','只对照选牌','選択のみ比較'):lead>0?t('You beat the shared run!','你赢了这局！','相手の記録を超えた！'):
     lead<0?t('The shared run wins','对方领先','相手の勝ち'):t('A tie!','打成平手！','引き分け！'))
-  if(first && fastest() && !lead){
+  if(first && fastest() && !lead && sameGroup){
     const list=splits.join(t(', ','、','、'))
     text('finish',t('Both finished in 10 packs!','双方都在第 10 包集齐！','二人とも10パックでコンプリート！'))
     text('difference',t('Different picks in '+(splits.length===1?'pack ':'packs ')+list+'.',
@@ -234,11 +289,12 @@ function render(){
   $('language').value=locale
   $('language').setAttribute('aria-label',t('Language','语言','言語'))
   $('manual').setAttribute('aria-label',t('Share text','分享文字','シェア用テキスト'))
+  drawMode()
   text('label','LEAF LAB')
   text('round',t('PACK ','第 ','パック ')+Math.max(1,round)+t('',' 包',''))
   text('title',t('Open three. Keep one.','翻开三张，留一张','3枚から1枚を選ぼう'))
-  text('rule',t('Collect eight different positions of one quality. No wallet, NFT or prize.','收集同品质的八个部位。无需钱包，不铸造 NFT，没有奖励。',
-      '同じレア度の8種を集めよう。ウォレット不要。NFTや賞品はありません。'))
+  text('rule',t('Take one per pack. Finish any one quality in the fewest packs. Future hands are random. No wallet or prize.','每包选一张，用尽量少的包集齐同品质八个部位。后续包随机，无需钱包，没有奖励。',
+      '毎回1枚選び、少ないパックで同じレア度の8種を集めよう。次のパックはランダム。ウォレット不要、賞品なし。'))
   text('open',round?t('Next pack','下一包','次のパック'):t('Open practice pack','免费开练习包','練習パックを開ける'))
   $('open').disabled=false
   $('open').hidden=!!round&&picked===-1
@@ -247,9 +303,9 @@ function render(){
   if(racing){
     text('title',t('Bronze in 14 packs','14 包集齐青铜套装','14パックで全8種'))
     text('round',t('PACK ','第 ','パック ')+round+' / 14')
-    text('rule',t('Tap one card per pack. Collect 8 different Bronze pieces. No wallet or prizes.',
-      '每包点选一张，集齐 8 个不同的青铜部位。无需钱包，没有奖励。',
-      '毎回3枚から1枚を選び、ブロンズを全8種集めよう。ウォレット不要、賞品なし。'))
+    text('rule',t('Pick one per fixed pack. Collect 8 different Bronze pieces. More pieces win. Fewer packs break ties.',
+      '固定牌序，每包选一张，集齐 8 个不同的青铜部位。先比部位数，再比谁用的包少。无需钱包，没有奖励。',
+      '固定の各パックから1枚。ブロンズ全8種のうち集めた種類数、次にパックの少なさで比べます。ウォレット不要、賞品なし。'))
     if(done())text('open',t('Replay','再来一局','もう一度'))
     text('share',done()?t('Share run','分享这局','結果をシェア'):t('Invite a friend','邀请朋友','友達を招待'))
   }
@@ -309,8 +365,8 @@ function render(){
       'BSCのブロック139608474時点のStandard第1ラウンドの確率で、ブラウザ上で3枚を個別に抽選します。各部位は8分の1。共有パックは固定です。再現するのはレア度と部位だけで、本編には引き継げません。'))
   if(racing){
     text('odds',t('How does this challenge work?','挑战怎么玩？','遊び方'))
-    text('math',t('This puzzle uses a fixed sequence of 14 practice packs. Every pick counts.','挑战使用固定的 14 包练习卡。每包必须选一张。',
-      '全員が同じ14パックを順に開けます。各パックで必ず1枚選んでください。'))
+    text('math',t('Play up to 14 fixed packs. Finishing by pack 10 is an optional goal. If you miss, keep playing until 8/8 or pack 14.','固定 14 包。10 包集齐是额外目标，没达成就继续，集齐或开完第 14 包结束。',
+      '全員同じ14パック。10パック以内の完成は追加目標です。揃うか14パック目まで続けよう。'))
     text('method',t('Only new Bronze positions count toward your set. Try to finish in as few packs as possible. Refresh to start over. No cards transfer to the live game.',
       '只有新的青铜部位可以补齐套装。用尽量少的卡包完成挑战。刷新会重新开始，练习卡无法带入正式游戏。',
       'まだ持っていないブロンズを選ぶと図鑑が埋まります。少ないパックで揃えよう。再読み込みで最初から。本編への引き継ぎはありません。'))
@@ -440,7 +496,7 @@ $('desk').addEventListener('keydown', event=>{
 $('open').onclick=()=>{
   if(round&&picked===-1)return
   if(racing){
-    if(done()){moves='';collection.clear();round=0}
+    if(done()){resetGroup();moves='';collection.clear();round=0}
     begin(race[round])
     $('hand').firstElementChild.focus({preventScroll:true})
     return
@@ -452,7 +508,8 @@ $('open').onclick=()=>{
 $('language').onchange=()=>{
   locale=$('language').value
   text('ai-status','')
-  history.replaceState(null,'','?lang='+locale+(racing?'&race=14':'')+location.hash)
+  const groupParam=racing&&opponentGroup&&sharedRace(location.hash)?'&group='+opponentGroup:''
+  history.replaceState(null,'','?lang='+locale+(racing?'&race=14':'')+groupParam+location.hash)
   render()
 }
 let preparingSheet=false
@@ -461,12 +518,13 @@ $('share').onclick=async()=>{
   // Earlier hands, embedded browsers and offline copies retain text sharing.
   if(done() && typeof HTMLDialogElement!=='undefined' && HTMLDialogElement.prototype.showModal){
     if(preparingSheet)return
-    const finished=moves, language=locale
+    const finished=moves, language=locale, playGroup=group
     preparingSheet=true
     try{
-      const {resultCard,shareResult}=await import('./result-card.mjs')
+      const {resultCard,shareResult}=await import('./result-card.mjs?v=2')
       if(finished!==moves || language!==locale || !done())return
-      shareResult(resultCard(finished,language),language)
+      if(group!==playGroup)return
+      shareResult(resultCard(finished,language,group),language)
       return
     }catch{
       if(finished!==moves || language!==locale || !done())return
@@ -479,7 +537,7 @@ $('share').onclick=async()=>{
     cards.map(name).join(' / ')+t('. ','。','。')+chosen+t('You need eight different positions of one quality. Which one would you keep and why?','目标是集齐同品质的八个部位。你留哪张？为什么？',
       '同じレア度の8種を集めます。どれを選ぶ？理由も聞かせて。')+'\n'+handURL()
   if(racing){
-    prompt=done()?invite(moves,locale).text:t(
+    prompt=done()?invite(moves,locale,group).text:t(
       'Celery Leaf Lab · Can you collect eight Bronze pieces in 14 packs? Free practice. No wallet or prizes.',
       'Celery Leaf Lab · 你能在 14 包内集齐青铜的八个部位吗？免费练习，无需钱包，没有奖励。',
       'Celery Leaf Lab · 14パックでブロンズ全8種を集められる？無料練習。ウォレット不要、賞品なし。')+'\n'+raceURL()
@@ -501,6 +559,8 @@ function startWithPick(){
   if(!match)return false
   history.replaceState(null,'',location.pathname+location.search)
   setRival(null)
+  opponentGroup=null
+  if(moves)resetGroup()
   moves=''
   round=0
   collection.clear()
@@ -512,7 +572,13 @@ function startWithPick(){
 if(racing){
   window.addEventListener('hashchange',()=>{
     if(startWithPick())return
+    opponentGroup=null
     setRival(sharedRace(location.hash))
+    if(new URLSearchParams(location.search).has('group')){
+      const u=new URL(location.href)
+      u.searchParams.delete('group')
+      history.replaceState(null,'',u.pathname+u.search+u.hash)
+    }
     compare()
   })
   if(!startWithPick())begin(race[0])
