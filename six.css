@@ -11,15 +11,15 @@ header a{font-size:25px;letter-spacing:-1.3px;text-decoration:none}
 header a span{color:#57951e}
 #free,#track{font-size:13px;background:var(--lime);padding:3px 8px;border:var(--edge);border-radius:22px}
 #lang,#track{margin-left:auto}
-button,input,a{font:inherit;color:inherit}
+button,input,select,a{font:inherit;color:inherit}
 a{text-underline-offset:3px}
-button,input,.live a{border:var(--edge);border-radius:10px;background:var(--cream);padding:8px 12px;min-height:41px;min-width:0}
+button,input,select,.live a{border:var(--edge);border-radius:10px;background:var(--cream);padding:8px 12px;min-height:41px;min-width:0}
 button,.live a{cursor:pointer;box-shadow:var(--lift);touch-action:manipulation}
 button:disabled{opacity:.65;cursor:wait}
 button:not(:disabled):active,.live a:active{transform:translateY(2px);box-shadow:0 1px var(--ink)}
 :focus-visible{outline:3px solid #5866cd;outline-offset:3px}
 input{width:100%}
-#lang{font-size:14px;padding:6px 10px}
+#lang{font-size:14px;padding:6px;max-width:112px;cursor:pointer}
 h1{font-size:clamp(25px,7vw,34px);line-height:1.09;letter-spacing:-.8px;margin:15px 0 6px}
 p,h2{margin:0}
 p:empty{display:none}
@@ -75,5 +75,8 @@ small{font-size:13px;display:block}
  #rule{font-size:14px}#picks .row .part{font-size:14px}
  #moves button{font-size:14px;padding-inline:6px}
 }
-@media(max-width:344px){.row{gap:2px}.identity img{width:29px;height:29px}.letter{font-size:16px}.match .identity{font-size:13px}#free{font-size:12px}}
+@media(max-width:344px){.row{gap:2px}.identity img{width:29px;height:29px}.letter{font-size:16px}.match .identity{font-size:13px}#free{font-size:12px}
+ #picks .identity{gap:3px;padding-left:2px}#picks .row .part{font-size:13px}
+ .row{grid-template-columns:minmax(0,2.12fr) repeat(3,minmax(0,1fr))}
+}
 @media(prefers-reduced-motion:reduce){#picks button.row{transition:none}}

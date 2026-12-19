@@ -11,12 +11,15 @@
 <link rel="icon" href="leaf.svg">
 <link rel="alternate" type="application/json" href="six.json" title="Play in chat">
 <link rel="stylesheet" href="embedded.css">
-<link rel="stylesheet" href="six.css">
+<link rel="stylesheet" href="six.css?v=2">
 <script defer src="embedded.js"></script>
 </head>
 <body>
 <main>
-<header><a href="./">celery<span>.</span></a><span id="free">Free practice</span><button id="lang" lang="zh">中文</button></header>
+<header><a href="./">celery<span>.</span></a><span id="free">Free practice</span><select id="lang" aria-label="Language">
+ <option value="en" lang="en">English</option><option value="zh" lang="zh">中文</option>
+ <option value="pt" lang="pt-BR">Português</option><option value="id" lang="id">Indonesia</option>
+</select></header>
 <h1 id="headline">Which card scores 4?</h1>
 <p id="rule">Pick one. Compare its three stats with each rival. Win a stat for 1 point. Ties score 0.</p>
 <noscript><a href="six.json">Play a hand in chat</a></noscript>
@@ -46,6 +49,6 @@
 </section>
 <footer><a href="six.json" id="chat">Play in chat</a><a id="practice" href="rematch.html">Move points</a><a id="records" href="replay.html">Draw receipts</a></footer>
 </main>
-<script type="module" src="six-page.mjs"></script>
+<script type="module" src="six-page.mjs?v=2"></script>
 </body>
 </html>

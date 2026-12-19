@@ -46,7 +46,7 @@ test('six: play, score, read on demand, share only stats and restore history',as
   assert.deepEqual(lookup,[])
   await page.locator('#picks button').nth(1).click()
   assert.match(await score(),/Best pick!/)
-  await l('lang').click()
+  await l('lang').selectOption('zh')
   assert.match(await score(),/最佳选择/)
   await fit()
   await l('next').click()
@@ -59,7 +59,7 @@ test('six: play, score, read on demand, share only stats and restore history',as
   assert.deepEqual(lookup,[])
   await fit()
   await l('next').click()
-  await l('lang').click()
+  await l('lang').selectOption('en')
   await l('own').click()
   await l('number').fill('0004')
   await l('byNumber').click()
@@ -103,6 +103,37 @@ test('six: play, score, read on demand, share only stats and restore history',as
   await page.goto(base+'six.html?lang=zh#lookup')
   await page.waitForFunction(()=>document.querySelector('#lookup').open)
   await fit()
+  for(const [locale,html,header,total,verify,stat] of [
+    ['pt-BR','pt-BR','Qual carta','Total','Sem verificação','de 6 pontos'],
+    ['id-ID','id','Mana yang','Skor akhir','Belum dicek','dari 6 poin']
+  ]){
+    await page.goto(base+'six.html?lang='+locale)
+    const lang=locale.split('-')[0]
+    assert.equal(await page.locator('html').getAttribute('lang'),html)
+    assert.equal(await l('lang').inputValue(),lang)
+    assert((await l('headline').textContent()).includes(header))
+    assert((await l('about').innerText()).includes('BNB'))
+    assert((await l('about').innerText()).includes('Keeper'))
+    await fit()
+    for(const i of [1,2,0]){
+      assert(await page.locator('#picks .part').evaluateAll(names=>names.every(n=>n.offsetHeight<23)))
+      await page.locator('#picks button').nth(i).click()
+      assert(!(await score()).includes('undefined'))
+      await fit()
+      if(i!==0)await l('next').click()
+    }
+    assert((await score()).includes(total+' · 12 / 12'))
+    await l('copy').click()
+    assert((await page.evaluate(()=>window.link)).endsWith('six.html?lang='+lang))
+    await page.goto(base+'six.html?lang='+lang+'#stats=458-326-388')
+    await page.waitForFunction(text=>document.getElementById('track').textContent===text,verify)
+    assert((await score()).includes(stat))
+    assert.equal(await l('practice').getAttribute('href'),'rematch.html?lang='+lang+'#start=458-326-388')
+    assert.equal(await l('records').getAttribute('href'),'replay.html?lang=en')
+    await l('copy').click()
+    assert((await page.evaluate(()=>window.link)).endsWith('six.html?lang='+lang+'#stats=458-326-388'))
+    await fit()
+  }
   assert.deepEqual(lookup,['reader'])
   assert.deepEqual(errors,[])
 })

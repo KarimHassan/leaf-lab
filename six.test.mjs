@@ -47,3 +47,10 @@ test('six: sharing bounds and strips unrelated details',()=>{
     assert.equal(readShared(hash),null)
   for(const invalid of [[0,2,3],[1.2,2,3],['1',2,3],[3,8],null,[1,2,65536]])assert.throws(()=>sharedURL(invalid),RangeError)
 })
+
+test('six: challenge links keep supported languages and no extra parameters',()=>{
+  for(const lang of ['en','zh','pt','id','id&sid=stowaway','en#tracking','pt-BR']){
+    const safe=['en','zh','pt','id'].includes(lang)?lang:'en'
+    assert.equal(sharedURL([280,331,389],lang),'https://celery-web.github.io/leaf-lab/six.html?lang='+safe+'#stats=280-331-389')
+  }
+})

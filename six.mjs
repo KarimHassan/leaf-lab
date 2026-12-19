@@ -38,5 +38,5 @@ export function readShared(hash){
 }
 export function sharedURL(stats,language='en'){
   if(!Array.isArray(stats)||!stats.every(Number.isInteger)||!parseStats(stats.map(String)))throw RangeError('stats')
-  return 'https://celery-web.github.io/leaf-lab/six.html?lang='+(language==='zh'?'zh':'en')+'#stats='+stats.join('-')
+  return 'https://celery-web.github.io/leaf-lab/six.html?lang='+(['zh','pt','id'].includes(language)?language:'en')+'#stats='+stats.join('-')
 }
