@@ -6,7 +6,7 @@ const endpoint='https://bsc-dataseed.bnbchain.org/'
 const check=(ok,reason='invalid')=>{if(!ok) throw new Error(reason)}
 const validBlock=x=>typeof x==='string' && /^0x[0-9a-f]{1,14}$/i.test(x) && Number.isSafeInteger(Number(x))
 
-function cardFields(raw){
+export function cardFields(raw){
   check(typeof raw==='string' && raw.length<=131202 && raw.length>=194 &&
     raw.length%64===2 && /^0x[0-9a-f]+$/i.test(raw) && Number('0x'+raw.slice(2,66))===32)
   const size=Number('0x'+raw.slice(66,130))

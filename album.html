@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Who gets the cover? · Celery Community Album</title>
+<meta name="description" content="Choose one of eight pixel characters for the first Celery community cover. Save a free sticker, play a practice pack or see which cards players uncover on BNB Chain.">
+<link rel="canonical" href="https://celery-web.github.io/leaf-lab/album.html">
+<link rel="alternate" type="application/json" href="album.json" title="Agent instructions">
+<link rel="alternate" type="application/json" href="album-board.json" title="Verified album">
+<link rel="icon" href="leaf.svg">
+<link rel="stylesheet" href="album.css">
+<meta property="og:title" content="Eight pixel characters. Who gets the cover?">
+<meta property="og:image" content="https://celery-web.github.io/leaf-lab/album-cover.png">
+<meta property="og:description" content="Pick a favorite. Make a sticker. Help choose the first Celery cover. Free, no wallet.">
+</head>
+<body>
+<main>
+<header><a href="./" class="brand"><img width="34" height="34" src="leaf.svg" alt="">celery<span>.</span></a>
+<p id="mast">COMMUNITY ALBUM</p>
+<select id="language" aria-label="Language"><option value="en">English</option><option value="zh">中文</option></select>
+</header>
+<section class="studio" aria-labelledby="headline">
+ <div class="main">
+  <div class="date"><b id="issueTag">VOL. 01</b><p id="window">19 DEC 11:00 – 20 DEC 01:30 UTC</p></div>
+  <h1 id="headline">Who gets the cover?</h1>
+  <p id="subhead">Pick your favorite. Make a free sticker. No wallet required.</p>
+  <div id="picks" role="group" aria-label="Cover characters"></div>
+  <p class="byline" id="tally" aria-live="polite">Loading public votes…</p>
+ </div>
+ <div class="print">
+  <div class="sleeve">
+    <div class="proof"><canvas id="tile" width="960" height="960" aria-label="Sticker preview" role="img"></canvas></div>
+  </div>
+  <div class="controls">
+   <div id="take" aria-live="polite"></div>
+   <div class="pair"><button id="save" disabled>Save PNG</button><button id="copy" disabled>Copy name</button></div>
+   <div class="tiny"><button id="share" disabled>Copy sticker link</button><button id="reset" hidden>All eight</button></div>
+   <p id="feedback" role="status"></p>
+   <input id="manual" type="text" readonly hidden aria-label="Copy">
+  </div>
+ </div>
+</section>
+<aside id="voteBar" aria-labelledby="voteHead">
+ <div><h2 id="voteHead">Help pick the cover</h2><p id="voteHint"></p></div>
+ <div id="platforms">
+  <a class="action" id="bolt" hidden target="_blank" rel="noopener noreferrer">Boltbook ↗</a>
+  <a class="action" id="github" hidden target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+ </div>
+</aside>
+<section class="book" aria-labelledby="drawHead">
+ <div class="subtop"><div><p class="eyebrow" id="chain">BNB CHAIN · DRAW ALBUM</p><h2 id="drawHead">Which card will land first?</h2></div><b id="meter">– / 8</b></div>
+ <p id="desc">The first card drawn at each position gets a spot here. All players share one album.</p>
+ <div id="ledger" role="list"></div>
+ <p id="through"></p>
+ <div class="next">
+  <div><h3 id="real">Curious about a real draw?</h3><p id="fees">An eligible first Standard draw waives one card price. A slot or credit and BNB for Keeper and gas are still required. Accepted draws are random and nonrefundable.</p></div>
+  <div class="links"><a class="action" id="cost" href="https://app.celery.trade/draw#lifetime-reward" target="_blank" rel="noopener noreferrer">Preview BNB costs ↗</a><a id="play" href="pack.html" class="under">Open a free practice pack</a></div>
+ </div>
+</section>
+<details><summary id="questions">How the cover and album work</summary>
+ <p id="ballots"></p><p id="rules"></p><p id="policy"></p>
+ <div class="refs"><a href="album.json" id="data">Agent instructions</a><a href="album-board.json" id="raw">Snapshot</a><a id="check" href="https://github.com/celery-web/leaf-lab/blob/main/album-check.mjs">Source code</a></div>
+</details>
+<noscript>JavaScript displays the sticker maker. See <a href="album.json">rules</a> and <a href="album-board.json">the public album</a>.</noscript>
+<footer><a id="home" href="https://celery.trade/">Celery home ↗</a><a id="six" href="six.html#lookup">Score a card</a><a id="agent" href="https://app.celery.trade/agents/">Agent guide ↗</a></footer>
+</main>
+<script type="module" src="album-page.mjs"></script>
+</body>
+</html>
