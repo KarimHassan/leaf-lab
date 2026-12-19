@@ -331,9 +331,8 @@ function render(){
   text('fees',finished?t('See two actual draw costs ↓','看两笔首抽实付费用 ↓','初回の支払い例を2件見る ↓'):
     t('Live draws are random · BNB costs ↓','正式版随机抽卡 · 查看 BNB 费用 ↓','本編はランダム抽選 · BNB 費用 ↓'))
   text('check',t('Example costs ↗','看示例费用 ↗','費用例（英語）↗'))
-  text('watch',t('For 1 Standard, “Check my quote” opens the “Watch an address” form. Confirming saves your public address in your browser and sends it to the RPC provider. No address is needed for the sample.',
-    '看示例无需地址。查个人报价时，保留 1 张 Standard，点「Check my quote」就能在「Watch an address」里填写公开地址。确认后浏览器会保存地址并发给 RPC 服务商查询。',
-    '費用例はアドレス不要です。Standard 1枚のまま「Check my quote」を押すと「Watch an address」が開きます。確認すると公開アドレスがブラウザに保存され、RPCサービスに送信されます。'))
+  text('quote-how',t("How to use “Check my quote”","如何使用「Check my quote」","「Check my quote」の使い方"))
+  text('watch',t("For 1 Standard, “Check my quote” opens the “Watch an address” form. Enter your public address on BSC. Choosing “Watch this address” saves it in your browser and sends it to the RPC provider. No signature needed. Address already active? Under “Lifetime offer”, choose “Review 1 Standard card” if available.","点「Check my quote」会打开「Watch an address」表单。填公开地址，无需签名。点「Watch this address」后，浏览器会保存地址并发给 RPC 服务商查询。已选地址？在「Lifetime offer」里点「Review 1 Standard card」。","「Check my quote」で「Watch an address」を開き、公開アドレスを入力します。「Watch this address」を押すと、ブラウザに保存され、RPC サービスに送信されます。署名は不要です。アドレスを設定済みなら「Lifetime offer」の「Review 1 Standard card」から確認できます。"))
   $('check').href='offer.html?lang='+linkedLocale
   text('game',finished?t('Preview first draw costs ↗','去官网看首抽费用 ↗','公式サイトで初回費用を見る ↗'):
     t('Preview without an address ↗','无需地址，先看费用 ↗','アドレスなしで費用を見る ↗'))

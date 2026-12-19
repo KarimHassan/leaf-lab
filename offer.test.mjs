@@ -125,3 +125,13 @@ test('Standard schedule matches finalized round 1 at BSC block 139864210',()=>{
     assert.ok(details.includes(phrase))
   }
 })
+
+test('the standard link opens Draw and the personal quote names the correct entry and confirmation',()=>{
+  for (const path of ['offer.html','offer-page.mjs','index.html','play.js','replay.html']){
+    const source=readFileSync(new URL(path,import.meta.url),'utf8')
+    assert.match(source,/“Check my quote” opens the “Watch an address” form.*“Watch this address”.*RPC provider.*“Lifetime offer”.*“Review 1 Standard card”/)
+    if (!['offer.html','index.html'].includes(path))
+      assert.match(source,/点「Check my quote」会打开「Watch an address」表单.*「Watch this address」.*RPC.*「Lifetime offer」.*「Review 1 Standard card」/)
+    if (path.startsWith('offer'))assert.match(source,/Sample costs.*Check my quote/)
+  }
+})

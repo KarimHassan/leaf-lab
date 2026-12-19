@@ -246,6 +246,9 @@ test('the last slot uses the one-card example and links to the read-only tools',
   assert.match(html,/<details id="last-slot" hidden>/)
   assert.deepEqual(quoteSteps,['Check my quote'])
   assert.equal(spec.liveGame.formTitle,'Watch an address')
+  assert.equal(spec.liveGame.confirmation,'Watch this address')
+  const note=html.split('<div id="review">')[1].split('<section id="paid"')[0]
+  for(const step of [spec.liveGame.confirmation,...spec.liveGame.whenActive.split(' → ')])assert.ok(note.includes(step),step)
   assert.ok(html.includes('opens the “'+spec.liveGame.formTitle+'” form'))
   assert.ok(read('pack-page.mjs').includes('opens the “'+spec.liveGame.formTitle+'” form'))
   for(const step of quoteSteps)assert.ok(html.includes('“'+step+'”'))

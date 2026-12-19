@@ -143,8 +143,10 @@ function draw(){
     else document.querySelector('main > section').after(offer)
   }
   $('offerTitle').textContent=t('Your first Standard draw on BNB Chain', 'BNB Chain 正式游戏 · 首次 Standard 抽卡')
-  $('packs').textContent=t('Check sample costs ↗','查看首抽条件 ↗')
-  $('cost').textContent=t('Eligible addresses get one card price waived. A draw uses a slot or extra credit. Keeper prepayment and gas cost BNB. Check your quote first. Accepted draws are random and nonrefundable.', '符合条件的地址首次免一张卡价。消耗一次机会或额外额度，Keeper 预付和网络 Gas 仍需 BNB。请先核对个人报价。抽卡随机，受理后不可退款。')
+  $('packs').textContent=t('Check sample costs ↗','查看首抽费用示例 ↗')
+  $('quote-how').textContent=t("How to use “Check my quote”","如何使用「Check my quote」")
+  $('watch').textContent=t("“Check my quote” opens the “Watch an address” form. Enter your public address on BSC. Choosing “Watch this address” saves it in your browser and sends it to the RPC provider. No signature needed. Address already active? Under “Lifetime offer”, choose “Review 1 Standard card” if available.","点「Check my quote」会打开「Watch an address」表单。填公开地址，无需签名。点「Watch this address」后，浏览器会保存地址并发给 RPC 服务商查询。已选地址？在「Lifetime offer」里点「Review 1 Standard card」。")
+  $('cost').textContent=t('Eligible addresses get one card price waived. A draw uses a slot or extra credit. Keeper prepayment and gas cost BNB. Accepted draws are random and nonrefundable.', '符合条件的地址首次免一张卡价。消耗一次机会或额外额度，Keeper 预付和网络 Gas 仍需 BNB。抽卡随机，受理后不可退款。')
   if(results){
     $('offerTitle').textContent=t('Your first Standard card on BNB Chain','BNB Chain 首张 Standard 卡')
     $('cost').textContent=t('Eligible first draws waive one card price. You still need a slot or credit and BNB for Keeper and gas. Draws are random and nonrefundable.','符合条件的首抽免一张卡价。仍消耗额度，需用 BNB 预付 Keeper 和支付 Gas。抽卡随机，受理后不可退款。')

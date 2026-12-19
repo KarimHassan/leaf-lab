@@ -154,6 +154,12 @@ function exercise() {
     check(byId('controls').hidden, 'finished all three stages')
     const offer=byId('next'), preview=byId('packs')
     check(offer.nextElementSibling===byId('action'), 'fee preview precedes replay')
+    const how=byId('quote-how'),note=byId('watch')
+    check(how.textContent.includes('Check my quote') && !note.parentElement.open, 'personal quote after the sample')
+    how.click()
+    check(note.innerText.includes('Watch this address') && note.innerText.includes('Review 1 Standard card') && note.innerText.includes('RPC'), 'guest and active address steps')
+    check(note.scrollWidth<=note.clientWidth+1, 'quote instructions fit')
+    how.click()
     check(preview.href==='https://app.celery.trade/draw', 'production offer')
     check(preview.getAttribute('aria-describedby')==='cost' && /Keeper/.test(byId('cost').innerText) &&
       /BNB/.test(byId('cost').innerText) && /nonrefundable|不可退款/.test(byId('cost').innerText), 'fees visible')
@@ -231,13 +237,13 @@ try {
     script.textContent=${JSON.stringify(embedded.replace(/const parentOrigin = .*/, "const parentOrigin = 'https://gamehavn.com'"))}
     doc.body.append(script)
     const link=doc.getElementById('dest')
-    for(const lang of ['en','zh-CN','ja']) {
+    for(const lang of ['en','zh-CN','ja','pt']) for(const hash of ['', '#lifetime-reward']) {
       doc.documentElement.lang=lang
-      link.href='https://app.celery.trade/draw'
+      link.href='https://app.celery.trade/draw'+hash
       link.click()
       const popup=doc.querySelector('dialog[open]')
       const details=popup.querySelector('details')
-      if(!popup.innerText.includes('View website') || !popup.innerText.includes('Play now') || !popup.innerText.includes('BNB') || details.open) return false
+      if(!popup.innerText.includes('View website') || !popup.innerText.includes('Preview costs') || !popup.innerText.includes('Sample costs') || !popup.innerText.includes('BNB') || details.open) return false
       details.querySelector('summary').click()
       if(!details.open || details.querySelector('textarea').value!==link.href) return false
       popup.querySelector('button').click()

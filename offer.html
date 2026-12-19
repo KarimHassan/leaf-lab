@@ -17,8 +17,8 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="Agent guide">
 <link rel="icon" href="leaf.svg">
 <link rel="stylesheet" href="style.css?v=10">
-<link rel="stylesheet" href="embedded.css">
-<script src="embedded.js" defer></script>
+<link rel="stylesheet" href="embedded.css?v=2">
+<script src="embedded.js?v=3" defer></script>
 <style>
 @font-face{font-family:OfferHan;src:url(funds-cn.ttf);font-weight:100 900;font-display:swap;unicode-range:U+2026,U+4E45,U+5219,U+53CB,U+5C06,U+6539,U+6548,U+6C38,U+7ED1,U+8DF3,U+9080,U+9886}
 @font-face{font-family:OfferHan;src:url(offer-cn.ttf?v=4);font-weight:100 900;font-display:swap}
@@ -114,7 +114,7 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 @font-face{font-family:OfferHan;src:url(budget-cn.ttf?v=2);font-weight:100 900;font-display:swap;unicode-range:U+4E0E,U+4E58,U+4ED6,U+4F20,U+4F4E,U+505C,U+5176,U+5199,U+51C6,U+521A,U+529F,U+5343,U+5355,U+53F7,U+5426,U+5907,U+6263,U+6388,U+670D,U+6743,U+6B62,U+6B64,U+6CA1,U+6E05,U+7A7A,U+7EA6,U+7EDF,U+8D1F,U+8D85,U+91CF,U+9650,U+9664,U+9694}
 @font-face{font-family:OfferHan;src:url(round-cn.ttf);font-weight:100 900;font-display:swap;unicode-range:U+5212,U+675F,U+7EBF,U+7F44}
 </style>
-<script type="module" src="offer-page.mjs?v=16"></script>
+<script type="module" src="offer-page.mjs?v=17"></script>
 <script type="module" src="budget-page.mjs?v=4"></script>
 </head>
 <body>
@@ -150,7 +150,8 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 <a id="proofCost" target="_blank" rel="noopener noreferrer" hidden></a>
 </details>
 <p id="costRules"></p>
-<a id="costPlay" href="https://app.celery.trade/draw"></a>
+<p id="budget-tip">“Sample costs” is an example. Use “Check my quote” for one Standard card.</p>
+<a id="costPlay" aria-describedby="costRules budget-tip" href="https://app.celery.trade/draw"></a>
 </section>
 <div id="values">
 <label><span id="valueTag"></span><input id="valueBNB" type="text" inputmode="decimal" autocomplete="off" maxlength="36" spellcheck="false"></label>
@@ -210,8 +211,8 @@ footer{display:flex;align-items:start;gap:8px;flex-wrap:wrap}footer a{font-size:
 </div>
 </div>
 <p id="warn">Always check the live quote and wallet preview. Draws are random. Settlement can fail. Accepted draws cannot be cancelled or refunded.</p>
-<p id="watch">On Celery, choose “Watch an address” for a read-only quote on one Standard card. The site remembers the public address and queries its RPC provider.</p>
-<nav class="links"><a id="live" aria-describedby="watch warn" class="cta" href="https://app.celery.trade/draw">Open Standard offer ↗</a><a id="play" href="./">Play 3 free puzzles</a></nav>
+<p id="watch">“Sample costs” uses a reference address. No need to enter yours. “Check my quote” opens the “Watch an address” form. Enter your public address on BSC. Choosing “Watch this address” saves it in your browser and sends it to the RPC provider. No signature needed. Address already active? Under “Lifetime offer”, choose “Review 1 Standard card” if available.</p>
+<nav class="links"><a id="live" aria-describedby="watch warn" class="cta" href="https://app.celery.trade/draw">Open Standard costs ↗</a><a id="play" href="./">Play 3 free puzzles</a></nav>
 <section id="round-1" aria-labelledby="roundTitle">
 <h2 id="roundTitle">Celery Standard · Round 1</h2>
 <small id="roundHost">ONLINE · BNB SMART CHAIN · UTC</small>

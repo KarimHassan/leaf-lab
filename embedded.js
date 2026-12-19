@@ -15,7 +15,7 @@ if (window.top !== window.self) {
     event.preventDefault()
     const lang = document.documentElement.lang
     const text = (en, zh, ja, pt) => lang.startsWith('pt') ? pt : lang.startsWith('zh') ? zh : lang.startsWith('ja') ? ja : en
-    const offer = gameHavn && url.href === 'https://app.celery.trade/draw'
+    const offer = gameHavn && ['https://app.celery.trade/draw', 'https://app.celery.trade/draw#lifetime-reward'].includes(url.href)
     const box = document.createElement('dialog')
     box.className = 'practice-link'
     const label = document.createElement('label')
@@ -32,9 +32,9 @@ if (window.top !== window.self) {
       heading.textContent = text('Check your first Standard draw', '查看首抽条件', '初回の Standard の条件を見る', 'Confira a primeira carta Standard')
       const tip = document.createElement('p')
       tip.textContent = text(
-        'On GameHavn, open “View website” above the player, then “Play now”. Or copy the direct link below. Look for “Sample costs”.',
-        '在 GameHavn 点游戏上方的「View website」，再点「Play now」。也可复制下方直达链接查看「Sample costs」。',
-        'GameHavn の「View website」から「Play now」の順に進むか、下のリンクをコピーしてください。「Sample costs」で確認できます。', 'No GameHavn, abra “View website” e depois “Play now”, ou copie o link abaixo. Procure “Sample costs”.')
+        'On GameHavn, choose “View website” above the game, then “Preview costs”. Or copy the direct link below. Look for “Sample costs”.',
+        '在 GameHavn 点游戏上方的「View website」，再点「Preview costs」。也可复制下方直达链接查看「Sample costs」。',
+        'GameHavn の「View website」から「Preview costs」の順に進むか、下のリンクをコピーしてください。「Sample costs」で確認できます。', 'No GameHavn, abra “View website” e depois “Preview costs”, ou copie o link abaixo. Procure “Sample costs”.')
       const fee = document.createElement('p')
       fee.textContent = text(
         'Eligible wallets can waive the first card price. Keeper and gas still cost BNB.',

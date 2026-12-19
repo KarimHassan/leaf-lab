@@ -72,7 +72,7 @@
         "addressNeededForSample": false,
         "sampleConfirmsWaiver": false,
         "exampleReceipt": "First draw example with gas",
-        "eligibility": "Check my quote opens the Watch an address form. Only enter a public address for a personal quote. On confirmation, the browser saves it and sends it to the RPC provider. No signature needed."
+        "eligibility": "Check my quote opens the Watch an address form. Only enter a public address for a personal quote. Choosing Watch this address saves it in the browser and sends it to the RPC provider. No signature needed. Already active? See Lifetime offer → Review 1 Standard card."
       },
       "practiceQuest": {
         "url": "https://quests.sndct.app/celery/q/fdc15fcf-19ce-4ebc-a219-9aec9af2181e",

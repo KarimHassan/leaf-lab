@@ -89,7 +89,7 @@ test('the guest fee link leads directly to the sample and labels the personal ch
   assert.ok(top.includes(celery.sample.totalSpentBNB+' BNB'))
   assert.match(top,/sample needs no address/i)
   assert.match(top,/示例无需地址/)
-  for (const step of ['Watch an address','Check my quote','public address','No signature']) {
+  for (const step of ['Watch an address','Check my quote','Watch this address','Lifetime offer','Review 1 Standard card','public address','No signature']) {
     assert.ok(guestQuote.eligibility.includes(step) && top.includes(step),step)
   }
   assert.ok(top.includes('公开地址，无需签名'))

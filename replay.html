@@ -17,8 +17,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Two Celery Standard draws","url":"https://celery-web.github.io/leaf-lab/replay.html","image":"https://celery-web.github.io/leaf-lab/cards.png","isAccessibleForFree":true,"description":"See two Celery Standard cards at settlement. Flip Silver Bloom and Bronze Leaf, compare stats, then play three free puzzles. No wallet or payment.","inLanguage":["en","zh-CN"],"author":{"@type":"Organization","name":"Celery","url":"https://app.celery.trade/"}}</script>
 <link rel="icon" href="leaf.svg">
 <link rel="stylesheet" href="style.css?v=12">
-<link rel="stylesheet" href="embedded.css">
-<script src="embedded.js" defer></script>
+<link rel="stylesheet" href="embedded.css?v=2">
+<script src="embedded.js?v=3" defer></script>
 <style>
 main{max-width:760px}h1{margin-bottom:12px}
 p{font:16px/1.5 Han,system-ui}
@@ -160,6 +160,8 @@ details p{margin:10px 0 0;font-size:15px}
 <aside id="nextStep" aria-labelledby="realDraw">
 <b id="realDraw">Your first Standard card on BNB Chain</b>
 <p id="bottom">Eligible addresses get one first Standard card price waived. A draw uses a slot or extra credit. Keeper prepayment and gas cost BNB. Accepted draws are random and nonrefundable.</p>
+<details class="quote-help"><summary id="quote-how">How to use “Check my quote”</summary>
+<p id="watch">“Check my quote” opens the “Watch an address” form. Enter your public address on BSC. Choosing “Watch this address” saves it in your browser and sends it to the RPC provider. No signature needed. Address already active? Under “Lifetime offer”, choose “Review 1 Standard card” if available.</p></details>
 <a id="live" aria-describedby="bottom" href="https://app.celery.trade/draw" target="_blank" rel="noopener noreferrer">See sample costs ↗</a>
 </aside>
 <nav><a id="try" href="./">Play 3 Bronze Leaf puzzles →</a><a id="estimate" href="offer.html">Check card price</a><a id="eight" href="logicpot/">Build an eight-card set</a><a id="compare" href="gacha.html">Compare fees</a></nav>
@@ -499,10 +501,12 @@ function render(){
   byId('compare').textContent=t('Compare fees','对比费用')
   byId('compare').href='gacha.html?lang='+t('en','zh')
   byId('realDraw').textContent=t('Your first Standard card on BNB Chain','BNB Chain 首次抽一张 Standard')
-  byId('bottom').textContent=t('Eligible addresses get one card price waived once. This uses a slot or credit. Keeper prepayment and gas still cost BNB. Check your own quote. The card is random and accepted draws are nonrefundable.','符合条件的地址首次免一张卡价，消耗一次机会或额外额度。Keeper 预付和 Gas 仍需支付 BNB。请先核对个人报价。抽卡随机，受理后不可退款。')
+  byId('bottom').textContent=t('Eligible addresses get one card price waived once. This uses a slot or credit. Keeper prepayment and gas still cost BNB. The card is random and accepted draws are nonrefundable.','符合条件的地址首次免一张卡价，消耗一次机会或额外额度。Keeper 预付和 Gas 仍需支付 BNB。抽卡随机，受理后不可退款。')
   const {attachedBNB,returnedBNB}=records[0]
   byId('ask').textContent=t('Why did both requests send '+attachedBNB+' BNB?','卡价为零，为什么两次都转了 '+attachedBNB+' BNB？')
   byId('answer').textContent=t('Both draws used the waiver. Each request included a reserve for the Keeper. The Keeper received 0.0000474 BNB and the unused '+returnedBNB+' BNB went back to the payer in that transaction. The totals below include network gas. Your cost and wait time may vary.','两次都免了卡价。每次请求都预留了结算费用。Keeper 实收 0.0000474 BNB，剩余的 '+returnedBNB+' BNB 在同一笔交易中退回。下方合计包含网络 Gas。实际费用和结算时间会变化。')
+  byId('quote-how').textContent=t("How to use “Check my quote”","如何使用「Check my quote」")
+  byId('watch').textContent=t("“Check my quote” opens the “Watch an address” form. Enter your public address on BSC. Choosing “Watch this address” saves it in your browser and sends it to the RPC provider. No signature needed. Address already active? Under “Lifetime offer”, choose “Review 1 Standard card” if available.","点「Check my quote」会打开「Watch an address」表单。填公开地址，无需签名。点「Watch this address」后，浏览器会保存地址并发给 RPC 服务商查询。已选地址？在「Lifetime offer」里点「Review 1 Standard card」。")
   byId('live').textContent=t('See sample costs ↗','查看首抽费用示例 ↗')
   byId('costs').innerHTML=records.map(r=>'<div>#'+r.id+' · '+r.seconds+t('s',' 秒')+' · '+t('Total','合计')+' '+r.totalCostBNB+' BNB<b>Gas '+r.gas+' BNB</b><a href="https://bscscan.com/tx/'+r.request+'">'+t('Request','请求')+'</a> / <a href="https://bscscan.com/tx/'+r.settlement+'">'+t('Settlement','结算')+'</a></div>').join('')
 }

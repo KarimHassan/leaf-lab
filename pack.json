@@ -46,6 +46,8 @@
     "readOnlyQuote": "https://app.celery.trade/draw",
     "quoteSteps": ["Check my quote"],
     "formTitle": "Watch an address",
+    "confirmation": "Watch this address",
+    "whenActive": "Lifetime offer → Review 1 Standard card",
     "privacy": "The site saves a public address in the browser and sends it to its RPC provider. Use the public example without an address. Keep personal details out of chat.",
     "oddsCalculator": "https://app.celery.trade/guides/draw-odds",
     "publicExample": "https://app.celery.trade/api/v1/draw-quote",

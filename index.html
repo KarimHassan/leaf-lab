@@ -20,8 +20,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Celery Leaf Lab","url":"https://celery-web.github.io/leaf-lab/","image":"https://celery-web.github.io/leaf-lab/leaf-challenge.png","isAccessibleForFree":true,"description":"Split 1,000 points across attack, defense and speed. Play three free rounds or swap goals with a friend or an AI agent. No wallet or signup.","inLanguage":["en","zh-CN"],"author":{"@type":"Organization","name":"Celery","url":"https://app.celery.trade/"},"gamePlatform":"Web browser","genre":["Puzzle","Card game"],"playMode":"https://schema.org/SinglePlayer"}</script>
 <link rel="icon" href="leaf.svg">
 <link rel="stylesheet" href="style.css?v=18">
-<link rel="stylesheet" href="embedded.css">
-<script src="embedded.js" defer></script>
+<link rel="stylesheet" href="embedded.css?v=2">
+<script src="embedded.js?v=3" defer></script>
 <body>
 <main>
 <header>
@@ -90,7 +90,9 @@
 </div>
 </section>
 <aside id="next" aria-labelledby="offerTitle">
-  <div><b id="offerTitle">Your first Standard draw on BNB Chain</b><p id="cost">Eligible addresses get one card price waived. A draw uses a slot or extra credit. Keeper prepayment and gas cost BNB. Check your quote first. Accepted draws are random and nonrefundable.</p></div>
+  <div><b id="offerTitle">Your first Standard draw on BNB Chain</b><p id="cost">Eligible addresses get one card price waived. A draw uses a slot or extra credit. Keeper prepayment and gas cost BNB. Accepted draws are random and nonrefundable.</p>
+  <details class="quote-help"><summary id="quote-how">How to use “Check my quote”</summary>
+  <p id="watch">“Check my quote” opens the “Watch an address” form. Enter your public address on BSC. Choosing “Watch this address” saves it in your browser and sends it to the RPC provider. No signature needed. Address already active? Under “Lifetime offer”, choose “Review 1 Standard card” if available.</p></details></div>
   <a href="https://app.celery.trade/draw" id="packs" rel="noopener noreferrer" target="_blank" aria-describedby="cost">Check sample costs ↗</a>
 </aside>
 <footer><div><b id="note">No cards or rewards in practice. Live reforges are random and cost extra.</b></div>
@@ -104,7 +106,7 @@
   <p style="font:12px/1.5 monospace;overflow-wrap:anywhere">xrpgames-verify=vwEtl8PPDHsYE7EYp6ui5I6Z</p>
 </details>
 </main>
-<script src="play.js?v=19"></script>
+<script src="play.js?v=20"></script>
 <script type="module" src="webmcp.mjs?v=10"></script>
 <script type="module" src="bronze-tool.mjs?v=3"></script>
 </body></html>

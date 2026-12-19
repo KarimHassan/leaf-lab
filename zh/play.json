@@ -20,6 +20,8 @@
       "url": "https://app.celery.trade/draw",
       "steps": ["Check my quote"],
       "formTitle": "Watch an address",
+      "confirmation": "Watch this address",
+      "whenActive": "Lifetime offer → Review 1 Standard card",
       "scope": "只读查看一张 Standard 的报价。官网会在浏览器保存公开地址并向 RPC 服务查询。无需连接钱包或签名。只看示例不需要个人地址。"
     },
     "offer": "https://app.celery.trade/draw"
