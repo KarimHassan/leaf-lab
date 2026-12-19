@@ -271,3 +271,32 @@ test('preview comes before wallet-specific checks and Guild uses the settled dra
     assert.ok(s.includes('no cash value'))
   }
 })
+
+test('all six priority orders finish on the right pack and replay with the same score',()=>{
+  const skill=read('skills/celery-leaf-lab/SKILL.md')
+  const rows=[...skill.matchAll(/^\| ([ABC]{3}) \| ([ABC]+) \| (\d)\/8 \| (\d+) \|$/gm)]
+  assert.deepEqual(rows.map(r=>r[1]).sort(),['ABC','ACB','BAC','BCA','CAB','CBA'])
+  for(const [,order,expected,parts,packs] of rows){
+    const seen=new Set()
+    let picks=''
+    for(const code of race){
+      const hand=decode(code)
+      const cardAt=letter=>hand['ABC'.indexOf(letter)]
+      const take=[...order].find(letter=>{
+        const c=cardAt(letter)
+        return c.quality===0 && !seen.has(c.position)
+      }) || 'A'
+      const chosen=cardAt(take)
+      if(chosen.quality===0)seen.add(chosen.position)
+      picks+=take
+      if(seen.size===positions.length)break
+    }
+    assert.equal(picks,expected,order)
+    assert.equal(picks.length,Number(packs))
+    assert.deepEqual(raceScore(picks),{filled:Number(parts),done:true})
+    assert.deepEqual(positions.filter((_,i)=>!seen.has(i)),parts==='7'?['Core']:[])
+  }
+  const hasCore=c=>c.quality===0 && positions[c.position]==='Core'
+  assert.ok(hasCore(decode(race[6])[2]))
+  assert.ok(!race.slice(7).some(code=>decode(code).some(hasCore)))
+})

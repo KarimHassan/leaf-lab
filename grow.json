@@ -8,8 +8,8 @@
   "challenge": {
     "example": "https://celery-web.github.io/leaf-lab/grow.html?lang=en#beat=709",
     "exampleZh": "https://celery-web.github.io/leaf-lab/grow.html?lang=zh#beat=709",
-    "rules": "A score link sets a separate practice goal. Use one roll. Beat the given speed strictly, or match 712 if the score is already the maximum. A direct request for a match overrides the default 700 goal. Compare both outcomes. Distinguish a calculation from an actual roll. Shared scores are unverified.",
-    "rulesZh": "挑战链接另设对手速度，一次严格超过才赢。若对手已达上限 712，追平就赢。单独报告是否达到 700。请区分只算概率和实际试过一次。分享的分数未经验证。"
+    "rules": "A score link sets a separate practice goal. Use one roll. Beat the given speed strictly, or match 712 if the score is already the maximum. A direct request for a match overrides the default 700 goal. Report the match first. A 709 against 709 is a tie, one short of the win. Report the upgrade and 700 goal separately. Distinguish a calculation from an actual roll. Shared scores are unverified.",
+    "rulesZh": "挑战链接另设对手速度，一次严格超过才赢。若对手已达上限 712，追平就赢。先报告对局结果。709 对 709 打平，差 1 点才赢。升阶和是否达到 700 单独说明。请区分只算概率和实际试过一次。分享的分数未经验证。"
   },
   "card": {
     "id": 2,

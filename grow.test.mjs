@@ -65,6 +65,9 @@ test('enumerate all 501 speed values and all 10,000 success bins',()=>{
   assert.equal(outcomes[0],683)
   assert.equal(outcomes[500],712)
   assert.equal(outcomes.filter(v=>v>=700).length,216)
+  const onGoal = outcomes.filter(v=>v>=700), rival = 709
+  assert.deepEqual([onGoal.filter(v=>v<rival).length,onGoal.filter(v=>v===rival).length,
+    onGoal.filter(v=>v>=duelGoal(rival).required).length],[152,16,48])
   const successes = Array.from({length:10000},(_,i)=>practice(pair,sample(i,0,0,0)).success).filter(Boolean).length
   assert.equal(successes,9500)
   for (let goal=590;goal<=715;goal++) {
@@ -129,7 +132,7 @@ test('offline host teaches the same pair, thresholds and tie rule as the practic
   for (const [letter,name] of Object.entries(data.cards)) assert.ok(skill.includes(letter+' · '+name))
   assert.equal(issue(pair),null)
   assert.match(skill,/Only A \+ D fits/)
-  assert.match(skill,/709 reaches 700 and loses against 709/)
+  assert.match(skill,/709 ties 709 and misses the 710 target/)
   assert.match(skill,/The first value 19 fails/)
   for (const goal of [700,710,712]){
     const {hits,steps,allAttempts}=odds(goal)

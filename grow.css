@@ -71,7 +71,8 @@ details a{display:inline-block}
 #share{background:#edffca}
 #match{background:#ffedcf;padding:7px 10px;border-radius:8px;margin-top:9px;font-size:15px}
 #match.won,#sendScore{background:var(--lime)}
-#match:not([hidden])+#status{margin-top:6px}
+#match strong{display:block;font-size:21px;line-height:1.2;margin-bottom:3px}
+#match:not([hidden])+#status{margin-top:8px;color:var(--ink);font-size:15px}
 #versus{font-weight:bold;color:#213a21}
 #moves.done{display:grid;grid-template-columns:1fr 1.45fr;gap:8px}
 #moves.done #try{background:var(--paper)}

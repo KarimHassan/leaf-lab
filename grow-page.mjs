@@ -69,7 +69,10 @@ function matchResult(speed) {
   const label = won ? (match ? tr('Matched the max!','追平上限！') : tr('You win!','赢了！')) :
     speed === rival ? tr('Tie','打平') : tr('You lost','没赢')
   $('match').classList.toggle('won', won)
-  $('match').textContent = label + '  '+speed+' vs '+rival+' · '+tr('Win chance ','胜率 ')+pct(chance.allAttempts)
+  const verdict = document.createElement('strong')
+  verdict.textContent = label+' · '+speed+' vs '+rival
+  const goal = match ? tr('Match 712 to win','追平 712 就赢') : tr(required+'+ to win','达到 '+required+' 才赢')
+  $('match').replaceChildren(verdict, ' '+goal+' · '+tr('Win chance ','胜率 ')+pct(chance.allAttempts))
 }
 
 function copyText() {
@@ -171,7 +174,9 @@ function paint() {
   matchResult(speed)
   if (outcome.success) {
     const gain = '+'+(outcome.rolls[2]/100).toFixed(2)+'%'
-    if (outcome.reached) set('status','T2 · '+speed+' speed. Hit 700!','T2 · 速度 '+speed+'，达到 700！')
+    if (duel && outcome.reached) set('status','T2 upgrade · 700 reached','升阶到 T2 · 达到 700')
+    else if (duel) set('status','T2 upgrade · '+(700-speed)+' short of 700','升阶到 T2 · 离 700 还差 '+(700-speed)+' 点')
+    else if (outcome.reached) set('status','T2 · '+speed+' speed. Hit 700!','T2 · 速度 '+speed+'，达到 700！')
     else set('status','T2 · '+speed+' speed. '+(700-speed)+' short of 700.','T2 · 速度 '+speed+'，离 700 还差 '+(700-speed)+' 点。')
     set('explain','594 → '+speed+' ('+gain+'). Both practice cards spent. Your collection is unchanged.',
       '速度 594 → '+speed+'（'+gain+'）。两张练习材料已消耗，真实卡牌没有改变。')
@@ -184,6 +189,10 @@ $('try').onclick = () => {
   if (outcome) { selected = []; outcome = null }
   else if (!issue(selected)) outcome = practice(selected)
   paint()
+  if (outcome && duel) {
+    $('moves').scrollIntoView({block:'nearest'})
+    $('match').scrollIntoView({block:'nearest'})
+  }
 }
 $('lang').onclick = () => {
   zh = !zh
