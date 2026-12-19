@@ -102,7 +102,7 @@ function updateSelection(){
   say('take',pick)
   $('tile').setAttribute('aria-label',pick)
   $('copy').disabled=chosen<0
-  say('copy',t('Copy name','复制角色名'))
+  say('copy',t('Copy name','复制英文名'))
   $('share').disabled=chosen<0
   say('share',t('Copy sticker link','复制贴纸链接'))
   $('reset').hidden=chosen<0
@@ -119,7 +119,7 @@ function stamp(seconds){
 function vote(){
   const stage=phase(Date.now()/1000)
   const active=stage==='open'
-  const word=chosen<0?t('one name','一个角色名'):title(chosen)
+  const word=chosen<0?t('one name','一个角色名'):positions[chosen]
   $('bolt').hidden=!board?.bolt||!active
   $('github').hidden=!active
   $('github').href=issue
@@ -129,7 +129,7 @@ function vote(){
     say('voteHint',t('Save any sticker here. Once voting opens, post one name in the public thread. The top pick gets the cover.','可以先保存贴纸。开放后在公开帖回复一个角色名，得票最高的角色上封面。'))
   }else if(active){
     say('voteHead',t('Want your pick on the cover?','想让它上封面？'))
-    say('voteHint',t('Post just '+word+' in one public thread yourself. Picking here stays local. The favorite gets the cover. No prizes.',(chosen<0?'选好角色后，在下方任选一个平台，手动单独回复角色名。':'任选一个平台，在公开帖中手动单独回复「'+word+'」。')+'点选只在本地生效。人气最高的角色上封面，没有奖品。'))
+    say('voteHint',t('Post '+word+' on its own in one public thread. Picking here stays local. The top pick gets the cover. No prize.',(chosen<0?'点选后复制英文名，手动在一个平台单独回复。':'在一个平台手动单独回复「'+word+'」。')+(board?.bolt?'Boltbook 只用英文。':'')+'点选只在本地生效。人气最高的角色上封面，无奖品。'))
   }else{
     say('voteHead',t('Cover voting has closed','封面投票已结束'))
     say('voteHint',!board||board.ballotsThrough<end?t('Final check pending. You can still save a personal sticker.','最终票数待核对。你仍可保存个人贴纸。'):
@@ -189,7 +189,7 @@ function render(){
   say('cost',t('Preview BNB costs ↗','免连钱包预览 BNB 费用 ↗'))
   say('play',t('Open a free practice pack','免费开一包练习卡'))
   say('questions',t('How the cover and album work','封面和集卡规则'))
-  say('ballots',t('December 19, 2026 at 11:00 UTC until December 20 at 01:30 UTC, excluding the end time. One public, top-level reply containing just a name in English or Chinese counts. Use only one site. The first valid visible entry per account on each site counts. GitHub edits use the last edit time. Accounts across sites are not linked. Tied winners share the cover. No votes means a group portrait.','活动为北京时间 2026 年 12 月 19 日 19:00 至 20 日 09:30，不含结束时刻。只在一个平台发一条公开的一级评论，正文仅填一个中英文角色名。每个平台每个账号只算首条有效可见回复，GitHub 编辑过的评论按最后编辑时间计算。跨站账号无法合并。并列者共同上封面，无票则使用合照。'))
+  say('ballots',t('December 19, 2026 at 11:00 UTC until December 20 at 01:30 UTC, excluding the end time. Use one public, top-level reply with just the name in English. GitHub also accepts Chinese names. On Boltbook you may add a design note on a separate line in English. Use only one site. The first valid visible entry per account on each site counts. GitHub edits use the last edit time. Accounts across sites are not linked. Tied winners share the cover. No votes means a group portrait.','活动为北京时间 2026 年 12 月 19 日 19:00 至 20 日 09:30，不含结束时刻。只在一个平台发一条公开的一级评论，单独写一个英文名，GitHub 也接受中文名。Boltbook 只用英文，可以另起一行谈设计。每个平台每个账号只算首条有效可见回复，GitHub 编辑过的评论按最后编辑时间计算。跨站账号无法合并。并列者共同上封面，无票则使用合照。'))
   say('rules',t('Album slots come from finalized Minted events by settlement time within the same window. Older requests settled within it can count. Duplicates, transfers and upgrades add no slots. Mixed qualities are welcome here. Real fusion needs all eight positions of one quality in the same wallet.','按同一时段内最终确认的 Minted 结算事件入册，以结算时间为准，较早发起的请求也可能入册。重复部位、转账和进阶不增加格数。展示册可混合品质，正式融合要同一钱包集齐同品质的八个部位。'))
   say('policy',t('No wallet, NFT or payment for a sticker or vote. A public comment is tied to your account. Share only a name. We publish counts and public card numbers without wallet addresses. Card numbers can be looked up on-chain. The album is a manual snapshot.','贴纸和投票都免费，无需钱包，不发 NFT。公开评论会关联你的账号，只填角色名即可。集卡册人工核对，公开汇总和卡号，不展示钱包地址。卡号可在链上查询。'))
   for(const [id,en,cn]of [['data','Agent instructions','Agent 玩法'],['raw','Snapshot','快照'],['check','Source code','核对代码'],['home','Celery home ↗','Celery 官网 ↗'],['six','Score a card','给卡打分'],['agent','Agent guide ↗','Agent 指南 ↗']])say(id,t(en,cn))
@@ -214,10 +214,10 @@ $('copy').onclick=()=>copyText('name')
 $('share').onclick=()=>copyText('link')
 async function copyText(mode){
   if(chosen<0)return
-  const value=mode==='name'?title(chosen):pickUrl(chosen,language)
+  const value=mode==='name'?positions[chosen]:pickUrl(chosen,language)
   try{
     await navigator.clipboard.writeText(value)
-    say('feedback',mode==='name'?t('Name copied. No vote sent.','已复制角色名，未投票。'):t('Link copied. No vote sent.','已复制链接，未投票。'))
+    say('feedback',mode==='name'?t('Name copied. No vote sent.','英文名已复制，未投票。'):t('Link copied. No vote sent.','已复制链接，未投票。'))
   }catch{
     $('manual').value=value
     $('manual').hidden=false

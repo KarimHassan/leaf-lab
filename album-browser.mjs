@@ -3,7 +3,7 @@ import {createRequire} from 'node:module'
 import {test} from 'node:test'
 import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
-import {start,end,opens,closes,positions,zh,issue} from './album.mjs'
+import {start,end,opens,closes,positions,issue} from './album.mjs'
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright')
 const base='https://celery-web.github.io/leaf-lab/'
 const allowed=new Set(['album.html','album.mjs','album-page.mjs','album.css','album-cn.woff2','pack-art.mjs','space-grotesk-bold.ttf','silkscreen.ttf','leaf.svg'])
@@ -53,7 +53,7 @@ test('album: local sticker, explicit copy, phase changes, privacy and mobile',as
       await small([320,360,375,412,600,721,814,1280][i])
       await page.locator('.pick').nth(i).click()
       await el('copy').click()
-      assert.equal(await page.evaluate(()=>window.copied),(lang==='zh'?zh:positions)[i])
+      assert.equal(await page.evaluate(()=>window.copied),positions[i])
       await el('share').click()
       assert.equal(await page.evaluate(()=>window.copied),base+'album.html?lang='+lang+'#pick='+positions[i].toLowerCase())
       assert.equal(await page.locator('.pick[aria-pressed=true]').count(),1)

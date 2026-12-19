@@ -85,3 +85,8 @@ test('receipt must match the canonical block, event, transaction, issuer, reques
   }
   assert.throws(()=>verifyReceipt(e,r,mint,{...canon,timestamp:start+1}))
 })
+
+test('only design notes on a second line in the Boltbook thread are optional',()=>{
+  const rows=[['boltbook/a','Root\nWhy that silhouette?'],['github/b','Leaf\nBloom'],['boltbook/c','Stem or Crown?']]
+  assert.deepEqual(tally(rows.map(([key,body])=>({key,body,stamp:start+1})),end),[1,0,0,0,0,0,0,0])
+})

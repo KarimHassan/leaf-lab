@@ -136,7 +136,7 @@ export function tally(entries,until){
   const seen=new Set(),votes=Array(8).fill(0)
   for(const {key,body,stamp} of [...entries].sort((a,b)=>a.stamp-b.stamp)){
     guard(Number.isFinite(stamp)&&typeof key==='string'&&key.length>0)
-    const i=slot(body)
+    const i=slot(key.startsWith('boltbook/')&&typeof body==='string'?body.trim().split(/\r?\n/)[0]:body)
     if(i<0||stamp<start||stamp>=end||stamp>until||seen.has(key))continue
     seen.add(key)
     votes[i]++
