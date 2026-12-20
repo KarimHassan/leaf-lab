@@ -121,6 +121,14 @@ function exercise() {
         check(/400.*450/.test(byId('advice').innerText),'manual hint when requested')
         adjust(451)
         check(/left.*1 more|左.*1 点/.test(byId('advice').innerText), 'recover live SPD hint after checking')
+        byId('action').click()
+        check(/400.*450.*−1.*300/.test(byId('advice').innerText), 'keep the exact SPD repair after checking')
+        adjust(399)
+        byId('action').click()
+        check(/400.*450.*\+1.*400/.test(byId('advice').innerText), 'keep the exact DEF repair after checking')
+        more.click()
+        check(/Next stage|下一关/.test(byId('action').innerText), '400 passes')
+        adjust(451)
         less.click()
         check(/Next stage|下一关/.test(byId('action').innerText), '450 passes')
       }
@@ -205,6 +213,29 @@ try {
       }
     }
   }
+  // A shared position skips stage 1 without crediting or sharing that round.
+  await cdp('Emulation.setDeviceMetricsOverride',{width:320,height:568,mobile:true,deviceScaleFactor:1})
+  const wall = new URL('index.html?lang=en#wall',import.meta.url)
+  await cdp('Page.navigate',{url:wall.href})
+  for(let i=0;i<100;i++){
+    await pause(30)
+    if(await run(`location.href===${JSON.stringify(wall.href)} && document.readyState==='complete'`))break
+  }
+  await run('document.fonts.ready.then(()=>true)')
+  assert.deepEqual(await run(`(()=>{
+    const by=id=>document.getElementById(id)
+    const visible=id=>{const box=by(id).getBoundingClientRect();return box.top>=0&&box.bottom<=innerHeight}
+    const before=[by('split').value,by('invite').hidden,['goal','advice','less','more','action'].every(visible)]
+    by('less').click()
+    by('action').click()
+    document.querySelectorAll('.stat')[1].click()
+    by('split').value=427
+    by('split').dispatchEvent(new Event('input'))
+    by('action').click()
+    const result=[by('invite').hidden,by('goal').innerText]
+    by('action').click()
+    return [...before,...result,by('name').innerText]
+  })()`),['451',true,true,true,'Stages 2 and 3 solved. Play again to start at stage 1.','Save the sprinter'])
   // Exercise the player restrictions without contacting a third party.
   const embedded = await readFile(new URL('embedded.js', import.meta.url),'utf8')
   assert.equal(await run(`(async()=>{

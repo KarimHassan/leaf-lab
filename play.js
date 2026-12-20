@@ -66,15 +66,21 @@ for(const [i,tag] of tags.entries()){
   row.onclick=()=>select(i===lock?-1:i)
   $('stats').append(row)
 }
-function select(i){
+function select(i,startingValue){
   lock=i
   points=[...base]
   hint=false
   if(i>=0){
     $('split').max=budget()-1
-    $('split').value=base[moving()[0]]
+    $('split').value=startingValue??base[moving()[0]]
+    readSplit()
   }
   draw()
+  if(i>=0 && !relay){
+    // Reveal the new controls once on lock, never during a drag.
+    const overflow=$('action').getBoundingClientRect().bottom-innerHeight
+    if(overflow>0)window.scrollBy(0,overflow+20)
+  }
 }
 function renderPair(){
   if(!prior)return
@@ -113,9 +119,12 @@ function draw(){
   albumChallenge.href = 'pack.html?race=14&lang='+t('en','zh')
   $('total').textContent=t('1,000 POINTS','1,000 属性点')
   $('reset').textContent=t('Restart','重新开始')
-  $('steps').innerHTML=t('STAGE ','第 ')+(level+1)+' / 3 '+levels.map((_,i)=>'<i class="'+(i<=level?'on':'')+'"></i>').join('')
+  const fromWall=level>0 && firstAttack===null && !relay
+  $('steps').innerHTML=t('STAGE ','第 ')+(level+1)+' / 3 '+levels.map((_,i)=>'<i class="'+(i<=level&&(!fromWall||i!==0)?'on':'')+'"></i>').join('')
   $('name').textContent=done?t('Leaf is ready!','叶子毕业啦！'):task.title[+zh]
-  $('goal').textContent=done?t('Three builds solved. You kept 1,000 points in every round.','三关全部通过，每套配点都保留了 1,000 点。'):task.goal[+zh]
+  $('goal').textContent=!done?task.goal[+zh]:fromWall?
+    t('Stages 2 and 3 solved. Play again to start at stage 1.','第二、三关通过。点「再玩一次」从第一关开始。'):
+    t('Three builds solved. You kept 1,000 points in every round.','三关全部通过，每套配点都保留了 1,000 点。')
   const canSwitch=lock>=0 && !done && !relay
   const changed=canSwitch && points.some((n,i)=>n!==base[i])
   $('lockWarning').hidden=!canSwitch
@@ -225,16 +234,21 @@ function adviceFor(task){
     if(hint)return t('Every point you take from ATK goes to DEF.','把攻击的点数分给防御。')
     return t('Slide left. DEF needs '+(200-points[1])+' more.','向左拖动，防御还差 '+(200-points[1])+' 点。')
   }
+  if(hint && points[2]===299)return t('DEF 400–450. Tap −1 for 300 SPD.','防御 400–450。点 −1，速度升到 300。')
+  if(hint && points[1]===399)return t('DEF 400–450. Tap +1 for 400 DEF.','防御 400–450。点 +1，防御升到 400。')
   if(hint)return t('Keep DEF between 400 and 450.','把防御调到 400 到 450 之间。')
   if(points[1]<400)return t('Slide right. DEF needs '+(400-points[1])+' more.','向右拖动，防御还差 '+(400-points[1])+' 点。')
   return t('Slide left. SPD needs '+(300-points[2])+' more.','向左拖动，速度还差 '+(300-points[2])+' 点。')
 }
-$('split').oninput=()=>{
-  if(done || lock<0)return
-  hint=false
+function readSplit(){
   const [a,b]=moving()
   points[a]=+$('split').value
   points[b]=budget()-points[a]
+}
+$('split').oninput=()=>{
+  if(done || lock<0)return
+  hint=false
+  readSplit()
   draw()
 }
 function stepSplit(amount){
@@ -313,4 +327,8 @@ if(relay){
   }
   $('defense').onchange=draw
   select(1)
+}else if(location.hash==='#wall'){
+  // Open this practice position locally. No completed first round or share score.
+  level=1
+  select(0,451)
 }else draw()
