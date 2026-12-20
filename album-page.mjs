@@ -138,11 +138,19 @@ function render(){
   $('picks').setAttribute('aria-label',t('Cover characters','封面角色'))
   say('mast',t('STICKER STUDIO','贴纸工坊'))
   say('window',t('19 DEC 11:00 – 20 DEC 01:30 UTC','12 月 19 日 19:00 至 20 日 09:30 北京时间'))
-  say('headline',phase(Date.now()/1000)==='closed'?t('The first cover','第一期封面'):t('Who gets the cover?','让谁上第一期封面？'))
-  say('subhead',t('Save a free sticker. Voting is optional. No wallet, fee or prize.','免费保存贴纸，投票自愿。无需钱包，不收费，无奖品。'))
-  say('questions',t('How to vote','如何投票'))
-  say('ballots',t('December 19, 2026 at 11:00 UTC until December 20 at 01:30 UTC, excluding the end time. Use one public, top-level reply with just the name in English. GitHub also accepts Chinese names. On Boltbook you may add a design note on a separate line in English. Use only one site. The first valid visible entry per account on each site counts. GitHub edits use the last edit time. Accounts across sites are not linked. Tied winners share the cover. No votes means a group portrait.','活动为北京时间 2026 年 12 月 19 日 19:00 至 20 日 09:30，不含结束时刻。只在一个平台发一条公开的一级评论，单独写一个英文名，GitHub 也接受中文名。Boltbook 只用英文，可以另起一行谈设计。每个平台每个账号只算首条有效可见回复，GitHub 编辑过的评论按最后编辑时间计算。跨站账号无法合并。并列者共同上封面，无票则使用合照。'))
-  say('policy',t('Saving a sticker stays on your device. A public reply is tied to your account. We publish the totals by character.','贴纸保存在本机。公开回复会关联你的账号。我们按角色公布总票数。'))
+  const closed=phase(Date.now()/1000)==='closed'
+  say('headline',closed?t('The first cover','第一期封面'):t('Who gets the cover?','让谁上第一期封面？'))
+  if(closed){
+    say('subhead',t('Voting is closed. Pick a character and save a free sticker. No wallet needed.','投票已结束。任选一个角色，免费保存贴纸，无需钱包。'))
+    say('questions',t('How votes were counted','计票规则'))
+    say('ballots',t('Voting ran from December 19, 2026 at 11:00 UTC until December 20 at 01:30 UTC. We counted the first valid public entry per account on each site. Tied characters shared the cover. With no eligible votes, the cover shows all eight.','投票时间为北京时间 2026 年 12 月 19 日 19:00 至 20 日 09:30。每个平台每个账号只计第一条有效公开回复。并列第一的角色共享封面。没有有效票时，八位角色一同上封面。'))
+    say('policy',t('Your sticker stays on this device.','贴纸保存在本机。'))
+  }else{
+    say('subhead',t('Save a free sticker. Voting is optional. No wallet, fee or prize.','免费保存贴纸，投票自愿。无需钱包，不收费，无奖品。'))
+    say('questions',t('How to vote','如何投票'))
+    say('ballots',t('December 19, 2026 at 11:00 UTC until December 20 at 01:30 UTC, excluding the end time. Use one public, top-level reply with just the name in English. GitHub also accepts Chinese names. On Boltbook you may add a design note on a separate line in English. Use only one site. The first valid visible entry per account on each site counts. GitHub edits use the last edit time. Accounts across sites are not linked. Tied winners share the cover. No votes means a group portrait.','活动为北京时间 2026 年 12 月 19 日 19:00 至 20 日 09:30，不含结束时刻。只在一个平台发一条公开的一级评论，单独写一个英文名，GitHub 也接受中文名。Boltbook 只用英文，可以另起一行谈设计。每个平台每个账号只算首条有效可见回复，GitHub 编辑过的评论按最后编辑时间计算。跨站账号无法合并。并列者共同上封面，无票则使用合照。'))
+    say('policy',t('Saving a sticker stays on your device. A public reply is tied to your account. We publish the totals by character.','贴纸保存在本机。公开回复会关联你的账号。我们按角色公布总票数。'))
+  }
   for(const [id,en,cn]of [['data','Agent instructions','Agent 玩法'],['raw','Snapshot','快照'],['check','Source code','核对代码']])say(id,t(en,cn))
   updateSelection()
 }

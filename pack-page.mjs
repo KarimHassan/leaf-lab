@@ -282,7 +282,8 @@ function drawSet(){
 function render(){
   const linkedLocale=locale==='ja'?'en':locale
   document.documentElement.lang=t('en','zh-CN','ja')
-  document.title=t('Celery · Pick one of three pixel cards','Celery · 三选一像素卡包','Celery · 3枚から1枚を選ぼう')
+  document.title=racing?t('Celery Leaf Lab · Bronze in 14 packs','Celery Leaf Lab · 14 包集齐青铜套装','Celery Leaf Lab · 14パックで全8種'):
+    t('Celery Leaf Lab · 14-pack pixel card challenge','Celery Leaf Lab · 14 包挑战和自由开包','Celery Leaf Lab · 14パックとランダムパック')
   text('firstPack',t('First pack (JSON)','只看第一包 (JSON)','最初のパックだけ (JSON)'))
   text('fullDeck',t('Spoiler · All 14 packs (JSON)','剧透 · 全部 14 包 (JSON)','ネタバレ · 全14パック (JSON)'))
   text('mode',t('FREE PRACTICE','免费练习','無料練習'))
@@ -291,7 +292,16 @@ function render(){
   $('manual').setAttribute('aria-label',t('Share text','分享文字','シェア用テキスト'))
   drawMode()
   text('label','LEAF LAB')
-  text('round',t('PACK ','第 ','パック ')+Math.max(1,round)+t('',' 包',''))
+  // Show the fixed 7/8 target only before the first random pack. A shared
+  // hand or an in-progress run should keep its pack number and choices.
+  const intro=!racing&&!round
+  $('round').hidden=intro
+  $('challenge').hidden=!intro
+  if(intro){
+    $('challenge').href='pack.html?race=14&lang='+locale+'#picks=AAAAAABBACAAAA'
+    text('challenge',t('14 packs · Beat 7/8 →','14 包挑战 · 超过 7/8 →','14パックで7/8を超えよう →'))
+  }
+  text('round',t('PACK ','第 ','パック ')+round+t('',' 包',''))
   text('title',t('Open three. Keep one.','翻开三张，留一张','3枚から1枚を選ぼう'))
   text('rule',t('Take one per pack. Finish any one quality in the fewest packs. Future hands are random. No wallet or prize.','每包选一张，用尽量少的包集齐同品质八个部位。后续包随机，无需钱包，没有奖励。',
       '毎回1枚選び、少ないパックで同じレア度の8種を集めよう。次のパックはランダム。ウォレット不要、賞品なし。'))

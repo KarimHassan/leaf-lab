@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Who gets the cover? · Celery Community Album</title>
-<meta name="description" content="Choose one of eight pixel characters for the first Celery community cover. Save a free sticker and optionally vote in a public thread. No wallet, fee or prize.">
+<title>Free pixel stickers · Celery Leaf Lab</title>
+<meta name="description" content="Choose one of eight pixel characters and save a free PNG. See the first Celery community cover. No wallet, fee or prize.">
 <link rel="canonical" href="https://celery-web.github.io/leaf-lab/album.html">
 <link rel="alternate" type="application/json" href="album.json" title="Agent instructions">
 <link rel="alternate" type="application/json" href="album-board.json" title="Public count">
 <link rel="icon" href="leaf.svg">
 <link rel="stylesheet" href="album.css">
-<meta property="og:title" content="Eight pixel characters. Who gets the cover?">
+<meta property="og:title" content="Celery Leaf Lab · Eight free pixel stickers">
 <meta property="og:image" content="https://celery-web.github.io/leaf-lab/album-cover.png">
-<meta property="og:description" content="Pick a favorite. Make a sticker. Help choose the first Celery cover. Free, no wallet.">
+<meta property="og:description" content="All eight characters share the first cover. Pick a favorite and save your sticker for free.">
 </head>
 <body>
 <main>
@@ -25,8 +25,8 @@
 <section class="studio" aria-labelledby="headline">
  <div class="main">
   <div class="date"><b id="issueTag">VOL. 01</b><p id="window">19 DEC 11:00 – 20 DEC 01:30 UTC</p></div>
-  <h1 id="headline">Who gets the cover?</h1>
-  <p id="subhead">Save a free sticker. Voting is optional. No wallet, fee or prize.</p>
+  <h1 id="headline">The first cover</h1>
+  <p id="subhead">Voting is closed. Save a free sticker without a wallet.</p>
   <div id="picks" role="group" aria-label="Cover characters"></div>
   <p class="byline" id="tally" aria-live="polite">Loading public votes…</p>
  </div>
@@ -44,18 +44,18 @@
  </div>
 </section>
 <aside id="voteBar" aria-labelledby="voteHead">
- <div><h2 id="voteHead">Help pick the cover</h2><p id="voteHint"></p></div>
+ <div><h2 id="voteHead">Cover voting has closed</h2><p id="voteHint"></p></div>
  <div id="platforms">
   <a class="action" id="bolt" hidden target="_blank" rel="noopener noreferrer">Boltbook ↗</a>
   <a class="action" id="github" hidden target="_blank" rel="noopener noreferrer">GitHub ↗</a>
  </div>
 </aside>
-<details><summary id="questions">How to vote</summary>
+<details><summary id="questions">How votes were counted</summary>
  <p id="ballots"></p><p id="policy"></p>
  <div class="refs"><a href="album.json" id="data">Agent instructions</a><a href="album-board.json" id="raw">Snapshot</a><a id="check" href="https://github.com/celery-web/leaf-lab/blob/main/album-check.mjs">Source code</a></div>
 </details>
 <noscript>JavaScript displays the sticker maker. See <a href="album.json">rules</a> and <a href="album-board.json">the public count</a>.</noscript>
 </main>
-<script type="module" src="album-page.mjs?v=2"></script>
+<script type="module" src="album-page.mjs?v=3"></script>
 </body>
 </html>

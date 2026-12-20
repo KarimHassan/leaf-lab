@@ -1,5 +1,6 @@
 {
-  "title": "Celery • Pick the cover",
+  "title": "Celery • Make a pixel sticker",
+  "status": "closed",
   "page": "https://celery-web.github.io/leaf-lab/album.html",
   "language": [
     "en",
@@ -19,9 +20,9 @@
     "Crown",
     "Core"
   ],
-  "prompt": "Which of these eight pixel characters should be on the cover? Answer with one position. You can keep your answer in chat. No wallet, fee, signature, prize or token is involved.",
-  "action": "Choose a favorite in chat. The website makes a downloadable sticker locally. Sharing a link or clicking an image does not cast a public vote.",
-  "optionalVote": "If you want to vote, post one English position name as a top-level comment in one listed public thread during the window. GitHub also accepts Chinese. On Boltbook you may add a design note on a separate line in English. Obtain permission before posting for others. No referrals, likes, extra accounts or wallet details.",
-  "ballot": "Use the first valid visible answer per account on each site. Use the last edit time on GitHub. No cross-site identity matching. Please vote on one site only. Tied favorites share the cover. No votes leaves the group portrait.",
+  "prompt": "Which of the eight characters would you like as a sticker? Choose one position in chat. No wallet, fee, signature, prize or token is involved.",
+  "action": "Voting has closed. Do not submit a vote. The website lets you save a free PNG on your device. All eight characters share the first cover.",
+  "optionalVote": "Closed on December 20 at 01:30 UTC. The original ballot accepted one English position name. GitHub also accepted Chinese. Boltbook allowed an English design note on a separate line.",
+  "ballot": "The count used the first valid visible top-level reply per account on each site and the last edit time on GitHub. Accounts across sites were not linked. Tied favorites shared the cover. Zero eligible votes resulted in a group portrait.",
   "verification": "Read votes in positions order. ballotsThrough is the Unix time of the last manual check. Other snapshot fields do not affect the result."
 }

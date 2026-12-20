@@ -303,3 +303,19 @@ test('all six priority orders finish on the right pack and replay with the same 
   assert.ok(hasCore(decode(race[6])[2]))
   assert.ok(!race.slice(7).some(code=>decode(code).some(hasCore)))
 })
+
+test('the public pack page offers the same playable 7/8 challenge as the guide',()=>{
+  const page=read('pack.html')
+  assert.match(page,/<title>Celery Leaf Lab .*14-pack pixel card challenge/i)
+  const target=page.match(/<a id="challenge" href="([^"]+)"/)?.[1].replaceAll('&amp;','&')
+  const u=new URL(target,'https://celery-web.github.io/leaf-lab/')
+  assert.equal(u.pathname,'/leaf-lab/pack.html')
+  assert.equal(u.searchParams.get('race'),'14')
+  assert.equal(sharedRace(u.hash)?.filled,7)
+  for(const name of ['README.md','llms.txt']){
+    const doc=read(name)
+    assert.ok(doc.indexOf(u.href)>0 && doc.indexOf(u.href)<300)
+    assert.doesNotMatch(doc,/first cover vote runs/)
+    assert.match(doc,/Keeper.*gas.*BNB/)
+  }
+})

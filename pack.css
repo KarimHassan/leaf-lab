@@ -12,6 +12,7 @@ button:hover:enabled,.actions a:hover{filter:brightness(1.08)}button:focus-visib
 article{border:3px solid var(--ink);border-radius:21px;overflow:hidden;box-shadow:5px 6px var(--ink);background:var(--cream)}
 #desk{color:var(--cream);text-align:center;padding:17px clamp(10px,3vw,30px) 24px;background:radial-gradient(ellipse at 50% 58%,#477a54bb,transparent 63%),linear-gradient(#315643 1px,transparent 1px) center/23px 23px,linear-gradient(90deg,#315643 1px,transparent 1px) center/23px 23px,#193e32}
 #desk .line{justify-content:space-between;font:14px Pixel,Garden;color:var(--lime)}
+#challenge{font:700 15px/1.4 Space,Garden,system-ui,sans-serif;text-decoration-thickness:2px;text-underline-offset:3px;padding:7px 0}
 h1{font-size:clamp(26px,4.8vw,43px);line-height:1.14;letter-spacing:-.04em;margin:10px 0 5px}
 p{margin:6px 0;font:15px/1.45 Garden,system-ui,sans-serif}
 #hand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2.2vw,22px);max-width:566px;margin:22px auto}

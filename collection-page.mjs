@@ -34,7 +34,7 @@ function ledger(){
 function render(){
   say('mast',t('CARD RECORD','集卡记录'))
   say('chain',t('BNB CHAIN · ','币安智能链 · ')+stamp(start)+' – '+stamp(end))
-  say('desc',t('This record shows the first card settled in each position across all players. Viewing it is free. Drawing a card costs BNB.','这里展示所有玩家中每个部位最早结算的卡。查看记录免费，正式抽卡需要 BNB。'))
+  say('desc',t('This archive covers the first card settled in each position during the dates above. New draws cost BNB and cannot change the archive.','这里仅记录上述时段内每个部位最早结算的卡。新抽卡需要 BNB，不会改变本期记录。'))
   say('real',t('What a draw costs','抽一张要准备多少钱？'))
   say('fees',t('An eligible first Standard draw waives one card price. You need a slot or credit. Have enough BNB for the full amount shown up front, including the Keeper reserve and any additional cards, plus network gas. Unused funds return on success. Accepted draws are random and nonrefundable.','符合条件的首次 Standard 抽卡免一张卡价，需有额度或额外次数。准备的 BNB 要够付完整预付款（含 Keeper 预留和其余卡价）及网络 Gas。请求成功时退回未用附款。随机抽卡一经受理不可退款。'))
   say('cost',t('Preview BNB costs ↗','免连钱包预览 BNB 费用 ↗'))

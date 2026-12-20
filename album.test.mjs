@@ -12,6 +12,12 @@ test('the checked-in album and task agree on times, positions, and card schema',
   const record=JSON.parse(await readFile(here('collection.json')))
   assert.doesNotMatch(JSON.stringify(task),/celery\.trade|BNB|collection\.html|Keeper|\/draw/)
   assert.match(task.optionalVote,/design note/)
+  if(published.ballotsThrough>=end){
+    assert.equal(task.status,'closed')
+    assert.doesNotMatch(task.optionalVote,/If you want to vote/)
+    const html=await readFile(here('album.html'),'utf8')
+    assert.doesNotMatch(html,/optionally vote|Help choose|How to vote/)
+  }
   assert.deepEqual(record.positions,task.positions)
   assert.equal(record.opens,opens)
   assert.equal(record.closes,closes)
