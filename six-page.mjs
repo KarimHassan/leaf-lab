@@ -188,6 +188,8 @@ function draw(){
   if(shown)showCard(shown)
   else showHand()
   $('moves').hidden=!shown&&selections.length<=round
+  set('club','Telegram · 18+ · Say “Leaf” to play free ↗','Telegram · 18+ · 回「叶子」免费对局 ↗',
+    'Telegram · 18+ · Digite “Folha” para jogar grátis ↗','Telegram · 18+ · Ketik “Daun” untuk main gratis ↗')
   set('copy',shown?'Share stats':'Challenge a friend',shown?'分享属性':'挑战朋友',
     shown?'Enviar atributos':'Desafiar alguém',shown?'Bagikan angka':'Tantang teman')
   set('own','Score a real card by number','用公开卡号比一局',

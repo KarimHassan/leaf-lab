@@ -334,6 +334,8 @@ function render(){
   const destination=$(finished?'first-look':'offer-link')
   if($('review').parentElement!==destination)destination.append($('review'))
   $('first-look').hidden=!finished
+  text('club',t('Telegram · 18+ · Say “Leaf” to play free ↗','Telegram · 18+ · 回「叶子」免费对局 ↗',
+    'Telegram · 18歳以上 · 「葉」と書いて無料対戦 ↗'))
   text('first-terms',t(
     'Practice cards stay here. Live draws are random. The first eligible Standard request waives one card price. In a batch, pay for the rest. Each draw uses a slot or credit plus BNB for Keeper prepayment and gas. No refunds once accepted.',
     '练习卡不带入正式游戏。正式抽卡随机发牌。符合条件的首次 Standard 抽卡免一张卡价。一次抽多张，其余照价。消耗一次额度或额外次数，仍需用 BNB 预付 Keeper 费用并支付 Gas。受理后不可退款。',

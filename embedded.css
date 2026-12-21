@@ -16,3 +16,7 @@ details.quote-help #watch{font:14px/1.5 system-ui,sans-serif;margin:2px 0 8px;te
 #first-look .quote-help #watch{color:var(--cream)}
 @font-face{font-family:QuoteHan;src:url(quote-cn.ttf);font-display:swap;font-weight:100 900;unicode-range:U+300C,U+300D,U+4F55,U+52A1,U+5355,U+5546,U+5668,U+586B,U+5982,U+5B58,U+6253,U+670D,U+6D4F,U+8868,U+89C8,U+8BE2,U+91CC}
 :lang(zh-CN) .quote-help summary,html:lang(zh-CN) body #watch,html:lang(zh-CN) body #budget-tip{font-family:QuoteHan,Garden,ReplayHan,OfferHan,Han,system-ui,sans-serif!important}
+
+/* Use each practice page's result state. Never include stats in the club URL. */
+.club-invite{display:block;max-width:fit-content;margin:4px auto 0;padding:11px 4px;min-height:44px;color:inherit;text-align:center;text-wrap:balance;font:700 14px/1.55 system-ui,sans-serif;text-underline-offset:3px;overflow-wrap:anywhere}
+.club-invite:empty,#first-look[hidden]~.club-invite,#after[hidden]~.club-invite,#moves[hidden]~.club-invite{display:none}

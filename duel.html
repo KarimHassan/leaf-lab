@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://celery-web.github.io/leaf-lab/duel.html">
 <link rel="icon" href="leaf.svg">
 <link rel="alternate" type="application/json" href="duel.json" title="Play in chat">
-<link rel="stylesheet" href="embedded.css">
+<link rel="stylesheet" href="embedded.css?v=3">
 <script defer src="embedded.js"></script>
 <style>
 @font-face{font-family:Space;src:url(space-grotesk-bold.ttf);font-display:swap}
@@ -138,6 +138,7 @@ aside p,#privacy{font:15px/1.52 system-ui,Han}
 <div class="row"><button id="sample">Try Silver Bloom</button><button id="reset">Reset</button><button id="targetLink" hidden>Copy rival</button><button id="share">Share my stats</button></div>
 <input id="url" readonly hidden aria-label="Challenge URL">
 <p id="notice" role="status"></p>
+<a class="club-invite" id="club" href="https://t.me/CeleryCardClub" target="_blank" rel="noopener noreferrer"></a>
 <p id="privacy">Enter three displayed stats or make up a build. Shared numbers are unverified. No wallet, prizes or live battles.</p>
 </div>
 <aside>
@@ -153,5 +154,5 @@ aside p,#privacy{font:15px/1.52 system-ui,Han}
 <nav><a id="again" href="duel.html">Challenge Leaf</a><a id="cards" href="replay.html">Both snapshots</a><a id="agents" href="duel.json">Play in chat · JSON</a></nav>
 <noscript>Open the JSON to play in chat. The practice board needs JavaScript.</noscript>
 </main>
-<script type="module" src="duel-page.mjs?v=7"></script>
+<script type="module" src="duel-page.mjs?v=8"></script>
 </html>

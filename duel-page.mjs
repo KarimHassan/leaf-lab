@@ -138,6 +138,8 @@ function render(){
   rival=selected?.stats||other||leaf
   const limit=rival.reduce((a,b)=>a+b)
   document.documentElement.lang=t('en','zh-CN','pt-BR','id')
+  txt('club','Telegram · 18+ · Say “Leaf” to play free ↗','Telegram · 18+ · 回「叶子」免费对局 ↗',
+    'Telegram · 18+ · Digite “Folha” para jogar grátis ↗','Telegram · 18+ · Ketik “Daun” untuk main gratis ↗')
   $('lang').value=lang
   $('lang').setAttribute('aria-label',t('Language','语言','Idioma','Bahasa'))
   txt('stat0','ATK','攻击','ATQ','ATK')
