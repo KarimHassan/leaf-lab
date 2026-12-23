@@ -43,10 +43,23 @@ p{margin:6px 0;font:15px/1.45 Garden,system-ui,sans-serif}
 #ask-status{font-size:14px}
 #fees{margin:12px auto -6px;padding:7px 11px;border:0;background:transparent;color:var(--lime);font:15px Space,Garden,sans-serif;text-decoration:underline;text-underline-offset:4px}
 #live-offer{scroll-margin-top:12px}
-#first-look{max-width:520px;margin:16px auto 0;padding:12px;border:1px solid #87ac82;border-radius:14px;background:#17352a}
+#first-look{max-width:520px;margin:4px auto 0}
 #first-look p{margin:0;font-size:14px;line-height:1.45}
-#first-look .actions{margin:10px auto 6px}
+#first-look .actions{margin:4px auto 6px}
 #first-look #game{background:var(--yellow)}
+#first-terms{font-size:14px;line-height:1.37;margin:5px auto 10px;max-width:590px}
+#desk:has(#first-look:not([hidden])) #hand{margin:12px auto 10px;max-width:382px;gap:7px}
+#desk:has(#first-look:not([hidden])) #hand img{max-width:56px;border:0;margin:auto}
+#desk:has(#first-look:not([hidden])) #hand :is(span,b){font-size:13px;padding:4px 0}
+#desk:has(#first-look:not([hidden])) #tip{margin:10px auto 6px}
+#desk:has(#first-look:not([hidden]))>#play-mode{margin-top:5px}
+@media(max-width:350px) and (max-height:605px){
+  #desk:has(#first-look:not([hidden])) #hand{margin:7px auto}
+  #desk:has(#first-look:not([hidden])) #hand img{max-width:40px}
+  #desk:has(#first-look:not([hidden])) #hand :is(span,b){padding:3px 0}
+  #desk:has(#first-look:not([hidden])) #tip{margin:7px auto 6px}
+  #first-terms{margin-bottom:8px}
+}
 #first-look #preview-tip{font-size:13px;color:#effbc4}
 @media(max-height:760px){
   #hand{max-width:420px}

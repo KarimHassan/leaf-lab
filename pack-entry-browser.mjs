@@ -137,7 +137,12 @@ test('an assisted run, an open-deck opponent and a replay are never mistaken for
   assert.equal(await page.innerText('#finish'),'Compare routes only')
   const note = page.locator('#first-look #review')
   assert.equal(await note.count(),1)
-  assert.equal(await note.locator('#game').getAttribute('href'),'https://app.celery.trade/draw')
+  assert.equal(await note.locator('#game').getAttribute('href'),'https://app.celery.trade/draw#lifetime-reward')
+  assert.equal(await page.locator('#game').count(),1)
+  assert(await page.locator('#first-terms').isVisible())
+  assert.match(await page.innerText('#first-terms'),/^18\+ .*BNB/)
+  assert.match(await page.innerText('#tip'),/\d\/8/)
+  assert(await page.locator('#game').evaluate(el=>el.getAttribute('aria-describedby').includes('first-terms')))
   assert.ok(await note.locator('#watch').isHidden())
   await note.locator('summary').click()
   for(const lang of ['zh','ja','en']){
@@ -150,6 +155,8 @@ test('an assisted run, an open-deck opponent and a replay are never mistaken for
   await note.locator('summary').click()
   await page.locator('#open').click()
   assert.equal(await page.locator('#offer-link #review').count(),1)
+  assert.equal(await page.locator('#game').getAttribute('href'),'https://app.celery.trade/draw')
+  assert(await page.locator('#first-terms').isHidden())
   assert.equal(await page.locator('#watch').count(),1)
   assert.equal(await group.inputValue(),'replay')
   assert(await page.locator('#mode-blind').evaluate(o=>o.disabled && o.matches(':disabled')))
@@ -172,5 +179,58 @@ test('an assisted run, an open-deck opponent and a replay are never mistaken for
   assert.equal(await page.innerText('#finish'),'Compare routes only')
   await page.goto(base+'pack.html?lang=en')
   assert(await page.locator('#play-mode').isHidden())
+  assert.deepEqual(errors,[])
+})
+
+test('finish a shared race on a small phone without placing a new control under the last pick',async t=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined})
+  t.after(()=>browser.close())
+  const page=await browser.newPage({
+    viewport:{width:360,height:640},hasTouch:true,isMobile:true,
+    reducedMotion:'reduce',serviceWorkers:'block'
+  })
+  const errors=[]
+  page.on('pageerror',error=>errors.push(error.message))
+  await page.route('**/*',route=>{
+    const url=route.request().url(),file=new URL(url).pathname.split('/').pop()
+    if(!url.startsWith(base)||!/^[a-z0-9.-]+\.(?:html|js|mjs|svg|css|ttf)$/.test(file)){
+      errors.push(url)
+      return route.abort()
+    }
+    return route.fulfill({path:fileURLToPath(new URL(file,import.meta.url))})
+  })
+  page.setDefaultTimeout(8000)
+  await page.goto(base+'pack.html?race=14&lang=en#picks=AAAAAACBACAAAA')
+  const hand=page.locator('#hand button')
+  await hand.first().waitFor()
+  await page.evaluate(()=>document.fonts.ready)
+  const picks='AAAAAACBACAAAA'
+  let lastRowBottom
+  for(const [i,pick] of [...picks].entries()){
+    if(i)await page.tap('#open')
+    const card=hand.nth('ABC'.indexOf(pick))
+    if(i===picks.length-1){
+      await card.scrollIntoViewIfNeeded()
+      lastRowBottom=await page.locator('#hand').evaluate(e=>e.getBoundingClientRect().bottom)
+    }
+    await card.tap()
+  }
+  assert.match(await page.innerText('#tip'),/7\/8/)
+  for(const selector of ['#open','#duel','#share','#game']){
+    const box=await page.locator(selector).boundingBox()
+    assert(box && box.y>=lastRowBottom,selector)
+  }
+  for(const selector of ['#first-terms','#game']){
+    assert(await page.locator(selector).evaluate(el=>{
+      const b=el.getBoundingClientRect()
+      return b.left>=0&&b.top>=0&&b.right<=innerWidth&&b.bottom<=innerHeight&&
+        el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2))
+    }),selector)
+  }
+  assert.equal(await page.locator('#game').getAttribute('target'),'_blank')
+  assert.equal(await page.locator('#game').getAttribute('href'),'https://app.celery.trade/draw#lifetime-reward')
+  await page.tap('#open')
+  assert(await page.locator('#first-terms').isHidden())
+  assert.equal(await page.locator('#offer-link #game').count(),1)
   assert.deepEqual(errors,[])
 })

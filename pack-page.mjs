@@ -334,9 +334,13 @@ function render(){
   const destination=$(finished?'first-look':'offer-link')
   if($('review').parentElement!==destination)destination.append($('review'))
   $('first-look').hidden=!finished
+  $('first-terms').hidden=!finished
+  $('open').parentElement.style.removeProperty('padding-top')
+  $('game').hash=finished?'lifetime-reward':''
+  $('game').setAttribute('aria-describedby',(finished?'first-terms':'cost')+' preview-tip watch')
   text('club',t('Telegram · 18+ · Say “Leaf” to play free ↗','Telegram · 18+ · 回「叶子」免费对局 ↗',
     'Telegram · 18歳以上 · 「葉」と書いて無料対戦 ↗'))
-  text('first-terms',t(
+  text('first-terms','18+ · '+t(
     'Practice cards stay here. Live draws are random. The first eligible Standard request waives one card price. In a batch, pay for the rest. Each draw uses a slot or credit plus BNB for Keeper prepayment and gas. No refunds once accepted.',
     '练习卡不带入正式游戏。正式抽卡随机发牌。符合条件的首次 Standard 抽卡免一张卡价。一次抽多张，其余照价。消耗一次额度或额外次数，仍需用 BNB 预付 Keeper 费用并支付 Gas。受理后不可退款。',
     '練習カードは引き継げません。本編はランダム抽選。条件を満たすと初回のStandard抽選で1枚分が無料。まとめて引く場合も無料は1枚分だけです。抽選枠かクレジットを1回分使い、Keeperの前払いとガス代にBNBが必要です。受付後の返金はできません。'))
@@ -448,7 +452,8 @@ function render(){
   }
   if(racing&&picked!==-1){
     const n=raceScore(moves).filled
-    text('tip',done()?(n===8?t('All eight!','集齐了！','全8種コンプリート！'):t('Finished with '+n+' of 8. Try again?', '本局集齐 '+n+' / 8，再试一次？','結果は'+n+'/8。もう一度挑戦する？')):
+    const result=n===8?t('8/8!','8/8！','8/8！'):n+'/8'
+    text('tip',finished?result+t(' · Live draw fees ↓',' · 正式抽卡费用 ↓',' · 本編の費用 ↓'):
       cards[picked].quality!==0?t('Kept '+name(cards[picked])+'. Bronze set unchanged.', '留下'+name(cards[picked])+'，青铜进度不变。',
       name(cards[picked])+'を選択。ブロンズの図鑑は変わりません。'):
       duplicate?t('Already collected.','已收集过。','このカードは入手済み。'):t('New Bronze piece!','收集到新青铜部位！','新しいブロンズを入手！'))
@@ -458,6 +463,7 @@ function render(){
 
 function pick(i){
   if(picked!==-1||!cards[i])return
+  const handBottom=racing?$('hand').getBoundingClientRect().bottom:0
   picked=i
   if(racing)moves+='ABC'[i]
   grade=racing?0:cards[i].quality
@@ -465,6 +471,11 @@ function pick(i){
   duplicate=next.size===collection.size
   collection=next
   render()
+  if(done()){
+    // Keep a second tap on the last card clear of the newly visible actions.
+    const gap=handBottom+6-$('open').getBoundingClientRect().top
+    if(gap>0)$('open').parentElement.style.paddingTop=Math.ceil(gap)+'px'
+  }
   $('open').focus({preventScroll:true})
 }
 function begin(s){
